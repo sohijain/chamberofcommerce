@@ -1,0 +1,126 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+<!--ALL the color themes are now present in values/themes do not add any color reference here it wouldn't work. -->
+
+    </style>
+    <!--Components-->
+
+    <style name="Widget.Base.NavigationView" parent="Widget.MaterialComponents.NavigationView">
+        <!--Remove any scrim insets applied by NavigationView for system bars-->
+        <item name="insetForeground">@android:color/transparent</item>
+        <!--Set the background color of NavigationView-->
+        <item name="android:background">@android:color/transparent</item>
+        <item name="elevation">0dp</item>
+        <item name="itemTextAppearance">?attr/textAppearanceBody2</item>
+        <item name="itemTextColor">@color/color_on_surface_emphasis_medium</item>
+        <item name="itemIconTint">@color/color_on_surface_emphasis_medium</item>
+    </style>
+
+    <style name="Widget.Base.Chip.Entry" parent="Widget.MaterialComponents.Chip.Entry">
+        <item name="closeIconSize">0dp</item>
+        <item name="closeIconEnabled">false</item>
+        <item name="chipIcon">@drawable/exo_edit_mode_logo</item>
+        <item name="chipIconSize">@dimen/chip_icon_diameter</item>
+        <item name="chipStartPadding">0dp</item>
+        <item name="android:checkable">false</item>
+    </style>
+    <!-- TextViewBase -->
+    <style name="TextView.Base" parent="android:Widget.TextView">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+
+    <style name="snackBarStyle" parent="@style/Widget.MaterialComponents.Snackbar">
+        <item name="android:textAppearance">?attr/textAppearanceHeadline4</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Headline1 -> 96sp -->
+    <style name="TextView.Headline1" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline1
+        </item>
+        <item name="autoSizeMinTextSize">72sp</item>
+        <item name="autoSizeMaxTextSize">96sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">4dp</item>
+    </style>
+
+    <!-- Headline2 -> 60sp -->
+    <style name="TextView.Headline2" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline2
+        </item>
+        <item name="autoSizeMinTextSize">50sp</item>
+        <item name="autoSizeMaxTextSize">60sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">2dp</item>
+    </style>
+
+    <!-- Headline3 -> 48sp -->
+    <style name="TextView.Headline3" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline3
+        </item>
+        <item name="autoSizeMinTextSize">40sp</item>
+        <item name="autoSizeMaxTextSize">48sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">2dp</item>
+    </style>
+
+    <!-- Headline4 -> 34sp -->
+    <style name="TextView.Headline4" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline4
+        </item>
+        <item name="autoSizeMinTextSize">28sp</item>
+        <item name="autoSizeMaxTextSize">34sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Headline5 -> 24sp -->
+    <style name="TextView.Headline5" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline5
+        </item>
+        <item name="autoSizeMinTextSize">20sp</item>
+        <item name="autoSizeMaxTextSize">24sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Headline6 -> 20sp -->
+    <style name="TextView.Headline6" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Headline6
+        </item>
+        <item name="autoSizeMinTextSize">16sp</item>
+        <item name="autoSizeMaxTextSize">20sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Body1 -> 16sp -->
+    <style name="TextView.Body1" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+        <item name="autoSizeMinTextSize">14sp</item>
+        <item name="autoSizeMaxTextSize">16sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Body2 -> 14sp -->
+    <style name="TextView.Body2" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Body2</item>
+        <item name="autoSizeMinTextSize">10sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+    <!-- Caption -> 12sp -->
+    <style name="TextView.Caption" parent="TextView.Base">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Caption</item>
+        <item name="autoSizeMinTextSize">9sp</item>
+        <item name="autoSizeMaxTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeStepGranularity">1dp</item>
+    </style>
+
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chamber Of Commerce Staging</string>
+    <string name="environment">1</string>
+
+    <string name="base_url">https://us-central1-chamberofcommerce-2e50d.cloudfunctions.net/api</string>
+
+</resources>

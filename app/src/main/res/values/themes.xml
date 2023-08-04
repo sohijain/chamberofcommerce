@@ -1,0 +1,55 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.KotlinBaseNew" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primaryVariant</item>
+        <item name="colorOnPrimary">@color/onPrimary</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondaryVariant</item>
+        <item name="colorOnSecondary">@color/onSecondary</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" >?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+<!--        <item name="scrimBackground">@color/base_white_50_alpha_060</item>-->
+<!--        <item name="android:statusBarColor">@color/reply_blue_50_alpha_060</item>-->
+        <item name="android:navigationBarColor">@color/nav_bar</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Base.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Base.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Base.LargeComponent</item>
+
+        <!--Typography-->
+        <item name="textAppearanceHeadline2">@style/TextAppearance.Base.Headline2</item>
+        <item name="textAppearanceHeadline3">@style/TextAppearance.Base.Headline3</item>
+        <item name="textAppearanceHeadline4">@style/TextAppearance.Base.Headline4</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.Base.Headline5</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.Base.Headline6</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.Base.Subtitle1</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.Base.Subtitle2</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.Base.Body1</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.Base.Body2</item>
+        <item name="textAppearanceButton">@style/TextAppearance.Base.Button</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.Base.Caption</item>
+        <item name="textAppearanceOverline">@style/TextAppearance.Base.Overline</item>
+
+        <item name="emphasisHighAlpha">0.87</item>
+        <item name="emphasisMediumAlpha">0.60</item>
+        <item name="emphasisDisabledAlpha">0.38</item>
+
+        <item name="motionInterpolatorPersistent">@android:interpolator/fast_out_slow_in</item>
+        <item name="motionInterpolatorIncoming">@android:interpolator/decelerate_cubic</item>
+        <item name="motionInterpolatorOutgoing">@android:interpolator/accelerate_cubic</item>
+
+        <!--Styles-->
+        <item name="bottomAppBarStyle">@style/Widget.MaterialComponents.BottomAppBar.PrimarySurface</item>
+        <item name="bottomSheetStyle">@style/Widget.MaterialComponents.BottomSheet.Modal</item>
+        <item name="navigationViewStyle">@style/Widget.Base.NavigationView</item>
+        <item name="chipStyle">@style/Widget.Base.Chip.Entry</item>
+
+        <!--System/Platform attributes-->
+        <item name="android:windowBackground">?android:colorBackground</item>
+        <item name="android:windowLightStatusBar" tools:ignore="NewApi">true</item>
+    </style>
+</resources>

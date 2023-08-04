@@ -1,0 +1,66 @@
+package com.bitcot.chamberofcommerce.managers
+
+import android.content.Context
+import android.content.ContextWrapper
+import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.COCEnv
+import com.bitcot.chamberofcommerce.managers.utils.ConnectivityInterceptor
+import com.bitcot.chamberofcommerce.repository.AuthApi
+import com.google.gson.GsonBuilder
+//import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
+import okhttp3.Interceptor
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+class RetrofitManager(context: Context) : ContextWrapper(context){
+
+    companion object {
+        private var INSTANCE: RetrofitManager? = null
+        private lateinit var retrofit: Retrofit
+
+        fun getInstance(context: Context): RetrofitManager {
+            if (INSTANCE == null) {
+                initManager(context)
+            }
+            return INSTANCE!!;
+        }
+        private fun initManager(context: Context) {
+            INSTANCE = RetrofitManager(context)
+
+            val interceptor = Interceptor { chain ->
+                val request = chain.request().newBuilder()
+                        .addHeader("content-type", "application/json")
+                        .build()
+
+                chain.proceed(request)
+            }
+
+            val httpClient: OkHttpClient.Builder =
+                OkHttpClient.Builder().addInterceptor(interceptor)
+                    .addInterceptor(ConnectivityInterceptor(context))
+
+            if (!COCEnv.PROD_MODE.equals(context.getString(R.string.environment))) {
+                val logInterceptor = HttpLoggingInterceptor()
+                logInterceptor.level = HttpLoggingInterceptor.Level.BODY
+                httpClient.addInterceptor(logInterceptor)
+            }
+
+            val gson = GsonBuilder()
+                .create()
+
+            retrofit = Retrofit.Builder()
+                .baseUrl(context.getString(R.string.base_url))// + context.getString(R.string.url_version))
+                .addConverterFactory(GsonConverterFactory.create(gson))
+//                .addCallAdapterFactory(CoroutineCallAdapterFactory())
+                .client(httpClient.build())
+                .build()
+
+        }
+    }
+    fun getAuthApi(): AuthApi {
+        return retrofit.create(AuthApi::class.java)
+    }
+
+}
