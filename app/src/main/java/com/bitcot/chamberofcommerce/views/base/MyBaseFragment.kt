@@ -22,7 +22,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.android.material.snackbar.Snackbar
 
-abstract class MyBaseFragment : Fragment() {
+abstract class MyBaseFragment(id:Int): Fragment() {
     protected val TAG = this.javaClass.simpleName
     private var mBaseView: ViewGroup? = null
     private var mLoaderView: View? = null

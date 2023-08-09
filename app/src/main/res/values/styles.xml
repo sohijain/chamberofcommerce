@@ -123,4 +123,10 @@
         <item name="autoSizeStepGranularity">1dp</item>
     </style>
 
+    <style name="RatingBarSmall" parent="@android:style/Widget.RatingBar">
+        <item name="android:progressDrawable">@drawable/selector_rating_bar</item>
+        <item name="android:minHeight">@dimen/rating_min_height</item>
+        <item name="android:maxHeight">@dimen/rating_min_width</item>
+    </style>
+
 </resources>

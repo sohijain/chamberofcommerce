@@ -13,4 +13,19 @@
     <string name="update_item">Update Item</string>
     <string name="insert_items">Insert items</string>
 
+    <!--    Bottom Navigation-->
+
+    <string name="search">Search</string>
+    <string name="liked">Liked</string>
+    <string name="profile">Profile</string>
+    <string name="offers">Offers</string>
+    <string name="events">Events</string>
+
+<!--    Home Screen -->
+
+    <string name="recent_searches">Recent Searches</string>
+    <string name="business_name">Business Name</string>
+    <string name="open">open</string>
+    <string name="tag_1">Tag#1</string>
+    <string name="based_on_recent_search_tag">Based on Recent Search Tag</string>
 </resources>

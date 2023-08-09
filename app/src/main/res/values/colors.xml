@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary">#485892</color>
+    <color name="primary1">#FBEAEF</color>
     <color name="primaryVariant">#FFFF</color>
     <color name="onPrimary">#FFFFFF</color>
     <color name="secondary">#FFFFFF</color>
@@ -16,4 +17,7 @@
     <color name="textBlue">#4156A6</color>
     <color name="transparent_white">#BCFFFFFA</color>
     <color name="background">#020a10</color>
+
+    <color name="gray">#14363839</color>
+    <color name="green">#B51FCE3B</color>
 </resources>
