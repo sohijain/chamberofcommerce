@@ -122,6 +122,7 @@
     <dimen name="height_150x">150dp</dimen>
     <dimen name="height_180x">180dp</dimen>
     <dimen name="height_200x">200dp</dimen>
+    <dimen name="height_220x">220dp</dimen>
     <dimen name="height_250x">250dp</dimen>
     <dimen name="height_300x">300dp</dimen>
     <dimen name="height_350x">350dp</dimen>
