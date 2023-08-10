@@ -20,7 +20,7 @@
     </ImageView>
 
     <LinearLayout
-        android:layout_width="343dp"
+        android:layout_width="match_parent"
         android:backgroundTint="@color/grey_text"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
@@ -31,70 +31,95 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_25x"
+            android:layout_marginStart="@dimen/margin_25x"
             app:cardCornerRadius="@dimen/margin_10x"
             android:layout_marginBottom="@dimen/margin_10x"
             app:cardElevation="@dimen/margin_15x"
-            android:background="@drawable/signin_cardview"
+            android:background="@drawable/signincardview"
             android:layout_marginTop="@dimen/margin_50x"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/company_img">
 
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:layout_marginStart="@dimen/margin_25x">
+
+            <TextView
+                android:id="@+id/txt_AccCreated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="25sp"
+                android:layout_marginStart="@dimen/margin_10x"
+               app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:text="@string/acccreated">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_promote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginEnd="@dimen/margin_10x"
+                app:layout_constraintTop_toBottomOf="@id/txt_AccCreated"
+                android:gravity="center"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:textColor="@color/grey_text"
+                android:text="@string/promote"
+                android:textSize="16sp"
+                android:layout_marginTop="@dimen/height_20x"
+                >
+
+            </TextView>
+
+            <Button
+                android:id="@+id/btn_AddBusiness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/add"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_promote"
+                android:background="@drawable/edittext"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/height_50x"
+                android:padding="@dimen/margin_12x">
+
+            </Button>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/margin_10x"
+                android:text="@string/later"
+                android:gravity="center"
+                app:layout_constraintTop_toBottomOf="@id/btn_AddBusiness"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/height_30x">
+
+            </TextView>
 
 
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:textSize="25sp"
-                        android:layout_marginStart="@dimen/margin_10x"
-                        android:textColor="@color/black"
-                        android:textStyle="bold"
-                        android:layout_marginTop="@dimen/margin_30x"
-                        android:text="@string/acccreated">
+</androidx.constraintlayout.widget.ConstraintLayout>
 
-                    </TextView>
+        </androidx.cardview.widget.CardView>
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_10x"
-                        android:layout_marginEnd="@dimen/margin_10x"
-                        android:gravity="center"
-                        android:textColor="@color/grey_text"
-                        android:text="@string/promote"
-                        android:textSize="16sp"
-                        android:layout_marginTop="@dimen/height_120x"
-                        >
 
-                    </TextView>
 
-                    <Button
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/add"
-                        android:background="@drawable/edittext"
-                        android:layout_marginEnd="@dimen/margin_25x"
-                        android:layout_marginStart="@dimen/margin_25x"
-                        android:layout_marginTop="@dimen/height_220x"
-                        android:padding="@dimen/margin_12x">
-
-                    </Button>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/margin_10x"
-                        android:text="@string/later"
-                        android:gravity="center"
-                        android:textSize="20sp"
-                        android:textColor="@color/black"
-                        android:layout_marginTop="@dimen/height_300x">
-
-                    </TextView>
-
-                </androidx.cardview.widget.CardView>
 
 
 <!--            </RelativeLayout>-->
