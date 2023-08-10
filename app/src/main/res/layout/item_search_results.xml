@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:contentPadding="4dp">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sub1Lay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+
+        <ImageView
+            android:id="@+id/imageIV"
+            android:layout_width="@dimen/width_100x"
+            android:layout_height="@dimen/margin_150x"
+            android:src="@drawable/jalebi"
+            android:scaleType="fitXY"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <TextView
+            android:id="@+id/bussinessNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginBottom="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:textStyle="bold"
+            android:gravity="left"
+            android:text="@string/business_name"
+            android:textColor="@color/black"
+            android:textSize="@dimen/size_15"
+            app:layout_constraintLeft_toRightOf="@+id/imageIV"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <LinearLayout
+            android:id="@+id/openLL"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/boxborder"
+            android:layout_marginTop="@dimen/margin_2x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintLeft_toRightOf="@+id/bussinessNameTV"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/openTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/size_4"
+                android:textStyle="bold"
+                android:gravity="left"
+                android:textSize="12dp"
+                android:text="@string/open"
+                android:textColor="@color/green"/>
+
+
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/scanIV"
+            android:layout_width="@dimen/size_20"
+            android:layout_height="@dimen/size_20"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:scaleType="centerCrop"
+            android:src="@drawable/baseline_qr_code_scanner_24"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintLeft_toRightOf="@id/openLL"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/height_40x"
+            android:scaleX="0.3"
+            android:scaleY="0.3"
+            app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
+            app:layout_constraintLeft_toRightOf="@+id/imageIV" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sub1Layy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:background="@drawable/boxredborder"
+            android:layout_marginEnd="@dimen/margin_100x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/imageIV"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar">
+
+
+            <TextView
+                android:id="@+id/announcementTV"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/margin_5x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:drawableStart="@drawable/baseline_notifications_24"
+                android:text="@string/announcement"
+                android:textColor="@color/red"
+                android:textSize="@dimen/size_15"
+                android:textStyle="bold"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/descriptionTV"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:layout_marginBottom="@dimen/margin_10x"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:text="@string/description"
+                android:textSize="10dp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@+id/announcementTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:id="@+id/directionLL"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/boxblueborder"
+            android:layout_marginTop="@dimen/margin_2x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintLeft_toRightOf="@+id/sub1Layy"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar">
+
+            <TextView
+                android:id="@+id/directionTV"
+                android:layout_width="@dimen/margin_80x"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/padding_10x"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:textSize="12dp"
+                android:text="@string/directions"
+                android:textColor="@color/completed_white"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/callLL"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/boxblueborder"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintLeft_toRightOf="@+id/sub1Layy"
+            app:layout_constraintTop_toBottomOf="@+id/directionLL">
+
+            <TextView
+                android:id="@+id/callTV"
+                android:layout_width="@dimen/width_80x"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:padding="@dimen/padding_10x"
+                android:text="@string/call"
+                android:textColor="@color/completed_white"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/viewOne"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:background="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/imageIV"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

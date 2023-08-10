@@ -21,11 +21,16 @@
     <string name="offers">Offers</string>
     <string name="events">Events</string>
 
-<!--    Home Screen -->
+    <!--    Home Screen -->
 
     <string name="recent_searches">Recent Searches</string>
     <string name="business_name">Business Name</string>
     <string name="open">open</string>
     <string name="tag_1">Tag#1</string>
     <string name="based_on_recent_search_tag">Based on Recent Search Tag</string>
+    <string name="search_results">Search Results</string>
+    <string name="announcement">Announcement</string>
+    <string name="description">this area is for companies to make announcements or promote some type of deal or event happening</string>
+    <string name="directions">Directions</string>
+    <string name="call">Call</string>
 </resources>

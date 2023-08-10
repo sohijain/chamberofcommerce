@@ -52,6 +52,7 @@
     <dimen name="margin_85x">85dp</dimen>
     <dimen name="margin_95x">95dp</dimen>
     <dimen name="margin_100x">100dp</dimen>
+    <dimen name="margin_110x">110dp</dimen>
     <dimen name="margin_120x">120dp</dimen>
     <dimen name="margin_150x">150dp</dimen>
     <dimen name="margin_200x">200dp</dimen>

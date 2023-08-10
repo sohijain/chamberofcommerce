@@ -20,4 +20,6 @@
 
     <color name="gray">#14363839</color>
     <color name="green">#B51FCE3B</color>
+    <color name="red">#EA2525</color>
+    <color name="dareblue">#673AB7</color>
 </resources>
