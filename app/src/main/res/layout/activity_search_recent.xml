@@ -1,28 +1,437 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     xmlns:tools="http://schemas.android.com/tools">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
 
     <include
-        android:id="@+id/companyIV"
-        layout="@layout/header_company"/>
+        android:id="@+id/header"
+        layout="@layout/header_company"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <androidx.appcompat.widget.SearchView
         android:id="@+id/searchView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/margin_20x"
+        android:layout_margin="@dimen/margin_15x"
         android:background="@drawable/bgborder"
         app:iconifiedByDefault="false"
         app:queryHint="@string/search"
         app:searchIcon="@null"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/companyIV" />
+        app:layout_constraintTop_toBottomOf="@+id/header" />
 
-    <TextView
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/showfiltersCC"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/searchView">
+
+        <TextView
+            android:id="@+id/filtersTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:drawableEnd="@drawable/baseline_filter_list_24"
+            android:text="@string/filters"
+            android:textSize="@dimen/size_20"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <View
+            android:id="@+id/viewOne"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:background="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/filtersTV"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/sortbyTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_down_24"
+            android:text="@string/sort_by"
+            android:textSize="@dimen/size_15"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/viewOne"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sortbyCC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/sortbyTV">
+
+            <CheckBox
+                android:id="@+id/relevanceTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/relevance"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+            <CheckBox
+                android:id="@+id/distanceTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/distance"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/relevanceTV"/>
+            <CheckBox
+                android:id="@+id/alphabeticalAtoZTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/alphabetical_a_z"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/distanceTV"/>
+            <CheckBox
+                android:id="@+id/alphabeticalZtoATV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/alphabetical_z_a"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/alphabeticalAtoZTV"/>
+            <CheckBox
+                android:id="@+id/datelatestTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/date_lastest_earlist"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/alphabeticalZtoATV"/>
+            <CheckBox
+                android:id="@+id/dateearlistTV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/alphabetical_z_a"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/datelatestTV"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/viewTwo"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:background="@color/gray"
+            app:layout_constraintTop_toBottomOf="@+id/sortbyCC"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/distanceTitleTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_down_24"
+            android:text="@string/distance"
+            android:textSize="@dimen/size_15"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/viewTwo"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/distanceCC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/distanceTitleTV">
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/silder"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:trackColor="@color/gray"
+                app:thumbColor="@color/gray"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/minTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:layout_marginStart="@dimen/margin_40x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/min"
+                android:textSize="@dimen/size_15"
+                android:textStyle="bold"
+                android:textColor="@color/darkgray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/silder"/>
+
+            <TextView
+                android:id="@+id/emptyTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bgborder"
+                android:text="@string/distance"
+                android:padding="@dimen/padding_5x"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintLeft_toRightOf="@id/minTV"
+                app:layout_constraintTop_toBottomOf="@+id/silder"/>
+
+            <TextView
+                android:id="@+id/emptydistanceTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bgborder"
+                android:text="@string/distance"
+                android:padding="@dimen/padding_5x"
+                android:layout_marginEnd="@dimen/margin_30x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/silder"/>
+
+            <TextView
+                android:id="@+id/maxTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/max"
+                android:textSize="@dimen/size_15"
+                android:textStyle="bold"
+                android:textColor="@color/darkgray"
+                app:layout_constraintRight_toLeftOf="@+id/emptydistanceTV"
+                app:layout_constraintTop_toBottomOf="@+id/silder"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/viewThree"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:background="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/distanceCC"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/dateTitleTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_down_24"
+            android:text="@string/date"
+            android:textSize="@dimen/size_15"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/viewThree"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/dateCC"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dateTitleTV">
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/silders"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:trackColor="@color/gray"
+                app:thumbColor="@color/gray"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <TextView
+                android:id="@+id/minTwoTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:layout_marginStart="@dimen/margin_40x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/min"
+                android:textSize="@dimen/size_15"
+                android:textStyle="bold"
+                android:textColor="@color/darkgray"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/silders"/>
+
+            <TextView
+                android:id="@+id/emptysTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bgborder"
+                android:text="@string/distance"
+                android:padding="@dimen/padding_5x"
+                android:layout_marginStart="@dimen/margin_10x"
+                app:layout_constraintLeft_toRightOf="@id/minTwoTV"
+                app:layout_constraintTop_toBottomOf="@+id/silders"/>
+
+            <TextView
+                android:id="@+id/emptydateTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bgborder"
+                android:text="@string/distance"
+                android:padding="@dimen/padding_5x"
+                android:layout_marginEnd="@dimen/margin_30x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/silders"/>
+
+            <TextView
+                android:id="@+id/maxTwoTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/max"
+                android:textSize="@dimen/size_15"
+                android:textStyle="bold"
+                android:textColor="@color/darkgray"
+                app:layout_constraintRight_toLeftOf="@+id/emptydateTV"
+                app:layout_constraintTop_toBottomOf="@+id/silders"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/viewFour"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:background="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/dateCC"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/categoriesTitleTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_down_24"
+            android:text="@string/categories"
+            android:textSize="@dimen/size_15"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/viewFour"/>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/categoriesCC"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/categoriesTitleTV">
+
+            <LinearLayout
+                android:id="@+id/categoriesLL"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:ignore="Orientation"
+                android:layout_margin="@dimen/margin_20x">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/tagRV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/padding_10x"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_tag"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/ratingBar"/>
+
+
+            </LinearLayout>
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/seeMoreTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:text="@string/see_more"
+            android:textSize="@dimen/size_8"
+            android:textStyle="bold"
+            android:textColor="@color/red"
+            app:layout_constraintTop_toBottomOf="@+id/categoriesCC"/>
+
+        <View
+            android:id="@+id/viewFive"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:background="@color/black"
+            app:layout_constraintTop_toBottomOf="@+id/seeMoreTV"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
         android:id="@+id/recentSearchTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -34,8 +443,7 @@
         android:textColor="@color/black"
         android:textSize="@dimen/size_15"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/searchView"/>
-
+        app:layout_constraintTop_toBottomOf="@+id/showfiltersCC"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recentSearchRV"
@@ -44,12 +452,11 @@
             android:orientation="horizontal"
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
-            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_10x"
             tools:listitem="@layout/item_search_results"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/recentSearchTV"/>
 
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

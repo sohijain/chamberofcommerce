@@ -33,4 +33,20 @@
     <string name="description">this area is for companies to make announcements or promote some type of deal or event happening</string>
     <string name="directions">Directions</string>
     <string name="call">Call</string>
+
+<!--    Filter Screen-->
+
+    <string name="filters">Filters</string>
+    <string name="sort_by">Sort By</string>
+    <string name="relevance">Relevance</string>
+    <string name="distance">Distance</string>
+    <string name="alphabetical_a_z">Alphabetical(A-Z)</string>
+    <string name="alphabetical_z_a">Alphabetical(Z-A)</string>
+    <string name="date_lastest_earlist">Date(Latest to Earliest)</string>
+    <string name="date_earlist_lastest">Date(Earliest to Latest)</string>
+    <string name="min">Min</string>
+    <string name="max">Max</string>
+    <string name="date">Date</string>
+    <string name="categories">Categories</string>
+    <string name="see_more">See more</string>
 </resources>
