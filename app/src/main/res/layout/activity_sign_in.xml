@@ -8,76 +8,76 @@
 
     <ImageView
         android:id="@+id/company_img"
-        app:tint="@color/black"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_80x"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
+        android:src="@drawable/company"
         app:layout_constraintEnd_toEndOf="parent"
-        android:src="@drawable/company">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/black">
 
     </ImageView>
-    
+
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_25x"
-        android:layout_marginEnd="@dimen/margin_25x"
+        android:backgroundTint="@color/transparent_white"
         android:layout_marginTop="@dimen/margin_50x"
-        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginEnd="@dimen/margin_25x"
+        app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/company_img">
-
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:background="@drawable/signincardview"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:background="@drawable/signincardview">
 
             <TextView
                 android:id="@+id/text_signin"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginTop="@dimen/margin_20x"
-                app:layout_constraintStart_toStartOf="parent"
                 android:text="@string/signin"
-                android:textSize="24sp"
                 android:textColor="@color/black"
-
+                android:textSize="24sp"
                 android:textStyle="bold"
-                >
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent">
 
             </TextView>
 
             <EditText
                 android:id="@+id/edt_email"
-                android:hint="@string/email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/text_signin"
-                android:padding="@dimen/margin_12x"
-                android:background="@drawable/edittext"
-                android:layout_marginEnd="@dimen/margin_25x"
                 android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_60x">
+                android:layout_marginTop="@dimen/height_50x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                app:layout_constraintTop_toBottomOf="@id/text_signin"
+                android:hint="@string/email"
+                android:padding="@dimen/margin_12x"
+                >
 
             </EditText>
 
             <EditText
                 android:id="@+id/edt_password"
-                android:hint="@string/password"
-                android:drawableEnd="@drawable/myhealth"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_email"
-                android:background="@drawable/edittext"
                 android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/height_30x"
                 android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_30x">
+                android:background="@drawable/edittext"
+                android:drawableEnd="@drawable/myhealth"
+                android:hint="@string/password"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/edt_email">
 
             </EditText>
 
@@ -86,13 +86,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/height_10x"
-                android:text="@string/forgot"
                 android:layout_marginEnd="@dimen/margin_40x"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/edt_password"
+                android:text="@string/forgot"
                 android:textColor="@color/purple"
                 android:textSize="16sp"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_password"
 
                 >
 
@@ -102,16 +102,16 @@
                 android:id="@+id/btn_signin"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:backgroundTint="@color/purple"
                 android:gravity="center"
+                android:padding="@dimen/margin_12x"
                 android:text="@string/signin"
                 android:textColor="@color/white"
-                android:backgroundTint="@color/purple"
-                app:layout_constraintTop_toBottomOf="@id/txt_forgot"
-                android:padding="@dimen/margin_12x"
-                android:background="@drawable/edittext"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/margin_30x">
+                app:layout_constraintTop_toBottomOf="@id/txt_forgot">
 
             </Button>
 
@@ -119,22 +119,21 @@
                 android:id="@+id/createAcc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/createacc"
                 android:layout_marginTop="@dimen/margin_30x"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
                 android:layout_marginBottom="@dimen/margin_20x"
-                app:layout_constraintTop_toBottomOf="@id/btn_signin"
+                android:gravity="center"
+                android:paddingBottom="@dimen/margin_20x"
+                android:text="@string/createacc"
                 android:textColor="@color/purple"
                 android:textSize="16sp"
-                android:gravity="center">
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/btn_signin">
 
             </TextView>
 
 
-
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
     </androidx.cardview.widget.CardView>

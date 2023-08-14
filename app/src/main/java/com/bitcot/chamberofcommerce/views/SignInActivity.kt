@@ -15,11 +15,11 @@ class SignInActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        binding.btnSignin.setOnClickListener {
+//        binding.btnSignin.setOnClickListener {
 //             Toast.makeText(this,"signIn",Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, AccountCreatedActivity::class.java)
-            startActivity(intent)
-        }
+//            val intent = Intent(this, AccountCreatedActivity::class.java)
+//            startActivity(intent)
+//        }
 
         binding.createAcc.setOnClickListener {
             val intent = Intent(this, SignUpActivity::class.java)

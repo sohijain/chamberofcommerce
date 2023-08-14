@@ -137,4 +137,6 @@
     <dimen name="keypad_ht">50dp</dimen>
     <dimen name="bottom_sheet_corner_radius">15dp</dimen>
     <dimen name="bottom_sheet_top_padding">8dp</dimen>
+
+    <dimen name="dialog_top_margin">175dp</dimen>
 </resources>
