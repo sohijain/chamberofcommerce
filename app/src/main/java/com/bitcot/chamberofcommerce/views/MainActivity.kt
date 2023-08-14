@@ -14,7 +14,7 @@ import com.bitcot.chamberofcommerce.views.fragments.ProfileFragment
 import com.bitcot.chamberofcommerce.views.fragments.SearchFragment
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : MyAppCompatActivity() {
 
 
     private val binding: ActivityMainBinding by viewBinding(
@@ -29,10 +29,16 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 //        setUpLoader(viewModel)
-        loadFragment(SearchFragment())
+        //loadFragment(SearchFragment())
         initViews()
 
 
+    }
+
+    override fun initObservers() {
+    }
+
+    override fun onErrorCalled(it: String?) {
     }
 
 //    override fun initObservers() {
@@ -42,6 +48,8 @@ class MainActivity : AppCompatActivity() {
 //    }
 
     fun initViews() {
+        val searchFragment = SearchFragment()
+        supportFragmentManager.beginTransaction().replace(R.id.main_fragment, searchFragment).commit()
 
 
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
@@ -69,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun loadFragment(fragment: Fragment) {
         val transaction = supportFragmentManager.beginTransaction()
-        transaction.replace(R.id.frameLayout, fragment)
+        transaction.replace(R.id.main_fragment, fragment)
         transaction.commit()
     }
 }
