@@ -72,7 +72,6 @@ class MainActivity : MyAppCompatActivity() {
                 }
             }
         }
-
     }
 
     private fun loadFragment(fragment: Fragment) {
