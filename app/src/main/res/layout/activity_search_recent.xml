@@ -31,6 +31,7 @@
         android:id="@+id/showfiltersCC"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/searchView">
 
         <TextView
@@ -433,16 +434,19 @@
 
         <TextView
         android:id="@+id/recentSearchTV"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_12x"
         android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            android:drawableEnd="@drawable/baseline_filter_list_24"
         android:textStyle="bold"
         android:gravity="left"
         android:text="@string/search_results"
         android:textColor="@color/black"
         android:textSize="@dimen/size_15"
         app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/showfiltersCC"/>
 
         <androidx.recyclerview.widget.RecyclerView
