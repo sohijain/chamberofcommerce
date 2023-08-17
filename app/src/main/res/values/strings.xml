@@ -76,4 +76,11 @@
     <string name="date">Date</string>
     <string name="categories">Categories</string>
     <string name="see_more">See more</string>
+
+<!--    Events-->
+    <string name="show_all_categories">Show All Categories</string>
+    <string name="posted">Posted 3 hours ago</string>
+    <string name="immersive">Immersive"Brand Experiences"</string>
+    <string name="august">Augest08 - September 08,2023</string>
+    <string name="read_more">Read More</string>
 </resources>

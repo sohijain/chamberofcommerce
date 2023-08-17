@@ -9,7 +9,9 @@ import com.bitcot.chamberofcommerce.viewmodel.MainViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.views.fragments.EventsFragment
 import com.bitcot.chamberofcommerce.views.fragments.LikedFragment
+import com.bitcot.chamberofcommerce.views.fragments.OffersFragment
 import com.bitcot.chamberofcommerce.views.fragments.ProfileFragment
 import com.bitcot.chamberofcommerce.views.fragments.SearchFragment
 
@@ -56,6 +58,14 @@ class MainActivity : MyAppCompatActivity() {
             when (item.itemId) {
                 R.id.navigation_search -> {
                     loadFragment(SearchFragment())
+                    true
+                }
+                R.id.navigation_offers -> {
+                    loadFragment(OffersFragment())
+                    true
+                }
+                R.id.navigation_events -> {
+                    loadFragment(EventsFragment())
                     true
                 }
                 R.id.navigation_liked -> {

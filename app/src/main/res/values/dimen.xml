@@ -65,7 +65,9 @@
     <dimen name="size_6">6dp</dimen>
     <dimen name="size_7">7dp</dimen>
     <dimen name="size_8">8dp</dimen>
-
+    <dimen name="size_10">10dp</dimen>
+    <dimen name="size_12">12dp</dimen>
+    <dimen name="size_14">14dp</dimen>
     <dimen name="size_15">15dp</dimen>
     <dimen name="size_20">20dp</dimen>
     <dimen name="size_25">25dp</dimen>
