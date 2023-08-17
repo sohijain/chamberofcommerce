@@ -133,6 +133,7 @@
     <dimen name="height_150x">150dp</dimen>
     <dimen name="height_180x">180dp</dimen>
     <dimen name="height_200x">200dp</dimen>
+    <dimen name="height_220x">220dp</dimen>
     <dimen name="height_250x">250dp</dimen>
     <dimen name="height_300x">300dp</dimen>
     <dimen name="height_350x">350dp</dimen>
@@ -147,4 +148,6 @@
     <dimen name="keypad_ht">50dp</dimen>
     <dimen name="bottom_sheet_corner_radius">15dp</dimen>
     <dimen name="bottom_sheet_top_padding">8dp</dimen>
+
+    <dimen name="dialog_top_margin">175dp</dimen>
 </resources>

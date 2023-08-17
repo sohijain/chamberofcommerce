@@ -12,6 +12,33 @@
     <string name="delete_item">Delete Item</string>
     <string name="update_item">Update Item</string>
     <string name="insert_items">Insert items</string>
+    <string name="ibm">IBM San Diego Limited</string>
+    <string name="interview">Interview room</string>
+    <string name="unit">Unit 3612</string>
+    <string name="contact">Contact</string>
+    <string name="unit2">Unit 2245 </string>
+    <string name="sandieago">San Diego Chamber</string>
+    <string name="started">Get started</string>
+    <string name="signin">Sign  In</string>
+    <string name="signup">Sign  Up</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="forgot">Forgot ?</string>
+    <string name="signinbtn">Sign In</string>
+    <string name="signupbtn">Sign Up</string>
+    <string name="createacc">Create Account</string>
+    <string name="alreadyacc">Already have an account? Login</string>
+
+    <string name="name">First Name</string>
+    <string name="lastname">Last Name</string>
+    <string name="verifypass">Verify Password</string>
+
+    <string name="acccreated">Account Created Successfully</string>
+    <string name="promote">This area is for companies to make announcements or promote some type
+    of deal or event happening </string>
+    <string name="add">Add Business Listing</string>
+    <string name="later">Later</string>
+
 
     <!--    Bottom Navigation-->
 

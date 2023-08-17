@@ -7,6 +7,7 @@ import android.os.Looper
 import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.views.MainActivity
+import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 
@@ -23,11 +24,12 @@ class SplashActivity : MyAppCompatActivity() {
 
     private fun initViews() {
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, SignInActivity::class.java)
             startActivity(intent)
             finish()
 //            overridePendingTransition(R.anim.slide_in_left, R.anim.fade_out)
         }, WAIT_TIME)
+
     }
 
     override fun initObservers() {
