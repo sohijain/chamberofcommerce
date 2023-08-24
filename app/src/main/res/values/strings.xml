@@ -77,10 +77,26 @@
     <string name="categories">Categories</string>
     <string name="see_more">See more</string>
 
-<!--    Events-->
+    <!--    Events-->
     <string name="show_all_categories">Show All Categories</string>
     <string name="posted">Posted 3 hours ago</string>
     <string name="immersive">Immersive"Brand Experiences"</string>
     <string name="august">Augest08 - September 08,2023</string>
     <string name="read_more">Read More</string>
+    <string name="create_event">Create Event</string>
+    <string name="event_1">Event 1</string>
+    <string name="event_name">Event Name</string>
+    <string name="catrgory">Category</string>
+    <string name="from_to">From To</string>
+    <string name="descriptions">Descriptions</string>
+    <string name="add_images">Add Images</string>
+    <string name="drag_drop">Drag &amp; drop</string>
+    <string name="your_file">your file here or browse file</string>
+    <string name="save_submit">Save &amp; Submit</string>
+
+<!--    Business Activity-->
+    <string name="my_bussiness_activity">My Business Activity</string>
+    <string name="reviews_ratings">Reviews &amp; Ratings</string>
+    <string name="bussiness_name">Business Name</string>
+    <string name="all_review">All Review</string>
 </resources>

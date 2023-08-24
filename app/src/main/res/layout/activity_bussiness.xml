@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include
+            android:id="@+id/header"
+            layout="@layout/header_company"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <LinearLayout
+            android:id="@+id/bussiness_activityLL"
+            app:layout_constraintTop_toBottomOf="@id/header"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_10x">
+
+
+            <TextView
+                android:id="@+id/tv_medication"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left"
+                android:text="@string/my_bussiness_activity"
+                android:textColor="@color/black"
+                android:textSize="@dimen/size_20"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/size_15"
+                android:text="@string/reviews_ratings"
+                android:textColor="@color/black" />
+
+            <View
+                android:id="@+id/viewOne"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@color/grey"/>
+        </LinearLayout>
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:layout_width="@dimen/margin_50x"
+            android:layout_height="@dimen/margin_50x"
+            android:id = "@+id/profileIV"
+            android:src="@drawable/jalebi"
+            app:layout_constraintTop_toBottomOf="@+id/bussiness_activityLL"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/business_name"
+            android:textSize="@dimen/size_20"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_12x"
+            android:textColor="@color/black"
+            app:layout_constraintStart_toEndOf="@+id/profileIV"
+            app:layout_constraintTop_toBottomOf="@id/bussiness_activityLL"/>
+
+        <TextView
+            android:id="@+id/dateTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/august"
+            android:textSize="@dimen/size_10"
+            android:layout_marginEnd="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/bussiness_activityLL"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/business_name"
+            android:textSize="@dimen/size_10"
+            android:layout_marginEnd="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dateTv"/>
+
+
+
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
