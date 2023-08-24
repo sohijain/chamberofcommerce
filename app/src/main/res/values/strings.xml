@@ -76,4 +76,92 @@
     <string name="date">Date</string>
     <string name="categories">Categories</string>
     <string name="see_more">See more</string>
+
+    <!--              create business   -->
+    <string name="create_business">Create a Business</string>
+    <string name="basic_detail"><u>Basic Detail</u></string>
+    <string name="add_detail">Additional Detail</string>
+    <string name="type_listing">Type of Listing</string>
+    <string name="company_name">Company Name</string>
+    <string name="position">Position</string>
+    <string name="location">Locations</string>
+    <string name="business_email">Business Email</string>
+    <string name="business_website">Business Website</string>
+    <string name="business_phoneno">Business Phone Number</string>
+    <string name="saveContinue">Save &amp; Continue</string>
+
+    <!--  Business Additional detail  -->
+
+    <string name="basics_detail">Basic Detail</string>
+    <string name="additional_detail"><u>Additional Detail</u></string>
+    <string name="select_category_specialize">Select Category You Specialize In </string>
+    <string name="select_category">Select Category</string>
+    <string name="add_more">+AddMore</string>
+    <string name="add_social_media_links">Add Social Media Links</string>
+    <string name="linked_url">Linkedin URL *</string>
+    <string name="facebook_url">Facebook URL *</string>
+    <string name="twitter_url">Twitter URL *</string>
+    <string name="instagram_url">Instagram URL *</string>
+    <string name="github_url">Github URL </string>
+    <string name="codeopen_url">Codepen URL</string>
+    <string name="dribble_url">Dribble URL</string>
+    <string name="behance_url">Behance URL</string>
+    <string name="operating_hrs">Operating Hours</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="additional_info">Set a base price and time if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
+    <string name="mon">Mon</string>
+    <string name="tue">Tue</string>
+    <string name="wed">Wed</string>
+    <string name="thur">Thur</string>
+    <string name="fri">Fri</string>
+    <string name="sat">Sat</string>
+    <string name="sun">Sun</string>
+    <string name="time_duration">9:00 AM</string>
+    <string name="brand_color">Add Brand Color</string>
+    <string name="brand_color_info">Set a brand color if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
+    <string name="add_portfolio_images">Add Portfolio Images</string>
+    <string name="drag_drop">Drag &amp; drop</string>
+    <string name="browse_file">your file <u>here</u> or<u>browse</u> file</string>
+    <string name="AddVideo">Add Video</string>
+    <string name="BusinessLogo">Add Your Business Logo</string>
+    <string name="save_submit">Save &amp; Submit</string>
+    <string name="add_category">Add Category</string>
+    <string name="save_update">Save &amp; Update</string>
+    <string name="cancel">Cancel</string>
+    <string name="category">Category</string>
+    <string name="business_created">Business Created Successfully</string>
+    <string name="business_created_info">This area is for companies to make announcements
+     or promote some type of deal or event happening </string>
+    <string name="brandcolor">Brand Color</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!--            Create Offers     -->
+
+    <string name="create_offers">Create Offers</string>
+    <string name="offer_title">Offer Title*</string>
+    <string name="promo_code">Enter the promo Code</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="descriptions">Descriptions*</string>
+    <string name="terms_conditions">Terms &amp; Conditions*</string>
+    <string name="offer_images">Offer Images </string>
+    <string name="images_size">(1200*500)</string>
+    <string name="save_continue">Save &amp; Continue</string>
+
+    <!--     Offers     -->
+    <string name="offer">Offers</string>
+
+                          <!--  Profile Screen      -->
+
+    <string name="firstname">First Name</string>
+    <string name="dob">Dob</string>
+    <string name="gender">Gender</string>
+    <string name="female">Female</string>
+    <string name="address">Address</string>
+
+
+
+
+
 </resources>

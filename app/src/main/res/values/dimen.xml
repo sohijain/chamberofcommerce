@@ -150,4 +150,5 @@
     <dimen name="bottom_sheet_top_padding">8dp</dimen>
 
     <dimen name="dialog_top_margin">175dp</dimen>
+    <dimen name="dialog_side_margin">25dp</dimen>
 </resources>

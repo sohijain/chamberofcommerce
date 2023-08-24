@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/create_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".views.CreateOffersActivity">
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_offers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_25x"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginEnd="@dimen/margin_25x"
+            app:cardElevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/create_layout">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_background"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/create_offers"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_15x"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:text="@string/create_offers"
+                android:textColor="@color/black"
+                android:textSize="35sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/create_offers"/>
+
+            <EditText
+                android:id="@+id/edt_offertitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/height_50x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:hint="@string/offer_title"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/create_offers"/>
+
+
+            <EditText
+                android:id="@+id/edt_promocode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/height_30x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:hint="@string/promo_code"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/edt_offertitle"/>
+
+            <EditText
+                android:id="@+id/edt_expirydate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:hint="@string/expiry_date"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/edt_promocode"/>
+
+            <EditText
+                android:id="@+id/edt_description"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_100x"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:gravity="start"
+                android:hint="@string/descriptions"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/edt_expirydate">
+
+            </EditText>
+
+            <EditText
+                android:id="@+id/edt_termsconditions"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_100x"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginEnd="@dimen/margin_25x"
+                android:background="@drawable/edittext"
+                android:gravity="start"
+                android:hint="@string/terms_conditions"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintTop_toBottomOf="@id/edt_description">
+
+            </EditText>
+
+            <TextView
+                android:id="@+id/txt_offer_images"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:text="@string/offer_images"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_termsconditions">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_images_sizes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_5x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:text="@string/images_size"
+                android:textColor="@color/grey"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@id/txt_offer_images"
+                app:layout_constraintTop_toBottomOf="@id/edt_termsconditions">
+
+            </TextView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_portfolio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_15x"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:layout_marginEnd="@dimen/margin_15x"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@id/txt_images_sizes">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/dashborder">
+
+                    <ImageView
+                        android:id="@+id/img_portfolio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        android:src="@drawable/cloud"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
+
+
+
+                    <TextView
+                        android:id="@+id/txt_drag_drop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_12x"
+                        android:text="@string/drag_drop"
+                        android:textColor="@color/grey_text"
+                        android:textSize="20sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/img_portfolio"/>
+
+
+
+                    <TextView
+                        android:id="@+id/txt_browse_file"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:paddingBottom="@dimen/margin_20x"
+                        android:text="@string/browse_file"
+                        android:textColor="@color/grey_text"
+                        android:textSize="15sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop"/>
+
+
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <Button
+                android:id="@+id/btn_saveSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/height_30x"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:padding="@dimen/margin_15x"
+                android:text="@string/save_submit"
+                app:layout_constraintTop_toBottomOf="@id/card_portfolio"/>
+
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
