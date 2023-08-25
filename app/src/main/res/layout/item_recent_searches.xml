@@ -5,14 +5,16 @@
     android:id="@+id/card_view"
     android:layout_width="200dp"
     android:layout_height="wrap_content"
-    app:contentPadding="4dp">
+    app:cardCornerRadius="@dimen/size_8"
+    app:cardElevation="@dimen/size_2"
+    android:layout_margin="@dimen/size_4"
+    >
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/sub1Lay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bgborder"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
@@ -69,9 +71,11 @@
                     android:id="@+id/openTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:padding="@dimen/size_4"
+                    android:paddingLeft="@dimen/padding_4x"
+                    android:paddingTop="@dimen/size_2"
+                    android:paddingBottom="@dimen/size_2"
+                    android:paddingRight="@dimen/padding_4x"
                     android:textStyle="bold"
-                    android:gravity="left"
                     android:textSize="12dp"
                     android:text="@string/open"
                     android:textColor="@color/green"
@@ -80,7 +84,19 @@
 
 
             </LinearLayout>
+            <RatingBar
+                android:id="@+id/ratingBar"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_40x"
+                android:scaleX="0.3"
+                android:scaleY="0.3"
+                android:transformPivotX="5dp"
+                android:transformPivotY="10dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
+                />
 
+<!--
             <RatingBar
                 android:id="@+id/ratingBar"
                 android:layout_width="191dp"
@@ -89,6 +105,7 @@
                 android:scaleY="0.5"
                 app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
                 tools:layout_editor_absoluteX="1dp" />
+-->
 
             <LinearLayout
                 android:id="@+id/recentSearchLL"
@@ -99,7 +116,9 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 tools:ignore="Orientation"
-                android:layout_margin="@dimen/margin_5x"
+                android:layout_marginLeft="@dimen/margin_5x"
+                android:layout_marginEnd="@dimen/margin_5x"
+                android:layout_marginBottom="@dimen/margin_5x"
                 >
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recentSearchRV"

@@ -11,7 +11,7 @@ import com.bitcot.chamberofcommerce.R
 
 class RecentSearchAdapter: RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
-    private var title =  arrayOf("One","Two","Three","Four")
+    private var title =  arrayOf("Business Name","Business Name","Business Name","Business Name")
 //
 //    private var details = arrayOf("open","open","open","open")
 //
