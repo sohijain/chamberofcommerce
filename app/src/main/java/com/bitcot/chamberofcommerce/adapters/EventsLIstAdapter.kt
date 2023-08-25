@@ -16,9 +16,9 @@ class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
     private var title =  arrayOf("One","Two","Three","Four")
 
-    private var details = arrayOf("open","open","open","open")
-
-    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
+//    private var details = arrayOf("open","open","open","open")
+//
+//    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -28,8 +28,8 @@ class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
-        holder.itemDetail.text = details[position]
-        holder.itemImage.setImageResource(image[position])
+//        holder.itemDetail.text = details[position]
+//        holder.itemImage.setImageResource(image[position])
 
     }
 

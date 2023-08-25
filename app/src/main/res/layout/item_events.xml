@@ -32,8 +32,7 @@
         <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="@dimen/margin_50x"
             android:layout_height="@dimen/margin_50x"
-            android:id = "@+id/profileIV"
-            android:src="@drawable/jalebi" />
+            android:id = "@+id/profileIV"/>
 
     </androidx.cardview.widget.CardView>
     <TextView
@@ -54,10 +53,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/margin_10x"
-        android:layout_marginTop="@dimen/margin_5x"
         android:text="@string/read_more"
         android:background="@drawable/boxblueborder"
         android:padding="@dimen/padding_4x"
+        android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
 
@@ -70,7 +69,7 @@
         android:text="@string/immersive"
         android:textColor="@color/black"
         android:textStyle="bold"
-        android:textSize="@dimen/size_12"
+        android:textSize="@dimen/size_10"
         app:layout_constraintStart_toEndOf="@id/profileCV"
         app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
     <TextView
