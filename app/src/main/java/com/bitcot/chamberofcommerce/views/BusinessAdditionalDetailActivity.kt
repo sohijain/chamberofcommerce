@@ -63,6 +63,16 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
             this,
             R.style.DialogTheme,
             TimePickerDialog.OnTimeSetListener { _, hour, minute ->
+//                var am_pm = ""
+//                when {hour == 0 -> { hour += 12
+//                    am_pm = "AM"
+//                }
+//                    hour == 12 -> am_pm = "PM"
+//                    hour > 12 -> { hour -= 12
+//                        am_pm = "PM"
+//                    }
+//                    else -> am_pm = "AM"
+//                }
                 val selectedTime = "$hour:$minute"
                 binding.timePicker.text = selectedTime
             },
