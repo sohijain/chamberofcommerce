@@ -129,6 +129,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 
         dialog.show()
     }
-
+//
 
 }
