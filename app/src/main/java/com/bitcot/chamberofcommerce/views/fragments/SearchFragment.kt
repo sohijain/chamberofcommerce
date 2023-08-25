@@ -11,7 +11,9 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
@@ -41,6 +43,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             val intent = Intent(activity,SearchRecentActivity::class.java)
             startActivity(intent)
         }
+        binding.searchView.setOnClickListener {
+            val intent = Intent(activity,SearchRecentActivity::class.java)
+            startActivity(intent)
+        }
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false)
         adapter = RecentSearchAdapter()
@@ -63,6 +69,15 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
             }
         })
+        if (activity?.let {
+                SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
+            } == true) {
+            binding.companyIV.ivFav.visibility = View.VISIBLE
+        }
+        else{
+            binding.companyIV.ivFav.visibility = View.GONE
+
+        }
 
     }
 

@@ -8,7 +8,7 @@
 <TextView
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:text="Testing...."
-    android:textSize="48dp"></TextView>
+    android:text="Development...."
+    android:textSize="24sp"></TextView>
 
 </FrameLayout>

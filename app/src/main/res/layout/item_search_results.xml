@@ -18,13 +18,13 @@
 
         <ImageView
             android:id="@+id/imageIV"
-            android:layout_width="@dimen/width_100x"
-            android:layout_height="@dimen/height_150x"
-            android:scaleType="fitXY"
-            android:src="@drawable/jalebi"
-            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_width="@dimen/width_120x"
+            android:layout_height="@dimen/size_150"
+            android:scaleType="centerCrop"
+            android:src="@drawable/splash"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent"
+           />
 
         <TextView
             android:id="@+id/bussinessNameTV"
@@ -47,8 +47,8 @@
             android:background="@drawable/boxborder"
             android:layout_marginTop="@dimen/margin_8x"
             android:layout_marginStart="@dimen/margin_10x"
-            app:layout_constraintLeft_toRightOf="@+id/bussinessNameTV"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintLeft_toRightOf="@+id/imageIV"
+            app:layout_constraintTop_toBottomOf="@id/bussinessNameTV">
 
             <TextView
                 android:id="@+id/openTV"
@@ -82,8 +82,11 @@
             android:layout_height="@dimen/height_40x"
             android:scaleX="0.3"
             android:scaleY="0.3"
+            android:transformPivotX="0dp"
+            android:transformPivotY="20dp"
+            android:layout_marginStart="@dimen/margin_5x"
             app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
-            app:layout_constraintLeft_toRightOf="@+id/imageIV" />
+            app:layout_constraintLeft_toRightOf="@+id/openLL" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/sub1Layy"
@@ -94,7 +97,8 @@
             android:layout_marginEnd="@dimen/margin_100x"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/imageIV"
-            app:layout_constraintTop_toBottomOf="@+id/ratingBar">
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar"
+            android:visibility="gone">
 
 
             <TextView
@@ -129,16 +133,30 @@
                 app:layout_constraintBottom_toBottomOf="parent"/>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:id="@+id/tvDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="@dimen/padding_4x"
+            android:text="you and 7 others liked this business"
+            android:textColor="@color/black"
+            android:textSize="12dp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/imageIV"
+            app:layout_constraintTop_toBottomOf="@id/ratingBar"
+            android:drawableLeft="@drawable/baseline_favorite"
+            android:drawablePadding="@dimen/size_4"/>
 
         <LinearLayout
             android:id="@+id/directionLL"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:background="@drawable/boxblueborder"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_10x"
-            app:layout_constraintLeft_toRightOf="@+id/sub1Layy"
-            app:layout_constraintTop_toBottomOf="@+id/ratingBar">
+            app:layout_constraintLeft_toRightOf="@+id/imageIV"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvDetail">
 
             <TextView
                 android:id="@+id/directionTV"
@@ -159,10 +177,10 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:background="@drawable/boxblueborder"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_10x"
-            app:layout_constraintLeft_toRightOf="@+id/sub1Layy"
-            app:layout_constraintTop_toBottomOf="@+id/directionLL">
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toRightOf="@+id/directionLL"
+            app:layout_constraintTop_toBottomOf="@+id/tvDetail">
 
             <TextView
                 android:id="@+id/callTV"

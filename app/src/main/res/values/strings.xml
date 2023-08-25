@@ -44,7 +44,7 @@
 
     <string name="search">Search</string>
     <string name="liked">Liked</string>
-    <string name="profile">Profile</string>
+    <string name="profile">Account</string>
     <string name="offers">Offers</string>
     <string name="events">Events</string>
 
@@ -80,7 +80,7 @@
     <!--    Events-->
     <string name="show_all_categories">Show All Categories</string>
     <string name="posted">Posted 3 hours ago</string>
-    <string name="immersive">Immersive"Brand Experiences"</string>
+    <string name="immersive">Immersive"Brand "</string>
     <string name="august">Augest08 - September 08,2023</string>
     <string name="read_more">Read More</string>
     <string name="create_event">Create Event</string>
@@ -92,7 +92,7 @@
     <string name="drag_drop">Drag &amp; drop</string>
     <string name="your_file">your file here or browse file</string>
 
-    <!--    Business Activity-->
+<!--    Business Activity-->
     <string name="my_bussiness_activity">My Business Activity</string>
     <string name="reviews_ratings">Reviews &amp; Ratings</string>
     <string name="bussiness_name">Business Name</string>
@@ -101,7 +101,7 @@
     <!--              create business   -->
     <string name="create_business">Create a Business</string>
     <string name="basic_detail"><u>Basic Detail</u></string>
-    <string name="add_detail">Additional Detail</string>
+    <string name="add_detail"><u>Additional Detail</u></string>
     <string name="type_listing">Type of Listing</string>
     <string name="company_name">Company Name</string>
     <string name="position">Position</string>
@@ -185,7 +185,10 @@
     <string name="contact_us">Contact Us</string>
     <string name="about">About</string>
     <string name="settings">Settings</string>
+    <string name="feature_bus">Featured Business</string>
+    <string name="business_list">Business Listing</string>
+    <string name="account">Account</string>
+    <string name="forgotPasswordMailTitle">Forgot</string>
 
-    <string name="forgotPasswordMailTitle">Enter the email address associated with your account <br /> and we\'ll send you a link to reset password.</string>
 
 </resources>

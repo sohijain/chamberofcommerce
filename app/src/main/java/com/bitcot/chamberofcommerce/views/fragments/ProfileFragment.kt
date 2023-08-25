@@ -5,10 +5,13 @@ import android.os.Bundle
 import android.view.View
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.BussinessActivity
 import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
+import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
@@ -29,20 +32,36 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
 
     }
 
-    fun iniViews(){
+    fun iniViews() {
         binding.myProfileTv.setOnClickListener {
-            val intent = Intent(activity,MyProfileActivity::class.java)
+            val intent = Intent(activity, MyProfileActivity::class.java)
             startActivity(intent)
         }
         binding.myBussinessTv.setOnClickListener {
-            val intent = Intent(activity,CreateBuisnessActivity::class.java)
+            val intent = Intent(activity, CreateBuisnessActivity::class.java)
             startActivity(intent)
         }
         binding.myBusninessActivityTV.setOnClickListener {
-            val intent = Intent(activity,BussinessActivity::class.java)
+            val intent = Intent(activity, BussinessActivity::class.java)
             startActivity(intent)
         }
-
+        if (activity?.let {
+                SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
+            } == true) {
+            binding.myProfileTv.visibility = View.VISIBLE
+            binding.myBussinessTv.visibility = View.VISIBLE
+            binding.myBusninessActivityTV.visibility = View.VISIBLE
+            binding.tvSignIn.visibility = View.GONE
+        } else {
+            binding.myProfileTv.visibility = View.GONE
+            binding.myBussinessTv.visibility = View.GONE
+            binding.myBusninessActivityTV.visibility = View.GONE
+            binding.tvSignIn.visibility = View.VISIBLE
+        }
+        binding.tvSignIn.setOnClickListener {
+            val intent = Intent(activity, SignInActivity::class.java)
+            startActivity(intent)
+        }
     }
 
 }

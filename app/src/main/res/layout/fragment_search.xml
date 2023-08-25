@@ -28,14 +28,14 @@
                     android:layout_height="wrap_content"
                     app:layout_constraintTop_toBottomOf="@+id/companyIV">
 
-                    <androidx.appcompat.widget.SearchView
+                    <SearchView
                         android:id="@+id/searchView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/margin_20x"
-                        android:layout_marginTop="@dimen/margin_20x"
+                        android:layout_marginTop="@dimen/margin_10x"
                         android:layout_marginEnd="@dimen/margin_20x"
-                        android:layout_marginBottom="@dimen/margin_20x"
+                        android:layout_marginBottom="@dimen/margin_10x"
                         android:background="@drawable/bgborder"
                         app:iconifiedByDefault="false"
                         app:queryHint="@string/search"
@@ -47,7 +47,7 @@
                         android:layout_height="match_parent"
                         android:layout_alignParentRight="true"
                         android:layout_marginRight="@dimen/height_30x"
-                        android:layout_marginTop="@dimen/height_30x"
+                        android:layout_marginTop="@dimen/height_20x"
                         android:src="@drawable/baseline_filter_list_24" />
                 </RelativeLayout>
 
@@ -55,11 +55,11 @@
                     android:id="@+id/recentSearchTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_12x"
+                    android:layout_marginTop="@dimen/margin_8x"
                     android:layout_marginStart="@dimen/margin_20x"
                     android:textStyle="bold"
                     android:gravity="left"
-                    android:text="@string/recent_searches"
+                    android:text="@string/feature_bus"
                     android:textColor="@color/black"
                     android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"
@@ -97,7 +97,7 @@
                     android:layout_marginStart="@dimen/margin_20x"
                     android:textStyle="bold"
                     android:gravity="left"
-                    android:text="@string/based_on_recent_search_tag"
+                    android:text="@string/business_list"
                     android:textColor="@color/black"
                     android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"

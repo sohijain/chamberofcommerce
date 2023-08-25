@@ -16,7 +16,7 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
 
     private var details = arrayOf("open","open","open","open")
 
-    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
+//    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -27,7 +27,7 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
         holder.itemDetail.text = details[position]
-        holder.itemImage.setImageResource(image[position])
+//        holder.itemImage.setImageResource(image[position])
 
     }
 

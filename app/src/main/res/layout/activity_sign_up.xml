@@ -24,17 +24,17 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_30x"
         android:layout_marginStart="@dimen/margin_25x"
-        app:cardElevation="0dp"
+        app:cardElevation="4dp"
         android:layout_marginEnd="@dimen/margin_25x"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:cardCornerRadius="@dimen/size_8"
         app:layout_constraintTop_toBottomOf="@id/company_img">
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/signincardview"
            >
 
         <TextView

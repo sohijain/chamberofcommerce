@@ -10,8 +10,10 @@ import android.widget.Button
 import android.widget.TextView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Constants
 
 import com.bitcot.chamberofcommerce.databinding.ActivitySignUpBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 
 
 class SignUpActivity : AppCompatActivity() {
@@ -37,6 +39,8 @@ class SignUpActivity : AppCompatActivity() {
         val addbusinessbtn = dialogView.findViewById<Button>(R.id.btn_AddBusiness)
 
         addbusinessbtn.setOnClickListener {
+            SharedPrefManager.getInstance(getApplication())
+                .setPreference(Constants.IS_LOGIN, true)
             val intent = Intent(this,CreateBuisnessActivity::class.java)
             startActivity(intent)
 

@@ -24,7 +24,6 @@
                     android:layout_marginTop="@dimen/margin_12x"
                     android:layout_marginEnd="@dimen/margin_30x"
                     android:layout_marginStart="@dimen/margin_30x"
-                    android:drawableEnd="@drawable/baseline_favorite"
                     android:gravity="left"
                     android:text="@string/events"
                     android:textColor="@color/black"

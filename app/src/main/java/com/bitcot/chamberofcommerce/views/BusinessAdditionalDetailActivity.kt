@@ -1,15 +1,15 @@
 package com.bitcot.chamberofcommerce.views
 
 
-import android.app.AlertDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.ImageButton
+import android.widget.Button
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
@@ -25,7 +25,9 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
-    val speciality = arrayOf("Acupuncture","Attorneys","Dentist","School & Colleges","Civic Booster")
+    val speciality =
+        arrayOf("Acupuncture", "Attorneys", "Dentist", "School & Colleges", "Civic Booster")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -47,18 +49,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
             OnClickTime()
         }
         binding.btnSaveSubmit.setOnClickListener {
-            val builder: AlertDialog.Builder = AlertDialog.Builder(this)
-            val viewcreatevent = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated, null)
-            builder.setView(viewcreatevent)
-
-            val alertDialog = builder.create()
-            alertDialog.setCancelable(false)
-
-            val ivClose = viewcreatevent.findViewById<ImageButton>(R.id.btn_ok)
-
-            ivClose.setOnClickListener { alertDialog.dismiss() }
-
-            alertDialog.show() // Show the AlertDialog
+            showCreatedDialog()
         }
 
     }
@@ -94,7 +85,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 
 
     }
-    
+
 
 //    private fun showColorPicker() {
 //        ColorPickerDialog.newBuilder()
@@ -110,25 +101,56 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 //            .show(this)
 //    }
 
-    private fun showCustomDialog(){
+    private fun showCustomDialog() {
         val dialog = Dialog(this)
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_addcategory,null)
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_addcategory, null)
         dialog.setContentView(dialogView)
-
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        dialog.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
 
         val window = dialog.window
         val layoutParams = window?.attributes
         layoutParams?.gravity = Gravity.TOP
 
         layoutParams?.y = resources.getDimensionPixelSize(R.dimen.dialog_top_margin)
-        layoutParams?.x = resources.getDimensionPixelSize(R.dimen.dialog_side_margin)
 
         window?.attributes = layoutParams
 
         dialog.show()
     }
-//
+
+    private fun showCreatedDialog() {
+        val dialog = Dialog(this)
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated, null)
+        dialog.setContentView(dialogView)
+        val okBtn = dialogView.findViewById<Button>(R.id.btn_ok)
+
+        okBtn.setOnClickListener {
+            val intent = Intent(this, MainActivity::class.java)
+            startActivity(intent)
+            dialog.dismiss()
+        }
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+/*
+        dialog.window?.setLayout(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+*/
+
+        val window = dialog.window
+        val layoutParams = window?.attributes
+        layoutParams?.gravity = Gravity.TOP
+
+        layoutParams?.y = resources.getDimensionPixelSize(R.dimen.dialog_top_margin)
+
+        window?.attributes = layoutParams
+
+        dialog.show()
+
+    }
 
 }

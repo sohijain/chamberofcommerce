@@ -3,23 +3,25 @@
 
     <item
         android:id="@+id/navigation_search"
-        android:icon="@drawable/baseline_search_24"
-        android:title="@string/search" />
+        android:icon="@drawable/ic_home_black_24dp"
+        android:title="@string/title_home" />
 
     <item
         android:id="@+id/navigation_offers"
-        android:icon="@drawable/baseline_person_24"
+        android:icon="@drawable/ic_baseline_local_offer_24"
         android:title="@string/offers" />
 
     <item
         android:id="@+id/navigation_events"
-        android:icon="@drawable/baseline_person_24"
+        android:icon="@drawable/ic_baseline_event_note_24"
         android:title="@string/events" />
 
+<!--
     <item
         android:id="@+id/navigation_liked"
         android:icon="@drawable/baseline_favorite_24"
         android:title="@string/liked" />
+-->
 
     <item
         android:id="@+id/navigation_profile"

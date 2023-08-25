@@ -19,8 +19,8 @@
         tools:ignore="MissingConstraints">
 
     <androidx.cardview.widget.CardView
-        android:layout_width="@dimen/margin_50x"
-        android:layout_height="@dimen/margin_50x"
+        android:layout_width="@dimen/width_60x"
+        android:layout_height="@dimen/height_60x"
         android:id="@+id/profileCV"
         app:cardCornerRadius="@dimen/margin_60x"
         android:layout_marginTop="@dimen/margin_10x"
@@ -30,10 +30,10 @@
 
 
         <de.hdodenhof.circleimageview.CircleImageView
-            android:layout_width="@dimen/margin_50x"
-            android:layout_height="@dimen/margin_50x"
+            android:layout_width="@dimen/width_60x"
+            android:layout_height="@dimen/height_60x"
             android:id = "@+id/profileIV"
-            android:src="@drawable/jalebi" />
+            android:src="@drawable/splash"/>
 
     </androidx.cardview.widget.CardView>
     <TextView
@@ -43,7 +43,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toEndOf="@id/profileCV"
         android:gravity="center"
-        android:textSize="@dimen/size_10"
+        android:textSize="@dimen/size_12"
         tools:text="@string/posted"
         android:textColor="@color/primary"
         android:layout_marginTop="@dimen/margin_5x"
@@ -54,10 +54,10 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/margin_10x"
-        android:layout_marginTop="@dimen/margin_5x"
         android:text="@string/read_more"
         android:background="@drawable/boxblueborder"
         android:padding="@dimen/padding_4x"
+        android:textColor="@color/white"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
 
@@ -70,7 +70,7 @@
         android:text="@string/immersive"
         android:textColor="@color/black"
         android:textStyle="bold"
-        android:textSize="@dimen/size_12"
+        android:textSize="@dimen/size_14"
         app:layout_constraintStart_toEndOf="@id/profileCV"
         app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
     <TextView
@@ -78,7 +78,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/august"
-        android:textSize="@dimen/size_10"
+        android:textSize="@dimen/size_12"
         android:textColor="@color/primary"
         app:layout_constraintTop_toBottomOf="@id/immeriveTV"
         app:layout_constraintStart_toEndOf="@id/profileCV"
