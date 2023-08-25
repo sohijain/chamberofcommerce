@@ -92,7 +92,7 @@
     <string name="drag_drop">Drag &amp; drop</string>
     <string name="your_file">your file here or browse file</string>
 
-<!--    Business Activity-->
+    <!--    Business Activity-->
     <string name="my_bussiness_activity">My Business Activity</string>
     <string name="reviews_ratings">Reviews &amp; Ratings</string>
     <string name="bussiness_name">Business Name</string>
@@ -186,8 +186,6 @@
     <string name="about">About</string>
     <string name="settings">Settings</string>
 
-
-
-
+    <string name="forgotPasswordMailTitle">Enter the email address associated with your account <br /> and we\'ll send you a link to reset password.</string>
 
 </resources>

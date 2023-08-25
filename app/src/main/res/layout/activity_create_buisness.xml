@@ -14,12 +14,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/black"
-        android:layout_marginStart="@dimen/margin_15x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         android:textStyle="bold"
-        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/margin_20x"
         android:textSize="@dimen/margin_35x"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         android:text="@string/create_business">
 
     </TextView>

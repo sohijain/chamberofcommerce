@@ -57,10 +57,10 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginStart="@dimen/margin_25x"
                 android:text="@string/add_detail"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:textSize="24sp"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:textColor="@color/black"
                 >
 
@@ -392,6 +392,14 @@
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
                 android:layout_marginTop="@dimen/margin_5x">
+
+            </TextView>
+            <TextView
+                android:id="@+id/txt_timepicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/timePicker">
 
             </TextView>
 
