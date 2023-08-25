@@ -22,7 +22,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/margin_150x"
                 android:scaleType="centerCrop"
-                android:src="@drawable/jalebi"
+                android:src="@drawable/splash"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

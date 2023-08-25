@@ -41,6 +41,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             val intent = Intent(activity,SearchRecentActivity::class.java)
             startActivity(intent)
         }
+        binding.searchView.setOnClickListener {
+            val intent = Intent(activity,SearchRecentActivity::class.java)
+            startActivity(intent)
+        }
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false)
         adapter = RecentSearchAdapter()
