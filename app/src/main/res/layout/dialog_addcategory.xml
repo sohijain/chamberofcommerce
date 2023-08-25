@@ -2,12 +2,10 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:padding="@dimen/margin_25x"
-    android:layout_marginStart="@dimen/margin_20x"
-    android:layout_marginEnd="@dimen/margin_20x"
     android:layout_height="wrap_content"
     app:cardCornerRadius="@dimen/margin_20x"
     app:cardBackgroundColor="@color/white"
+    android:layout_marginHorizontal="@dimen/margin_20x"
     >
 
 
@@ -30,16 +28,15 @@
 
         <TextView
             android:id="@+id/txt_AddCategory"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_30x"
-            android:layout_marginEnd="@dimen/margin_30x"
-            android:layout_marginStart="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/margin_25x"
             android:text="@string/add_category"
             android:textColor="@color/black"
-            android:textSize="36sp"
+            android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
         </TextView>
@@ -50,8 +47,6 @@
          android:layout_height="wrap_content"
          android:hint="@string/category"
          android:layout_marginTop="@dimen/margin_30x"
-         android:layout_marginStart="@dimen/margin_25x"
-         android:layout_marginEnd="@dimen/margin_25x"
          android:padding="@dimen/margin_15x"
          android:background="@drawable/edittext"
          app:layout_constraintTop_toBottomOf="@id/txt_AddCategory">

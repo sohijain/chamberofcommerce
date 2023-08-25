@@ -101,7 +101,7 @@
     <!--              create business   -->
     <string name="create_business">Create a Business</string>
     <string name="basic_detail"><u>Basic Detail</u></string>
-    <string name="add_detail">Additional Detail</string>
+    <string name="add_detail"><u>Additional Detail</u></string>
     <string name="type_listing">Type of Listing</string>
     <string name="company_name">Company Name</string>
     <string name="position">Position</string>

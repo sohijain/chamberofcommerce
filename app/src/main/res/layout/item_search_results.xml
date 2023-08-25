@@ -19,12 +19,12 @@
         <ImageView
             android:id="@+id/imageIV"
             android:layout_width="@dimen/width_100x"
-            android:layout_height="@dimen/height_150x"
-            android:scaleType="fitXY"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
             android:src="@drawable/jalebi"
-            android:layout_marginTop="@dimen/margin_20x"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintBottom_toBottomOf="parent"
+           />
 
         <TextView
             android:id="@+id/bussinessNameTV"
@@ -82,7 +82,10 @@
             android:layout_height="@dimen/height_40x"
             android:scaleX="0.3"
             android:scaleY="0.3"
-            app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
+            android:transformPivotX="0dp"
+            android:transformPivotY="0dp"
+            android:layout_marginStart="@dimen/margin_5x"
+            app:layout_constraintTop_toBottomOf="@+id/openLL"
             app:layout_constraintLeft_toRightOf="@+id/imageIV" />
 
         <androidx.constraintlayout.widget.ConstraintLayout

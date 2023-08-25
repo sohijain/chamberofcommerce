@@ -17,7 +17,7 @@
         android:layout_marginTop="@dimen/margin_10x"
         android:layout_marginStart="@dimen/margin_15x"
         android:textStyle="bold"
-        android:textSize="@dimen/margin_35x"
+        android:textSize="24sp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:text="@string/create_business">
@@ -42,13 +42,15 @@
         android:layout_marginEnd="@dimen/margin_15x"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/create_txt">
+        app:layout_constraintTop_toBottomOf="@id/create_txt"
+        >
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/card_background"
+            android:padding="@dimen/padding_16x"
             >
 
             <TextView
@@ -57,10 +59,10 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 android:text="@string/add_detail"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:textSize="24sp"
-                android:layout_marginStart="@dimen/margin_25x"
+                android:textSize="20sp"
                 android:textColor="@color/black"
                 >
 
@@ -84,7 +86,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view2"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_20x"
                 android:text="@string/select_category_specialize">
 
             </TextView>
@@ -108,9 +109,7 @@
                 android:id="@+id/spinner_select_category"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_30x"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_16x"
                 android:padding="@dimen/margin_10x"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/txt_select_category">
@@ -120,14 +119,13 @@
                   android:id="@+id/txt_social_media"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  android:layout_marginStart="@dimen/margin_25x"
                   android:textColor="@color/black"
                   android:textSize="15sp"
                   android:textStyle="bold"
                   app:layout_constraintStart_toStartOf="parent"
                   app:layout_constraintTop_toBottomOf="@id/spinner_select_category"
                   android:text="@string/add_social_media_links"
-                  android:layout_marginTop="@dimen/margin_30x">
+                  android:layout_marginTop="@dimen/margin_16x">
 
               </TextView>
 
@@ -137,8 +135,6 @@
                 android:hint="@string/linked_url"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginStart="@dimen/margin_25x"
                 app:layout_constraintTop_toBottomOf="@id/txt_social_media"
                 android:padding="@dimen/margin_12x"
                 android:background="@drawable/edittext"
@@ -151,8 +147,6 @@
                 android:hint="@string/facebook_url"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginStart="@dimen/margin_25x"
                 app:layout_constraintTop_toBottomOf="@id/edt_linkedin"
                 android:padding="@dimen/margin_12x"
                 android:background="@drawable/edittext"
@@ -165,8 +159,6 @@
                 android:hint="@string/twitter_url"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:padding="@dimen/margin_12x"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/edt_facebook"
@@ -180,8 +172,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/margin_12x"
-                android:layout_marginEnd="@dimen/margin_25x"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/edt_twitter"
                 android:layout_marginTop="@dimen/margin_30x">
@@ -194,7 +184,6 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/edt_instagram"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:textSize="15sp"
                 android:textColor="@color/black"
@@ -209,10 +198,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/txt_operating_hrs"
                 app:layout_constraintStart_toStartOf="parent"
-                android:paddingStart="@dimen/margin_20x"
-                android:paddingEnd="@dimen/margin_20x"
-                android:padding="@dimen/margin_10x"
-                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_4x"
                 android:textSize="12sp"
                 android:textColor="@color/grey"
                 android:textStyle="bold"
@@ -233,11 +219,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginEnd="@dimen/margin_25x"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                app:flChildSpacing="@dimen/margin_10x"
+                app:flChildSpacing="@dimen/margin_8x"
                 app:flChildSpacingForLastRow="align"
                 app:flRowSpacing="8dp">
 
@@ -250,7 +234,7 @@
               android:background="@drawable/btn_days_background"
               app:layout_constraintStart_toStartOf="parent"
               android:textSize="15sp"
-              android:layout_marginTop="@dimen/margin_20x"
+              android:layout_marginTop="@dimen/margin_16x"
               app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
               android:textColor="@color/black"
 
@@ -264,8 +248,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/tue"
                     android:textSize="15sp"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginTop="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/btn_days_background"
@@ -279,8 +262,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/wed"
                     android:textSize="15sp"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginTop="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/btn_days_background"
@@ -293,10 +275,8 @@
                     android:layout_width="72dp"
                     android:layout_height="wrap_content"
                     android:text="@string/thur"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginEnd="@dimen/margin_25x"
                     android:textSize="15sp"
-                    android:layout_marginTop="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_16x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/btn_days_background"
@@ -311,7 +291,6 @@
                     android:layout_height="wrap_content"
                     android:text="@string/fri"
                     android:textSize="15sp"
-                    android:layout_marginTop="@dimen/margin_20x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/btn_days_background"
@@ -325,9 +304,7 @@
                     android:layout_width="@dimen/width_70x"
                     android:layout_height="wrap_content"
                     android:text="@string/sat"
-                    android:layout_marginStart="@dimen/margin_20x"
                     android:textSize="15sp"
-                    android:layout_marginTop="@dimen/margin_20x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/edittext"
@@ -341,9 +318,7 @@
                     android:layout_width="@dimen/width_70x"
                     android:layout_height="wrap_content"
                     android:text="@string/sun"
-                    android:layout_marginStart="@dimen/margin_20x"
                     android:textSize="15sp"
-                    android:layout_marginTop="@dimen/margin_20x"
                     app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
                     android:background="@drawable/edittext"
@@ -361,7 +336,6 @@
             app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
             app:layout_constraintStart_toStartOf="parent"
             android:text="@string/from"
-            android:layout_marginStart="@dimen/margin_25x"
             android:textColor="@color/black"
             android:layout_marginTop="@dimen/margin_15x">
 
@@ -372,9 +346,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
-                app:layout_constraintStart_toEndOf="@id/txt_from_duration"
+                app:layout_constraintEnd_toEndOf="parent"
                 android:text="@string/to"
-                android:layout_marginStart="@dimen/margin_150x"
                 android:textColor="@color/black"
                 android:layout_marginTop="@dimen/margin_15x">
 
@@ -382,16 +355,30 @@
 
             <TextView
                 android:id="@+id/timePicker"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:hint="@string/time_duration"
                 android:drawableEnd="@drawable/downarrow"
                 android:background="@drawable/edittext"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginEnd="@dimen/margin_200x"
                 android:padding="@dimen/margin_12x"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
-                android:layout_marginTop="@dimen/margin_5x">
+                android:layout_marginTop="@dimen/margin_5x"
+                >
+
+            </TextView>
+            <TextView
+                android:id="@+id/timePickerTo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="@string/time_duration"
+                android:drawableEnd="@drawable/downarrow"
+                android:background="@drawable/edittext"
+                android:padding="@dimen/margin_12x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
+                android:layout_marginTop="@dimen/margin_5x"
+                >
 
             </TextView>
 
@@ -401,7 +388,6 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/timePicker"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:textSize="@dimen/margin_15x"
                 android:textColor="@color/black"
@@ -416,8 +402,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/txt_brand_color"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginTop="@dimen/margin_10x"
-                android:padding="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_4x"
                 android:textSize="@dimen/margin_12x"
                 android:textColor="@color/grey"
                 android:textStyle="bold"
@@ -434,9 +419,7 @@
                 android:drawableEnd="@drawable/downarrow"
                 android:drawableTint="@color/grey"
                 android:padding="@dimen/margin_15x"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_16x"
                 app:layout_constraintTop_toBottomOf="@id/txt_brand_color_info">
 
             </TextView>
@@ -447,7 +430,6 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/edt_brandcolor"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:textSize="@dimen/margin_15x"
                 android:textColor="@color/black"
@@ -461,9 +443,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_15x"
                 app:cardElevation="0dp"
-                android:layout_marginEnd="@dimen/margin_15x"
                 app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -522,7 +502,6 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/card_portfolio"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:textSize="@dimen/margin_15x"
                 android:textColor="@color/black"
@@ -536,9 +515,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_15x"
                 app:cardElevation="0dp"
-                android:layout_marginEnd="@dimen/margin_15x"
                 app:layout_constraintTop_toBottomOf="@id/txt_addVideo">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -600,7 +577,6 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/card_AddVideo"
                 app:layout_constraintStart_toStartOf="parent"
-                android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:textSize="@dimen/margin_15x"
                 android:textColor="@color/black"
@@ -615,9 +591,7 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/dashborder"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_15x"
                 app:cardElevation="0dp"
-                android:layout_marginEnd="@dimen/margin_15x"
                 app:layout_constraintTop_toBottomOf="@id/txt_BusinessLogo">
 
                 <androidx.constraintlayout.widget.ConstraintLayout

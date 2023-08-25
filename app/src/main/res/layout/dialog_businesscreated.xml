@@ -4,8 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardCornerRadius="@dimen/margin_20x"
-    android:layout_marginBottom="@dimen/margin_20x"
-    android:paddingBottom="@dimen/margin_20x"
     app:cardBackgroundColor="@color/white"
     android:layout_marginHorizontal="@dimen/margin_20x">
 
@@ -23,6 +21,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/padding_16x"
         >
 
         <TextView
