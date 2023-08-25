@@ -20,11 +20,13 @@ class SplashActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
+
+
     }
 
     private fun initViews() {
         Handler(Looper.getMainLooper()).postDelayed({
-            val intent = Intent(this, SignInActivity::class.java)
+            val intent = Intent(this, GetStartedActivity::class.java)
             startActivity(intent)
             finish()
 //            overridePendingTransition(R.anim.slide_in_left, R.anim.fade_out)
