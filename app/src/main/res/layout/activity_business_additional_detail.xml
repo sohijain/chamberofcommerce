@@ -680,6 +680,8 @@
                 android:layout_marginEnd="@dimen/margin_30x"
                 android:text="@string/save_submit"
                 android:padding="@dimen/margin_15x"
+                android:layout_marginBottom="@dimen/margin_30x"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/card_AddBusinessLogo">
 
             </Button>

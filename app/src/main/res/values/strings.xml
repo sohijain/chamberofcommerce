@@ -142,7 +142,7 @@
     <string name="brand_color">Add Brand Color</string>
     <string name="brand_color_info">Set a brand color if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
     <string name="add_portfolio_images">Add Portfolio Images</string>
-    <string name="browse_file">your file <u>here</u> or<u>browse</u> file</string>
+    <string name="browse_file">your file <u>here</u> or <u>browse</u> file</string>
     <string name="AddVideo">Add Video</string>
     <string name="BusinessLogo">Add Your Business Logo</string>
     <string name="save_submit">Save &amp; Submit</string>
@@ -172,13 +172,19 @@
     <!--     Offers     -->
     <string name="offer">Offers</string>
 
-                          <!--  Profile Screen      -->
+    <!--  Profile Screen      -->
 
     <string name="firstname">First Name</string>
     <string name="dob">Dob</string>
     <string name="gender">Gender</string>
     <string name="female">Female</string>
     <string name="address">Address</string>
+    <string name="my_profile">My Profile</string>
+    <string name="my_bussiness">My Bussiness</string>
+    <string name="member_benefits">Member Benefits</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="about">About</string>
+    <string name="settings">Settings</string>
 
 
 

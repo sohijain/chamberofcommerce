@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views
 
 
+import android.app.AlertDialog
 import android.app.Dialog
 import android.app.TimePickerDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -8,6 +9,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
@@ -45,7 +47,18 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
             OnClickTime()
         }
         binding.btnSaveSubmit.setOnClickListener {
-            showCreatedDialog()
+            val builder: AlertDialog.Builder = AlertDialog.Builder(this)
+            val viewcreatevent = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated, null)
+            builder.setView(viewcreatevent)
+
+            val alertDialog = builder.create()
+            alertDialog.setCancelable(false)
+
+            val ivClose = viewcreatevent.findViewById<ImageButton>(R.id.btn_ok)
+
+            ivClose.setOnClickListener { alertDialog.dismiss() }
+
+            alertDialog.show() // Show the AlertDialog
         }
 
     }
@@ -107,25 +120,5 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    private fun showCreatedDialog(){
-        val dialog = Dialog(this)
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated,null)
-        dialog.setContentView(dialogView)
-
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-
-        val window = dialog.window
-        val layoutParams = window?.attributes
-        layoutParams?.gravity = Gravity.TOP
-
-        layoutParams?.y = resources.getDimensionPixelSize(R.dimen.dialog_top_margin)
-        layoutParams?.x = resources.getDimensionPixelSize(R.dimen.dialog_side_margin)
-
-        window?.attributes = layoutParams
-
-        dialog.show()
-
-    }
 
 }

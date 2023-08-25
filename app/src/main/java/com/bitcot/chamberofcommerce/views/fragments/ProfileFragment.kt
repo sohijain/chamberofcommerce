@@ -1,14 +1,14 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
-import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
+import com.bitcot.chamberofcommerce.views.BussinessActivity
+import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
+import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
@@ -23,8 +23,25 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
         TODO("Not yet implemented")
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        iniViews()
+
+    }
+
+    fun iniViews(){
+        binding.myProfileTv.setOnClickListener {
+            val intent = Intent(activity,MyProfileActivity::class.java)
+            startActivity(intent)
+        }
+        binding.myBussinessTv.setOnClickListener {
+            val intent = Intent(activity,CreateBuisnessActivity::class.java)
+            startActivity(intent)
+        }
+        binding.myBusninessActivityTV.setOnClickListener {
+            val intent = Intent(activity,BussinessActivity::class.java)
+            startActivity(intent)
+        }
 
     }
 

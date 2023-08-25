@@ -6,6 +6,7 @@
     app:cardCornerRadius="@dimen/margin_20x"
     android:layout_marginBottom="@dimen/margin_20x"
     android:paddingBottom="@dimen/margin_20x"
+    android:layout_margin="@dimen/margin_30x"
     app:cardBackgroundColor="@color/white"
     android:layout_marginHorizontal="@dimen/margin_20x">
 
@@ -71,6 +72,8 @@
             android:paddingBottom="@dimen/margin_20x"
             android:padding="@dimen/margin_8x"
             android:text="@string/ok"
+            android:layout_marginBottom="@dimen/margin_20x"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txt_businessCreated_info">
