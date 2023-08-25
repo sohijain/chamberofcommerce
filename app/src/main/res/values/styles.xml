@@ -129,4 +129,13 @@
         <item name="android:maxHeight">@dimen/rating_min_width</item>
     </style>
 
+    <style name="DialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <!-- Customize attributes as needed -->
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:textColorPrimary">@android:color/black</item>
+    </style>
+
+
+
+
 </resources>

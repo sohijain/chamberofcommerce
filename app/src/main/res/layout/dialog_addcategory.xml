@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:padding="@dimen/margin_25x"
+    android:layout_marginStart="@dimen/margin_20x"
+    android:layout_marginEnd="@dimen/margin_20x"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/margin_20x"
+    app:cardBackgroundColor="@color/white"
+    >
+
+
+    <!--    <LinearLayout-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:backgroundTint="@color/grey_text"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        app:layout_constraintStart_toStartOf="parent"-->
+    <!--        app:layout_constraintEnd_toEndOf="parent"-->
+    <!--        app:layout_constraintTop_toTopOf="parent"-->
+    <!--        android:orientation="vertical">-->
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        >
+
+        <TextView
+            android:id="@+id/txt_AddCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginEnd="@dimen/margin_30x"
+            android:layout_marginStart="@dimen/margin_30x"
+            android:text="@string/add_category"
+            android:textColor="@color/black"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </TextView>
+
+     <EditText
+         android:id="@+id/edt_Category"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:hint="@string/category"
+         android:layout_marginTop="@dimen/margin_30x"
+         android:layout_marginStart="@dimen/margin_25x"
+         android:layout_marginEnd="@dimen/margin_25x"
+         android:padding="@dimen/margin_15x"
+         android:background="@drawable/edittext"
+         app:layout_constraintTop_toBottomOf="@id/txt_AddCategory">
+
+     </EditText>
+
+        <Button
+            android:id="@+id/btn_saveUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_35x"
+            android:layout_marginStart="@dimen/margin_35x"
+            android:layout_marginTop="@dimen/height_40x"
+            android:background="@drawable/edittext"
+            android:padding="@dimen/margin_8x"
+            android:text="@string/save_update"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/edt_Category">
+
+        </Button>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_30x"
+            android:paddingBottom="@dimen/margin_10x"
+            android:text="@string/cancel"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:textSize="20sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_saveUpdate">
+
+        </TextView>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.cardview.widget.CardView>
