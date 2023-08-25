@@ -186,7 +186,7 @@
         android:layout_marginEnd="@dimen/height_40x"
         android:text="@string/save_submit"
         android:textStyle="bold"
-        android:background="@color/dareblue"
+        android:background="@color/primary"
         android:textSize="14sp"
         android:padding="@dimen/padding_5x"
         android:gravity="center"

@@ -4,13 +4,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/create_layout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         tools:context=".views.CreateOffersActivity">
+        <TextView
+            android:id="@+id/create_offers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_15x"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/create_offers"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
 
 
         <androidx.cardview.widget.CardView
@@ -20,10 +33,10 @@
             android:layout_marginStart="@dimen/margin_25x"
             android:layout_marginTop="@dimen/margin_30x"
             android:layout_marginEnd="@dimen/margin_25x"
+            app:layout_goneMarginTop="@dimen/margin_20x"
             app:cardElevation="0dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/create_layout">
+            app:layout_constraintTop_toBottomOf="@id/create_offers"
+          >
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -33,38 +46,20 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <TextView
-                android:id="@+id/create_offers"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_15x"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:text="@string/create_offers"
-                android:textColor="@color/black"
-                android:textSize="35sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-
-            <View
-                android:id="@+id/view"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="@dimen/margin_5x"
-                android:background="@color/gray"
-                app:layout_constraintTop_toBottomOf="@id/create_offers"/>
 
             <EditText
                 android:id="@+id/edt_offertitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_50x"
+                android:layout_marginTop="@dimen/height_20x"
                 android:layout_marginEnd="@dimen/margin_25x"
                 android:background="@drawable/edittext"
                 android:hint="@string/offer_title"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/create_offers"/>
+                app:layout_goneMarginTop="@dimen/margin_20x"
+                app:layout_constraintTop_toTopOf="parent"
+                />
 
 
             <EditText
