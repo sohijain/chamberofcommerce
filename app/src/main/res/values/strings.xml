@@ -88,11 +88,9 @@
     <string name="event_name">Event Name</string>
     <string name="catrgory">Category</string>
     <string name="from_to">From To</string>
-    <string name="descriptions">Descriptions</string>
     <string name="add_images">Add Images</string>
     <string name="drag_drop">Drag &amp; drop</string>
     <string name="your_file">your file here or browse file</string>
-    <string name="save_submit">Save &amp; Submit</string>
 
 <!--    Business Activity-->
     <string name="my_bussiness_activity">My Business Activity</string>
@@ -144,7 +142,6 @@
     <string name="brand_color">Add Brand Color</string>
     <string name="brand_color_info">Set a brand color if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
     <string name="add_portfolio_images">Add Portfolio Images</string>
-    <string name="drag_drop">Drag &amp; drop</string>
     <string name="browse_file">your file <u>here</u> or<u>browse</u> file</string>
     <string name="AddVideo">Add Video</string>
     <string name="BusinessLogo">Add Your Business Logo</string>
