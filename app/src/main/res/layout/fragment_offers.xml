@@ -35,10 +35,10 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:text="@string/offer"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:textSize="36sp"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:textSize="@dimen/size_20"
         android:textStyle="bold"
-        android:layout_marginStart="@dimen/margin_25x"
+        android:layout_marginStart="@dimen/margin_10x"
         android:textColor="@color/black"
         />
 
@@ -46,7 +46,8 @@
             android:id="@+id/searchView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/margin_15x"
+            android:layout_marginStart="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/margin_20x"
             android:background="@drawable/bgborder"
             app:iconifiedByDefault="false"
             app:queryHint="@string/search"
@@ -72,8 +73,8 @@
             app:layout_constraintStart_toStartOf="parent"
             android:text="@string/offer"
             android:layout_marginTop="@dimen/margin_20x"
-            android:textSize="36sp"
-            android:layout_marginStart="@dimen/margin_25x"
+            android:textSize="@dimen/size_20"
+            android:layout_marginStart="@dimen/margin_10x"
             android:textColor="@color/black"
             />
 
