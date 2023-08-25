@@ -6,17 +6,21 @@ import android.os.Bundle
 import android.widget.Toast
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySignInBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 
 class SignInActivity : AppCompatActivity() {
 
-    private val binding by viewBinding (ActivitySignInBinding::inflate)
+    private val binding by viewBinding(ActivitySignInBinding::inflate)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
         binding.btnSignin.setOnClickListener {
-             Toast.makeText(this,"signIn",Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "signIn", Toast.LENGTH_SHORT).show()
+            SharedPrefManager.getInstance(getApplication())
+                .setPreference(Constants.IS_LOGIN, true)
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
         }

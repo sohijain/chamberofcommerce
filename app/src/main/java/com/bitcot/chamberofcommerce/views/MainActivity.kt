@@ -68,10 +68,12 @@ class MainActivity : MyAppCompatActivity() {
                     loadFragment(EventsFragment())
                     true
                 }
+/*
                 R.id.navigation_liked -> {
                     loadFragment(LikedFragment())
                     true
                 }
+*/
                 R.id.navigation_profile -> {
                     loadFragment(ProfileFragment())
                     true

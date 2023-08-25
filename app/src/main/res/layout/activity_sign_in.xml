@@ -26,15 +26,16 @@
         android:backgroundTint="@color/transparent_white"
         android:layout_marginTop="@dimen/margin_50x"
         android:layout_marginEnd="@dimen/margin_25x"
-        app:cardElevation="0dp"
+        app:cardElevation="4dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/company_img">
+        app:layout_constraintTop_toBottomOf="@id/company_img"
+        app:cardCornerRadius="@dimen/size_8">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/signincardview">
+            android:background="@color/white">
 
             <TextView
                 android:id="@+id/text_signin"

@@ -97,7 +97,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
         dialog.setContentView(dialogView)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -121,7 +121,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
         okBtn.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
-
             dialog.dismiss()
         }
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)

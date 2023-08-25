@@ -41,7 +41,7 @@
             android:gravity="left"
             android:drawableEnd="@drawable/baseline_filter_list_24"
             android:text="@string/filters"
-            android:textSize="@dimen/size_20"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@color/black"
             android:layout_marginTop="@dimen/margin_10x"
@@ -54,11 +54,11 @@
         <View
             android:id="@+id/viewOne"
             android:layout_width="match_parent"
-            android:layout_height="1dp"
+            android:layout_height="0.5dp"
             android:layout_marginTop="@dimen/margin_10x"
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
-            android:background="@color/black"
+            android:background="@color/grey"
             app:layout_constraintTop_toBottomOf="@+id/filtersTV"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
@@ -73,7 +73,7 @@
             android:layout_marginEnd="@dimen/margin_20x"
             android:drawableEnd="@drawable/baseline_keyboard_arrow_down_24"
             android:text="@string/sort_by"
-            android:textSize="@dimen/size_15"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/black"
             app:layout_constraintTop_toBottomOf="@+id/viewOne"/>
@@ -87,29 +87,14 @@
             app:layout_constraintTop_toBottomOf="@id/sortbyTV">
 
             <CheckBox
-                android:id="@+id/relevanceTV"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_30x"
-                android:text="@string/relevance"
-                android:layout_marginStart="@dimen/margin_15x"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"/>
-            <CheckBox
-                android:id="@+id/distanceTV"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_30x"
-                android:text="@string/distance"
-                android:layout_marginStart="@dimen/margin_15x"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/relevanceTV"/>
-            <CheckBox
                 android:id="@+id/alphabeticalAtoZTV"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_30x"
                 android:text="@string/alphabetical_a_z"
                 android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/distanceTV"/>
+                />
             <CheckBox
                 android:id="@+id/alphabeticalZtoATV"
                 android:layout_width="0dp"
@@ -118,22 +103,6 @@
                 android:layout_marginStart="@dimen/margin_15x"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/alphabeticalAtoZTV"/>
-            <CheckBox
-                android:id="@+id/datelatestTV"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_30x"
-                android:text="@string/date_lastest_earlist"
-                android:layout_marginStart="@dimen/margin_15x"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/alphabeticalZtoATV"/>
-            <CheckBox
-                android:id="@+id/dateearlistTV"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_30x"
-                android:text="@string/alphabetical_z_a"
-                android:layout_marginStart="@dimen/margin_15x"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/datelatestTV"/>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <View
@@ -161,7 +130,8 @@
             android:textSize="@dimen/size_15"
             android:textStyle="bold"
             android:textColor="@color/black"
-            app:layout_constraintTop_toBottomOf="@+id/viewTwo"/>
+            app:layout_constraintTop_toBottomOf="@+id/viewTwo"
+            android:visibility="gone"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/distanceCC"
@@ -169,6 +139,7 @@
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@id/distanceTitleTV">
 
             <com.google.android.material.slider.Slider
@@ -247,7 +218,8 @@
             android:background="@color/black"
             app:layout_constraintTop_toBottomOf="@+id/distanceCC"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/dateTitleTV"
@@ -262,7 +234,8 @@
             android:textSize="@dimen/size_15"
             android:textStyle="bold"
             android:textColor="@color/black"
-            app:layout_constraintTop_toBottomOf="@+id/viewThree"/>
+            app:layout_constraintTop_toBottomOf="@+id/viewThree"
+            android:visibility="gone"/>
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/dateCC"
@@ -270,7 +243,8 @@
             android:layout_height="wrap_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/dateTitleTV">
+            app:layout_constraintTop_toBottomOf="@id/dateTitleTV"
+            android:visibility="gone">
 
             <com.google.android.material.slider.Slider
                 android:id="@+id/silders"
@@ -348,7 +322,8 @@
             android:background="@color/black"
             app:layout_constraintTop_toBottomOf="@+id/dateCC"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/categoriesTitleTV"
@@ -406,7 +381,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="left"
-            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_4x"
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
             android:text="@string/see_more"
