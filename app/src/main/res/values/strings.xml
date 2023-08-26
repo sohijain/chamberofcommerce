@@ -102,7 +102,7 @@
     <string name="create_business">Create a Business</string>
     <string name="basic_detail"><u>Basic Detail</u></string>
     <string name="add_detail"><u>Additional Detail</u></string>
-    <string name="type_listing">Type of Listing</string>
+    <string name="type_listing"><font size="16">Type of Listing</font></string>
     <string name="company_name">Company Name</string>
     <string name="position">Position</string>
     <string name="location">Locations</string>
@@ -116,7 +116,7 @@
     <string name="basics_detail">Basic Detail</string>
     <string name="additional_detail"><u>Additional Detail</u></string>
     <string name="select_category_specialize">Select Category You Specialize In </string>
-    <string name="select_category">Select Category</string>
+    <string name="select_category"><font size = "16">Select Category</font></string>
     <string name="add_more">+AddMore</string>
     <string name="add_social_media_links">Add Social Media Links</string>
     <string name="linked_url">Linkedin URL *</string>
@@ -139,6 +139,7 @@
     <string name="sat">Sat</string>
     <string name="sun">Sun</string>
     <string name="time_duration">9:00 AM</string>
+    <string name="available"><u>Available</u></string>
     <string name="brand_color">Add Brand Color</string>
     <string name="brand_color_info">Set a brand color if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
     <string name="add_portfolio_images">Add Portfolio Images</string>

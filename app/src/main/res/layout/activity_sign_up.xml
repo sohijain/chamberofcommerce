@@ -59,6 +59,7 @@
             android:hint="@string/name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:cursorVisible="true"
             android:layout_marginEnd="@dimen/margin_25x"
             android:layout_marginStart="@dimen/margin_25x"
             app:layout_constraintTop_toBottomOf="@id/txt_signup"
@@ -68,11 +69,26 @@
 
         </EditText>
 
-        <EditText
+            <TextView
+                android:id="@+id/firstNameErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_30x"
+                android:textSize="11sp"
+                android:textColor="@color/red"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="Required"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/edt_name" />
+
+
+            <EditText
             android:id="@+id/edt_lastname"
             android:hint="@string/lastname"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:cursorVisible="true"
             android:layout_marginEnd="@dimen/margin_25x"
             android:layout_marginStart="@dimen/margin_25x"
             app:layout_constraintTop_toBottomOf="@id/edt_name"
@@ -82,21 +98,51 @@
 
         </EditText>
 
-        <EditText
+            <TextView
+                android:id="@+id/lastNameErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_30x"
+                android:textSize="11sp"
+                android:textColor="@color/red"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="Required"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/edt_lastname" />
+
+
+
+
+            <EditText
             android:id="@+id/edt_email"
             android:hint="@string/email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_25x"
             android:layout_marginStart="@dimen/margin_25x"
+                android:cursorVisible="true"
             android:padding="@dimen/margin_12x"
             android:background="@drawable/edittext"
             app:layout_constraintTop_toBottomOf="@id/edt_lastname"
             android:layout_marginTop="30dp">
 
         </EditText>
+            <TextView
+                android:id="@+id/emailErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_30x"
+                android:textSize="11sp"
+                android:textColor="@color/red"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="Required"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/edt_email" />
 
-        <EditText
+
+            <EditText
             android:id="@+id/edt_password"
             android:hint="@string/password"
             android:drawableEnd="@drawable/myhealth"
@@ -111,9 +157,25 @@
 
         </EditText>
 
-        <EditText
+            <TextView
+                android:id="@+id/passwordErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="11sp"
+                android:cursorVisible="true"
+                android:textColor="@color/red"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="Required"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/edt_password" />
+
+
+            <EditText
             android:id="@+id/edt_verifypass"
             android:hint="@string/verifypass"
+            android:cursorVisible="true"
             android:drawableEnd="@drawable/myhealth"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -126,7 +188,21 @@
 
         </EditText>
 
-        <Button
+            <TextView
+                android:id="@+id/verifyPasswordErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="11sp"
+                android:textColor="@color/red"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="Required"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/edt_verifypass" />
+
+
+            <Button
             android:id="@+id/btn_signup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
