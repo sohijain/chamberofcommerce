@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.RetrofitManager
 import com.bitcot.chamberofcommerce.models.ErrorResponse
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -39,6 +40,9 @@ open class MyBaseViewModel(application: Application) : AndroidViewModel(applicat
         errorLiveData.postValue(exception.message)
         exception.printStackTrace()
     }
+
+    protected val retrofitManager: RetrofitManager by lazy { RetrofitManager.getInstance(getApplication()) }
+
 
     init {
         errorMediatorLiveData.addSource(errorLiveData) { result: String? ->

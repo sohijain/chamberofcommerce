@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.COCEnv
 import com.bitcot.chamberofcommerce.managers.utils.ConnectivityInterceptor
+import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.google.gson.GsonBuilder
 //import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
@@ -48,6 +49,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
             }
 
             val gson = GsonBuilder()
+                .registerTypeAdapter(
+                    LoginApiResponse::class.java,
+                    LoginApiResponse.LoginApiDeserializer()
+                )
                 .create()
 
             retrofit = Retrofit.Builder()

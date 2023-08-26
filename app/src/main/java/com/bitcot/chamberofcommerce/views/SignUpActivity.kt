@@ -1,78 +1,97 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
-
 import com.bitcot.chamberofcommerce.databinding.ActivitySignUpBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
+import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
 
-class SignUpActivity : AppCompatActivity() {
+class SignUpActivity : MyAppCompatActivity() {
     private val binding by viewBinding(ActivitySignUpBinding::inflate)
+
+    val viewModel: LoginViewModel by lazy {
+        ViewModelProvider(this).get(LoginViewModel::class.java)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        intViews()
+    }
+
+    override fun initObservers() {
+        viewModel.loginLiveData.observe(this, { status ->
+
+        })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it)
+    }
+
+    fun intViews(){
 
         binding.btnSignup.setOnClickListener {
-                  isValidate()
-            showCustomDialog()
+            if (isValidate()){
+                setupData()
+                val builder: AlertDialog.Builder = AlertDialog.Builder(this)
+                val dialogView = LayoutInflater.from(this).inflate(R.layout.custom_dialog, null)
+                builder.setView(dialogView)
+                val alertDialog = builder.create()
+                alertDialog.setCancelable(false)
+
+                val btn_AddBusiness = dialogView.findViewById<Button>(R.id.btn_AddBusiness)
+                val later = dialogView.findViewById<TextView>(R.id.txt_later)
+
+                btn_AddBusiness.setOnClickListener {
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(Constants.IS_LOGIN, true)
+                    val intent = Intent(this, CreateBuisnessActivity::class.java)
+                    startActivity(intent)
+
+                    alertDialog.dismiss()
+                }
+
+                later.setOnClickListener {
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+
+                    alertDialog.dismiss()
+                }
+
+
+                alertDialog.show() // Show the AlertDialog
+
+            }else{
+
+            }
         }
 
         binding.txtLogin.setOnClickListener {
-
             intent = Intent(this@SignUpActivity, SignInActivity::class.java)
             startActivity(intent)
         }
     }
 
-    private fun showCustomDialog() {
-        val dialog = Dialog(this)
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.custom_dialog, null)
-        dialog.setContentView(dialogView)
-
-        val addbusinessbtn = dialogView.findViewById<Button>(R.id.btn_AddBusiness)
-
-        addbusinessbtn.setOnClickListener {
-
-                SharedPrefManager.getInstance(getApplication())
-                    .setPreference(Constants.IS_LOGIN, true)
-                val intent = Intent(this, CreateBuisnessActivity::class.java)
-                startActivity(intent)
-
-                dialog.dismiss()
-
-            val later = dialogView.findViewById<TextView>(R.id.txt_later)
-            later.setOnClickListener {
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-
-                dialog.dismiss()
-            }
-
-            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-            val window = dialog.window
-            val layoutParams = window?.attributes
-            layoutParams?.gravity = Gravity.TOP
-
-            layoutParams?.y = resources.getDimensionPixelSize(R.dimen.dialog_top_margin)
-
-            window?.attributes = layoutParams
-
-
-            dialog.show()
-        }
-    }
 
     private fun isValidate() : Boolean {
         if (binding.edtName.text.toString().isEmpty()){
@@ -153,5 +172,17 @@ class SignUpActivity : AppCompatActivity() {
     private fun isValidName(name: String): Boolean {
         val regex = "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}\$"
         return name.matches(Regex(regex))
+    }
+
+    fun setupData(){
+        val obj = JSONObject()
+        obj.put("email",binding.edtEmail.text.toString())
+        obj.put("password",binding.edtPassword.text.toString())
+        obj.put("first_name",binding.edtName.text.toString())
+        obj.put("last_name",binding.edtLastname.text.toString())
+        obj.put("profile","")
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        viewModel.viewregister(gsonObject)
     }
 }
