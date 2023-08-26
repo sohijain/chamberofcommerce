@@ -41,11 +41,15 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
             showCustomDialog()
         }
 
+
 //        binding.edtBrandcolor.setOnClickListener {
 //            showColorPicker()
 //        }
 
         binding.timePicker.setOnClickListener {
+            OnClickTime()
+        }
+        binding.timePickerTo.setOnClickListener {
             OnClickTime()
         }
         binding.btnSaveSubmit.setOnClickListener {
@@ -62,18 +66,24 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
         val timePickerDialog = TimePickerDialog(
             this,
             R.style.DialogTheme,
-            TimePickerDialog.OnTimeSetListener { _, hour, minute ->
-//                var am_pm = ""
-//                when {hour == 0 -> { hour += 12
-//                    am_pm = "AM"
-//                }
-//                    hour == 12 -> am_pm = "PM"
-//                    hour > 12 -> { hour -= 12
-//                        am_pm = "PM"
-//                    }
-//                    else -> am_pm = "AM"
-//                }
-                val selectedTime = "$hour:$minute"
+            { _, hour, minute ->
+                var hr = hour
+                var am_pm = ""
+                when {
+                    hour == 0 -> {
+                        hr += 12
+                        am_pm = "AM"
+                    }
+
+                    hr == 12 -> am_pm = "PM"
+                    hr > 12 -> {
+                        hr -= 12
+                        am_pm = "PM"
+                    }
+
+                    else -> am_pm = "AM"
+                }
+                val selectedTime = "$hr:$minute"
                 binding.timePicker.text = selectedTime
             },
             currentHour,
@@ -134,12 +144,12 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
             dialog.dismiss()
         }
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-/*
-        dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-*/
+        /*
+                dialog.window?.setLayout(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+        */
 
         val window = dialog.window
         val layoutParams = window?.attributes

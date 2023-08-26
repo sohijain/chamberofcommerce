@@ -22,7 +22,9 @@ class CreateBuisnessActivity : AppCompatActivity() {
 
     val listing =
         arrayOf("Accounting", "Advertising", "Business Service", "Construction", "Education",
-            "Entertainment","Finance"
+            "Entertainment","Finance","Food and Beverages","Government","Health and Beauty",
+            "Information & Technology","Manufacturers and Distributors","Organizations",
+            "Retail and Repair","Real Estate","Tourism","Transportation"
         )
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

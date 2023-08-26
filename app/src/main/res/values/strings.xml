@@ -189,7 +189,7 @@
     <string name="feature_bus">Featured Business</string>
     <string name="business_list">Business Listing</string>
     <string name="account">Account</string>
-    <string name="forgotPasswordMailTitle">Enter the email address associated with your account <br /> and we\'ll send you a link to reset password.</string>
+    <string name="forgotPasswordMailTitle">Enter the email address associated with your account and we\'ll send you a link to reset password.</string>
 
 
 </resources>
