@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.repository
 
 
+import com.bitcot.chamberofcommerce.models.ForgotApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Deferred
@@ -14,5 +15,8 @@ interface AuthApi {
 
     @POST("auth/user/register")
     suspend fun register(@Body gsonObject: JsonObject) : Response<LoginApiResponse>
+
+    @POST("auth/user/forgot-password")
+    suspend fun forgotpassword(@Body gsonObject: JsonObject): Response<ForgotApiResponse>
 
 }
