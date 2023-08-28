@@ -5,7 +5,8 @@
     android:id="@+id/card_view"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/margin_5x">
+    android:layout_marginStart="@dimen/margin_5x"
+    android:layout_marginEnd="@dimen/margin_5x">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/sub1Lay"
@@ -26,6 +27,7 @@
         android:gravity="center"
         android:textColor="@color/black"
         android:padding="@dimen/size_4"
+        android:fontFamily="@font/outfit"
         />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

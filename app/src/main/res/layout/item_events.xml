@@ -23,10 +23,9 @@
         android:layout_height="@dimen/height_60x"
         android:id="@+id/profileCV"
         app:cardCornerRadius="@dimen/margin_60x"
-        android:layout_marginTop="@dimen/margin_10x"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="@dimen/margin_10x">
+        >
 
 
         <de.hdodenhof.circleimageview.CircleImageView
@@ -42,7 +41,8 @@
             android:textColor="@color/white"
             android:textStyle="bold"
             android:layout_marginStart="@dimen/margin_20x"
-            android:layout_marginTop="@dimen/margin_10x">
+            android:layout_marginTop="@dimen/margin_10x"
+            android:fontFamily="@font/outfit">
 
         </TextView>
 
@@ -53,7 +53,8 @@
             android:textColor="@color/white"
             android:textStyle="bold"
             android:layout_marginStart="@dimen/margin_15x"
-            android:layout_marginTop="@dimen/margin_25x">
+            android:layout_marginTop="@dimen/margin_25x"
+            android:fontFamily="@font/outfit">
 
         </TextView>
 
@@ -68,23 +69,11 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toEndOf="@id/profileCV"
         android:gravity="center"
-        android:textSize="@dimen/size_12"
+        android:textSize="12sp"
         tools:text="@string/posted"
         android:textColor="@color/primary"
-        android:layout_marginTop="@dimen/margin_5x"
-        android:layout_marginStart="@dimen/margin_10x"/>
-
-    <TextView
-        android:id="@+id/readMoreTV"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/margin_10x"
-        android:text="@string/read_more"
-        android:background="@drawable/boxblueborder"
-        android:padding="@dimen/padding_4x"
-        android:textColor="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
+        android:layout_marginStart="@dimen/margin_10x"
+        android:fontFamily="@font/outfit"/>
 
     <TextView
         android:id="@+id/immeriveTV"
@@ -95,15 +84,16 @@
         android:text="@string/immersive"
         android:textColor="@color/black"
         android:textStyle="bold"
-        android:textSize="@dimen/size_14"
+        android:textSize="14sp"
         app:layout_constraintStart_toEndOf="@id/profileCV"
-        app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
+        app:layout_constraintTop_toBottomOf="@id/profileNameTV"
+        android:fontFamily="@font/outfit"/>
     <TextView
         android:id="@+id/dateTV"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/august"
-        android:textSize="@dimen/size_12"
+        android:textSize="12sp"
         android:textColor="@color/primary"
         app:layout_constraintTop_toBottomOf="@id/immeriveTV"
         app:layout_constraintStart_toEndOf="@id/profileCV"

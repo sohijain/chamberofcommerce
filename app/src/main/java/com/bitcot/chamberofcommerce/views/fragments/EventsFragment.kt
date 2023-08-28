@@ -18,6 +18,7 @@ import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
+import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
@@ -48,19 +49,9 @@ class EventsFragment : MyBaseFragment(R.layout.fragment_events) {
         adapters = EventsLIstAdapter()
         binding.recentSearchRV.adapter = adapters
 
-        binding.eventsTV.setOnClickListener {
-            val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
-            val viewcreatevent = LayoutInflater.from(requireContext()).inflate(R.layout.activity_create_event, null)
-            builder.setView(viewcreatevent)
-
-            val alertDialog = builder.create()
-            alertDialog.setCancelable(false)
-
-            val ivCross = viewcreatevent.findViewById<ImageButton>(R.id.iv_cross)
-
-            ivCross.setOnClickListener { alertDialog.dismiss() }
-
-            alertDialog.show() // Show the AlertDialog
+        binding.headerLL.tvTitle.setOnClickListener {
+            val intent = Intent(activity, CreateEventActivity::class.java)
+            startActivity(intent)
         }
 
 

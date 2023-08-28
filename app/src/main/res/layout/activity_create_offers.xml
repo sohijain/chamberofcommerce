@@ -12,92 +12,67 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:context=".views.CreateOffersActivity">
-        <TextView
-            android:id="@+id/create_offers"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_15x"
-            android:layout_marginTop="@dimen/margin_20x"
-            android:text="@string/create_offers"
-            android:textColor="@color/black"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
 
+        <include
+            layout="@layout/side_header"
+            android:id="@+id/headerLL">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/card_offers"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_25x"
-            android:layout_marginTop="@dimen/margin_30x"
-            android:layout_marginEnd="@dimen/margin_25x"
-            app:layout_goneMarginTop="@dimen/margin_20x"
-            app:cardElevation="0dp"
-            app:layout_constraintTop_toBottomOf="@id/create_offers"
-          >
+        </include>
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/card_background"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/headerLL"
+            android:padding="@dimen/padding_20x">
 
 
             <EditText
                 android:id="@+id/edt_offertitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_20x"
-                android:layout_marginEnd="@dimen/margin_25x"
                 android:background="@drawable/edittext"
                 android:hint="@string/offer_title"
                 android:padding="@dimen/margin_12x"
                 app:layout_goneMarginTop="@dimen/margin_20x"
                 app:layout_constraintTop_toTopOf="parent"
-                />
+                android:fontFamily="@font/outfit"/>
 
 
             <EditText
                 android:id="@+id/edt_promocode"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_30x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/height_20x"
                 android:background="@drawable/edittext"
                 android:hint="@string/promo_code"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_offertitle"/>
+                app:layout_constraintTop_toBottomOf="@id/edt_offertitle"
+                android:fontFamily="@font/outfit"/>
 
             <EditText
                 android:id="@+id/edt_expirydate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/margin_30x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_20x"
                 android:background="@drawable/edittext"
                 android:hint="@string/expiry_date"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_promocode"/>
+                app:layout_constraintTop_toBottomOf="@id/edt_promocode"
+                android:fontFamily="@font/outfit"/>
 
             <EditText
                 android:id="@+id/edt_description"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/height_100x"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/margin_30x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_20x"
                 android:background="@drawable/edittext"
                 android:gravity="start"
                 android:hint="@string/descriptions"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_expirydate">
+                app:layout_constraintTop_toBottomOf="@id/edt_expirydate"
+                android:fontFamily="@font/outfit">
 
             </EditText>
 
@@ -105,14 +80,13 @@
                 android:id="@+id/edt_termsconditions"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/height_100x"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/margin_30x"
-                android:layout_marginEnd="@dimen/margin_25x"
+                android:layout_marginTop="@dimen/margin_20x"
                 android:background="@drawable/edittext"
                 android:gravity="start"
                 android:hint="@string/terms_conditions"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_description">
+                app:layout_constraintTop_toBottomOf="@id/edt_description"
+                android:fontFamily="@font/outfit">
 
             </EditText>
 
@@ -120,13 +94,13 @@
                 android:id="@+id/txt_offer_images"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_20x"
                 android:text="@string/offer_images"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
+                android:fontFamily="@font/outfit"
                 app:layout_constraintTop_toBottomOf="@id/edt_termsconditions">
 
             </TextView>
@@ -135,12 +109,11 @@
                 android:id="@+id/txt_images_sizes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_5x"
-                android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_20x"
                 android:text="@string/images_size"
                 android:textColor="@color/grey"
                 android:textSize="15sp"
-                android:textStyle="bold"
+                android:fontFamily="@font/outfit"
                 app:layout_constraintStart_toEndOf="@id/txt_offer_images"
                 app:layout_constraintTop_toBottomOf="@id/edt_termsconditions">
 
@@ -150,9 +123,7 @@
                 android:id="@+id/card_portfolio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_15x"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginEnd="@dimen/margin_15x"
                 app:cardElevation="0dp"
                 app:layout_constraintTop_toBottomOf="@id/txt_images_sizes">
 
@@ -169,8 +140,7 @@
                         android:src="@drawable/cloud"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"/>
-
+                        app:layout_constraintTop_toTopOf="parent" />
 
 
                     <TextView
@@ -183,8 +153,8 @@
                         android:textSize="20sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/img_portfolio"/>
-
+                        android:fontFamily="@font/outfit"
+                        app:layout_constraintTop_toBottomOf="@id/img_portfolio" />
 
 
                     <TextView
@@ -198,9 +168,8 @@
                         android:textSize="15sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop"/>
-
-
+                        android:fontFamily="@font/outfit"
+                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -216,13 +185,11 @@
                 android:layout_marginEnd="@dimen/margin_30x"
                 android:padding="@dimen/margin_15x"
                 android:text="@string/save_submit"
-                app:layout_constraintTop_toBottomOf="@id/card_portfolio"/>
-
-
+                android:fontFamily="@font/outfit"
+                app:layout_constraintTop_toBottomOf="@id/card_portfolio" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.cardview.widget.CardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
