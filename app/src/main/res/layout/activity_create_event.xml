@@ -30,16 +30,26 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="@dimen/margin_10x"
-        android:background="@color/grey"/>
+        android:background="@color/light_grey"/>
 
 
     <TextView
         android:id="@+id/tv_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
         android:padding="@dimen/padding_5x"
         android:text="@string/event_1"
+        android:textSize="18sp"
         android:textColor="@color/black" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_15x"
+        android:orientation="vertical"
+        >
+
 
     <EditText
         android:id="@+id/et_name_value"
@@ -47,40 +57,35 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_10x"
         android:autofillHints=""
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         android:gravity="start"
-        android:hint="@string/event_1"
+        android:padding="@dimen/margin_12x"
+        android:hint="@string/event_name"
         android:inputType="text"
-        android:padding="@dimen/padding_10x"
         android:textColor="@color/black"
         android:textSize="15sp" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_15x"
-        android:weightSum="2">
 
-        <TextView
+        <EditText
             android:id="@+id/tv_dose"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_5x"
-            android:layout_weight="1"
-            android:background="@drawable/bgborder"
-            android:padding="@dimen/padding_10x"
-            android:text="@string/categories"
+            android:background="@drawable/edittext"
+            android:layout_marginTop="@dimen/height_15x"
+            android:padding="@dimen/padding_12x"
+            android:hint="@string/category"
             android:textColor="@color/black" />
 
-        <TextView
+        <EditText
             android:id="@+id/tv_frequency"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_15x"
             android:layout_marginStart="@dimen/margin_5x"
-            android:layout_weight="1"
-            android:background="@drawable/bgborder"
-            android:padding="@dimen/padding_10x"
-            android:text="@string/from_to"
+            android:background="@drawable/edittext"
+            android:padding="@dimen/padding_12x"
+            android:hint="@string/from_to"
             android:textColor="@color/black" />
     </LinearLayout>
 
@@ -94,7 +99,7 @@
             android:id="@+id/et_dose"
             android:layout_width="match_parent"
             android:layout_height="@dimen/height_80x"
-            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_15x"
             android:layout_marginEnd="@dimen/margin_5x"
             android:layout_weight="1"
             android:autofillHints=""
@@ -131,13 +136,13 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="@dimen/margin_3x"
-        android:background="@color/grey"/>
+        android:background="@color/light_grey"/>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/addImagesLL"
         android:layout_width="match_parent"
         android:layout_height="@dimen/height_100x"
-        android:background="@drawable/dotted_border"
+        android:background="@drawable/rectangleborder"
         android:layout_marginTop="@dimen/margin_10x">
 
 
@@ -146,7 +151,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:src="@drawable/baseline_cloud_upload_24"
+            android:src="@drawable/upload"
             app:layout_constraintEnd_toEndOf="parent"
             android:layout_marginTop="@dimen/margin_20x"
             app:layout_constraintStart_toStartOf="parent"
