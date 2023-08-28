@@ -17,8 +17,9 @@
     <androidx.appcompat.widget.SearchView
         android:id="@+id/searchView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="@dimen/margin_15x"
+        android:layout_height="@dimen/height_45x"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_60x"
         android:background="@drawable/bgborder"
         app:iconifiedByDefault="false"
         app:queryHint="@string/search"
@@ -26,6 +27,26 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/header" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        android:src="@drawable/searchright"
+        app:layout_constraintEnd_toEndOf="@id/searchView">
+
+    </ImageView>
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/filters"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_marginEnd="@dimen/margin_25x"
+        app:layout_constraintTop_toBottomOf="@id/header"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    </ImageView>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/showfiltersCC"
@@ -385,7 +406,7 @@
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
             android:text="@string/see_more"
-            android:textSize="@dimen/size_8"
+            android:textSize="@dimen/size_12"
             android:textStyle="bold"
             android:textColor="@color/red"
             app:layout_constraintTop_toBottomOf="@+id/categoriesCC"/>
@@ -414,7 +435,6 @@
         android:layout_marginTop="@dimen/margin_12x"
         android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
-            android:drawableEnd="@drawable/baseline_filter_list_24"
         android:textStyle="bold"
         android:gravity="left"
         android:text="@string/search_results"

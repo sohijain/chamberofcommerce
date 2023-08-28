@@ -33,7 +33,32 @@
             android:layout_width="@dimen/width_60x"
             android:layout_height="@dimen/height_60x"
             android:id = "@+id/profileIV"
-            android:src="@drawable/splash"/>
+             android:background="@color/dark_blue"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dates"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:layout_marginStart="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_10x">
+
+        </TextView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/month"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:layout_marginStart="@dimen/margin_15x"
+            android:layout_marginTop="@dimen/margin_25x">
+
+        </TextView>
+
+
+
 
     </androidx.cardview.widget.CardView>
     <TextView
