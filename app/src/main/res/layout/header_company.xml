@@ -16,10 +16,9 @@
         android:id="@+id/ivFav"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@drawable/fav"
+        android:src="@drawable/baseline_favorite_24"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="@dimen/padding_16x"
-        android:visibility="gone"/>
+        android:layout_margin="@dimen/padding_16x" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
