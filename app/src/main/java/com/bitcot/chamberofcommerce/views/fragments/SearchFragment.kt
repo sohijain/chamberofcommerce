@@ -14,6 +14,7 @@ import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
@@ -73,6 +74,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
             binding.companyIV.ivFav.visibility = View.VISIBLE
+            binding.companyIV.ivFav.setOnClickListener {
+                val intent = Intent(activity, FavouritesListActivity::class.java)
+                startActivity(intent)
+            }
         }
         else{
             binding.companyIV.ivFav.visibility = View.GONE

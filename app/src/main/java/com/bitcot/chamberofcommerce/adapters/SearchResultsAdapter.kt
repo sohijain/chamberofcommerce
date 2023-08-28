@@ -12,7 +12,7 @@ import com.bitcot.chamberofcommerce.R
 
 class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
 
-    private var title =  arrayOf("One","Two","Three","Four")
+//    private var title =  arrayOf("One","Two","Three","Four")
 
     private var details = arrayOf("open","open","open","open")
 
@@ -25,14 +25,14 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemTitle.text = title[position]
+//        holder.itemTitle.text = title[position]
         holder.itemDetail.text = details[position]
 //        holder.itemImage.setImageResource(image[position])
 
     }
 
     override fun getItemCount(): Int {
-        return title.size
+        return details.size
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
