@@ -23,6 +23,7 @@
     <string name="signup">Sign  Up</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
+    <string name="wrongEmail">Email which you entered is wrong</string>
     <string name="forgot">Forgot ?</string>
     <string name="signinbtn">Sign In</string>
     <string name="signupbtn">Sign Up</string>

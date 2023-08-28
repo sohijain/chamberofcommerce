@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.repository
 
 
+import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Deferred
 import okhttp3.ResponseBody
@@ -8,8 +9,10 @@ import retrofit2.Response
 import retrofit2.http.*
 
 interface AuthApi {
+    @POST("auth/user/login")
+    suspend fun login(@Body gsonObject: JsonObject) : Response<LoginApiResponse>
 
-    @POST("auth/login")
-    suspend fun login(@Body gsonObject: JsonObject) : Response<ResponseBody>
+    @POST("auth/user/register")
+    suspend fun register(@Body gsonObject: JsonObject) : Response<LoginApiResponse>
 
 }

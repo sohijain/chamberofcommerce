@@ -1,0 +1,76 @@
+package com.bitcot.chamberofcommerce.viewmodel
+
+import android.app.Application
+import androidx.lifecycle.MutableLiveData
+import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.gson.LoginData
+import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
+import com.google.gson.Gson
+import com.google.gson.JsonObject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+class LoginViewModel(application: Application) : MyBaseViewModel(application){
+    val loginLiveData: MutableLiveData<Boolean> = MutableLiveData()
+
+    fun viewLogin(gsonObject: JsonObject){
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.getAuthApi()
+            val response = request.login(gsonObject)
+            if (isResponseSuccess(response)){
+                val apiResponse = response.body()
+                try {
+                    val loginData: LoginData = apiResponse?.loginData!!
+                    val gson = Gson()
+                    val user = gson.toJson(loginData)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.USER, user)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.USER_ID, loginData._id!!)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.AUTH_TOKEN, apiResponse.token)
+                    loginLiveData.postValue(true)
+                }catch (e: Exception) {
+                    errorLiveData.postValue("Invalid User Credentials")
+                    isLoading.postValue(LoaderStatus.success)
+                }
+                }else{
+//                    errorLiveData.postValue(response.errorBody().toString())
+//                    isLoading.postValue(LoaderStatus.success)
+                }
+            }
+//            isLoading.postValue(LoaderStatus.success)
+        }
+
+    fun viewregister(gsonObject: JsonObject){
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.getAuthApi()
+            val response = request.register(gsonObject)
+            if (isResponseSuccess(response)){
+                val apiResponse = response.body()
+                try {
+                    val loginData: LoginData = apiResponse?.loginData!!
+                    val gson = Gson()
+                    val user = gson.toJson(loginData)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.USER, user)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.USER_ID, loginData._id!!)
+                    SharedPrefManager.getInstance(getApplication())
+                        .setPreference(KBConstants.AUTH_TOKEN, apiResponse.token)
+                    loginLiveData.postValue(true)
+                }catch (e: Exception) {
+                    isLoading.postValue(LoaderStatus.success)
+                }
+            }else{
+//                    errorLiveData.postValue(response.errorBody().toString())
+//                    isLoading.postValue(LoaderStatus.success)
+            }
+        }
+//            isLoading.postValue(LoaderStatus.success)
+    }
+}

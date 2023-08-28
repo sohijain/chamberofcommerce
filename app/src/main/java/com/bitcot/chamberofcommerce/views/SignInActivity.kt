@@ -6,32 +6,62 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySignInBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
+import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
-class SignInActivity : AppCompatActivity() {
+class SignInActivity : MyAppCompatActivity() {
 
 
     private val binding by viewBinding(ActivitySignInBinding::inflate)
+
+    val viewModel: LoginViewModel by lazy {
+        ViewModelProvider(this).get(LoginViewModel::class.java)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
+        intViews()
 
-//        val email = binding.edtEmail.text.toString()
-//        val password = binding.edtPassword.text.toString()
-//        var emailValid = true
+    }
 
-        binding.btnSignin.setOnClickListener {
-
-            if (isValidate()) {
-                SharedPrefManager.getInstance(getApplication())
-                    .setPreference(Constants.IS_LOGIN, true)
+    override fun initObservers() {
+        viewModel.loginLiveData.observe(this,{
+            val role = ChamberCommerceApp.getUser(this)?.role
+            if (role == "user") {
+                SharedPrefManager.getInstance(getApplication()).setPreference(Constants.IS_LOGIN, true)
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
-                Toast.makeText(this@SignInActivity, "SignIn", Toast.LENGTH_SHORT).show()
+            }else {
+                showSnackbar(resources.getString(R.string.wrongEmail))
+            }
+
+
+        })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        val message = it?.get(0)?.uppercaseChar()?.plus(it.substring(1))
+        showSnackbar(message)
+    }
+
+    fun intViews(){
+
+        binding.btnSignin.setOnClickListener {
+            hideKeyboard()
+            if (!isValidate()){
+
+            }else{
+                setupData()
             }
         }
 
@@ -43,6 +73,7 @@ class SignInActivity : AppCompatActivity() {
             val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
         }
+
     }
 
     private fun isValidate() : Boolean {
@@ -71,6 +102,15 @@ class SignInActivity : AppCompatActivity() {
     }
     private fun isValidEmail(email: String): Boolean {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches()
+    }
+
+    fun setupData(){
+        val obj = JSONObject()
+        obj.put("email",binding.edtEmail.text.toString())
+        obj.put("password",binding.edtPassword.text.toString())
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        viewModel.viewLogin(gsonObject)
     }
 
 }
