@@ -22,16 +22,6 @@
                     android:id="@+id/companyIV"
                     layout="@layout/header_company"/>
 
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginEnd="@dimen/margin_20x"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:src="@drawable/fav">
-
-                </ImageView>
 
                 <RelativeLayout
                     android:id="@+id/searchViewRV"
@@ -43,22 +33,24 @@
                         android:id="@+id/searchView"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_20x"
-                        android:layout_marginTop="@dimen/margin_20x"
-                        android:layout_marginEnd="@dimen/margin_80x"
-                        android:layout_marginBottom="@dimen/margin_20x"
+                        android:layout_marginStart="@dimen/margin_16x"
+                        android:layout_marginTop="@dimen/margin_16x"
+                        android:layout_marginBottom="@dimen/margin_16x"
                         android:background="@drawable/bgborder"
                         app:iconifiedByDefault="false"
-                        app:queryHint="@string/search" />
+                        app:queryHint="@string/search"
+                        android:layout_toLeftOf="@id/filterIcon"
+                        android:layout_marginEnd="@dimen/margin_16x"/>
 
                     <ImageView
                         android:id="@+id/filterIcon"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:layout_alignParentRight="true"
-                        android:layout_marginRight="@dimen/height_30x"
-                        android:layout_marginTop="@dimen/height_20x"
-                        android:src="@drawable/baseline_filter_list_24" />
+                        android:layout_centerInParent="true"
+                        android:layout_marginTop="@dimen/margin_16x"
+                        android:layout_marginEnd="@dimen/margin_16x"
+                        android:src="@drawable/filters" />
                 </RelativeLayout>
 
                 <TextView
@@ -73,7 +65,8 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/searchViewRV"/>
+                    app:layout_constraintTop_toBottomOf="@+id/searchViewRV"
+                    android:fontFamily="@font/outfit"/>
 
 
                 <LinearLayout
@@ -111,7 +104,8 @@
                     android:textColor="@color/black"
                     android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/recentSearchLL"/>
+                    app:layout_constraintTop_toBottomOf="@+id/recentSearchLL"
+                    android:fontFamily="@font/outfit"/>
 
 
                 <androidx.recyclerview.widget.RecyclerView

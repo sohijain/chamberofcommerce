@@ -5,40 +5,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginStart="@dimen/margin_25x"
-        android:backgroundTint="@color/transparent_white"
-        android:layout_marginTop="@dimen/margin_30x"
-        android:layout_marginEnd="@dimen/margin_25x"
-        app:cardElevation="4dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginBottom="@dimen/margin_25x"
-        app:cardCornerRadius="@dimen/size_8"
-       >
+    <include layout="@layout/side_header"
+        android:id="@+id/headerLL">
+    </include>
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:background="@color/white"
+            android:paddingLeft="@dimen/padding_25x"
+            android:paddingRight="@dimen/padding_25x"
+            app:layout_constraintTop_toBottomOf="@id/headerLL"
            >
-            <TextView
-                android:id="@+id/tvAccount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:text="@string/account"
-                android:textColor="@color/black"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent">
-
-            </TextView>
 
 
 
@@ -49,12 +28,13 @@
         android:drawableStart="@drawable/baseline_person_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         android:padding="@dimen/height_10x"
         android:text="@string/signin"
+        android:layout_marginTop="@dimen/margin_25x"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvAccount" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:fontFamily="@font/outfit"/>
 
     <TextView
         android:id="@+id/myProfileTv"
@@ -63,13 +43,15 @@
         android:drawableStart="@drawable/baseline_person_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         android:padding="@dimen/height_10x"
         android:text="@string/my_profile"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvSignIn"
         android:visibility="gone"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+
 
         />
 
@@ -82,11 +64,13 @@
         android:drawableStart="@drawable/baseline_add_business_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/myProfileTv"
         android:padding="@dimen/height_10x"
         android:visibility="gone"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+
         />
 
 
@@ -98,11 +82,13 @@
         android:drawableStart="@drawable/baseline_stairs_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/myBussinessTv"
         android:padding="@dimen/height_10x"
-        android:visibility="gone"/>
+        android:visibility="gone"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        />
 
     <TextView
         android:id="@+id/memberBenefitsTV"
@@ -112,10 +98,12 @@
         android:drawableStart="@drawable/baseline_real_estate_agent_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/myBusninessActivityTV"
-        android:padding="@dimen/height_10x"/>
+        android:padding="@dimen/height_10x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        />
 
 
     <TextView
@@ -126,10 +114,12 @@
         android:drawableStart="@drawable/baseline_call_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/memberBenefitsTV"
-        android:padding="@dimen/height_10x"/>
+        android:padding="@dimen/height_10x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        />
 
     <TextView
         android:id="@+id/aboutTv"
@@ -139,10 +129,12 @@
         android:drawableStart="@drawable/baseline_person_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/contactUs"
-        android:padding="@dimen/height_10x"/>
+        android:padding="@dimen/height_10x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        />
 
 
     <TextView
@@ -153,10 +145,12 @@
         android:drawableStart="@drawable/baseline_settings_24"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:layout_margin="@dimen/margin_30x"
         android:background="@drawable/bgborder"
         app:layout_constraintTop_toBottomOf="@id/aboutTv"
-        android:padding="@dimen/height_10x" />
-        </androidx.constraintlayout.widget.ConstraintLayout></androidx.cardview.widget.CardView>
+        android:padding="@dimen/height_10x"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

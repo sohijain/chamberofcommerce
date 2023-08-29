@@ -5,82 +5,62 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-        <androidx.core.widget.NestedScrollView
+    <include
+        android:id="@+id/headerLL"
+        layout="@layout/side_header">
+
+    </include>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/headerLL">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" >
-            <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_height="wrap_content">
+
+
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_40x"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:background="@drawable/bgborder"
+                app:iconifiedByDefault="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:queryHint="@string/show_all_categories"
+                app:searchIcon="@null" />
+
+            <ImageView
+                android:id="@+id/filterIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_marginBottom="@dimen/margin_10x"
+                android:src="@drawable/baseline_keyboard_arrow_down_24"
+                app:layout_constraintBottom_toBottomOf="@+id/searchView"
+                app:layout_constraintEnd_toEndOf="@+id/searchView" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentSearchRV"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/searchView"
+                tools:listitem="@layout/item_events">
 
-                <TextView
-                    android:id="@+id/eventsTV"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_30x"
-                    android:layout_marginEnd="@dimen/margin_30x"
-                    android:layout_marginStart="@dimen/margin_30x"
-                    android:gravity="left"
-                    android:text="@string/events"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/size_20"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.recyclerview.widget.RecyclerView>
 
-                <View
-                    android:id="@+id/viewOne"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="@dimen/margin_10x"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginEnd="@dimen/margin_20x"
-                    android:background="@color/grey"
-                    app:layout_constraintTop_toBottomOf="@+id/eventsTV"/>
-
-
-                <androidx.appcompat.widget.SearchView
-                    android:id="@+id/searchView"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/height_40x"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginEnd="@dimen/margin_20x"
-                    android:background="@drawable/bgborder"
-                    app:iconifiedByDefault="false"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/viewOne"
-                    app:queryHint="@string/show_all_categories"
-                    app:searchIcon="@null" />
-
-                <ImageView
-                    android:id="@+id/filterIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_marginBottom="@dimen/margin_10x"
-                    android:layout_marginEnd="@dimen/margin_10x"
-                    android:src="@drawable/baseline_keyboard_arrow_down_24"
-                    app:layout_constraintBottom_toBottomOf="@+id/searchView"
-                    app:layout_constraintEnd_toEndOf="@+id/searchView" />
-
-
-                <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/recentSearchRV"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_10x"
-                        app:layout_constraintStart_toStartOf="parent"
-                        tools:listitem="@layout/item_events"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/searchView"
-                        >
-
-                    </androidx.recyclerview.widget.RecyclerView>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </androidx.core.widget.NestedScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

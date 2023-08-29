@@ -43,17 +43,18 @@
                 android:textColor="@color/black"
                 android:textSize="@dimen/size_15"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/imageIV"/>
+                app:layout_constraintTop_toBottomOf="@+id/imageIV"
+                android:fontFamily="@font/outfit"/>
 
 
             <ImageView
                 android:id="@+id/scanIV"
-                android:layout_width="@dimen/size_20"
-                android:layout_height="@dimen/size_20"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:scaleType="centerCrop"
                 android:layout_marginTop="@dimen/margin_10x"
                 android:layout_marginEnd="@dimen/margin_10x"
-                android:src="@drawable/baseline_qr_code_scanner_24"
+                android:src="@drawable/scanner"
                 app:layout_constraintTop_toBottomOf="@+id/imageIV"
                 app:layout_constraintEnd_toStartOf="@+id/openLL"/>
 
@@ -62,7 +63,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:background="@drawable/boxborder"
-                android:layout_marginTop="@dimen/margin_8x"
+                android:layout_marginTop="@dimen/margin_10x"
                 android:layout_marginEnd="@dimen/margin_5x"
                 app:layout_constraintTop_toBottomOf="@+id/imageIV"
                 app:layout_constraintEnd_toEndOf="parent">
@@ -76,11 +77,12 @@
                     android:paddingBottom="@dimen/size_2"
                     android:paddingRight="@dimen/padding_4x"
                     android:textStyle="bold"
-                    android:textSize="12dp"
+                    android:textSize="12sp"
                     android:text="@string/open"
                     android:textColor="@color/green"
                     app:layout_constraintTop_toBottomOf="@id/imageIV"
-                    app:layout_constraintEnd_toEndOf="parent"/>
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:fontFamily="@font/outfit"/>
 
 
             </LinearLayout>

@@ -36,9 +36,10 @@
             android:gravity="left"
             android:text="@string/business_name"
             android:textColor="@color/black"
-            android:textSize="@dimen/size_15"
+            android:textSize="15sp"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toRightOf="@+id/imageIV" />
+            app:layout_constraintLeft_toRightOf="@+id/imageIV"
+            android:fontFamily="@font/outfit"/>
 
         <LinearLayout
             android:id="@+id/openLL"
@@ -57,9 +58,10 @@
                 android:padding="@dimen/size_4"
                 android:textStyle="bold"
                 android:gravity="left"
-                android:textSize="12dp"
+                android:textSize="12sp"
                 android:text="@string/open"
-                android:textColor="@color/green"/>
+                android:textColor="@color/green"
+                android:fontFamily="@font/outfit"/>
 
 
         </LinearLayout>
@@ -141,18 +143,19 @@
             android:padding="@dimen/padding_4x"
             android:text="you and 7 others liked this business"
             android:textColor="@color/black"
-            android:textSize="12dp"
+            android:textSize="12sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@id/imageIV"
             app:layout_constraintTop_toBottomOf="@id/ratingBar"
             android:drawableLeft="@drawable/baseline_favorite"
-            android:drawablePadding="@dimen/size_4"/>
+            android:drawablePadding="@dimen/size_4"
+            android:fontFamily="@font/outfit_light"/>
 
         <LinearLayout
             android:id="@+id/directionLL"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:background="@color/dark_blue"
+            android:background="@drawable/boxblueborder"
             android:layout_marginStart="@dimen/margin_10x"
             app:layout_constraintLeft_toRightOf="@+id/imageIV"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -165,9 +168,10 @@
                 android:padding="@dimen/padding_10x"
                 android:textStyle="bold"
                 android:gravity="center"
-                android:textSize="12dp"
+                android:textSize="12sp"
                 android:text="@string/directions"
-                android:textColor="@color/completed_white"/>
+                android:textColor="@color/completed_white"
+                android:fontFamily="@font/outfit"/>
 
 
         </LinearLayout>
@@ -190,8 +194,9 @@
                 android:padding="@dimen/padding_10x"
                 android:text="@string/call"
                 android:textColor="@color/completed_white"
-                android:textSize="12dp"
-                android:textStyle="bold" />
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/outfit"/>
 
 
         </LinearLayout>

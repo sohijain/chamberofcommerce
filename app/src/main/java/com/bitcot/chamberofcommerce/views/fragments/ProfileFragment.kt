@@ -33,6 +33,8 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
     }
 
     fun iniViews() {
+        binding.headerLL.tvTitle.setText("Account")
+
         binding.myProfileTv.setOnClickListener {
             val intent = Intent(activity, MyProfileActivity::class.java)
             startActivity(intent)

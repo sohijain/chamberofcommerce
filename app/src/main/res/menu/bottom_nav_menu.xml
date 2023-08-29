@@ -8,7 +8,7 @@
 
     <item
         android:id="@+id/navigation_offers"
-        android:icon="@drawable/ic_baseline_local_offer_24"
+        android:icon="@drawable/ic_offer"
         android:title="@string/offers" />
 
     <item
