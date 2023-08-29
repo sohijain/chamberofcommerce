@@ -34,8 +34,8 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
 
     fun iniViews() {
         binding.headerLL.tvTitle.setText("Account")
-        binding.headerLL.ivAdd.visibility = View.GONE
         binding.headerLL.ivBack.visibility = View.GONE
+        binding.headerLL.ivAdd.visibility = View.GONE
 
         binding.myProfileTv.setOnClickListener {
             val intent = Intent(activity, MyProfileActivity::class.java)

@@ -34,6 +34,8 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
     fun initViews(){
 
+        binding.header.ivFav.visibility = View.VISIBLE
+
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
         adapters = SearchResultsAdapter()

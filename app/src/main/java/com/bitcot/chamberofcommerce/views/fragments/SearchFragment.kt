@@ -80,7 +80,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             }
         }
         else{
-            binding.companyIV.ivFav.visibility = View.GONE
+            binding.companyIV.ivFav.visibility = View.VISIBLE
+            binding.companyIV.ivFav.setImageResource(R.drawable.fav_border)
 
         }
 

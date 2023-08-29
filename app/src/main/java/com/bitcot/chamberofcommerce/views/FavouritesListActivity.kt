@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.views
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -34,8 +35,8 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
     fun initView(){
 
-        binding.header.tvTitle.text = "Favourites List"
-        binding.header.ivAdd.setImageResource(R.drawable.baseline_favorite)
+        binding.header.tvTitle.text = "Favourites"
+        binding.header.ivAdd.visibility = View.GONE
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
