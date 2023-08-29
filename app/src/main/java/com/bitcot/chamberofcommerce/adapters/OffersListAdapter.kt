@@ -1,0 +1,38 @@
+package com.bitcot.chamberofcommerce.adapters
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.bitcot.chamberofcommerce.R
+
+class OffersListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
+
+    private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
+
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_offers_listing,parent,false)
+        return ViewHolder(v)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.itemName.text = name[position]
+    }
+
+    override fun getItemCount(): Int {
+        return name.size
+    }
+
+    inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
+        var itemName: TextView
+
+
+        init {
+            itemName = itemView.findViewById(R.id.nameTV)
+
+        }
+    }
+
+}

@@ -7,7 +7,9 @@
   >
 
 
-<include layout="@layout/side_header">
+<include
+    android:id="@+id/header"
+    layout="@layout/side_header">
 
 </include>
 <LinearLayout
@@ -66,6 +68,7 @@
             android:background="@drawable/edittext"
             android:padding="@dimen/padding_12x"
             android:hint="@string/from_to"
+            android:drawableEnd="@drawable/fromto"
             android:layout_marginTop="@dimen/height_15x"
             android:textColor="@color/black"
             android:fontFamily="@font/outfit"/>
@@ -79,7 +82,7 @@
         <EditText
             android:id="@+id/et_dose"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/height_80x"
+            android:layout_height="@dimen/height_150x"
             android:layout_marginTop="@dimen/margin_15x"
             android:layout_weight="1"
             android:autofillHints=""
@@ -123,7 +126,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/addImagesLL"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/height_100x"
+        android:layout_height="@dimen/height_150x"
         android:background="@drawable/rectangleborder"
         android:layout_marginTop="@dimen/margin_10x">
 
@@ -135,7 +138,7 @@
             android:gravity="center"
             android:src="@drawable/upload"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_30x"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -166,18 +169,15 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <TextView
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/tv_cancel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_30x"
-        android:layout_marginStart="@dimen/margin_40x"
-        android:layout_marginEnd="@dimen/height_40x"
         android:text="@string/save_submit"
         android:textStyle="bold"
         android:background="@color/primary"
         android:textSize="14sp"
-        android:padding="@dimen/padding_5x"
         android:gravity="center"
         android:textColor="@color/white"
         android:fontFamily="@font/outfit"/>

@@ -7,10 +7,13 @@ import android.content.pm.ActivityInfo
 import android.net.ConnectivityManager
 import android.os.Bundle
 import android.text.SpannableStringBuilder
+import android.util.Log
+import android.view.Gravity
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -77,6 +80,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         message: String?,
         errorMessageType: ErrorMessageType = ErrorMessageType.snackbar
     ) {
+        Log.d("SnackbarDebug", "showSnackbar: Called with message: $message")
         val snackbarMessage = SpannableStringBuilder(message)
         val snackbar = Snackbar.make(
             findViewById(android.R.id.content), snackbarMessage,
@@ -84,17 +88,22 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         )
         snackbar.setDuration(2000)
         val snackBarView = snackbar.view
-        var snackbarBg = R.color.primaryVariant
+        var snackbarBg = R.color.primary
         var snackbarTextColor = R.color.onError
         if (errorMessageType == ErrorMessageType.snackbarError) {
-            snackbarBg = R.color.primaryVariant
+            snackbarBg = R.color.primary
             snackbarTextColor = R.color.onError
         }
+        val params: FrameLayout.LayoutParams =
+            snackBarView.layoutParams as FrameLayout.LayoutParams
+
+        params.gravity = Gravity.TOP
         snackBarView.setBackgroundColor(ContextCompat.getColor(this, snackbarBg))
         val textView =
             snackBarView.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
         textView.maxLines = 4
         textView.setTextColor(ContextCompat.getColor(this, snackbarTextColor))
+        Log.d("SnackbarDebug", "showSnackbar: Snackbar about to show")
         snackbar.show()
     }
 

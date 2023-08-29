@@ -24,7 +24,7 @@
             android:name=".views.ForgotPasswordActivity"
             android:exported="false" />
         <activity
-            android:name=".views.BussinessActivity"
+            android:name=".views.MyBussinessActivity"
             android:exported="false" />
         <activity
             android:name=".views.CreateEventActivity"

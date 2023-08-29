@@ -44,12 +44,14 @@ class EventsFragment : MyBaseFragment(R.layout.fragment_events) {
 
     fun iniViews(){
 
+        binding.headerLL.tvTitle.text = "Event"
+
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),
             LinearLayoutManager.VERTICAL,false)
         adapters = EventsLIstAdapter()
         binding.recentSearchRV.adapter = adapters
 
-        binding.headerLL.tvTitle.setOnClickListener {
+        binding.headerLL.ivAdd.setOnClickListener {
             val intent = Intent(activity, CreateEventActivity::class.java)
             startActivity(intent)
         }

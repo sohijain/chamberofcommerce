@@ -33,6 +33,10 @@ class FavouritesListActivity : MyAppCompatActivity() {
     }
 
     fun initView(){
+
+        binding.header.tvTitle.text = "Favourites List"
+        binding.header.ivAdd.setImageResource(R.drawable.baseline_favorite)
+
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
         adapters = SearchResultsAdapter()

@@ -23,50 +23,55 @@
                     layout="@layout/header_company"/>
 
 
-                <RelativeLayout
-                    android:id="@+id/searchViewRV"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toBottomOf="@+id/companyIV">
-
                     <androidx.appcompat.widget.SearchView
                         android:id="@+id/searchView"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/margin_16x"
-                        android:layout_marginTop="@dimen/margin_16x"
-                        android:layout_marginBottom="@dimen/margin_16x"
+                        android:layout_height="@dimen/height_45x"
+                        android:layout_marginStart="@dimen/margin_20x"
+                        android:layout_marginEnd="@dimen/margin_60x"
                         android:background="@drawable/bgborder"
                         app:iconifiedByDefault="false"
                         app:queryHint="@string/search"
-                        android:layout_toLeftOf="@id/filterIcon"
-                        android:layout_marginEnd="@dimen/margin_16x"/>
+                        app:searchIcon="@null"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/companyIV" />
 
                     <ImageView
-                        android:id="@+id/filterIcon"
                         android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:layout_alignParentRight="true"
-                        android:layout_centerInParent="true"
-                        android:layout_marginTop="@dimen/margin_16x"
-                        android:layout_marginEnd="@dimen/margin_16x"
-                        android:src="@drawable/filters" />
-                </RelativeLayout>
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/companyIV"
+                        android:src="@drawable/searchright"
+                        app:layout_constraintEnd_toEndOf="@id/searchView">
+
+                    </ImageView>
+
+                <ImageView
+                    android:id="@+id/filterIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:layout_marginEnd="@dimen/margin_25x"
+                    android:src="@drawable/filters"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/companyIV">
+
+                </ImageView>
 
                 <TextView
                     android:id="@+id/recentSearchTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_8x"
+                    style="@style/TextView.Headline6.Normal.black"
+                    android:layout_marginTop="@dimen/margin_10x"
                     android:layout_marginStart="@dimen/margin_20x"
-                    android:textStyle="bold"
                     android:gravity="left"
                     android:text="@string/feature_bus"
                     android:textColor="@color/black"
-                    android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/searchViewRV"
-                    android:fontFamily="@font/outfit"/>
+                    app:layout_constraintTop_toBottomOf="@+id/searchView" />
 
 
                 <LinearLayout
@@ -96,16 +101,14 @@
                     android:id="@+id/basedRecentSearchTagTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    style="@style/TextView.Headline6.Normal.black"
                     android:layout_marginTop="@dimen/margin_12x"
                     android:layout_marginStart="@dimen/margin_20x"
-                    android:textStyle="bold"
                     android:gravity="left"
                     android:text="@string/business_list"
                     android:textColor="@color/black"
-                    android:textSize="@dimen/size_20"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/recentSearchLL"
-                    android:fontFamily="@font/outfit"/>
+                    app:layout_constraintTop_toBottomOf="@+id/recentSearchLL" />
 
 
                 <androidx.recyclerview.widget.RecyclerView

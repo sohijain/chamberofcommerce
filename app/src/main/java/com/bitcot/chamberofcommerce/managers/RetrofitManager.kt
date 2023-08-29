@@ -5,6 +5,7 @@ import android.content.ContextWrapper
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.COCEnv
 import com.bitcot.chamberofcommerce.managers.utils.ConnectivityInterceptor
+import com.bitcot.chamberofcommerce.models.ForgotApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.google.gson.GsonBuilder
@@ -52,6 +53,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                 .registerTypeAdapter(
                     LoginApiResponse::class.java,
                     LoginApiResponse.LoginApiDeserializer()
+                )
+                .registerTypeAdapter(
+                    ForgotApiResponse::class.java,
+                    ForgotApiResponse.ForgotApiDeserializer()
                 )
                 .create()
 

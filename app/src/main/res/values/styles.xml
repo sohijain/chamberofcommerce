@@ -142,6 +142,16 @@
         <item name="android:textColorPrimary">@android:color/black</item>
     </style>
 
+    <style name="TextView.Headline6.Normal.black" parent="TextView.Headline6">
+        <item name="android:textColor">@color/black</item>
+        <item name="fontFamily">@font/outfit_bold  </item>
+    </style>
+
+    <style name="TextView.Headline5.SemiBold.black" parent="TextView.Headline5">
+        <item name="android:textColor">@color/black</item>
+        <item name="fontFamily">@font/outfit_bold  </item>
+    </style>
+
 
 
 

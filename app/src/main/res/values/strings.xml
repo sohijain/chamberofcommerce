@@ -34,6 +34,7 @@
     <string name="lastname">Last Name</string>
     <string name="verifypass">Verify Password</string>
 
+
     <string name="acccreated">Account Created Successfully</string>
     <string name="promote">This area is for companies to make announcements or promote some type
     of deal or event happening </string>
@@ -100,6 +101,9 @@
     <string name="reviews_ratings">Reviews &amp; Ratings</string>
     <string name="bussiness_name">Business Name</string>
     <string name="all_review">All Review</string>
+    <string name="rating">Rating</string>
+    <string name="title">Good Atmosphere and Customer Services</string>
+    <string name="titledesp">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</string>
 
     <!--              create business   -->
     <string name="create_business">Create a Business</string>
@@ -190,11 +194,17 @@
     <string name="about">About</string>
     <string name="settings">Settings</string>
     <string name="feature_bus">Featured Business</string>
+    <string name="feature_offers">Featured Offers</string>
     <string name="business_list">Business Listing</string>
     <string name="account">Account</string>
     <string name="forgotPasswordMailTitle">Enter the email address associated with your account <br /> and we\'ll send you a link to reset password.</string>
     <string name="favourites_list">Favourites List</string>
     <string name="send">Send</string>
+    <string name="offers_listing">Offers Listing</string>
+    <string name="address_offer">610 Newport Center Dr #1300, Newport Beach, CA 92660, United States</string>
+    <string name="event_offers">Events &amp; Offers</string>
+    <string name="dollar">$150</string>
+    <string name="discount">25% OFF</string>
 
 
 </resources>

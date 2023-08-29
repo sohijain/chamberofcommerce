@@ -8,7 +8,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
-import com.bitcot.chamberofcommerce.views.BussinessActivity
+import com.bitcot.chamberofcommerce.views.MyBussinessActivity
 import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
@@ -34,6 +34,8 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
 
     fun iniViews() {
         binding.headerLL.tvTitle.setText("Account")
+        binding.headerLL.ivAdd.visibility = View.GONE
+        binding.headerLL.ivBack.visibility = View.GONE
 
         binding.myProfileTv.setOnClickListener {
             val intent = Intent(activity, MyProfileActivity::class.java)
@@ -44,7 +46,7 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
         binding.myBusninessActivityTV.setOnClickListener {
-            val intent = Intent(activity, BussinessActivity::class.java)
+            val intent = Intent(activity, MyBussinessActivity::class.java)
             startActivity(intent)
         }
         if (activity?.let {

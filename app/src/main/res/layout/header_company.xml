@@ -19,7 +19,6 @@
         android:src="@drawable/ic_fav"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="@dimen/padding_16x"
-        android:visibility="gone"/>
+        android:layout_margin="@dimen/padding_16x" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
