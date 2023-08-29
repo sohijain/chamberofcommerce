@@ -28,17 +28,18 @@
             android:id="@+id/txt_businessCreated"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/margin_20x"
             android:gravity="center"
             android:layout_marginEnd="@dimen/margin_15x"
             android:layout_marginStart="@dimen/margin_15x"
             android:text="@string/business_created"
             android:textColor="@color/black"
-            android:textSize="25sp"
+            android:textSize="22sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent"
+            android:fontFamily="@font/outfit">
 
         </TextView>
 
@@ -52,26 +53,28 @@
             android:gravity="center"
             android:text="@string/business_created_info"
             android:textColor="@color/grey_text"
-            android:textSize="16sp"
+            android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_businessCreated">
+            app:layout_constraintTop_toBottomOf="@id/txt_businessCreated"
+            android:fontFamily="@font/outfit">
 
         </TextView>
 
         <Button
             android:id="@+id/btn_ok"
-            android:layout_width="match_parent"
+            android:layout_width="@dimen/width_150x"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_15x"
             android:layout_marginStart="@dimen/margin_15x"
-            android:layout_marginTop="@dimen/height_50x"
+            android:layout_marginTop="@dimen/height_30x"
             android:background="@drawable/edittext"
             android:paddingBottom="@dimen/margin_20x"
             android:padding="@dimen/margin_8x"
             android:text="@string/ok"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            android:fontFamily="@font/outfit"
             app:layout_constraintTop_toBottomOf="@id/txt_businessCreated_info">
 
         </Button>

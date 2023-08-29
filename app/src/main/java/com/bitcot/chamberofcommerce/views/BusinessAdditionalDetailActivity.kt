@@ -1,44 +1,42 @@
 package com.bitcot.chamberofcommerce.views
 
 
-import android.app.Dialog
+import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.view.Gravity
-import android.view.LayoutInflater
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.Spinner
-import android.widget.TextView
-import android.widget.TimePicker
+import android.util.Log
+import android.widget.*
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.SpinnerAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
+import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
 import java.util.Calendar
 
 
-class BusinessAdditionalDetailActivity : AppCompatActivity() {
+class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionBottomSheet.MultipleSelectionListener {
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
-
-    val speciality =
-        arrayOf("Acupuncture", "Attorneys", "Dentist", "School & Colleges", "Civic Booster")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        val spinner = findViewById<Spinner>(R.id.spinner_select_category)
-        val adapter = SpinnerAdapter(this, R.layout.spinner_hint_item, speciality)
+        /*val spinner = findViewById<Spinner>(R.id.spinner_select_category)
+        val adapter = SpinnerAdapter(this, R.layout.spinner_hint_item, listing)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter
-
+        spinner.adapter = adapter*/
+        binding.headerLL.tvTitle.setText("Create a Business")
         binding.txtAddMore.setOnClickListener {
             showCustomDialog()
+        }
+        binding.tvCategory.setOnClickListener {
+           // showCustomDialog()
+            val dialog = MultipleSelectionBottomSheet()
+            dialog.show(supportFragmentManager, "multipleSelectionDialog")
+
         }
 
 
@@ -55,7 +53,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
         binding.btnSaveSubmit.setOnClickListener {
             showCreatedDialog()
         }
-
     }
 
     private fun OnClickTime() {
@@ -112,44 +109,52 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 //    }
 
     private fun showCustomDialog() {
-        val dialog = Dialog(this)
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_addcategory, null)
-        dialog.setContentView(dialogView)
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-
-        val window = dialog.window
-        val layoutParams = window?.attributes
-        layoutParams?.gravity = Gravity.TOP
-
-        layoutParams?.y = resources.getDimensionPixelSize(R.dimen.dialog_top_margin)
-
-        window?.attributes = layoutParams
-
-        dialog.show()
+        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialog)
+            .create()
+        val view = layoutInflater.inflate(R.layout.dialog_addcategory, null)
+        val button = view.findViewById<Button>(R.id.btn_saveUpdate)
+        val cancelButton = view.findViewById<TextView>(R.id.tvCancel)
+        builder.setView(view)
+        button.setOnClickListener {
+            builder.dismiss()
+        }
+        cancelButton.setOnClickListener {
+            builder.dismiss()
+        }
+        builder.setCanceledOnTouchOutside(false)
+        builder.show()
     }
 
     private fun showCreatedDialog() {
-        val dialog = Dialog(this)
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated, null)
-        dialog.setContentView(dialogView)
-        val okBtn = dialogView.findViewById<Button>(R.id.btn_ok)
-
-        okBtn.setOnClickListener {
+        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialog)
+            .create()
+        val view = layoutInflater.inflate(R.layout.dialog_businesscreated, null)
+        val button = view.findViewById<Button>(R.id.btn_ok)
+        builder.setView(view)
+        button.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
-            dialog.dismiss()
+            builder.dismiss()
         }
-        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        /*
+        builder.setCanceledOnTouchOutside(false)
+        builder.show()
+        /*  val dialog = Dialog(this)
+          val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_businesscreated, null)
+          dialog.setContentView(dialogView)
+          val okBtn = dialogView.findViewById<Button>(R.id.btn_ok)
+
+          okBtn.setOnClickListener {
+              val intent = Intent(this, MainActivity::class.java)
+              startActivity(intent)
+              dialog.dismiss()
+          }
+          dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+          *//*
                 dialog.window?.setLayout(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 )
-        */
+        *//*
 
         val window = dialog.window
         val layoutParams = window?.attributes
@@ -159,8 +164,12 @@ class BusinessAdditionalDetailActivity : AppCompatActivity() {
 
         window?.attributes = layoutParams
 
-        dialog.show()
+        dialog.show()*/
 
+    }
+
+    override fun onItemsSelected(selectedItems: MutableSet<String>) {
+        Log.i(application.javaClass.name,"selectedItems..."+selectedItems)
     }
 
 }
