@@ -29,31 +29,41 @@
         >
 
         <TextView
-            android:id="@+id/txt_AddCategory"
+            android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_25x"
-            android:text="@string/add_category"
+            android:textSize="22sp"
             android:textColor="@color/black"
-            android:textSize="18sp"
             android:textStyle="bold"
+            android:text="@string/add_category"
+            app:layout_constraintTop_toTopOf="parent"
+            android:fontFamily="@font/outfit"
+            android:layout_margin="@dimen/margin_20x"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            />
 
-        </TextView>
 
+        <View
+            android:id="@+id/view"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/gray"
+            android:layout_marginLeft="@dimen/margin_8x"
+            android:layout_marginRight="@dimen/margin_8x"
+            android:layout_marginTop="@dimen/margin_4x"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"></View>
      <EditText
          android:id="@+id/edt_Category"
          android:layout_width="0dp"
          android:layout_height="wrap_content"
          android:hint="@string/category"
          android:layout_marginTop="@dimen/margin_30x"
-         android:padding="@dimen/margin_15x"
+         android:padding="@dimen/margin_10x"
          android:background="@drawable/edittext"
          app:layout_constraintStart_toStartOf="parent"
          app:layout_constraintEnd_toEndOf="parent"
-         app:layout_constraintTop_toBottomOf="@id/txt_AddCategory">
+         app:layout_constraintTop_toBottomOf="@id/view"
+         android:fontFamily="@font/outfit">
 
      </EditText>
 
@@ -63,28 +73,31 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_35x"
             android:layout_marginStart="@dimen/margin_35x"
-            android:layout_marginTop="@dimen/height_40x"
+            android:layout_marginTop="@dimen/height_30x"
             android:background="@drawable/edittext"
             android:padding="@dimen/margin_8x"
             android:text="@string/save_update"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/edt_Category">
+            app:layout_constraintTop_toBottomOf="@id/edt_Category"
+            android:fontFamily="@font/outfit">
 
         </Button>
 
         <TextView
+            android:id="@+id/tvCancel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/height_30x"
+            android:layout_marginTop="@dimen/height_10x"
             android:paddingBottom="@dimen/margin_10x"
             android:text="@string/cancel"
             android:textColor="@color/black"
             android:gravity="center"
-            android:textSize="20sp"
+            android:textSize="16sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btn_saveUpdate">
+            app:layout_constraintTop_toBottomOf="@id/btn_saveUpdate"
+            android:fontFamily="@font/outfit">
 
         </TextView>
 

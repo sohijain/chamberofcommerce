@@ -3,6 +3,7 @@
     <style name="Theme.KotlinBaseNew" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">@color/primary</item>
+        <item name="colorAccent">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primaryVariant</item>
         <item name="colorOnPrimary">@color/onPrimary</item>
         <!-- Secondary brand color. -->
@@ -10,14 +11,15 @@
         <item name="colorSecondaryVariant">@color/secondaryVariant</item>
         <item name="colorOnSecondary">@color/onSecondary</item>
         <!-- Status bar color. -->
-        <item name="android:statusBarColor" >?attr/colorPrimaryVariant</item>
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
-<!--        <item name="scrimBackground">@color/base_white_50_alpha_060</item>-->
-<!--        <item name="android:statusBarColor">@color/reply_blue_50_alpha_060</item>-->
+        <!--        <item name="scrimBackground">@color/base_white_50_alpha_060</item>-->
+        <!--        <item name="android:statusBarColor">@color/reply_blue_50_alpha_060</item>-->
         <item name="android:navigationBarColor">@color/nav_bar</item>
 
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Base.SmallComponent</item>
-        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Base.MediumComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Base.MediumComponent
+        </item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Base.LargeComponent</item>
 
         <!--Typography-->
@@ -43,7 +45,9 @@
         <item name="motionInterpolatorOutgoing">@android:interpolator/accelerate_cubic</item>
 
         <!--Styles-->
-        <item name="bottomAppBarStyle">@style/Widget.MaterialComponents.BottomAppBar.PrimarySurface</item>
+        <item name="bottomAppBarStyle">
+            @style/Widget.MaterialComponents.BottomAppBar.PrimarySurface
+        </item>
         <item name="bottomSheetStyle">@style/Widget.MaterialComponents.BottomSheet.Modal</item>
         <item name="navigationViewStyle">@style/Widget.Base.NavigationView</item>
         <item name="chipStyle">@style/Widget.Base.Chip.Entry</item>

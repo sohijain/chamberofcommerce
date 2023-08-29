@@ -142,7 +142,12 @@
         <item name="android:textColorPrimary">@android:color/black</item>
     </style>
 
+    <style name="CustomAlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/rounded_corner</item>
+    </style>
 
+    <style name="AppBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="android:layout_width">match_parent</item>
 
-
+    </style>
 </resources>
