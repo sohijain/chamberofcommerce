@@ -6,11 +6,13 @@
 
     <ImageView
         android:id="@+id/companyIV"
-        android:layout_width="@dimen/width_180x"
-        android:layout_height="@dimen/height_50x"
-        android:src="@drawable/company_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/logo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:padding="@dimen/padding_4x"
         app:layout_constraintBottom_toBottomOf="parent"/>
     <ImageView
         android:id="@+id/ivFav"
@@ -19,7 +21,8 @@
         android:src="@drawable/ic_fav"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_margin="@dimen/padding_16x"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginEnd="@dimen/padding_16x"
         android:visibility="gone"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
