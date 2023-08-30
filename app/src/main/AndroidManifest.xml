@@ -15,6 +15,9 @@
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".views.ContactUsActivity"
+            android:exported="false" />
+        <activity
             android:name=".views.FavouritesListActivity"
             android:exported="false" />
         <activity
@@ -77,14 +80,15 @@
             android:exported="false" />
         <activity
             android:name=".views.SignInActivity"
-            android:exported="false" >
-<!--        <intent-filter>-->
-<!--            <action android:name="android.intent.action.MAIN" />-->
+            android:exported="false">
 
-<!--            <category android:name="android.intent.category.LAUNCHER" />-->
-<!--        </intent-filter>-->
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
         </activity>
-
         <activity
             android:name=".views.base.launch.GetStartedActivity"
             android:exported="false" />

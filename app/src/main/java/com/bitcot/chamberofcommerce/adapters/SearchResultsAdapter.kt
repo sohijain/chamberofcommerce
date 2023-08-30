@@ -12,6 +12,8 @@ import com.bitcot.chamberofcommerce.R
 
 class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
 
+    var onConnected: ((Int) -> Unit)? = null
+
 //    private var title =  arrayOf("One","Two","Three","Four")
 
     private var details = arrayOf("open","open","open","open")
@@ -42,9 +44,13 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
 
 
         init {
-            itemImage = itemView.findViewById(R.id.imageIV)
+            itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
             itemDetail = itemView.findViewById(R.id.openTV)
+
+            itemImage.setOnClickListener {
+                onConnected?.invoke(absoluteAdapterPosition)
+            }
 
         }
     }

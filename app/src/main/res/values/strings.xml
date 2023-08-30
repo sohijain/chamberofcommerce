@@ -206,5 +206,15 @@
     <string name="dollar">$150</string>
     <string name="discount">25% OFF</string>
 
+    <!--    Qr code-->
+
+    <string name="scan">Scan QR CODE</string>
+    <string name="scanner">Scan this code to Move your Bussiness.</string>
+    <string name="verify_bussiness">Verify Bussiness</string>
+    <string name="type_your_message">Type your message...</string>
+    <string name="checkmark">I\'d like to receive more information about COMPAN, I understand and agree to the privacy policy.</string>
+    <string name="or">Or</string>
+    <string name="write_to_us">Write to us:</string>
+    <string name="contact_email">company@company.com</string>
 
 </resources>

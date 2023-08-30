@@ -8,6 +8,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.views.ContactUsActivity
 import com.bitcot.chamberofcommerce.views.MyBussinessActivity
 import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
@@ -64,6 +65,11 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
         }
         binding.tvSignIn.setOnClickListener {
             val intent = Intent(activity, SignInActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.contactUs.setOnClickListener {
+            val intent = Intent(activity, ContactUsActivity::class.java)
             startActivity(intent)
         }
     }

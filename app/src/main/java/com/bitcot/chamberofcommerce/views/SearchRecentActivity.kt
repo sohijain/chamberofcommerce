@@ -1,8 +1,11 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,7 +20,8 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
-    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
+//    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
+    var adapters: SearchResultsAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -40,6 +44,11 @@ class SearchRecentActivity : MyAppCompatActivity() {
             LinearLayoutManager.VERTICAL,false)
         adapters = SearchResultsAdapter()
         binding.recentSearchRV.adapter = adapters
+
+        adapters?.onConnected = {
+            showPopup(this)
+        }
+
 
 
         binding.recentSearchTV.setOnClickListener {
@@ -114,5 +123,18 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 binding.dateCC.visibility = View.VISIBLE
             }
         }
+    }
+
+    fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+
+        // You can customize the dialog further using alertDialogBuilder methods
+
+        val alertDialog = alertDialogBuilder.create()
+        alertDialog.show()
     }
 }

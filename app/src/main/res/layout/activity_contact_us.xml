@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    >
+
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/side_header">
+
+    </include>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_20x">
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/titledesp"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:fontFamily="@font/outfit"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:orientation="vertical"
+            >
+
+
+            <EditText
+                android:id="@+id/et_name_value"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:background="@drawable/edittext"
+                android:gravity="start"
+                android:padding="@dimen/margin_12x"
+                android:hint="@string/firstname"
+                android:inputType="text"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:fontFamily="@font/outfit"/>
+
+
+            <EditText
+                android:id="@+id/tv_dose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edittext"
+                android:layout_marginTop="@dimen/height_15x"
+                android:padding="@dimen/padding_12x"
+                android:hint="@string/lastname"
+                android:textColor="@color/black"
+                android:fontFamily="@font/outfit"/>
+
+            <EditText
+                android:id="@+id/tv_frequency"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edittext"
+                android:padding="@dimen/padding_12x"
+                android:hint="@string/email"
+                android:layout_marginTop="@dimen/height_15x"
+                android:textColor="@color/black"
+                android:fontFamily="@font/outfit"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="2">
+
+            <EditText
+                android:id="@+id/et_dose"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_weight="1"
+                android:autofillHints=""
+                android:background="@drawable/bgborder"
+                android:gravity="start"
+                android:hint="@string/type_your_message"
+                android:inputType="number"
+                android:padding="@dimen/padding_10x"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                android:fontFamily="@font/outfit"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:weightSum="2">
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/chechbox"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/margin_5x"
+                app:layout_constraintStart_toStartOf="parent"
+                android:text="@string/checkmark"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        </LinearLayout>
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/tv_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/save_continue"
+            android:textStyle="bold"
+            android:background="@color/dareblue"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:fontFamily="@font/outfit"/>
+
+       <androidx.constraintlayout.widget.ConstraintLayout
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:layout_marginTop="@dimen/margin_10x">
+
+           <View
+               android:id="@+id/viewOne"
+               android:layout_width="match_parent"
+               android:layout_height="10dp"
+               android:layout_marginStart="@dimen/size_20"
+               android:layout_marginEnd="@dimen/margin_200x"
+               android:layout_marginTop="@dimen/margin_10x"
+               android:background="@drawable/doted_line"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintTop_toTopOf="parent"/>
+
+           <TextView
+               android:id="@+id/orTV"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:text="@string/or"
+               android:layout_marginTop="@dimen/margin_2x"
+               android:textAppearance="?attr/textAppearanceBody1"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintStart_toStartOf="parent"
+               app:layout_constraintTop_toTopOf="parent"/>
+
+           <View
+               android:id="@+id/viewTwo"
+               android:layout_width="match_parent"
+               android:layout_height="10dp"
+               android:layout_marginStart="@dimen/margin_200x"
+               android:layout_marginEnd="@dimen/size_20"
+               android:layout_marginTop="@dimen/margin_10x"
+               android:background="@drawable/doted_line"
+               app:layout_constraintTop_toTopOf="parent"
+               app:layout_constraintEnd_toEndOf="parent"
+               app:layout_constraintStart_toStartOf="@id/viewOne"/>
+
+       </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/height_90x"
+            android:background="@drawable/bgborder"
+            android:layout_marginTop="@dimen/margin_10x">
+
+
+            <TextView
+                android:id="@+id/writeusTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/write_to_us"
+                android:textSize="18sp"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:textColor="@color/grey"
+                android:fontFamily="@font/outfit"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <ImageView
+                android:id="@+id/loactionIv"
+                android:layout_width="@dimen/width_30x"
+                android:layout_height="@dimen/height_30x"
+                android:src="@drawable/locationn"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_30x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+            <ImageView
+                android:layout_width="@dimen/width_30x"
+                android:layout_height="@dimen/height_30x"
+                android:src="@drawable/callcontact"
+                android:layout_gravity="end"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_30x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/loactionIv"/>
+
+
+            <TextView
+                android:id="@+id/emailTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/contact_email"
+                android:textSize="18sp"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:textColor="@color/dareblue"
+                android:fontFamily="@font/outfit"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/writeusTv"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>
