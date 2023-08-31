@@ -12,7 +12,7 @@
 
         <ImageView
             android:id="@+id/compIV"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:scaleType="fitXY"
             android:src="@drawable/businessdetail"
@@ -44,10 +44,10 @@
                 android:id="@+id/likeIV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_30x"
                 android:layout_marginTop="@dimen/margin_5x"
+                android:layout_marginEnd="@dimen/margin_10x"
                 android:src="@drawable/likeicon"
-                app:layout_constraintStart_toEndOf="@id/compTV"
+                app:layout_constraintEnd_toStartOf="@+id/scanIV"
                 app:layout_constraintTop_toTopOf="parent">
 
             </ImageView>
@@ -58,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_30x"
                 android:src="@drawable/scanner"
-                app:layout_constraintStart_toEndOf="@id/likeIV"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
             </ImageView>
@@ -112,99 +112,142 @@
 
             </View>
 
-            <ImageView
-                android:id="@+id/phoneIV"
+            <LinearLayout
+                android:id="@+id/infoLL"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_15x"
-                android:src="@drawable/contact"
+                android:weightSum="4"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/view" />
+                app:layout_constraintTop_toBottomOf="@+id/view">
 
-            <TextView
-                android:id="@+id/phoneTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_5x"
-                android:text="@string/phone"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-            </TextView>
+                    <ImageView
+                        android:id="@+id/phoneIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_10x"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        android:src="@drawable/contact"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/view" />
 
-            <ImageView
-                android:id="@+id/emailIV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="80dp"
-                android:layout_marginTop="@dimen/margin_15x"
-                android:src="@drawable/email"
-                app:layout_constraintStart_toEndOf="@id/phoneIV"
-                app:layout_constraintTop_toBottomOf="@id/view" />
+                    <TextView
+                        android:id="@+id/phoneTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_5x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:text="@string/phone"
+                        android:textColor="@color/black"
+                        android:textSize="14sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/phoneIV">
 
-            <TextView
-                android:id="@+id/emailTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_65x"
-                android:layout_marginTop="@dimen/margin_5x"
-                android:text="@string/email"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toEndOf="@+id/phoneTV"
-                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+                    </TextView>
 
-            </TextView>
 
-            <ImageView
-                android:id="@+id/directionIV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="80dp"
-                android:layout_marginTop="@dimen/margin_15x"
-                android:src="@drawable/direction"
-                app:layout_constraintStart_toEndOf="@id/emailIV"
-                app:layout_constraintTop_toBottomOf="@id/view" />
+                </LinearLayout>
 
-            <TextView
-                android:id="@+id/directionTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_60x"
-                android:layout_marginTop="@dimen/margin_5x"
-                android:text="@string/direction"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toEndOf="@+id/emailTV"
-                app:layout_constraintTop_toBottomOf="@id/phoneIV">
 
-            </TextView>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-            <ImageView
-                android:id="@+id/webIV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="80dp"
-                android:layout_marginTop="@dimen/margin_15x"
-                android:src="@drawable/web"
-                app:layout_constraintStart_toEndOf="@id/directionIV"
-                app:layout_constraintTop_toBottomOf="@id/view" />
+                    <ImageView
+                        android:id="@+id/emailIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_50x"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        android:src="@drawable/email" />
 
-            <TextView
-                android:id="@+id/webTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_50x"
-                android:layout_marginTop="@dimen/margin_5x"
-                android:text="@string/website"
-                android:textColor="@color/black"
-                android:textSize="14sp"
-                app:layout_constraintStart_toEndOf="@+id/directionTV"
-                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+                    <TextView
+                        android:id="@+id/emailTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_45x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:text="@string/email"
+                        android:textColor="@color/black"
+                        android:textSize="14sp">
 
-            </TextView>
+                    </TextView>
+
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/directionIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_60x"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        android:src="@drawable/direction"/>
+
+                    <TextView
+                        android:id="@+id/directionTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:text="@string/direction"
+                        android:textColor="@color/black"
+                        android:textSize="14sp">
+
+                    </TextView>
+
+
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/webIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_60x"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        android:src="@drawable/web"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/view" />
+
+
+                    <TextView
+                        android:id="@+id/webTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_50x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:text="@string/website"
+                        android:textColor="@color/black"
+                        android:textSize="14sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/phoneIV">
+
+                    </TextView>
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
 
             <View
                 android:id="@+id/view2"
@@ -212,7 +255,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:background="@color/gray"
-                app:layout_constraintTop_toBottomOf="@id/webTV">
+                app:layout_constraintTop_toBottomOf="@id/infoLL">
 
             </View>
 
@@ -244,10 +287,10 @@
                 android:id="@+id/mapIV"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/height_80x"
-                android:layout_marginStart="@dimen/margin_50x"
+                android:layout_marginEnd="@dimen/margin_10x"
                 android:layout_marginTop="@dimen/margin_10x"
                 android:src="@drawable/maps"
-                app:layout_constraintStart_toEndOf="@id/placeTV"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view2">
 
             </ImageView>
@@ -347,6 +390,16 @@
 
             </View>
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/imagesRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/view5"
+                tools:listitem="@layout/item_businessdetail" />
+
             <TextView
                 android:id="@+id/reviewsTV"
                 android:layout_width="wrap_content"
@@ -356,27 +409,19 @@
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/view5">
+                app:layout_constraintTop_toBottomOf="@id/imagesRV">
 
             </TextView>
 
-            <ImageView
-                android:layout_width="@dimen/width_30x"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/allReviewsRV"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ellipse"
+                android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/reviewsTV"
-                app:tint="@color/black">
-
-            </ImageView>
-
-<!--            <TextView-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:text="@string/reviewtext"-->
-<!--                app:layout_constraintStart_toStartOf="parent">-->
-
-<!--            </TextView>-->
+                app:layout_constraintTop_toBottomOf="@+id/reviewsTV"
+                tools:listitem="@layout/item_reviews_list" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

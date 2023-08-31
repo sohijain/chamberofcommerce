@@ -13,12 +13,15 @@ import com.bitcot.chamberofcommerce.R
 class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
+    var onImage: ((Int) -> Unit)? = null
 
 //    private var title =  arrayOf("One","Two","Three","Four")
 
-    private var details = arrayOf("open","open","open","open")
+//    private var details = arrayOf("open","open","open","open")
 
-//    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
+    private var image = arrayOf(R.drawable.business, R.drawable.business, R.drawable.business,
+        R.drawable.business
+    )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -28,28 +31,31 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 //        holder.itemTitle.text = title[position]
-        holder.itemDetail.text = details[position]
+        holder.itemDetail.setImageResource(image[position])
 //        holder.itemImage.setImageResource(image[position])
 
     }
 
     override fun getItemCount(): Int {
-        return details.size
+        return image.size
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
         var itemTitle: TextView
-        var itemDetail: TextView
+        var itemDetail: ImageView
 
 
         init {
             itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
-            itemDetail = itemView.findViewById(R.id.openTV)
+            itemDetail = itemView.findViewById(R.id.imageIV)
 
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
+            }
+            itemDetail.setOnClickListener {
+                onImage?.invoke(absoluteAdapterPosition)
             }
 
         }

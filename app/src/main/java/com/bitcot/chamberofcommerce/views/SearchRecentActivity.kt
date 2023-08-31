@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -47,6 +48,10 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
         adapters?.onConnected = {
             showPopup(this)
+        }
+        adapters?.onImage = {
+            val intent = Intent(this,BusinessDetailActivity::class.java)
+            startActivity(intent)
         }
 
 

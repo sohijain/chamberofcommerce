@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLay"
+    app:cardCornerRadius="@dimen/size_15"
+    app:cardElevation="@dimen/margin_6x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/margin_10x"
+        tools:ignore="MissingConstraints">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="@dimen/width_60x"
+            android:layout_height="@dimen/height_60x"
+            android:id="@+id/profileCV"
+            app:cardCornerRadius="@dimen/margin_60x"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            >
+
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="@dimen/width_60x"
+                android:layout_height="@dimen/height_60x"
+                android:id = "@+id/profileIV"
+                android:background="@color/black"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="B"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="@dimen/size_30"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:fontFamily="@font/outfit">
+
+            </TextView>
+
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/profileNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toEndOf="@id/profileCV"
+            android:textSize="@dimen/size_15"
+            android:textStyle="bold"
+            android:text="@string/business_name"
+            android:textColor="@color/black"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintTop_toTopOf="parent"
+            android:fontFamily="@font/outfit"/>
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_40x"
+            android:scaleX="0.4"
+            android:scaleY="0.4"
+            android:transformPivotX="8dp"
+            android:transformPivotY="10dp"
+            android:layout_marginStart="@dimen/margin_5x"
+            app:layout_constraintTop_toBottomOf="@+id/profileNameTV"
+            app:layout_constraintStart_toEndOf="@+id/profileCV"/>
+
+
+        <TextView
+            android:id="@+id/dateTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:text="13/06/2023"
+            android:textColor="@color/purple"
+            android:textSize="@dimen/size_15"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:fontFamily="@font/outfit"/>
+
+        <TextView
+            android:id="@+id/descpTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/outfit"
+            android:text="@string/titledesp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/size_14"
+            app:layout_constraintStart_toEndOf="@+id/profileCV"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar" />
+
+        <View
+            android:id="@+id/viewOne"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:background="@color/gray"
+            app:layout_constraintTop_toBottomOf="@id/descpTv"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

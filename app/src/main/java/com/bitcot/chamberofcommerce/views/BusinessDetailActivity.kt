@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.AllReviewsAdapter
+import com.bitcot.chamberofcommerce.adapters.AllReviewsListAdapter
 import com.bitcot.chamberofcommerce.adapters.BusinessDetailAdapter
 import com.bitcot.chamberofcommerce.adapters.Offersdata
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
@@ -19,6 +21,7 @@ import org.intellij.lang.annotations.JdkConstants.HorizontalAlignment
 class BusinessDetailActivity : AppCompatActivity() {
     private var layoutManager: RecyclerView.LayoutManager? = null
     private var adapter: RecyclerView.Adapter<BusinessDetailAdapter.ViewHolder>? = null
+    private var adapters: RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>? = null
     private lateinit var businessList : ArrayList<businessDetaildata>
 
     val binding by viewBinding(ActivityBusinessDetailBinding::inflate)
@@ -45,6 +48,12 @@ class BusinessDetailActivity : AppCompatActivity() {
         businessList.add(businessDetaildata(R.drawable.comp3))
 
         adapter = BusinessDetailAdapter(businessList)
+
+
+        binding.allReviewsRV.layoutManager = LinearLayoutManager(this,
+            LinearLayoutManager.VERTICAL,false)
+        adapters = AllReviewsListAdapter()
+        binding.allReviewsRV.adapter = adapters
     }
 
 
