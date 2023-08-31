@@ -1,13 +1,386 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".views.BusinessDetailActivity">
+    android:layout_height="match_parent">
 
-    <include
-        android:id="@+id/header"
-        layout="@layout/header_app"></include>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".views.BusinessDetailActivity">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <ImageView
+            android:id="@+id/compIV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:scaleType="fitXY"
+            android:src="@drawable/businessdetail"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+        </ImageView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/padding_20x"
+            app:layout_constraintTop_toBottomOf="@id/compIV">
+
+            <TextView
+                android:id="@+id/compTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/comp_name"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/likeIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:src="@drawable/likeicon"
+                app:layout_constraintStart_toEndOf="@id/compTV"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </ImageView>
+
+            <ImageView
+                android:id="@+id/scanIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:src="@drawable/scanner"
+                app:layout_constraintStart_toEndOf="@id/likeIV"
+                app:layout_constraintTop_toTopOf="parent">
+
+            </ImageView>
+
+            <RatingBar
+                android:id="@+id/rBar"
+                style="@style/RatingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:numStars="5"
+                android:stepSize="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/compTV" />
+
+            <TextView
+                android:id="@+id/aboutcompTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:text="@string/about_comp"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/rBar">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/aboutcompinfoTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/about_comp_info"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                android:textStyle="normal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/aboutcompTV">
+
+            </TextView>
+
+            <View
+                android:id="@+id/view"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/aboutcompinfoTV">
+
+            </View>
+
+            <ImageView
+                android:id="@+id/phoneIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:src="@drawable/contact"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view" />
+
+            <TextView
+                android:id="@+id/phoneTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/phone"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/emailIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="80dp"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:src="@drawable/email"
+                app:layout_constraintStart_toEndOf="@id/phoneIV"
+                app:layout_constraintTop_toBottomOf="@id/view" />
+
+            <TextView
+                android:id="@+id/emailTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_65x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/email"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toEndOf="@+id/phoneTV"
+                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/directionIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="80dp"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:src="@drawable/direction"
+                app:layout_constraintStart_toEndOf="@id/emailIV"
+                app:layout_constraintTop_toBottomOf="@id/view" />
+
+            <TextView
+                android:id="@+id/directionTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_60x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/direction"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toEndOf="@+id/emailTV"
+                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/webIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="80dp"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:src="@drawable/web"
+                app:layout_constraintStart_toEndOf="@id/directionIV"
+                app:layout_constraintTop_toBottomOf="@id/view" />
+
+            <TextView
+                android:id="@+id/webTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_50x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/website"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                app:layout_constraintStart_toEndOf="@+id/directionTV"
+                app:layout_constraintTop_toBottomOf="@id/phoneIV">
+
+            </TextView>
+
+            <View
+                android:id="@+id/view2"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/webTV">
+
+            </View>
+
+            <ImageView
+                android:id="@+id/locationIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:src="@drawable/location"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view2">
+
+            </ImageView>
+
+            <TextView
+                android:id="@+id/placeTV"
+                android:layout_width="@dimen/width_150x"
+                android:layout_height="80dp"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:text="@string/place"
+                app:layout_constraintStart_toEndOf="@id/locationIV"
+                app:layout_constraintTop_toBottomOf="@id/view2">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/mapIV"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/height_80x"
+                android:layout_marginStart="@dimen/margin_50x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:src="@drawable/maps"
+                app:layout_constraintStart_toEndOf="@id/placeTV"
+                app:layout_constraintTop_toBottomOf="@id/view2">
+
+            </ImageView>
+
+            <View
+                android:id="@+id/view3"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/mapIV">
+
+            </View>
+
+            <ImageView
+                android:id="@+id/timeIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:src="@drawable/clock"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view3">
+
+            </ImageView>
+
+            <TextView
+                android:id="@+id/openTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_6x"
+                android:text="@string/open"
+                app:layout_constraintStart_toEndOf="@id/timeIV"
+                app:layout_constraintTop_toBottomOf="@id/view3">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/timeTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:text="@string/time"
+                android:textColor="@color/black"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@id/openTV"
+                app:layout_constraintTop_toBottomOf="@id/view3">
+
+            </TextView>
+
+            <ImageView
+                android:id="@+id/downarrowIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_12x"
+                android:layout_marginTop="@dimen/margin_14x"
+                android:src="@drawable/downarrows"
+                app:layout_constraintStart_toEndOf="@id/timeTV"
+                app:layout_constraintTop_toBottomOf="@id/view3">
+
+            </ImageView>
+
+
+            <include
+                android:id="@+id/time_layout"
+                layout="@layout/scheduletime"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/openTV" />
+
+            <View
+                android:id="@+id/view4"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/openTV">
+
+            </View>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/businessDetailRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/view4">
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+            <View
+                android:id="@+id/view5"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/businessDetailRV">
+
+            </View>
+
+            <TextView
+                android:id="@+id/reviewsTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:text="@string/reviews"
+                android:textColor="@color/black"
+                android:textSize="15sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view5">
+
+            </TextView>
+
+            <ImageView
+                android:layout_width="@dimen/width_30x"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ellipse"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/reviewsTV"
+                app:tint="@color/black">
+
+            </ImageView>
+
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="@string/reviewtext"-->
+<!--                app:layout_constraintStart_toStartOf="parent">-->
+
+<!--            </TextView>-->
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

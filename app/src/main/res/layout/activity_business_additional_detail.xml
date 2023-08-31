@@ -369,7 +369,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
                 android:layout_marginTop="@dimen/margin_5x"
-                app:drawableEndCompat="@drawable/downarrow">
+                app:drawableEndCompat="@drawable/downarrows">
 
             </TextView>
             <TextView
@@ -377,7 +377,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:hint="@string/time_duration"
-                android:drawableEnd="@drawable/downarrow"
+                android:drawableEnd="@drawable/downarrows"
                 android:background="@drawable/edittext"
                 android:padding="@dimen/margin_6x"
                 android:layout_marginStart="@dimen/margin_60x"
@@ -446,7 +446,7 @@
                 android:layout_height="wrap_content"
                 android:hint="@string/brandcolor"
                 android:background="@drawable/edittext"
-                android:drawableEnd="@drawable/downarrow"
+                android:drawableEnd="@drawable/downarrows"
                 android:drawableTint="@color/grey"
                 android:padding="@dimen/margin_15x"
                 android:layout_marginTop="@dimen/margin_16x"
