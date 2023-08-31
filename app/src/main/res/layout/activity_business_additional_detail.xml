@@ -1,718 +1,2520 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.BusinessAdditionalDetailActivity">
+    <TextView
+        android:id="@+id/create_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_marginStart="@dimen/margin_15x"
+        android:textStyle="bold"
+        android:textSize="24sp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/create_business">
 
-    <ScrollView
+    </TextView>
+
+    <View
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="1dp"
+        android:background="@color/gray"
+        android:layout_marginTop="@dimen/margin_5x"
+        app:layout_constraintTop_toBottomOf="@id/create_txt">
+
+    </View>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_30x"
+        android:layout_marginStart="@dimen/margin_15x"
+        app:cardElevation="0dp"
+        android:layout_marginEnd="@dimen/margin_15x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/create_txt"
+        >
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            tools:context=".views.BusinessAdditionalDetailActivity">
+            android:background="@drawable/card_background"
+            android:padding="@dimen/padding_16x"
+            >
 
-            <include
-                android:id="@+id/headerLL"
-                layout="@layout/side_header" />
+            <TextView
+                android:id="@+id/txt_basicdetail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="@string/add_detail"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:textSize="20sp"
+                android:textColor="@color/black"
+                >
 
+            </TextView>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <View
+                android:id="@+id/view2"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="@dimen/padding_16x"
-                app:layout_constraintTop_toBottomOf="@id/headerLL">
+                android:layout_height="1dp"
+                app:layout_constraintTop_toBottomOf="@id/txt_basicdetail">
 
-                <TextView
-                    android:id="@+id/tvDetail"
-                    android:layout_width="wrap_content"
+            </View>
+
+
+            <TextView
+                android:id="@+id/txt_select_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/view2"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:text="@string/select_category_specialize">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_AddMore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_more"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/dark_blue"
+                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintTop_toBottomOf="@id/view2"
+                app:layout_constraintEnd_toEndOf="parent">
+
+            </TextView>
+
+            <Spinner
+                android:id="@+id/spinner_select_category"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_16x"
+                android:padding="@dimen/margin_10x"
+                android:background="@drawable/edittext"
+                app:layout_constraintTop_toBottomOf="@id/txt_select_category">
+
+            </Spinner>
+              <TextView
+                  android:id="@+id/txt_social_media"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:textColor="@color/black"
+                  android:textSize="15sp"
+                  android:textStyle="bold"
+                  app:layout_constraintStart_toStartOf="parent"
+                  app:layout_constraintTop_toBottomOf="@id/spinner_select_category"
+                  android:text="@string/add_social_media_links"
+                  android:layout_marginTop="@dimen/margin_16x">
+
+              </TextView>
+
+
+            <EditText
+                android:id="@+id/edt_linkedin"
+                android:hint="@string/linked_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/txt_social_media"
+                android:padding="@dimen/margin_12x"
+                android:background="@drawable/edittext"
+                android:layout_marginTop="@dimen/height_20x">
+
+            </EditText>
+
+            <EditText
+                android:id="@+id/edt_facebook"
+                android:hint="@string/facebook_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/edt_linkedin"
+                android:padding="@dimen/margin_12x"
+                android:background="@drawable/edittext"
+                android:layout_marginTop="@dimen/height_30x">
+
+            </EditText>
+
+            <EditText
+                android:id="@+id/edt_twitter"
+                android:hint="@string/twitter_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/margin_12x"
+                android:background="@drawable/edittext"
+                app:layout_constraintTop_toBottomOf="@id/edt_facebook"
+                android:layout_marginTop="30dp">
+
+            </EditText>
+
+            <EditText
+                android:id="@+id/edt_instagram"
+                android:hint="@string/instagram_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/margin_12x"
+                android:background="@drawable/edittext"
+                app:layout_constraintTop_toBottomOf="@id/edt_twitter"
+                android:layout_marginTop="@dimen/margin_30x">
+
+            </EditText>
+
+            <TextView
+                android:id="@+id/txt_operating_hrs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/edt_instagram"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="15sp"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@string/operating_hrs">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_additional_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/txt_operating_hrs"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_4x"
+                android:textSize="12sp"
+                android:textColor="@color/grey"
+                android:textStyle="bold"
+                android:text="@string/additional_info">
+
+            </TextView>
+
+<!--            <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                top-->
+<!--                android:orientation="horizontal">-->
+<!--                -->
+<!--            </androidx.constraintlayout.widget.ConstraintLayout>-->
+
+            <com.nex3z.flowlayout.FlowLayout
+                android:id="@+id/week_flowlayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+                app:flChildSpacing="@dimen/margin_8x"
+                app:flChildSpacingForLastRow="align"
+                app:flRowSpacing="8dp">
+
+
+          <androidx.appcompat.widget.AppCompatButton
+              android:id="@+id/btn_mon"
+              android:layout_width="70dp"
+              android:layout_height="wrap_content"
+              android:text="@string/mon"
+              android:background="@drawable/btn_days_background"
+              app:layout_constraintStart_toStartOf="parent"
+              android:textSize="15sp"
+              android:layout_marginTop="@dimen/margin_16x"
+              app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+              android:textColor="@color/black"
+
+              >
+
+          </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_tue"
+                    android:layout_width="@dimen/width_70x"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:text="@string/additional_detail"
-                    android:textSize="20sp"
-                    android:textColor="@color/primary"
-                    android:fontFamily="@font/outfit" />
-
-                <TextView
-                    android:id="@+id/txt_select_category"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:text="@string/select_category_specialize"
-                    android:textColor="@color/black"
-                    android:textSize="16sp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvDetail"
-                    android:fontFamily="@font/outfit" />
-
-                <TextView
-                    android:id="@+id/txt_AddMore"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:layout_marginEnd="@dimen/margin_10x"
-                    android:text="@string/add_more"
-                    android:textColor="@color/white"
+                    android:text="@string/tue"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    android:textAlignment="center"
-                    android:background="@color/primary"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvDetail" />
-                <View
-                    android:id="@+id/view"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_select_category"></View>
-                <TextView
-                    android:id="@+id/tvCategory"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_8x"
-                    android:background="@drawable/edittext"
-                    android:drawableEnd="@drawable/downarrow"
-                    android:drawableTint="@color/grey"
-                    android:text="@string/select_category"
-                    android:padding="@dimen/margin_15x"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/view">
-
-                </TextView>
-
-<!--
-                <Spinner
-                    android:id="@+id/spinner_select_category"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/height_40x"
                     android:layout_marginTop="@dimen/margin_16x"
-                    android:background="@drawable/edittext"
-                    android:padding="@dimen/padding_10x"
-                    app:layout_constraintTop_toBottomOf="@id/view" />
--->
-                <TextView
-                    android:id="@+id/txt_social_media"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:text="@string/add_social_media_links"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
+                    android:background="@drawable/btn_days_background"
+                    >
+
+                </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_wed"
+                    android:layout_width="@dimen/width_70x"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wed"
                     android:textSize="15sp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tvCategory"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-                <View
-                    android:id="@+id/view1"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_social_media"></View>
-
-                <EditText
-                    android:id="@+id/edt_linkedin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_16x"
-                    android:background="@drawable/edittext"
-                    android:hint="@string/linked_url"
-                    android:padding="@dimen/margin_12x"
-                    app:layout_constraintTop_toBottomOf="@id/view1"
-                    android:fontFamily="@font/outfit">
-
-                </EditText>
-
-                <EditText
-                    android:id="@+id/edt_facebook"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:background="@drawable/edittext"
-                    android:hint="@string/facebook_url"
-                    android:padding="@dimen/margin_12x"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/edt_linkedin">
-
-                </EditText>
-
-                <EditText
-                    android:id="@+id/edt_twitter"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:background="@drawable/edittext"
-                    android:hint="@string/twitter_url"
-                    android:padding="@dimen/margin_12x"
-                    app:layout_constraintTop_toBottomOf="@id/edt_facebook"
-                    android:fontFamily="@font/outfit">
-
-                </EditText>
-
-                <EditText
-                    android:id="@+id/edt_instagram"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:background="@drawable/edittext"
-                    android:hint="@string/instagram_url"
-                    android:padding="@dimen/margin_12x"
-                    app:layout_constraintTop_toBottomOf="@id/edt_twitter"
-                    android:fontFamily="@font/outfit">
-
-                </EditText>
-                <TextView
-                    android:id="@+id/txt_operating_hrs"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:text="@string/operating_hrs"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
                     android:textColor="@color/black"
+                    android:background="@drawable/btn_days_background"
+                    >
+
+                </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_thur"
+                    android:layout_width="72dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/thur"
                     android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/edt_instagram">
+                    android:layout_marginTop="@dimen/margin_16x"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+                    android:textColor="@color/black"
+                    android:background="@drawable/btn_days_background"
 
-                </TextView>
-                <View
-                    android:id="@+id/view2"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_operating_hrs"></View>
+                    >
 
-                <TextView
-                    android:id="@+id/txt_additional_info"
-                    android:layout_width="wrap_content"
+                </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_fri"
+                    android:layout_width="@dimen/width_70x"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    android:text="@string/additional_info"
-                    android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/view2"
-                    android:fontFamily="@font/outfit">
+                    android:text="@string/fri"
+                    android:textSize="15sp"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+                    android:textColor="@color/black"
+                    android:background="@drawable/btn_days_background"
 
-                </TextView>
-                <com.nex3z.flowlayout.FlowLayout
-                    android:id="@+id/week_flowlayout"
+                    >
+
+                </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_sat"
+                    android:layout_width="@dimen/width_70x"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sat"
+                    android:textSize="15sp"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+                    android:textColor="@color/black"
+                    android:background="@drawable/edittext"
+
+                    >
+
+                </androidx.appcompat.widget.AppCompatButton>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btn_sun"
+                    android:layout_width="@dimen/width_70x"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sun"
+                    android:textSize="15sp"
+                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
+                    android:textColor="@color/black"
+                    android:background="@drawable/edittext"
+
+                    >
+
+                </androidx.appcompat.widget.AppCompatButton>
+
+            </com.nex3z.flowlayout.FlowLayout>
+
+        <TextView
+            android:id="@+id/txt_from_duration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/from"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:layout_marginTop="@dimen/margin_15x">
+
+        </TextView>
+
+            <TextView
+                android:id="@+id/txt_to_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
+                app:layout_constraintStart_toEndOf="@id/txt_from_duration"
+                android:text="@string/to"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/margin_15x">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/timePicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="@string/time_duration"
+                android:paddingEnd="@dimen/margin_30x"
+                android:background="@drawable/edittext"
+                android:padding ="@dimen/margin_6x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
+                android:layout_marginTop="@dimen/margin_5x"
+                app:drawableEndCompat="@drawable/downarrows">
+
+            </TextView>
+            <TextView
+                android:id="@+id/timePickerTo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="@string/time_duration"
+                android:drawableEnd="@drawable/downarrows"
+                android:background="@drawable/edittext"
+                android:padding="@dimen/margin_6x"
+                android:layout_marginStart="@dimen/margin_60x"
+                android:paddingEnd="@dimen/margin_30x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
+                android:layout_marginTop="@dimen/margin_5x"
+                >
+
+            </TextView>
+
+            <CheckBox
+                android:id="@+id/checkbox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+               android:layout_marginTop="18dp"
+                app:layout_constraintTop_toBottomOf="@id/timePicker"
+                app:layout_constraintStart_toStartOf="parent">
+
+            </CheckBox>
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/available"
+                android:textColor="@color/black"
+                android:layout_marginTop="@dimen/margin_30x"
+                app:layout_constraintTop_toBottomOf="@id/timePicker"
+                app:layout_constraintStart_toEndOf="@id/checkbox">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_brand_color"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/checkbox"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="@dimen/margin_15x"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@string/brand_color">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_brand_color_info"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/txt_brand_color"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_4x"
+                android:textSize="@dimen/margin_12x"
+                android:textColor="@color/grey"
+                android:textStyle="bold"
+                android:text="@string/brand_color_info">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/edt_brandcolor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/brandcolor"
+                android:background="@drawable/edittext"
+                android:drawableEnd="@drawable/downarrows"
+                android:drawableTint="@color/grey"
+                android:padding="@dimen/margin_15x"
+                android:layout_marginTop="@dimen/margin_16x"
+                app:layout_constraintTop_toBottomOf="@id/txt_brand_color_info">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/txt_add_portfolio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/edt_brandcolor"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="@dimen/margin_15x"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@string/add_portfolio_images">
+
+            </TextView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_portfolio"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_additional_info">
+                    android:background="@drawable/edittext">
 
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_mon"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/mon"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
+                    <ImageView
+                        android:id="@+id/img_portfolio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit"/>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_tue"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/tue"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:src="@drawable/cloud">
 
-                    </androidx.appcompat.widget.AppCompatButton>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_wed"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/wed"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
+                    </ImageView>
 
-                    </androidx.appcompat.widget.AppCompatButton>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_thur"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/thur"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
-
-                    </androidx.appcompat.widget.AppCompatButton>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_fri"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/fri"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
-
-                    </androidx.appcompat.widget.AppCompatButton>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_sat"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/sat"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
-
-                    </androidx.appcompat.widget.AppCompatButton>
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btn_sun"
-                        android:layout_width="@dimen/width_30x"
-                        android:layout_height="@dimen/height_30x"
-                        android:background="@drawable/btn_days_background"
-                        android:text="@string/sun"
-                        android:textColor="@color/black"
-                        android:textSize="15sp"
-                        android:layout_marginStart="@dimen/margin_12x"
-                        app:layout_constraintTop_toBottomOf="@id/txt_additional_info"
-                        android:fontFamily="@font/outfit">
-
-                    </androidx.appcompat.widget.AppCompatButton>
-
-                </com.nex3z.flowlayout.FlowLayout>
                 <TextView
-                    android:id="@+id/txt_from_duration"
+                    android:id="@+id/txt_drag_drop"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:text="@string/from"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
+                    app:layout_constraintTop_toBottomOf="@id/img_portfolio"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/txt_to_duration"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:layout_marginEnd="@dimen/margin_30x"
-                    android:text="@string/to"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/txt_from_duration"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
-                    android:fontFamily="@font/outfit">
+                    android:layout_marginTop="@dimen/margin_12x"
+                    android:textSize="20sp"
+                    android:textColor="@color/grey_text"
+                    android:text="@string/drag_drop">
 
                 </TextView>
-                <TextView
-                    android:id="@+id/tvAvailable"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    android:text="@string/available"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/timePicker"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_5x"
-                    android:background="@drawable/edittext"
-                    android:hint="@string/time_duration"
-                    android:paddingStart="@dimen/margin_8x"
-                    android:paddingEnd="@dimen/margin_8x"
-                    android:paddingTop="@dimen/margin_4x"
-                    android:paddingBottom="@dimen/margin_4x"
-                    app:drawableEndCompat="@drawable/downarrow"
-                    android:drawablePadding="@dimen/size_4"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
-                    android:fontFamily="@font/outfit"
-                    android:textAlignment="center">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/timePickerTo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_60x"
-                    android:layout_marginTop="@dimen/margin_5x"
-                    android:background="@drawable/edittext"
-                    android:paddingStart="@dimen/margin_8x"
-                    android:paddingEnd="@dimen/margin_8x"
-                    android:paddingTop="@dimen/margin_4x"
-                    android:paddingBottom="@dimen/margin_4x"
-                    app:drawableEndCompat="@drawable/downarrow"
-                    android:drawablePadding="@dimen/size_4"                    android:hint="@string/time_duration"
-                    android:padding="@dimen/margin_6x"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/txt_from_duration"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-
-                <CheckBox
-                    android:id="@+id/checkbox"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/txt_from_duration">
-
-                </CheckBox>
-
-
-                <TextView
-                    android:id="@+id/txt_brand_color"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:text="@string/brand_color"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/margin_15x"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/checkbox"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-                <View
-                    android:id="@+id/view4"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_brand_color"></View>
-
-                <TextView
-                    android:id="@+id/txt_brand_color_info"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    android:text="@string/brand_color_info"
-                    android:textSize="12sp"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/view4">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/edt_brandcolor"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_8x"
-                    android:background="@drawable/edittext"
-                    android:drawableEnd="@drawable/downarrow"
-                    android:drawableTint="@color/grey"
-                    android:hint="@string/brandcolor"
-                    android:padding="@dimen/margin_15x"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/txt_brand_color_info">
-
-                </TextView>
-
-                <TextView
-                    android:id="@+id/txt_add_portfolio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:text="@string/add_images"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/margin_15x"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/edt_brandcolor">
-
-                </TextView>
-                <View
-                    android:id="@+id/view5"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio"></View>
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/card_portfolio"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    app:cardElevation="0dp"
-                    app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio">
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/txt_browse_file"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/rectangleborder">
+                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:paddingBottom="@dimen/margin_20x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:textSize="15sp"
+                        android:textColor="@color/grey_text"
+                        android:text="@string/browse_file">
 
-                        <ImageView
-                            android:id="@+id/img_portfolio"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_20x"
-                            android:src="@drawable/cloud"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                        </ImageView>
-
-                        <TextView
-                            android:id="@+id/txt_drag_drop"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_12x"
-                            android:text="@string/drag_drop"
-                            android:textColor="@color/grey_text"
-                            android:textSize="16sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/img_portfolio">
-
-                        </TextView>
-
-                        <TextView
-                            android:id="@+id/txt_browse_file"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_5x"
-                            android:paddingBottom="@dimen/margin_20x"
-                            android:text="@string/browse_file"
-                            android:textColor="@color/grey_text"
-                            android:textSize="14sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/txt_drag_drop">
-
-                        </TextView>
+                    </TextView>
 
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                </androidx.cardview.widget.CardView>
+            </androidx.cardview.widget.CardView>
 
-                <TextView
-                    android:id="@+id/txt_addVideo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_30x"
-                    android:text="@string/AddVideo"
-                    android:textColor="@color/black"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/card_portfolio">
+            <TextView
+                android:id="@+id/txt_addVideo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/card_portfolio"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="@dimen/margin_15x"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@string/AddVideo">
 
-                </TextView>
-                <View
-                    android:id="@+id/view6"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_addVideo"></View>
+            </TextView>
 
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/card_AddVideo"
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_AddVideo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@id/txt_addVideo">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
-                    app:cardElevation="0dp"
-                    app:layout_constraintTop_toBottomOf="@id/view6">
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/rectangleborder"
-
-                        >
-
-                        <ImageView
-                            android:id="@+id/img_addVideo"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_20x"
-                            android:src="@drawable/cloud"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
-
-                        </ImageView>
-
-                        <TextView
-                            android:id="@+id/txt_drag_drop2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_12x"
-                            android:text="@string/drag_drop"
-                            android:textColor="@color/grey_text"
-                            android:textSize="16sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/img_addVideo">
-
-                        </TextView>
-
-                        <TextView
-                            android:id="@+id/txt_browse_files"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_5x"
-                            android:layout_marginBottom="@dimen/margin_20x"
-                            android:paddingBottom="@dimen/margin_20x"
-                            android:text="@string/browse_file"
-                            android:textColor="@color/grey_text"
-                            android:textSize="14sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/txt_drag_drop2">
-
-                        </TextView>
-
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                </androidx.cardview.widget.CardView>
-
-                <TextView
-                    android:id="@+id/txt_BusinessLogo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:text="@string/BusinessLogo"
-                    android:textColor="@color/black"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    android:fontFamily="@font/outfit"
-                    app:layout_constraintTop_toBottomOf="@id/card_AddVideo">
-
-                </TextView>
-                <View
-                    android:id="@+id/view7"
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/gray"
-                    android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_BusinessLogo"></View>
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/card_AddBusinessLogo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_16x"
                     android:background="@drawable/edittext"
-                    app:cardElevation="0dp"
-                    app:layout_constraintTop_toBottomOf="@id/view7">
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
+                    >
+
+                    <ImageView
+                        android:id="@+id/img_addVideo"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/rectangleborder">
+                        android:layout_marginTop="@dimen/margin_20x"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:src="@drawable/cloud">
 
-                        <ImageView
-                            android:id="@+id/img_businessLogo"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_20x"
-                            android:src="@drawable/cloud"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent">
+                    </ImageView>
 
-                        </ImageView>
+                    <TextView
+                        android:id="@+id/txt_drag_drop2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/img_addVideo"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="@dimen/margin_12x"
+                        android:textSize="20sp"
+                        android:textColor="@color/grey_text"
+                        android:text="@string/drag_drop">
 
-                        <TextView
-                            android:id="@+id/txt_drag_drop3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_12x"
-                            android:text="@string/drag_drop"
-                            android:textColor="@color/grey_text"
-                            android:textSize="16sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/img_businessLogo">
+                    </TextView>
+                    <TextView
+                        android:id="@+id/txt_browse_files"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop2"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:paddingBottom="@dimen/margin_20x"
+                        android:textSize="15sp"
+                        android:textColor="@color/grey_text"
+                        android:layout_marginBottom="@dimen/margin_20x"
+                        android:text="@string/browse_file">
 
-                        </TextView>
-
-                        <TextView
-                            android:id="@+id/txt_browse_files_here"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/margin_5x"
-                            android:layout_marginBottom="@dimen/margin_20x"
-                            android:text="@string/browse_file"
-                            android:textColor="@color/grey_text"
-                            android:textSize="14sp"
-                            android:paddingBottom="@dimen/margin_20x"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            android:fontFamily="@font/outfit"
-                            app:layout_constraintTop_toBottomOf="@id/txt_drag_drop3">
-
-                        </TextView>
+                    </TextView>
 
 
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
-                </androidx.cardview.widget.CardView>
+            </androidx.cardview.widget.CardView>
 
-                <Button
-                    android:id="@+id/btn_saveSubmit"
+            <TextView
+                android:id="@+id/txt_BusinessLogo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/card_AddVideo"
+                app:layout_constraintStart_toStartOf="parent"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:textSize="@dimen/margin_15x"
+                android:textColor="@color/black"
+                android:textStyle="bold"
+                android:text="@string/BusinessLogo">
+
+            </TextView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_AddBusinessLogo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/edittext"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@id/txt_BusinessLogo">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/height_20x"
-                    android:layout_marginBottom="@dimen/margin_20x"
-                    android:padding="@dimen/margin_15x"
-                    android:text="@string/save_submit"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/card_AddBusinessLogo">
+                    android:background="@drawable/edittext">
 
-                </Button>
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <ImageView
+                        android:id="@+id/img_businessLogo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_20x"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:src="@drawable/cloud">
+
+                    </ImageView>
+
+                    <TextView
+                        android:id="@+id/txt_drag_drop3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/img_businessLogo"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="@dimen/margin_12x"
+                        android:textSize="20sp"
+                        android:textColor="@color/grey_text"
+                        android:text="@string/drag_drop">
+
+                    </TextView>
+                    <TextView
+                        android:id="@+id/txt_browse_files_here"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintTop_toBottomOf="@id/txt_drag_drop3"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:padding="@dimen/margin_20x"
+                        android:layout_marginTop="@dimen/margin_5x"
+                        android:textSize="15sp"
+                        android:textColor="@color/grey_text"
+                        android:layout_marginBottom="@dimen/margin_20x"
+                        android:text="@string/browse_file">
+
+                    </TextView>
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <Button
+                android:id="@+id/btn_saveSubmit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_30x"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="@string/save_submit"
+                android:padding="@dimen/margin_15x"
+                android:layout_marginBottom="@dimen/margin_30x"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_AddBusinessLogo">
+
+            </Button>
+
+
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
-
+    </androidx.cardview.widget.CardView>
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
