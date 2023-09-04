@@ -162,4 +162,8 @@
         <item name="android:layout_width">match_parent</item>
 
     </style>
+
+    <style name="tab_text" parent="@android:style/TextAppearance.Widget.TabWidget">
+        <item name="android:fontFamily">@font/outfit</item>
+    </style>
 </resources>

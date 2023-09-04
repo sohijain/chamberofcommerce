@@ -11,6 +11,7 @@ import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.ContactUsActivity
 import com.bitcot.chamberofcommerce.views.MyBussinessActivity
 import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
+import com.bitcot.chamberofcommerce.views.MemberBenefitsActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
@@ -70,6 +71,11 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
 
         binding.contactUs.setOnClickListener {
             val intent = Intent(activity, ContactUsActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.memberBenefitsTV.setOnClickListener {
+            val intent = Intent(activity, MemberBenefitsActivity::class.java)
             startActivity(intent)
         }
     }

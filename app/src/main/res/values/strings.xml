@@ -217,7 +217,7 @@
     <string name="write_to_us">Write to us:</string>
     <string name="contact_email">company@company.com</string>
 
-<!--                       business detail-->
+    <!--                       business detail-->
     <string name="businessdetail">Business Details</string>
     <string name="comp_name">Bright Side Office Solutions</string>
     <string name="contact_info">Contact Information</string>
@@ -240,6 +240,19 @@
     <string name="reviews">Reviews</string>
     <string name="reviewtext">B</string>
     <string name="done">Done</string>
+
+    <!--    Member Benifits-->
+
+    <string name="community">Community Business Tier</string>
+    <string name="want_ads">Unlimited Search of Offers &amp; Want Ads</string>
+    <string name="limited_time_bonus">Limited Time Bonus: Free Instant Access</string>
+    <string name="unlimited_offers">Unlimited Offers &amp; Want Ads</string>
+    <string name="unlimited">Unlimited Direct Messaging with Other Members</string>
+    <string name="phone_app">Phone App (iOS, Android)</string>
+    <string name="company_library">Limited Time Bonus: Free Instant Access to the Company Library</string>
+    <string name="auto_renews">AUTO-RENEWS ANNUALLY Until Cancelled</string>
+    <string name="premium_tier">$9.99 Monthly; $99.9 Yearly to the premium tier.</string>
+    <string name="get_started">Get Started</string>
 
 
 </resources>
