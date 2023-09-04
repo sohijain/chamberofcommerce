@@ -239,7 +239,6 @@
     <string name="saturday">Saturday</string>
     <string name="reviews">Reviews</string>
     <string name="reviewtext">B</string>
-    <string name="done">Done</string>
 
     <!--    Member Benifits-->
 
@@ -253,6 +252,20 @@
     <string name="auto_renews">AUTO-RENEWS ANNUALLY Until Cancelled</string>
     <string name="premium_tier">$9.99 Monthly; $99.9 Yearly to the premium tier.</string>
     <string name="get_started">Get Started</string>
+    <string name="done">Done</string>
+
+                    <!--  dialog offer-->
+    <string name="starbucks">Starbucks </string>
+    <string name="percentoff">Win 25% instant off code</string>
+    <string name="offer_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, </string>
+    <string name="terms_conditions_text1">Buy any prepaid deals on nearbuy.com and enter code NBLUCKY and stand a chance to win a discount code worth Rs 500 on nearbuy.com.</string>
+    <string name="terms_conditions_text2">No minimum purchase.</string>
+    <string name="terms_conditions_text3">NBLUCKY code is applicable on all deals except Movies, Gift cards &amp; Home services.</string>
+    <string name="terms_conditions_text4">Each person is eligible to apply the code every time they make a purchase on company.com.</string>
+    <string name="show">Show</string>
+    <string name="copy">Copy</string>
+    <string name="terms">Terms &amp; Conditions</string>
+
 
 
 </resources>

@@ -8,7 +8,7 @@
 
 
         <ImageView
-            android:id="@+id/imageIV"
+            android:id="@+id/offerimageIV"
             android:layout_width="@dimen/width_200x"
             android:layout_height="@dimen/height_250x"
             android:scaleType="fitXY"
