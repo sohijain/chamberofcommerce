@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
@@ -12,6 +13,8 @@ import com.bitcot.chamberofcommerce.adapters.OfferAdapter
 import com.bitcot.chamberofcommerce.adapters.OffersListAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentOffersBinding
+import com.bitcot.chamberofcommerce.views.CreateEventActivity
+import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
@@ -39,13 +42,17 @@ class OffersFragment : MyBaseFragment(R.layout.fragment_offers) {
 
     fun iniViews(){
 
-        binding.header.tvTitle.text = "Offers "
+        binding.header.tvTitle.text = "Offers"
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),
             LinearLayoutManager.HORIZONTAL,false)
         adapter = OfferAdapter()
         binding.recentSearchRV.adapter = adapter
 
+        binding.header.ivAdd.setOnClickListener {
+            val intent = Intent(activity, CreateOffersActivity::class.java)
+            startActivity(intent)
+        }
 
 
         binding.offersListRV.apply { layoutManager = GridLayoutManager(activity, 2)

@@ -8,13 +8,15 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
 import com.bitcot.chamberofcommerce.R
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
 class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
 
     private lateinit var listView: ListView
-    private lateinit var confirmButton: Button
+    private lateinit var confirmButton: TextView
     private lateinit var listener: MultipleSelectionListener
     private val items = arrayOf(
         "Accountants",
@@ -65,9 +67,11 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
     )
 
     private val selectedItems = mutableSetOf<String>()
+
     interface MultipleSelectionListener {
         fun onItemsSelected(selectedItems: MutableSet<String>)
     }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -77,10 +81,11 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
         listView = view.findViewById(R.id.listView)
         confirmButton = view.findViewById(R.id.confirmButton)
 // Set button color programmatically
-        val colorAccent = requireContext().getColor(R.color.primary)
-        confirmButton.setBackgroundColor(colorAccent)
-
-        listView.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_multiple_choice, items)
+        /*   val colorAccent = requireContext().getColor(R.color.primary)
+           confirmButton.setBackgroundColor(colorAccent)
+   */
+        listView.adapter =
+            ArrayAdapter(requireContext(), android.R.layout.simple_list_item_multiple_choice, items)
         listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
 
         listView.setOnItemClickListener { _, _, position, _ ->
@@ -94,8 +99,13 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
 
         confirmButton.setOnClickListener {
             // Handle the selected items in the selectedItems set
-            listener.onItemsSelected(selectedItems)
-            dismiss()
+            if (selectedItems.size > 0) {
+                listener.onItemsSelected(selectedItems)
+                dismiss()
+            } else {
+                Toast.makeText(activity, "Please select category", Toast.LENGTH_SHORT).show()
+            }
+
         }
 
         return view
@@ -105,6 +115,7 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
         super.onCreate(savedInstanceState)
         setStyle(STYLE_NORMAL, R.style.AppBottomSheetDialogTheme)
     }
+
     override fun onAttach(context: Context) {
         super.onAttach(context)
         try {

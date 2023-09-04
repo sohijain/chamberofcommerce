@@ -28,16 +28,16 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         val adapter = SpinnerAdapter(this, R.layout.spinner_hint_item, listing)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter*/
-//        binding.headerLL.tvTitle.setText("Create a Business")
+        binding.headerLL.tvTitle.setText("Create a Business")
         binding.txtAddMore.setOnClickListener {
             showCustomDialog()
         }
-//        binding.tvCategory.setOnClickListener {
-//           // showCustomDialog()
-//            val dialog = MultipleSelectionBottomSheet()
-//            dialog.show(supportFragmentManager, "multipleSelectionDialog")
-//
-//        }
+        binding.tvCategory.setOnClickListener {
+            // showCustomDialog()
+            val dialog = MultipleSelectionBottomSheet()
+            dialog.show(supportFragmentManager, "multipleSelectionDialog")
+
+        }
 
 
 //        binding.edtBrandcolor.setOnClickListener {
