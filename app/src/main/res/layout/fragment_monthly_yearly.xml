@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dareblue"
+        android:paddingLeft="@dimen/padding_25x"
+        android:paddingRight="@dimen/padding_25x"
+        android:layout_marginTop="@dimen/margin_30x"
+        android:layout_marginStart="@dimen/margin_30x"
+        android:layout_marginEnd="@dimen/margin_30x"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:text="@string/community"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_20"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <View
+            android:id="@+id/ViewOne"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_4x"
+            android:layout_marginRight="@dimen/margin_10x"
+            android:background="@color/light_grey"
+            app:layout_constraintTop_toBottomOf="@id/tvTitle"/>
+
+
+        <ImageView
+            android:id="@+id/DotOne"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/ViewOne"/>
+
+
+        <TextView
+            android:id="@+id/tvWantsAds"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/want_ads"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_12x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/ViewOne"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotTwo"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_45x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotOne"/>
+
+
+        <TextView
+            android:id="@+id/tvlimited"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/limited_time_bonus"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_22x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotOne"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotThree"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_45x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotTwo"/>
+
+
+        <TextView
+            android:id="@+id/tvoffers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/unlimited_offers"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_22x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotTwo"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotFour"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_45x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotThree"/>
+
+
+        <TextView
+            android:id="@+id/tvunlimited"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/unlimited"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_22x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotThree"
+            android:fontFamily="@font/outfit"/>
+
+
+        <ImageView
+            android:id="@+id/DotFive"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_55x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotFour"/>
+
+
+        <TextView
+            android:id="@+id/tvphone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/phone_app"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotFour"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotSix"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_35x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotFive"/>
+
+
+        <TextView
+            android:id="@+id/tvcompany"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/unlimited"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_12x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotFive"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotSeven"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_55x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotSix"/>
+
+
+        <TextView
+            android:id="@+id/tvautorenews"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/auto_renews"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotSix"
+            android:fontFamily="@font/outfit"/>
+
+        <ImageView
+            android:id="@+id/DotEight"
+            android:layout_width="@dimen/width_5x"
+            android:layout_height="@dimen/height_5x"
+            android:background="@drawable/dot"
+            android:layout_marginTop="@dimen/margin_55x"
+            android:layout_marginEnd="@dimen/margin_20x"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/DotSeven"/>
+
+
+        <TextView
+            android:id="@+id/tvmonthly"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="@dimen/margin_20x"
+            android:padding="@dimen/height_10x"
+            android:text="@string/premium_tier"
+            android:textColor="@color/white"
+            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginStart="@dimen/margin_10x"
+            app:layout_constraintStart_toEndOf="@+id/DotOne"
+            app:layout_constraintTop_toBottomOf="@+id/DotSeven"
+            android:fontFamily="@font/outfit"/>
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/tv_referral"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_30x"
+            android:layout_marginEnd="@dimen/margin_30x"
+            android:layout_marginBottom="@dimen/margin_30x"
+            android:padding="@dimen/padding_20x"
+            android:background="@drawable/bgborder"
+            android:fontFamily="@font/outfit"
+            android:text="@string/get_started"
+            android:textAllCaps="false"
+            android:textColor="@color/primary"
+            android:textSize="@dimen/size_15"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvmonthly"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
