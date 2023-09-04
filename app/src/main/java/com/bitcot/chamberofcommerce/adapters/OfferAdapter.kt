@@ -2,14 +2,16 @@ package com.bitcot.chamberofcommerce.adapters
 
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.OnClickListener
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class OfferAdapter: RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
+class OfferAdapter(private val listener: OnItemClickListener): RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
 
     private var image = arrayOf(R.drawable.offer, R.drawable.img, R.drawable.offer3,
         R.drawable.offer2
@@ -24,6 +26,7 @@ class OfferAdapter: RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemImage.setImageResource(image[position])
+        holder.cardView.setOnClickListener { listener.itemClick(position) }
     }
 
     override fun getItemCount(): Int {
@@ -32,12 +35,18 @@ class OfferAdapter: RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
+        var cardView = itemView.findViewById<CardView>(R.id.card_view)
 
 
         init {
-            itemImage = itemView.findViewById(R.id.imageIV)
+            itemImage = itemView.findViewById(R.id.offerimageIV)
 
         }
+
+
+    }
+    interface OnItemClickListener{
+        fun itemClick(position: Int)
     }
 
 }
