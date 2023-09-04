@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.View
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -38,18 +39,22 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         TODO("Not yet implemented")
     }
-    fun iniViews(){
+
+    fun iniViews() {
 
         binding.filterIcon.setOnClickListener {
-            val intent = Intent(activity,SearchRecentActivity::class.java)
-            startActivity(intent)
-        }
-        binding.searchView.setOnClickListener {
-            val intent = Intent(activity,SearchRecentActivity::class.java)
+            val intent = Intent(activity, SearchRecentActivity::class.java)
             startActivity(intent)
         }
 
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false)
+        binding.searchView.setOnClickListener {
+
+            val intent = Intent(activity, SearchRecentActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.recentSearchRV.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         adapter = RecentSearchAdapter()
         binding.recentSearchRV.adapter = adapter
 
@@ -60,11 +65,13 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             }
         })
 
-        binding.basedRecentSearchTagRV.layoutManager = LinearLayoutManager(requireContext(),LinearLayoutManager.HORIZONTAL,false)
+        binding.basedRecentSearchTagRV.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         adapters = RecentSearchTagAdapter()
         binding.basedRecentSearchTagRV.adapter = adapters
 
-        binding.basedRecentSearchTagRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+        binding.basedRecentSearchTagRV.addOnScrollListener(object :
+            RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
 
@@ -78,8 +85,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 val intent = Intent(activity, FavouritesListActivity::class.java)
                 startActivity(intent)
             }
-        }
-        else{
+        } else {
             binding.companyIV.ivFav.visibility = View.VISIBLE
             binding.companyIV.ivFav.setImageResource(R.drawable.fav_border)
 

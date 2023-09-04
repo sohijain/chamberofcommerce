@@ -23,7 +23,7 @@
                     layout="@layout/header_company"/>
 
 
-                    <androidx.appcompat.widget.SearchView
+                    <TextView
                         android:id="@+id/searchView"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/height_45x"
@@ -31,8 +31,12 @@
                         android:layout_marginEnd="@dimen/margin_60x"
                         android:background="@drawable/bgborder"
                         app:iconifiedByDefault="false"
-                        app:queryHint="@string/search"
                         app:searchIcon="@null"
+                        android:text="@string/search"
+                        android:gravity="start|center"
+                        android:fontFamily="@font/outfit"
+                        android:textSize="18sp"
+                        android:paddingLeft="@dimen/padding_8x"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/companyIV" />

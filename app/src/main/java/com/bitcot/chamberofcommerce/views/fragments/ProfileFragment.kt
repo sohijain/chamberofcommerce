@@ -38,19 +38,6 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
         binding.headerLL.tvTitle.setText("Account")
         binding.headerLL.ivBack.visibility = View.GONE
         binding.headerLL.ivAdd.visibility = View.GONE
-
-        binding.myProfileTv.setOnClickListener {
-            val intent = Intent(activity, MyProfileActivity::class.java)
-            startActivity(intent)
-        }
-        binding.myBussinessTv.setOnClickListener {
-            val intent = Intent(activity, CreateBuisnessActivity::class.java)
-            startActivity(intent)
-        }
-        binding.myBusninessActivityTV.setOnClickListener {
-            val intent = Intent(activity, MyBussinessActivity::class.java)
-            startActivity(intent)
-        }
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
@@ -64,6 +51,20 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
             binding.myBusninessActivityTV.visibility = View.GONE
             binding.tvSignIn.visibility = View.VISIBLE
         }
+
+        binding.myProfileTv.setOnClickListener {
+            val intent = Intent(activity, MyProfileActivity::class.java)
+            startActivity(intent)
+        }
+        binding.myBussinessTv.setOnClickListener {
+            val intent = Intent(activity, CreateBuisnessActivity::class.java)
+            startActivity(intent)
+        }
+        binding.myBusninessActivityTV.setOnClickListener {
+            val intent = Intent(activity, MyBussinessActivity::class.java)
+            startActivity(intent)
+        }
+
         binding.tvSignIn.setOnClickListener {
             val intent = Intent(activity, SignInActivity::class.java)
             startActivity(intent)

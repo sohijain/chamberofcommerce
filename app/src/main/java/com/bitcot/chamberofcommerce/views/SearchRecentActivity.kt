@@ -21,7 +21,7 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
-//    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
+    //    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
     var adapters: SearchResultsAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,12 +37,14 @@ class SearchRecentActivity : MyAppCompatActivity() {
         TODO("Not yet implemented")
     }
 
-    fun initViews(){
+    fun initViews() {
 
         binding.header.ivFav.visibility = View.VISIBLE
 
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
-            LinearLayoutManager.VERTICAL,false)
+        binding.recentSearchRV.layoutManager = LinearLayoutManager(
+            this,
+            LinearLayoutManager.VERTICAL, false
+        )
         adapters = SearchResultsAdapter()
         binding.recentSearchRV.adapter = adapters
 
@@ -50,10 +52,18 @@ class SearchRecentActivity : MyAppCompatActivity() {
             showPopup(this)
         }
         adapters?.onImage = {
-            val intent = Intent(this,BusinessDetailActivity::class.java)
+            val intent = Intent(this, BusinessDetailActivity::class.java)
             startActivity(intent)
         }
+        binding.ivFilter.setOnClickListener() {
+            if (binding.showfiltersCC.visibility == View.VISIBLE) {
+                binding.showfiltersCC.visibility = View.GONE
 
+            } else {
+                binding.showfiltersCC.visibility = View.VISIBLE
+
+            }
+        }
 
 
         binding.recentSearchTV.setOnClickListener {
