@@ -22,6 +22,9 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
     private var image = arrayOf(R.drawable.business, R.drawable.business, R.drawable.business,
         R.drawable.business
     )
+    private var title = arrayOf("Business Name 1", "Business Name 2","Business Name 3",
+        "Business Name 4"
+    )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -30,7 +33,7 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-//        holder.itemTitle.text = title[position]
+        holder.itemTitle.text = title[position]
         holder.itemDetail.setImageResource(image[position])
 //        holder.itemImage.setImageResource(image[position])
 

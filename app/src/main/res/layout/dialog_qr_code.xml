@@ -54,7 +54,7 @@
         android:layout_marginStart="@dimen/margin_30x"
         android:layout_marginEnd="@dimen/margin_30x"
         android:padding="@dimen/padding_10x"
-        android:background="@color/dareblue"
+        android:background="@color/primary"
         android:fontFamily="@font/outfit"
         android:text="@string/verify_bussiness"
         android:textAllCaps="false"
