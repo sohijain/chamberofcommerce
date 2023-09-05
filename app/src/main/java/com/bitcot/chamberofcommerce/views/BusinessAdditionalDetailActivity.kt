@@ -9,8 +9,10 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.*
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
 import java.util.Calendar
@@ -21,6 +23,8 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
+    private lateinit var selectedItemsAdapter: SelectedItemsAdapter
+    private val selectedItemsList = mutableListOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -55,7 +59,15 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         binding.btnSaveSubmit.setOnClickListener {
             showCreatedDialog()
         }
+
+        binding.recyclerview.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
+        binding.recyclerview.adapter = selectedItemsAdapter
+
+
     }
+
+
 
     private fun OnClickTime() {
         val calendar = Calendar.getInstance()
@@ -171,6 +183,9 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
     }
 
     override fun onItemsSelected(selectedItems: MutableSet<String>) {
+        selectedItemsList.clear()
+        selectedItemsList.addAll(selectedItems)
+        selectedItemsAdapter.notifyDataSetChanged()
         Log.i(application.javaClass.name,"selectedItems..."+selectedItems)
     }
 

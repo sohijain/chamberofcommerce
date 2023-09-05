@@ -1,0 +1,45 @@
+package com.bitcot.chamberofcommerce.adapters
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import com.bitcot.chamberofcommerce.R
+
+class SelectedItemsAdapter(private val items: MutableList<String>) :
+    RecyclerView.Adapter<SelectedItemsAdapter.ViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_selected_item, parent, false)
+        return ViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.bind(items[position])
+    }
+
+    override fun getItemCount(): Int {
+        return items.size
+    }
+
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        private val selectedItemTextView: TextView = itemView.findViewById(R.id.selectedItemTextView)
+        private val ivClose: ImageView = itemView.findViewById(R.id.ivClose)
+
+        fun bind(item: String) {
+            selectedItemTextView.text = item
+
+            // Handle close icon click to remove the item
+            ivClose.setOnClickListener {
+                val position = adapterPosition
+                if (position != RecyclerView.NO_POSITION) {
+                    items.removeAt(position)
+                    notifyItemRemoved(position)
+                }
+            }
+        }
+    }
+}
