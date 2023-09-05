@@ -22,12 +22,10 @@ class RecentSearchAdapter: RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>(
         val v= LayoutInflater.from(parent.context).inflate(R.layout.item_recent_searches,parent,false)
         return ViewHolder(v)
     }
-
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
 //        holder.itemDetail.text = details[position]
 //        holder.itemImage.setImageResource(image[position])
-
         val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
