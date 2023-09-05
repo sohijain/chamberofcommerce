@@ -25,7 +25,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.android.material.snackbar.Snackbar
 
-abstract class MyBaseDialogFragment : DialogFragment() {
+abstract class MyBaseDialogFragment(id: Int) : DialogFragment(id) {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState)
         // request a window without the title
@@ -114,11 +114,11 @@ abstract class MyBaseDialogFragment : DialogFragment() {
             snackbar.setDuration(2000)
             val snackbarView = snackbar.getView()
             activity?.let {
-                snackbarView.setBackgroundColor(ContextCompat.getColor(it, R.color.onPrimary))
+                snackbarView.setBackgroundColor(ContextCompat.getColor(it, R.color.primary))
 
                 val tv = snackbarView.findViewById(R.id.snackbar_text) as TextView
                 tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.onError))
-                tv.gravity = Gravity.CENTER
+                tv.gravity = Gravity.TOP
                 snackbar.show()
             }
         }
