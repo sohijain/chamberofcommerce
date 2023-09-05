@@ -3,10 +3,13 @@ package com.bitcot.chamberofcommerce.views
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
 import android.widget.*
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -24,26 +27,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        /*val spinner = findViewById<Spinner>(R.id.spinner_select_category)
-        val adapter = SpinnerAdapter(this, R.layout.spinner_hint_item, listing)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter*/
-//        binding.headerLL.tvTitle.setText("Create a Business")
-        binding.txtAddMore.setOnClickListener {
-            showCustomDialog()
-        }
-//        binding.tvCategory.setOnClickListener {
-//           // showCustomDialog()
-//            val dialog = MultipleSelectionBottomSheet()
-//            dialog.show(supportFragmentManager, "multipleSelectionDialog")
-//
-//        }
-
-
-//        binding.edtBrandcolor.setOnClickListener {
-//            showColorPicker()
-//        }
-
         binding.timePicker.setOnClickListener {
             OnClickTime()
         }
@@ -53,7 +36,35 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         binding.btnSaveSubmit.setOnClickListener {
             showCreatedDialog()
         }
-    }
+        binding.ivAdd.setOnClickListener {
+            showPopup(this)
+        }
+
+        ArrayAdapter.createFromResource(
+            this,
+            R.array.category_array,
+            android.R.layout.simple_spinner_item
+        ).also { adapter ->
+            // Specify the layout to use when the list of choices appears
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            // Apply the adapter to the spinner
+            binding.spinnerSelectCategory.adapter = adapter
+        }
+
+        // Set an item selected listener on the spinner
+        binding.spinnerSelectCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selectedCategory = parent?.getItemAtPosition(position).toString()
+                // Now, "selectedCategory" contains the selected category as a String
+                // You can use it as needed
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                // Do nothing when nothing is selected
+            }
+        }
+
+}
 
     private fun OnClickTime() {
         val calendar = Calendar.getInstance()
@@ -170,6 +181,19 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
     override fun onItemsSelected(selectedItems: MutableSet<String>) {
         Log.i(application.javaClass.name,"selectedItems..."+selectedItems)
+    }
+
+    fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_addcategory, null)
+
+        val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+
+        // You can customize the dialog further using alertDialogBuilder methods
+
+        val alertDialog = alertDialogBuilder.create()
+        alertDialog.show()
     }
 
 }

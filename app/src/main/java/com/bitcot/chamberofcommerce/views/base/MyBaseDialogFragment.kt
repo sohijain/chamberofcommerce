@@ -25,7 +25,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.android.material.snackbar.Snackbar
 
-abstract class MyBaseDialogFragment : DialogFragment() {
+abstract class MyBaseDialogFragment(id: Int) : DialogFragment(id) {
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState)
         // request a window without the title
@@ -208,6 +208,16 @@ abstract class MyBaseDialogFragment : DialogFragment() {
                 }
             })
             mAlertDialog.show()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val dialog = dialog
+        if (dialog != null) {
+            val width = ViewGroup.LayoutParams.MATCH_PARENT
+            val height = ViewGroup.LayoutParams.MATCH_PARENT
+            dialog.window!!.setLayout(width, height)
         }
     }
 }
