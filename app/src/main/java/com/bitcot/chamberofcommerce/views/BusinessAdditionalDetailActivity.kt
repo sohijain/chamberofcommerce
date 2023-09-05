@@ -7,6 +7,7 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.*
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -29,6 +30,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter*/
         binding.headerLL.tvTitle.setText("Create a Business")
+        binding.headerLL.ivAdd.visibility= View.GONE
         binding.txtAddMore.setOnClickListener {
             showCustomDialog()
         }
