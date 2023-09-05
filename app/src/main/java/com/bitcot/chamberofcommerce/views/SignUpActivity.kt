@@ -131,7 +131,7 @@ class SignUpActivity : MyAppCompatActivity() {
             binding.firstNameErrorTV.visibility = View.GONE
 
             return false
-        } else if (binding.edtPassword.editText?.text.toString().isEmpty()) {
+        } else if (binding.edtPassword.text.toString().isEmpty()) {
             binding.passwordErrorTV.text = "Field is required"
             binding.passwordErrorTV.visibility = View.VISIBLE
             binding.emailErrorTV.visibility = View.GONE
@@ -139,7 +139,7 @@ class SignUpActivity : MyAppCompatActivity() {
             binding.firstNameErrorTV.visibility = View.GONE
             return false
 
-        } else if (binding.edtPassword.editText?.text.toString().length < 6) {
+        } else if (binding.edtPassword.text.toString().length < 6) {
             binding.passwordErrorTV.text = "Password must be of 6 characters"
             binding.passwordErrorTV.visibility = View.VISIBLE
             binding.emailErrorTV.visibility = View.GONE
@@ -147,7 +147,7 @@ class SignUpActivity : MyAppCompatActivity() {
             binding.firstNameErrorTV.visibility = View.GONE
             return false
         }
-        else if (binding.edtVerifypassword.editText?.text.toString().length < 6) {
+        else if (binding.edtVerifypassword.text.toString().length < 6) {
             binding.verifyPasswordErrorTV.text = "Password must be of 6 characters"
             binding.verifyPasswordErrorTV.visibility = View.VISIBLE
             binding.emailErrorTV.visibility = View.GONE
@@ -177,7 +177,7 @@ class SignUpActivity : MyAppCompatActivity() {
     fun setupData(){
         val obj = JSONObject()
         obj.put("email",binding.edtEmail.text.toString())
-        obj.put("password",binding.edtPassword.editText?.text.toString())
+        obj.put("password",binding.edtPassword.text.toString())
         obj.put("first_name",binding.edtName.text.toString())
         obj.put("last_name",binding.edtLastname.text.toString())
         obj.put("profile","")

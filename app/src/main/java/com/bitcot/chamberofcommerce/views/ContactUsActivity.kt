@@ -17,6 +17,7 @@ class ContactUsActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
+
     }
 
     override fun initObservers() {
@@ -30,6 +31,7 @@ class ContactUsActivity : MyAppCompatActivity() {
     fun initViews(){
         binding.header.ivAdd.visibility = View.GONE
         binding.header.tvTitle.text = "Contact Us"
+        binding.header.ivBack.setOnClickListener { finish() }
 
     }
 }

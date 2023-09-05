@@ -14,6 +14,7 @@ class CreateOffersActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         binding.headerLL.tvTitle.setText("Create Offers")
+        binding.headerLL.ivBack.setOnClickListener { finish() }
 
     }
 }

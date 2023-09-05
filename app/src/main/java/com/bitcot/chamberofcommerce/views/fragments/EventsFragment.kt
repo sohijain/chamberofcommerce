@@ -13,16 +13,18 @@ import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
+import com.bitcot.chamberofcommerce.adapters.OfferAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
+import com.bitcot.chamberofcommerce.views.MainActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
-class EventsFragment : MyBaseFragment(R.layout.fragment_events) {
+class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFragment(R.layout.fragment_events) {
 
     private var adapters: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>? = null
 
@@ -39,7 +41,6 @@ class EventsFragment : MyBaseFragment(R.layout.fragment_events) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
-
     }
 
     fun iniViews(){
@@ -56,7 +57,14 @@ class EventsFragment : MyBaseFragment(R.layout.fragment_events) {
             startActivity(intent)
         }
 
+        binding.headerLL.ivBack.setOnClickListener {
+          onItemClick.onBackClick()
+        }
 
     }
+    public interface onItemClickListener{
+        fun onBackClick()
+    }
+
 
 }
