@@ -19,8 +19,8 @@ class SearchResultsAdapter: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder
 
 //    private var details = arrayOf("open","open","open","open")
 
-    private var image = arrayOf(R.drawable.business, R.drawable.business, R.drawable.business,
-        R.drawable.business
+    private var image = arrayOf(R.drawable.business, R.drawable.comp2, R.drawable.comp,
+        R.drawable.businessdetail
     )
     private var title = arrayOf("Business Name 1", "Business Name 2","Business Name 3",
         "Business Name 4"

@@ -40,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintStart_toEndOf="@id/profileCV"
-            android:textSize="@dimen/size_20"
+            android:textSize="18sp"
             android:textStyle="bold"
             android:text="@string/business_name"
             android:textColor="@color/black"
@@ -57,7 +57,7 @@
             android:text="Austin, Texas"
             android:textColor="@color/purple"
             android:textStyle="bold"
-            android:textSize="14sp"
+            android:textSize="12sp"
             app:layout_constraintStart_toEndOf="@id/profileCV"
             app:layout_constraintTop_toBottomOf="@id/profileNameTV"
             android:fontFamily="@font/outfit"/>
@@ -66,10 +66,11 @@
             android:id="@+id/ratingBar"
             android:layout_width="0dp"
             android:layout_height="@dimen/height_40x"
-            android:scaleX="0.5"
-            android:scaleY="0.5"
+            android:scaleX="0.4"
+            android:scaleY="0.4"
             android:transformPivotX="0dp"
-            android:transformPivotY="20dp"
+            android:transformPivotY="10dp"
+            android:progressTint="@color/yellow"
             android:layout_marginStart="@dimen/margin_5x"
             app:layout_constraintTop_toBottomOf="@+id/profileCV"/>
 
@@ -82,7 +83,7 @@
             android:layout_marginTop="@dimen/margin_22x"
             android:text="13/06/2023 8.23PM"
             android:textColor="@color/purple"
-            android:textSize="@dimen/size_15"
+            android:textSize="12sp"
             android:layout_marginEnd="@dimen/margin_40x"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/placeTv"
@@ -93,11 +94,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_10x"
-            android:layout_marginTop="@dimen/margin_23x"
+            android:layout_marginTop="@dimen/margin_5x"
             android:text="@string/title"
             android:textColor="@color/black"
             android:textStyle="bold"
-            android:textSize="@dimen/size_15"
+            android:textSize="15sp"
             app:layout_constraintTop_toBottomOf="@+id/ratingBar"
             android:fontFamily="@font/outfit"/>
 
@@ -109,7 +110,7 @@
             android:layout_marginTop="@dimen/margin_5x"
             android:text="@string/titledesp"
             android:textColor="@color/black"
-            android:textSize="@dimen/size_14"
+            android:textSize="12sp"
             app:layout_constraintTop_toBottomOf="@+id/titleTv"
             android:fontFamily="@font/outfit"/>
 

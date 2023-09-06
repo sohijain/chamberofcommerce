@@ -86,6 +86,7 @@
             android:scaleY="0.3"
             android:transformPivotX="0dp"
             android:transformPivotY="20dp"
+            android:progressTint="@color/yellow"
             android:layout_marginStart="@dimen/margin_5x"
             app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
             app:layout_constraintLeft_toRightOf="@+id/openLL" />

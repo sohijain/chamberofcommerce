@@ -67,6 +67,7 @@
             android:scaleY="0.4"
             android:transformPivotX="8dp"
             android:transformPivotY="10dp"
+            android:progressTint="@color/yellow"
             android:layout_marginStart="@dimen/margin_5x"
             app:layout_constraintTop_toBottomOf="@+id/profileNameTV"
             app:layout_constraintStart_toEndOf="@+id/profileCV"/>

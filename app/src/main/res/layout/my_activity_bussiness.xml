@@ -26,14 +26,14 @@
                 android:layout_marginStart="@dimen/margin_20x"
                 android:text="@string/reviews_ratings"
                 android:textColor="@color/black"
-                android:textSize="@dimen/size_20"
+                android:textSize="18sp"
                 android:fontFamily="@font/outfit_medium"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/header"/>
 
             <androidx.cardview.widget.CardView
-                android:layout_width="@dimen/width_100x"
-                android:layout_height="@dimen/height_100x"
+                android:layout_width="@dimen/width_80x"
+                android:layout_height="@dimen/height_80x"
                 android:id="@+id/profileCV"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:layout_marginStart="@dimen/margin_20x"
@@ -44,8 +44,8 @@
 
 
                 <de.hdodenhof.circleimageview.CircleImageView
-                    android:layout_width="@dimen/width_100x"
-                    android:layout_height="@dimen/height_100x"
+                    android:layout_width="@dimen/width_80x"
+                    android:layout_height="@dimen/height_80x"
                     android:id = "@+id/profileIV"
                     android:background="@color/dark_blue"/>
 
@@ -56,8 +56,8 @@
                     android:textColor="@color/white"
                     android:textStyle="bold"
                     android:textSize="@dimen/size_30"
-                    android:layout_marginStart="@dimen/margin_30x"
-                    android:layout_marginTop="@dimen/margin_30x"
+                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginTop="@dimen/margin_20x"
                     android:fontFamily="@font/outfit">
 
                 </TextView>
@@ -70,13 +70,13 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@+id/reviesAndRatingsTV"
                 app:layout_constraintStart_toEndOf="@id/profileCV"
-                android:textSize="@dimen/size_25"
+                android:textSize="20sp"
                 android:textStyle="bold"
                 android:text="@string/business_name"
                 android:textColor="@color/black"
                 android:layout_marginStart="@dimen/margin_10x"
                 android:layout_marginTop="@dimen/margin_20x"
-                android:fontFamily="@font/outfit"/>
+                android:fontFamily="@font/outfit_bold"/>
 
             <TextView
                 android:id="@+id/augustTv"
@@ -84,9 +84,9 @@
                 android:layout_height="wrap_content"
                 android:text="@string/august"
                 android:textColor="@color/primary"
-                android:textSize="@dimen/size_15"
-                android:layout_marginStart="@dimen/size_15"
-                android:layout_marginTop="@dimen/margin_10x"
+                android:textSize="15sp"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
                 app:layout_constraintStart_toEndOf="@id/profileCV"
                 app:layout_constraintTop_toBottomOf="@id/profileNameTV"
                 android:fontFamily="@font/outfit"/>
@@ -95,21 +95,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/rating"
-                android:textSize="@dimen/size_17"
+                android:textSize="15sp"
                 android:textColor="@color/primary"
                 app:layout_constraintTop_toBottomOf="@id/augustTv"
                 app:layout_constraintStart_toEndOf="@id/profileCV"
-                android:layout_marginStart="@dimen/margin_15x"
+                android:layout_marginStart="@dimen/margin_10x"
                 android:layout_marginTop="@dimen/margin_8x"/>
 
             <RatingBar
                 android:id="@+id/ratingBar"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_40x"
-                android:scaleX="0.5"
-                android:scaleY="0.5"
+                android:scaleX="0.4"
+                android:scaleY="0.4"
                 android:transformPivotX="0dp"
-                android:transformPivotY="20dp"
+                android:transformPivotY="16dp"
+                android:progressTint="@color/yellow"
                 android:layout_marginStart="@dimen/margin_5x"
                 app:layout_constraintTop_toBottomOf="@+id/augustTv"
                 app:layout_constraintLeft_toRightOf="@+id/ratingTV" />
@@ -132,8 +133,8 @@
                 android:layout_marginStart="@dimen/margin_20x"
                 android:text="@string/all_review"
                 android:textColor="@color/black"
-                android:textSize="@dimen/size_20"
-                android:fontFamily="@font/outfit_medium"
+                android:textSize="18sp"
+                android:fontFamily="@font/outfit_bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/viewOne"/>
 

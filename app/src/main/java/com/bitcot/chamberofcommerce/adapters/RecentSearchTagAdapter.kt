@@ -11,11 +11,15 @@ import com.bitcot.chamberofcommerce.R
 
 class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
 
+    var onConnected: ((Int) -> Unit)? = null
+
     private var title =  arrayOf("One","Two","Three","Four")
 
 //    private var details = arrayOf("open","open","open","open")
 
-//    private var image = arrayOf(R.drawable.jalebi, R.drawable.jalebi, R.drawable.jalebi, R.drawable.jalebi)
+    private var image = arrayOf(R.drawable.comp3, R.drawable.comp, R.drawable.comp2,
+        R.drawable.businessdetail
+    )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -26,7 +30,7 @@ class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHo
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
 //        holder.itemDetail.text = details[position]
-//        holder.itemImage.setImageResource(image[position])
+        holder.itemprofile.setImageResource(image[position])
 
         val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
@@ -45,14 +49,20 @@ class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHo
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
+        var itemprofile: ImageView
         var itemTitle: TextView
         var itemDetail: TextView
         var innerRecyclerView: RecyclerView = itemView.findViewById(R.id.recentSearchRV)
 
         init {
-            itemImage = itemView.findViewById(R.id.imageIV)
+            itemprofile = itemView.findViewById(R.id.imageIV)
+            itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
             itemDetail = itemView.findViewById(R.id.openTV)
+
+            itemImage.setOnClickListener {
+                onConnected?.invoke(absoluteAdapterPosition)
+            }
         }
     }
 

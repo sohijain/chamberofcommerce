@@ -1,17 +1,22 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.Recycler
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.OffersListAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
+import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -23,9 +28,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     private val binding by viewBinding(FragmentSearchBinding::bind)
 
-    private var layoutManager: RecyclerView.LayoutManager? = null
-    private var adapter: RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>? = null
-    private var adapters: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>? = null
+
+    var adapter: RecentSearchAdapter? = null
+    var adapters: RecentSearchTagAdapter? = null
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
@@ -58,25 +63,19 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         adapter = RecentSearchAdapter()
         binding.recentSearchRV.adapter = adapter
 
-        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
+        adapter?.onConnected = {
+            showPopup(requireContext())
+        }
 
+        binding.basedRecentSearchTagRV.apply {
+            layoutManager = GridLayoutManager(activity, 2)
+            adapters = RecentSearchTagAdapter()
+            binding.basedRecentSearchTagRV.adapter = adapters
+
+            adapters?.onConnected = {
+                showPopup(requireContext())
             }
-        })
-
-        binding.basedRecentSearchTagRV.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        adapters = RecentSearchTagAdapter()
-        binding.basedRecentSearchTagRV.adapter = adapters
-
-        binding.basedRecentSearchTagRV.addOnScrollListener(object :
-            RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
-
-            }
-        })
+        }
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
@@ -91,6 +90,19 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         }
 
+    }
+
+    fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+
+        // You can customize the dialog further using alertDialogBuilder methods
+
+        val alertDialog = alertDialogBuilder.create()
+        alertDialog.show()
     }
 
 }

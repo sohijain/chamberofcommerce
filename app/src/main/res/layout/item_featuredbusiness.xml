@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_view"
+    android:layout_width="@dimen/width_200x"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/size_8"
+    app:cardElevation="@dimen/size_2"
+    android:layout_margin="@dimen/size_4"
+    >
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/sub1Lay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+
+        <ImageView
+            android:id="@+id/imageIV"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/margin_150x"
+            android:scaleType="centerCrop"
+            android:src="@drawable/splashimg"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            android:id="@+id/bussinessNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginBottom="@dimen/margin_10x"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:textStyle="bold"
+            android:gravity="left"
+            android:text="@string/business_name"
+            android:textColor="@color/black"
+            android:textSize="@dimen/size_15"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/imageIV"
+            android:fontFamily="@font/outfit"/>
+
+
+        <ImageView
+            android:id="@+id/scanIV"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:scaleType="centerCrop"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginEnd="@dimen/margin_10x"
+            android:src="@drawable/scanner"
+            app:layout_constraintTop_toBottomOf="@+id/imageIV"
+            app:layout_constraintEnd_toStartOf="@+id/openLL"/>
+
+        <LinearLayout
+            android:id="@+id/openLL"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="@drawable/boxborder"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:layout_marginEnd="@dimen/margin_5x"
+            app:layout_constraintTop_toBottomOf="@+id/imageIV"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/openTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="@dimen/padding_4x"
+                android:paddingTop="@dimen/size_2"
+                android:paddingBottom="@dimen/size_2"
+                android:paddingRight="@dimen/padding_4x"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:text="@string/open"
+                android:textColor="@color/green"
+                app:layout_constraintTop_toBottomOf="@id/imageIV"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:fontFamily="@font/outfit"/>
+
+
+        </LinearLayout>
+        <RatingBar
+            android:id="@+id/ratingBar"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/height_40x"
+            android:scaleX="0.3"
+            android:scaleY="0.3"
+            android:transformPivotX="5dp"
+            android:transformPivotY="10dp"
+            android:progressTint="@color/yellow"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
+            />
+
+        <!--
+                    <RatingBar
+                        android:id="@+id/ratingBar"
+                        android:layout_width="191dp"
+                        android:layout_height="@dimen/height_40x"
+                        android:scaleX="0.5"
+                        android:scaleY="0.5"
+                        app:layout_constraintTop_toBottomOf="@+id/bussinessNameTV"
+                        tools:layout_editor_absoluteX="1dp" />
+        -->
+
+        <LinearLayout
+            android:id="@+id/recentSearchLL"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintTop_toBottomOf="@+id/ratingBar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:ignore="Orientation"
+            android:layout_marginLeft="@dimen/margin_5x"
+            android:layout_marginEnd="@dimen/margin_5x"
+            android:layout_marginBottom="@dimen/margin_5x"
+            >
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentSearchRV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_tag"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ratingBar"
+                >
+
+
+            </androidx.recyclerview.widget.RecyclerView>
+
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

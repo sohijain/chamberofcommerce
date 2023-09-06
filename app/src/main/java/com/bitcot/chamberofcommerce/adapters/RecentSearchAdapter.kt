@@ -11,21 +11,25 @@ import com.bitcot.chamberofcommerce.R
 
 class RecentSearchAdapter: RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
+    var onConnected: ((Int) -> Unit)? = null
+
     private var title =  arrayOf("Business Name 1","Business Name 2","Business Name 3","Business Name 4")
 //
 //    private var details = arrayOf("open","open","open","open")
 //
-//    private var image = arrayOf(R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi,R.drawable.jalebi)
+    private var image = arrayOf(R.drawable.business, R.drawable.businessdetail, R.drawable.comp3,
+    R.drawable.comp
+)
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_recent_searches,parent,false)
+        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_featuredbusiness,parent,false)
         return ViewHolder(v)
     }
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
 //        holder.itemDetail.text = details[position]
-//        holder.itemImage.setImageResource(image[position])
+        holder.itemprofile.setImageResource(image[position])
         val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
@@ -43,15 +47,21 @@ class RecentSearchAdapter: RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>(
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
+        var itemprofile: ImageView
         var itemTitle: TextView
         var itemDetail: TextView
         var innerRecyclerView: RecyclerView = itemView.findViewById(R.id.recentSearchRV)
 
 
         init {
-            itemImage = itemView.findViewById(R.id.imageIV)
+            itemprofile = itemView.findViewById(R.id.imageIV)
+            itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
             itemDetail = itemView.findViewById(R.id.openTV)
+
+            itemImage.setOnClickListener {
+                onConnected?.invoke(absoluteAdapterPosition)
+            }
 
         }
     }
