@@ -57,7 +57,7 @@ class OffersFragment : MyBaseFragment(R.layout.fragment_offers) {
                 val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
                 builder.setView(dialogView)
                 val alertDialog = builder.create()
-                alertDialog.setCancelable(false)
+                alertDialog.setCancelable(true)
                 alertDialog.show()
             }
 

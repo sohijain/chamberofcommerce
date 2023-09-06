@@ -25,13 +25,14 @@
         android:id="@+id/tvSignIn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:drawableStart="@drawable/baseline_person_24"
+        android:drawableStart="@drawable/ic_person"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
         android:padding="@dimen/height_10x"
         android:text="@string/signin"
         android:layout_marginTop="@dimen/margin_25x"
+        android:gravity="center_vertical"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:fontFamily="@font/outfit"/>
@@ -40,7 +41,7 @@
         android:id="@+id/myProfileTv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:drawableStart="@drawable/baseline_person_24"
+        android:drawableStart="@drawable/ic_person"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -51,6 +52,7 @@
         android:visibility="gone"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
 
 
         />
@@ -61,7 +63,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/my_bussiness"
-        android:drawableStart="@drawable/baseline_add_business_24"
+        android:drawableStart="@drawable/ic_business_activity"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -70,6 +72,7 @@
         android:visibility="gone"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
 
         />
 
@@ -79,7 +82,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/my_bussiness_activity"
-        android:drawableStart="@drawable/baseline_stairs_24"
+        android:drawableStart="@drawable/ic_business_activity"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -88,6 +91,8 @@
         android:visibility="gone"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
+
         />
 
     <TextView
@@ -95,7 +100,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/member_benefits"
-        android:drawableStart="@drawable/baseline_real_estate_agent_24"
+        android:drawableStart="@drawable/ic_member_benefit"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -103,6 +108,8 @@
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
+
         />
 
 
@@ -111,7 +118,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/contact_us"
-        android:drawableStart="@drawable/baseline_call_24"
+        android:drawableStart="@drawable/ic_contact"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -119,6 +126,8 @@
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
+
         />
 
     <TextView
@@ -126,7 +135,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/about"
-        android:drawableStart="@drawable/baseline_person_24"
+        android:drawableStart="@drawable/ic_about"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -134,6 +143,8 @@
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
+
         />
 
 
@@ -142,7 +153,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/settings"
-        android:drawableStart="@drawable/baseline_settings_24"
+        android:drawableStart="@drawable/ic_setting"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
@@ -150,6 +161,8 @@
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
         android:fontFamily="@font/outfit"
+        android:gravity="center_vertical"
+
         />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
