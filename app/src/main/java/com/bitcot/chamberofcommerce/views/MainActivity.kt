@@ -2,7 +2,6 @@ package com.bitcot.chamberofcommerce.views
 
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.bitcot.chamberofcommerce.databinding.ActivityMainBinding
 import com.bitcot.chamberofcommerce.viewmodel.MainViewModel
@@ -10,7 +9,6 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.views.fragments.EventsFragment
-import com.bitcot.chamberofcommerce.views.fragments.LikedFragment
 import com.bitcot.chamberofcommerce.views.fragments.OffersFragment
 import com.bitcot.chamberofcommerce.views.fragments.ProfileFragment
 import com.bitcot.chamberofcommerce.views.fragments.SearchFragment
@@ -22,8 +20,6 @@ class MainActivity : MyAppCompatActivity() {
     private val binding: ActivityMainBinding by viewBinding(
         ActivityMainBinding::inflate
     )
-
-
 
     val viewModel: MainViewModel by viewModels()
 
@@ -61,11 +57,20 @@ class MainActivity : MyAppCompatActivity() {
                     true
                 }
                 R.id.navigation_offers -> {
-                    loadFragment(OffersFragment())
+                    loadFragment(OffersFragment(object : OffersFragment.onItemClickListener{
+                        override fun onBackClick() {
+                            loadFragment(SearchFragment())
+                        }
+                    }))
                     true
                 }
                 R.id.navigation_events -> {
-                    loadFragment(EventsFragment())
+                    loadFragment(EventsFragment(object : EventsFragment.onItemClickListener{
+                        override fun onBackClick() {
+                            loadFragment(SearchFragment())
+                        }
+
+                    }))
                     true
                 }
 /*
@@ -82,14 +87,20 @@ class MainActivity : MyAppCompatActivity() {
                     loadFragment(SearchFragment())
                     true
                 }
+
             }
 
         }
+//        loadFragment(searchFragment)
     }
 
-    private fun loadFragment(fragment: Fragment) {
+
+     fun loadFragment(fragment: Fragment) {
         val transaction = supportFragmentManager.beginTransaction()
         transaction.replace(R.id.main_fragment, fragment)
+        transaction.addToBackStack(null)
         transaction.commit()
+
     }
+
 }

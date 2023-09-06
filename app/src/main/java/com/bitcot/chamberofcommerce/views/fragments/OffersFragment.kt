@@ -21,13 +21,13 @@ import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
-class OffersFragment : MyBaseFragment(R.layout.fragment_offers) {
+class OffersFragment (private val onItemClick :onItemClickListener): MyBaseFragment(R.layout.fragment_offers) {
 
 
     private val binding by viewBinding(FragmentOffersBinding::bind)
 
     private var adapter: RecyclerView.Adapter<OfferAdapter.ViewHolder>? = null
-    private var adapters: RecyclerView.Adapter<OffersListAdapter.ViewHolder>? = null
+    private var offerListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>? = null
 
     override fun onErrorCalled(it: String?) {
         TODO("Not yet implemented")
@@ -72,10 +72,16 @@ class OffersFragment : MyBaseFragment(R.layout.fragment_offers) {
 
         binding.offersListRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
-            adapter = OffersListAdapter()
-            binding.offersListRV.adapter = adapter
-
+            offerListAdapter = OffersListAdapter()
+            binding.offersListRV.adapter = offerListAdapter
         }
 
+        binding.header.ivBack.setOnClickListener {
+            onItemClick.onBackClick()
+        }
+
+    }
+    public interface onItemClickListener{
+        fun onBackClick()
     }
 }

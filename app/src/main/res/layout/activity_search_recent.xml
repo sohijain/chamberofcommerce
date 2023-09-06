@@ -7,7 +7,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/margin_25x">
 
     <include
         android:id="@+id/header"
@@ -19,6 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/height_45x"
         android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginTop="@dimen/margin_10x"
         android:layout_marginEnd="@dimen/margin_60x"
         android:background="@drawable/bgborder"
         app:iconifiedByDefault="false"
@@ -31,6 +33,7 @@
     <ImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10x"
         app:layout_constraintTop_toBottomOf="@id/header"
         android:src="@drawable/searchright"
         app:layout_constraintEnd_toEndOf="@id/searchView">
@@ -42,7 +45,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/filters"
-        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/margin_20x"
         android:layout_marginEnd="@dimen/margin_25x"
         app:layout_constraintTop_toBottomOf="@id/header"
         app:layout_constraintEnd_toEndOf="parent">

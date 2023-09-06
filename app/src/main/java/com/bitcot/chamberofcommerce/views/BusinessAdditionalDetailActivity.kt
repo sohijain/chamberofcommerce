@@ -28,13 +28,14 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        binding.headerLL.ivBack.setOnClickListener { finish() }
 
         /*val spinner = findViewById<Spinner>(R.id.spinner_select_category)
         val adapter = SpinnerAdapter(this, R.layout.spinner_hint_item, listing)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter*/
         binding.headerLL.tvTitle.setText("Create a Business")
-        binding.headerLL.ivAdd.visibility= View.GONE
+        binding.headerLL.ivAdd.visibility = View.GONE
         binding.txtAddMore.setOnClickListener {
             showCustomDialog()
         }

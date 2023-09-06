@@ -3,11 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/card_view"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="@dimen/size_4"
     app:cardCornerRadius="@dimen/size_8"
-    app:cardElevation="@dimen/size_2"
-    android:layout_margin="@dimen/size_4">
+    app:cardElevation="@dimen/size_2">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -21,8 +21,8 @@
             android:id="@+id/profileCV"
             android:layout_width="@dimen/width_100x"
             android:layout_height="@dimen/height_100x"
-            app:cardCornerRadius="@dimen/margin_60x"
             android:layout_marginTop="@dimen/margin_10x"
+            app:cardCornerRadius="@dimen/margin_60x"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -39,83 +39,83 @@
             android:id="@+id/nameTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_10x"
             android:layout_marginStart="@dimen/margin_5x"
-            android:textStyle="bold"
+            android:layout_marginTop="@dimen/margin_10x"
+            android:fontFamily="@font/outfit"
             android:text="@string/business_name"
             android:textColor="@color/black"
             android:textSize="@dimen/size_15"
+            android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/profileCV"
-            android:fontFamily="@font/outfit"/>
+            app:layout_constraintTop_toBottomOf="@+id/profileCV" />
 
         <TextView
             android:id="@+id/offerAddressTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
             android:text="@string/address_offer"
             android:textColor="@color/grey"
             android:textSize="@dimen/size_12"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/nameTV"
-            android:fontFamily="@font/outfit"/>
+            app:layout_constraintTop_toBottomOf="@+id/nameTV" />
 
         <TextView
             android:id="@+id/eventsAndOffersTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
             android:text="@string/event_offers"
             android:textColor="@color/grey"
             android:textSize="@dimen/size_15"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv"
-            android:fontFamily="@font/outfit"/>
+            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv" />
 
         <View
             android:id="@+id/viewOne"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginEnd="@dimen/margin_10x"
             android:background="@color/grey"
-            app:layout_constraintTop_toBottomOf="@+id/eventsAndOffersTv"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/eventsAndOffersTv" />
 
         <TextView
             android:id="@+id/dollarTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
             android:text="@string/dollar"
             android:textColor="@color/grey"
             android:textSize="@dimen/size_15"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewOne"
-            android:fontFamily="@font/outfit"/>
+            app:layout_constraintTop_toBottomOf="@+id/viewOne" />
 
         <TextView
             android:id="@+id/dollarsTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_5x"
             android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
             android:text="@string/dollar"
             android:textColor="@color/green"
             android:textSize="@dimen/size_20"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dollarTV"
-            android:fontFamily="@font/outfit"/>
+            app:layout_constraintTop_toBottomOf="@+id/dollarTV" />
 
         <TextView
             android:id="@+id/offerTv"
@@ -123,17 +123,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_5x"
+            android:background="@drawable/boxredborder"
+            android:fontFamily="@font/outfit"
+            android:padding="@dimen/padding_5x"
             android:text="@string/discount"
             android:textColor="@color/red"
-            android:background="@drawable/boxredborder"
-            android:padding="@dimen/padding_5x"
             android:textSize="@dimen/size_15"
-           app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewOne"
-            android:fontFamily="@font/outfit"/>
-
-
-
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/viewOne" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

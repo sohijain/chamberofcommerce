@@ -44,6 +44,8 @@ class CreateBuisnessActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
+        binding.headerLL.ivBack.setOnClickListener { finish() }
+
 
     }
 
