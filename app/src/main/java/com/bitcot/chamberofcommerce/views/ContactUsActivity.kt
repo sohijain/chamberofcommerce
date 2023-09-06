@@ -29,7 +29,6 @@ class ContactUsActivity : MyAppCompatActivity() {
     }
 
     fun initViews(){
-        binding.header.ivAdd.visibility = View.GONE
         binding.header.tvTitle.text = "Contact Us"
         binding.header.ivBack.setOnClickListener { finish() }
 

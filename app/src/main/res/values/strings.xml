@@ -168,11 +168,12 @@
     <!--            Create Offers     -->
 
     <string name="create_offers">Create Offers</string>
-    <string name="offer_title">Offer Title*</string>
+    <string name="offer_title">Offer Title <font color='red'>*</font></string>
     <string name="promo_code">Enter the promo Code</string>
     <string name="expiry_date">Expiry Date</string>
-    <string name="descriptions">Descriptions*</string>
-    <string name="terms_conditions">Terms &amp; Conditions*</string>
+    <string name="descriptions">Descriptions</string>
+    <string name="descriptions1">Descriptions <font color='red'>*</font></string>
+    <string name="terms_conditions">Terms &amp; Conditions <font color='red'>*</font></string>
     <string name="offer_images">Offer Images </string>
     <string name="images_size">(1200*500)</string>
     <string name="save_continue">Save &amp; Continue</string>

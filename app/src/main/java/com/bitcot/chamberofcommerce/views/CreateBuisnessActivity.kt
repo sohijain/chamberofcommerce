@@ -32,7 +32,6 @@ class CreateBuisnessActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        binding.headerLL.ivAdd.visibility = View.GONE
         binding.headerLL.tvTitle.setText("Create a Business")
         val spinner = findViewById<Spinner>(R.id.spinner_typeListing)
         val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, listing)

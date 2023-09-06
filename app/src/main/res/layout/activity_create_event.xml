@@ -18,19 +18,10 @@
     android:orientation="vertical"
     android:padding="@dimen/padding_20x">
 
-    <TextView
-        android:id="@+id/tv_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/event_1"
-        android:textSize="18sp"
-        android:textColor="@color/black"
-        android:fontFamily="@font/outfit"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_15x"
         android:orientation="vertical"
         >
 

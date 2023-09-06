@@ -39,7 +39,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter*/
         binding.headerLL.tvTitle.setText("Create a Business")
-        binding.headerLL.ivAdd.visibility = View.GONE
         binding.txtAddMore.setOnClickListener {
             showPopup(this)
         }

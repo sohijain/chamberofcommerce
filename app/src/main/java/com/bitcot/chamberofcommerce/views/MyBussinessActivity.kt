@@ -34,7 +34,6 @@ class MyBussinessActivity : MyAppCompatActivity() {
     }
 
     fun initViews(){
-        binding.header.ivAdd.visibility = View.GONE
         binding.header.ivBack.visibility = View.GONE
         binding.header.tvTitle.text = "My Business Activity "
 

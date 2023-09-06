@@ -36,7 +36,6 @@ class FavouritesListActivity : MyAppCompatActivity() {
     fun initView(){
 
         binding.header.tvTitle.text = "Favourites"
-        binding.header.ivAdd.visibility = View.GONE
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)

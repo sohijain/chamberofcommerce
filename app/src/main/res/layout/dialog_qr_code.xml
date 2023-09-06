@@ -31,7 +31,8 @@
         android:layout_marginEnd="@dimen/margin_30x"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_title" />
+        app:layout_constraintTop_toBottomOf="@id/tv_title"
+        android:visibility="gone"/>
 
     <ImageView
         android:id="@+id/imageView_qrcode"
@@ -45,6 +46,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_scanner" />
+    <TextView
+        android:id="@+id/bussinessNameTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_5x"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:textStyle="bold"
+        android:text="@string/business_name"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imageView_qrcode"
+        android:fontFamily="@font/outfit"/>
 
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/tv_referral"
@@ -56,13 +71,13 @@
         android:padding="@dimen/padding_10x"
         android:background="@color/primary"
         android:fontFamily="@font/outfit"
-        android:text="@string/verify_bussiness"
+        android:text="Download"
         android:textAllCaps="false"
         android:textColor="@color/completed_white"
-        android:textSize="@dimen/size_15"
+        android:textSize="16sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageView_qrcode" />
+        app:layout_constraintTop_toBottomOf="@id/bussinessNameTV" />
 
 
 
