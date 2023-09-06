@@ -10,17 +10,6 @@
     android:layout_margin="@dimen/margin_20x"
     >
 
-
-    <!--    <LinearLayout-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:backgroundTint="@color/grey_text"-->
-    <!--        android:layout_height="wrap_content"-->
-    <!--        app:layout_constraintStart_toStartOf="parent"-->
-    <!--        app:layout_constraintEnd_toEndOf="parent"-->
-    <!--        app:layout_constraintTop_toTopOf="parent"-->
-    <!--        android:orientation="vertical">-->
-
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -50,20 +39,20 @@
             android:background="@color/gray"
             android:layout_marginTop="@dimen/margin_4x"
             app:layout_constraintTop_toBottomOf="@id/tvTitle"/>
-     <EditText
-         android:id="@+id/edt_Category"
-         android:layout_width="0dp"
-         android:layout_height="wrap_content"
-         android:hint="@string/category"
-         android:layout_marginTop="@dimen/margin_15x"
-         android:padding="@dimen/margin_5x"
-         android:background="@drawable/edittext"
-         app:layout_constraintStart_toStartOf="parent"
-         app:layout_constraintEnd_toEndOf="parent"
-         app:layout_constraintTop_toBottomOf="@id/view"
-         android:fontFamily="@font/outfit">
+        <EditText
+            android:id="@+id/edt_Category"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:hint="@string/category"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:padding="@dimen/margin_5x"
+            android:background="@drawable/edittext"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/view"
+            android:fontFamily="@font/outfit">
 
-     </EditText>
+        </EditText>
 
         <Button
             android:id="@+id/btn_saveUpdate"

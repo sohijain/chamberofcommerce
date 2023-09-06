@@ -114,11 +114,11 @@ abstract class MyBaseDialogFragment(id: Int) : DialogFragment(id) {
             snackbar.setDuration(2000)
             val snackbarView = snackbar.getView()
             activity?.let {
-                snackbarView.setBackgroundColor(ContextCompat.getColor(it, R.color.onPrimary))
+                snackbarView.setBackgroundColor(ContextCompat.getColor(it, R.color.primary))
 
                 val tv = snackbarView.findViewById(R.id.snackbar_text) as TextView
                 tv.setTextColor(ContextCompat.getColor(requireContext(), R.color.onError))
-                tv.gravity = Gravity.CENTER
+                tv.gravity = Gravity.TOP
                 snackbar.show()
             }
         }
