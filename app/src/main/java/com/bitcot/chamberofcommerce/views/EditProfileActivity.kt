@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.Intent
 import android.os.Bundle
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityEditProfileBinding
@@ -24,6 +25,11 @@ class EditProfileActivity : MyAppCompatActivity() {
     }
 
     fun initViews(){
+        binding.header.tvTitle.text = "Edit Profile"
 
+        binding.btnSaveUpdate.setOnClickListener {
+            val intent = Intent(this@EditProfileActivity, MyProfileActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
