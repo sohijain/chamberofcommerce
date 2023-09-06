@@ -21,7 +21,7 @@
             android:layout_width="@dimen/width_120x"
             android:layout_height="@dimen/size_150"
             android:scaleType="centerCrop"
-            android:src="@drawable/splash"
+            android:src="@drawable/demo_business"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
            />
