@@ -127,7 +127,7 @@
             android:layout_marginTop="@dimen/margin_20x"
             android:text="@string/save_continue"
             android:textStyle="bold"
-            android:background="@color/dareblue"
+            android:background="@color/primary"
             android:textSize="14sp"
             android:gravity="center"
             android:textColor="@color/white"

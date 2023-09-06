@@ -14,8 +14,10 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class SearchRecentActivity : MyAppCompatActivity() {
@@ -54,6 +56,29 @@ class SearchRecentActivity : MyAppCompatActivity() {
             val intent = Intent(this, BusinessDetailActivity::class.java)
             startActivity(intent)
         }
+        if (this.let {
+                SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
+            } == true) {
+            binding.header.ivFav.visibility = View.VISIBLE
+            binding.header.ivFav.setImageResource(R.drawable.baseline_favorite)
+
+        } else {
+            binding.header.ivFav.visibility = View.VISIBLE
+            binding.header.ivFav.setImageResource(R.drawable.fav_border)
+        }
+        binding.header.ivFav.setOnClickListener {
+            if (this.let {
+                    SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
+                } == true) {
+                val intent = Intent(this, FavouritesListActivity::class.java)
+                startActivity(intent)
+            }
+            else{
+                val intent = Intent(this, SignInActivity::class.java)
+                startActivity(intent)
+            }
+        }
+
         binding.ivFilter.setOnClickListener() {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
                 binding.showfiltersCC.visibility = View.GONE

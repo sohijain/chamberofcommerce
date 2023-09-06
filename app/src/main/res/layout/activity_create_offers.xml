@@ -69,7 +69,7 @@
                 android:layout_marginTop="@dimen/margin_20x"
                 android:background="@drawable/edittext"
                 android:gravity="start"
-                android:hint="@string/descriptions"
+                android:hint="@string/descriptions1"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_expirydate"
                 android:fontFamily="@font/outfit">

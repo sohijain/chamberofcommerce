@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.adapters
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
@@ -10,6 +11,9 @@ import com.bitcot.chamberofcommerce.R
 class OffersListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
 
     private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
+    private var image = arrayOf(R.drawable.offerslist, R.drawable.image_a, R.drawable.image_c,
+        R.drawable.image_b
+    )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -19,6 +23,8 @@ class OffersListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemName.text = name[position]
+        holder.profileIV.setImageResource(image[position])
+
     }
 
     override fun getItemCount(): Int {
@@ -27,10 +33,12 @@ class OffersListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemName: TextView
+        var profileIV: ImageView
 
 
         init {
             itemName = itemView.findViewById(R.id.nameTV)
+            profileIV = itemView.findViewById(R.id.profileIV)
 
         }
     }

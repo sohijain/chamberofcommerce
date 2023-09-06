@@ -27,7 +27,6 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     fun initViews(){
-        binding.header.ivAdd.visibility = View.GONE
         binding.header.ivBack.setOnClickListener { finish() }
     }
 }

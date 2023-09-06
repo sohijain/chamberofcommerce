@@ -22,6 +22,7 @@ import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
+import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
@@ -80,15 +81,25 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
             binding.companyIV.ivFav.visibility = View.VISIBLE
-            binding.companyIV.ivFav.setOnClickListener {
-                val intent = Intent(activity, FavouritesListActivity::class.java)
-                startActivity(intent)
-            }
+            binding.companyIV.ivFav.setImageResource(R.drawable.baseline_favorite)
+
         } else {
             binding.companyIV.ivFav.visibility = View.VISIBLE
             binding.companyIV.ivFav.setImageResource(R.drawable.fav_border)
 
         }
+        binding.companyIV.ivFav.setOnClickListener {
+            if (activity?.let {
+                    SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
+                } == true) {
+                val intent = Intent(activity, FavouritesListActivity::class.java)
+                startActivity(intent)
+            } else {
+                val intent = Intent(activity, SignInActivity::class.java)
+                startActivity(intent)
+            }
+        }
+
 
     }
 

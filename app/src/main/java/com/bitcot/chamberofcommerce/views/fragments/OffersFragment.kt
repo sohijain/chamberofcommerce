@@ -63,6 +63,7 @@ class OffersFragment (private val onItemClick :onItemClickListener): MyBaseFragm
 
         })
         binding.recentSearchRV.adapter = adapter
+        binding.header.ivAdd.visibility= View.VISIBLE
 
         binding.header.ivAdd.setOnClickListener {
             val intent = Intent(activity, CreateOffersActivity::class.java)
