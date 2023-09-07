@@ -24,7 +24,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
     private lateinit var categoryList : ArrayList<CategoryListData>
 
-     var adapter: TagsListAdapter?= null
+     var adapter: CategoryListAdapter?= null
 
     //    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
     var adapters: SearchResultsAdapter? = null
@@ -151,7 +151,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
             name.add("Event Management")
             name.add("Advertising")
             name.add("Food and Beverage")
-            adapter = TagsListAdapter(name)
+            adapter = CategoryListAdapter(name)
             binding.tagRV.adapter = adapter
 
 

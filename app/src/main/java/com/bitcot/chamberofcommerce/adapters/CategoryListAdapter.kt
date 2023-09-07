@@ -7,8 +7,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class CategoryListAdapter : RecyclerView.Adapter<CategoryListAdapter.ViewHolder>() {
-    private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
+class CategoryListAdapter(private val name: List<String>) : RecyclerView.Adapter<CategoryListAdapter.ViewHolder>() {
+//    private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
