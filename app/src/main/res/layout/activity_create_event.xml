@@ -41,14 +41,13 @@
         android:fontFamily="@font/outfit"/>
 
 
-        <EditText
-            android:id="@+id/tv_dose"
+        <Spinner
+            android:id="@+id/spinner_event"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/edittext"
             android:layout_marginTop="@dimen/height_15x"
             android:padding="@dimen/padding_12x"
-            android:hint="@string/category"
             android:textColor="@color/black"
             android:fontFamily="@font/outfit"/>
 

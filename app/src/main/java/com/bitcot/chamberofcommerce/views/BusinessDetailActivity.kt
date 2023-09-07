@@ -2,7 +2,9 @@ package com.bitcot.chamberofcommerce.views
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
 import androidx.core.content.ContentProviderCompat.requireContext
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -31,7 +33,26 @@ class BusinessDetailActivity : AppCompatActivity() {
         datainitialize()
 
         binding.downarrowIV.setOnClickListener {
+            if (binding.timeTV.isVisible) {
+                binding.timeTV.visibility = View.GONE
+                binding.timeTV.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.downarrows,
+                    0
+                )
 
+            } else {
+                binding.timeTV
+                    .setCompoundDrawablesWithIntrinsicBounds(
+                        0,
+                        0,
+                        R.drawable.downarrows,
+                        0
+                    )
+
+                binding.timeTV.visibility = View.VISIBLE
+            }
         }
 
         binding.businessDetailRV.layoutManager = LinearLayoutManager(this,LinearLayoutManager.HORIZONTAL,false)

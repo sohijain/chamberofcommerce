@@ -24,6 +24,8 @@ class SpinnerListAdapter(context: Context, resource: Int, objects: Array<String>
         val view = LayoutInflater.from(context).inflate(R.layout.spinner_typelisting, parent, false)
         val textView = view.findViewById<TextView>(android.R.id.text1)
 
+
+
         if (position == 0) {
 
             textView.setTextColor(ContextCompat.getColor(context, R.color.gray)) // Adjust color if needed

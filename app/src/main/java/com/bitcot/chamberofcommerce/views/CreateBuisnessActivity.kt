@@ -34,7 +34,7 @@ class CreateBuisnessActivity : AppCompatActivity() {
         setContentView(binding.root)
         binding.headerLL.tvTitle.setText("Create a Business")
         val spinner = findViewById<Spinner>(R.id.spinner_typeListing)
-        val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, listing)
+        val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, listing , )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter
 

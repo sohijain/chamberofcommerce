@@ -2,26 +2,29 @@ package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
+import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.adapters.TagsListAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
+    private lateinit var categoryList : ArrayList<CategoryListData>
+
+     var adapter: TagsListAdapter?= null
 
     //    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
     var adapters: SearchResultsAdapter? = null
@@ -29,6 +32,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
+
     }
 
     override fun initObservers() {
@@ -117,6 +121,43 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
         }
 
+        binding.categoriesTitleTV.setOnClickListener {
+            if (binding.tagRV.isVisible){
+                binding.tagRV.visibility = View.GONE
+
+                binding.categoriesTitleTV.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.baseline_keyboard_arrow_down_24,
+                    0
+                )
+
+            } else {
+                binding.categoriesTitleTV
+                    .setCompoundDrawablesWithIntrinsicBounds(
+                        0,
+                        0,
+                        R.drawable.baseline_keyboard_arrow_up_24,
+                        0
+                    )
+
+                binding.tagRV.visibility = View.VISIBLE
+            }
+            var name : ArrayList<String> =  ArrayList()
+            name.add("Architecture")
+            name.add("Aviation")
+            name.add("Accounts")
+            name.add("Attorneys")
+            name.add("Event Management")
+            name.add("Advertising")
+            name.add("Food and Beverage")
+            adapter = TagsListAdapter(name)
+            binding.tagRV.adapter = adapter
+
+
+            }
+
+
         binding.distanceTitleTV.setOnClickListener {
             if (binding.distanceCC.isVisible) {
                 binding.distanceCC.visibility = View.GONE
@@ -163,6 +204,9 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
         }
     }
+
+
+
 
     fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
