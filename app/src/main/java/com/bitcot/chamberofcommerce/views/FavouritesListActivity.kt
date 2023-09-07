@@ -39,7 +39,7 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
-        adapters = SearchResultsAdapter()
+        adapters = SearchResultsAdapter(this)
         binding.recentSearchRV.adapter = adapters
 
     }

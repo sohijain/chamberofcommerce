@@ -61,7 +61,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        adapter = RecentSearchAdapter()
+        adapter = RecentSearchAdapter(requireContext())
         binding.recentSearchRV.adapter = adapter
 
         adapter?.onConnected = {
@@ -70,7 +70,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         binding.basedRecentSearchTagRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
-            adapters = RecentSearchTagAdapter()
+            adapters = RecentSearchTagAdapter(requireContext())
             binding.basedRecentSearchTagRV.adapter = adapters
 
             adapters?.onConnected = {

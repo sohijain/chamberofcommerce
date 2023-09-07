@@ -46,7 +46,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
             this,
             LinearLayoutManager.VERTICAL, false
         )
-        adapters = SearchResultsAdapter()
+        adapters = SearchResultsAdapter(this)
         binding.recentSearchRV.adapter = adapters
 
         adapters?.onConnected = {

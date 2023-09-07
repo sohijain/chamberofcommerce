@@ -1,19 +1,25 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.content.Context
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RatingBar
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
+class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
 
     private var title =  arrayOf("One","Two","Three","Four")
+
+    private var ratings = arrayOf(4.5f, 3.0f, 5.0f, 2.5f)
 
 //    private var details = arrayOf("open","open","open","open")
 
@@ -32,6 +38,14 @@ class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHo
 //        holder.itemDetail.text = details[position]
         holder.itemprofile.setImageResource(image[position])
 
+        holder.ratingBar.rating = ratings[position] // Set the rating value
+
+        // Set rating color based on the rating value
+        val ratingColor = getRatingColor(ratings[position])
+        holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
+
+
+
         val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
@@ -47,12 +61,22 @@ class RecentSearchTagAdapter: RecyclerView.Adapter<RecentSearchTagAdapter.ViewHo
         return title.size
     }
 
+    private fun getRatingColor(rating: Float): Int {
+        // Customize this function to set color based on your rating thresholds
+        return when {
+            rating >= 4.0f -> ContextCompat.getColor(context, R.color.yellow)
+            rating >= 3.0f -> ContextCompat.getColor(context, R.color.yellow)
+            else -> ContextCompat.getColor(context, R.color.yellow)
+        }
+    }
+
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
         var itemprofile: ImageView
         var itemTitle: TextView
         var itemDetail: TextView
         var innerRecyclerView: RecyclerView = itemView.findViewById(R.id.recentSearchRV)
+        var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
 
         init {
             itemprofile = itemView.findViewById(R.id.imageIV)
