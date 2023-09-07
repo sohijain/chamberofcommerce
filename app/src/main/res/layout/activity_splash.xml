@@ -12,7 +12,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:src="@drawable/splashimg"
+        android:src="@drawable/splash"
         android:scaleType="fitXY">
 
     </ImageView>

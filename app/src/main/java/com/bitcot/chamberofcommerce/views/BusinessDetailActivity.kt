@@ -33,25 +33,14 @@ class BusinessDetailActivity : AppCompatActivity() {
         datainitialize()
 
         binding.downarrowIV.setOnClickListener {
-            if (binding.timeTV.isVisible) {
-                binding.timeTV.visibility = View.GONE
-                binding.timeTV.setCompoundDrawablesWithIntrinsicBounds(
-                    0,
-                    0,
-                    R.drawable.downarrows,
-                    0
-                )
+            if (binding.llTimeScheudle.isVisible) {
+                binding.llTimeScheudle.visibility = View.GONE
+                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_down_24)
 
             } else {
-                binding.timeTV
-                    .setCompoundDrawablesWithIntrinsicBounds(
-                        0,
-                        0,
-                        R.drawable.downarrows,
-                        0
-                    )
+                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_up_24)
 
-                binding.timeTV.visibility = View.VISIBLE
+                binding.llTimeScheudle.visibility = View.VISIBLE
             }
         }
 

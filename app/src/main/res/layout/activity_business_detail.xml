@@ -70,8 +70,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_5x"
                 android:numStars="5"
-                android:stepSize="0.5"
                 android:progressTint="@color/yellow"
+                android:stepSize="0.5"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/compTV" />
 
@@ -195,7 +195,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/margin_60x"
                         android:layout_marginTop="@dimen/margin_20x"
-                        android:src="@drawable/direction"/>
+                        android:src="@drawable/direction" />
 
                     <TextView
                         android:id="@+id/directionTV"
@@ -288,8 +288,8 @@
                 android:id="@+id/mapIV"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/height_80x"
-                android:layout_marginEnd="@dimen/margin_10x"
                 android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginEnd="@dimen/margin_10x"
                 android:src="@drawable/maps"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view2">
@@ -350,27 +350,213 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_12x"
-                android:layout_marginTop="@dimen/margin_14x"
-                android:src="@drawable/downarrows"
+                android:layout_marginTop="@dimen/margin_6x"
+
+                android:src="@drawable/baseline_keyboard_arrow_down_24"
                 app:layout_constraintStart_toEndOf="@id/timeTV"
                 app:layout_constraintTop_toBottomOf="@id/view3">
 
             </ImageView>
 
 
-            <include
-                android:id="@+id/time_layout"
-                layout="@layout/scheduletime"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@id/openTV" />
+            <LinearLayout
+                android:id="@+id/llTimeScheudle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_8x"
+                android:gravity="center"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/openTV"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <TextView
+                        android:id="@+id/monTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.5"
+                        android:gravity="end"
+                        android:text="@string/monday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/montimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:layout_weight="1.5"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tueTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tueday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/tuetimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/wedTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wednesday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/wedtimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/thurTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/thursday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/thurtimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/friTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/friday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/fritimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:orientation="horizontal"
+                    android:paddingBottom="@dimen/margin_20x">
+
+                    <TextView
+                        android:id="@+id/satTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/saturday"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/sattimeTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_30x"
+                        android:text="@string/time"
+                        android:textColor="@color/black"
+                        android:textSize="12sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
 
             <View
                 android:id="@+id/view4"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/size_4"
                 android:background="@color/gray"
-                app:layout_constraintTop_toBottomOf="@id/openTV">
+                app:layout_constraintTop_toBottomOf="@id/llTimeScheudle">
 
             </View>
 
