@@ -6,7 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mainLay"
     app:cardCornerRadius="@dimen/size_15"
-    android:background="@drawable/bgborder"
+    android:background="@drawable/edittext"
     app:cardElevation="@dimen/margin_6x"
     android:layout_marginStart="@dimen/margin_20x"
     android:layout_marginEnd="@dimen/margin_20x"

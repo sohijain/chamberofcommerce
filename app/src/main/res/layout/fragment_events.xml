@@ -22,30 +22,30 @@
 
 
 
-            <androidx.appcompat.widget.SearchView
-                android:id="@+id/searchView"
+            <Spinner
+                android:id="@+id/spinner_all_categories"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_40x"
                 android:layout_marginStart="@dimen/margin_20x"
                 android:layout_marginTop="@dimen/margin_16x"
                 android:layout_marginEnd="@dimen/margin_20x"
-                android:background="@drawable/bgborder"
+                android:background="@drawable/edittext"
                 app:iconifiedByDefault="false"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:queryHint="@string/show_all_categories"
+
                 app:searchIcon="@null" />
 
-            <ImageView
-                android:id="@+id/filterIcon"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_marginEnd="@dimen/margin_10x"
-                android:layout_marginBottom="@dimen/margin_10x"
-                android:src="@drawable/baseline_keyboard_arrow_down_24"
-                app:layout_constraintBottom_toBottomOf="@+id/searchView"
-                app:layout_constraintEnd_toEndOf="@+id/searchView" />
+<!--            <ImageView-->
+<!--                android:id="@+id/filterIcon"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="match_parent"-->
+<!--                android:layout_marginEnd="@dimen/margin_10x"-->
+<!--                android:layout_marginBottom="@dimen/margin_10x"-->
+<!--                android:src="@drawable/baseline_keyboard_arrow_down_24"-->
+<!--                app:layout_constraintBottom_toBottomOf="@+id/spinner_all_categories"-->
+<!--                app:layout_constraintEnd_toEndOf="@+id/spinner_all_categories" />-->
 
 
             <androidx.recyclerview.widget.RecyclerView
@@ -55,7 +55,7 @@
                 android:layout_marginTop="@dimen/margin_10x"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/searchView"
+                app:layout_constraintTop_toBottomOf="@+id/spinner_all_categories"
                 tools:listitem="@layout/item_events">
 
             </androidx.recyclerview.widget.RecyclerView>

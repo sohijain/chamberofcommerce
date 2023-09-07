@@ -56,7 +56,7 @@
         android:id="@+id/showfiltersCC"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintTop_toBottomOf="@id/searchView">
 
         <TextView
@@ -365,6 +365,8 @@
             android:textColor="@color/black"
             app:layout_constraintTop_toBottomOf="@+id/viewFour"/>
 
+
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/categoriesCC"
             android:layout_width="match_parent"
@@ -384,11 +386,12 @@
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/tagRV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
                     android:padding="@dimen/padding_10x"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    app:spanCount="5"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                     tools:listitem="@layout/item_tag"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"

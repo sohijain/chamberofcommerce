@@ -20,7 +20,6 @@
            >
 
 
-
     <TextView
         android:id="@+id/tvSignIn"
         android:layout_width="match_parent"
@@ -28,7 +27,7 @@
         android:drawableStart="@drawable/ic_person"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         android:padding="@dimen/height_10x"
         android:text="@string/signin"
         android:layout_marginTop="@dimen/margin_25x"
@@ -54,11 +53,27 @@
         android:fontFamily="@font/outfit"
         android:gravity="center_vertical"
 
-
         />
 
+            <TextView
+                android:id="@+id/changePasswordTv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawableStart="@drawable/pswd"
+                android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+                android:drawablePadding="@dimen/margin_20x"
+                android:background="@drawable/edittext"
+                android:padding="@dimen/height_10x"
+                android:text="@string/change_password"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/myProfileTv"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:fontFamily="@font/outfit"
+                android:gravity="center_vertical"
 
-    <TextView
+                />
+
+            <TextView
         android:id="@+id/myBussinessTv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -67,7 +82,7 @@
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
         android:background="@drawable/bgborder"
-        app:layout_constraintTop_toBottomOf="@id/myProfileTv"
+        app:layout_constraintTop_toBottomOf="@id/changePasswordTv"
         android:padding="@dimen/height_10x"
         android:visibility="gone"
         android:layout_marginTop="@dimen/margin_20x"
@@ -75,7 +90,6 @@
         android:gravity="center_vertical"
 
         />
-
 
     <TextView
         android:id="@+id/myBusninessActivityTV"
@@ -95,6 +109,7 @@
 
         />
 
+
     <TextView
         android:id="@+id/memberBenefitsTV"
         android:layout_width="match_parent"
@@ -103,7 +118,7 @@
         android:drawableStart="@drawable/ic_member_benefit"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         app:layout_constraintTop_toBottomOf="@id/myBusninessActivityTV"
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
@@ -121,7 +136,7 @@
         android:drawableStart="@drawable/ic_contact"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         app:layout_constraintTop_toBottomOf="@id/memberBenefitsTV"
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
@@ -138,7 +153,7 @@
         android:drawableStart="@drawable/ic_about"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         app:layout_constraintTop_toBottomOf="@id/contactUs"
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
@@ -149,14 +164,14 @@
 
 
     <TextView
-        android:id="@+id/settingsTv"
+        android:id="@+id/logOutTv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/settings"
-        android:drawableStart="@drawable/ic_setting"
+        android:text="@string/logout"
+        android:drawableStart="@drawable/logout"
         android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
         android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
+        android:background="@drawable/edittext"
         app:layout_constraintTop_toBottomOf="@id/aboutTv"
         android:padding="@dimen/height_10x"
         android:layout_marginTop="@dimen/margin_20x"
