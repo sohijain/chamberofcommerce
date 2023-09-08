@@ -15,6 +15,9 @@
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".views.AboutUsActivity"
+            android:exported="false" />
+        <activity
             android:name=".views.MemberBenefitsActivity"
             android:exported="false" />
         <activity

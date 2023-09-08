@@ -240,7 +240,7 @@
             android:layout_marginTop="@dimen/margin_10x"
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
-            android:background="@color/black"
+            android:background="@color/gray"
             app:layout_constraintTop_toBottomOf="@+id/distanceCC"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

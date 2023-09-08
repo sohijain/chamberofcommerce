@@ -49,40 +49,45 @@
             </Spinner>
 
             <EditText
-                android:id="@+id/edt_companyName"
-                android:hint="@string/company_name"
+                android:id="@+id/edt_businessName"
+                android:hint="@string/business_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toBottomOf="@id/spinner_typeListing"
                 android:padding="@dimen/margin_12x"
                 android:background="@drawable/edittext"
                 android:layout_marginTop="@dimen/height_20x"
+                android:textSize="16sp"
                 android:fontFamily="@font/outfit">
 
             </EditText>
 
 
             <EditText
-                android:id="@+id/edt_businessname"
-                android:hint="@string/business_name"
+                android:id="@+id/edt_business_description"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/margin_12x"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginTop="@dimen/margin_15x"
+                android:layout_weight="1"
+                android:autofillHints=""
                 android:background="@drawable/edittext"
-                app:layout_constraintTop_toBottomOf="@id/edt_companyName"
-                android:layout_marginTop="@dimen/height_20x"
-                android:fontFamily="@font/outfit">
-
-            </EditText>
-
+                android:gravity="start"
+                android:hint="@string/business_description"
+                android:inputType="text"
+                app:layout_constraintTop_toBottomOf="@id/edt_businessName"
+                android:padding="@dimen/padding_10x"
+                android:textColor="@color/black"
+                android:textSize="16sp"
+                android:fontFamily="@font/outfit"/>
             <EditText
                 android:id="@+id/edt_businessEmail"
                 android:hint="@string/business_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/margin_12x"
+                android:textSize="16sp"
                 android:background="@drawable/edittext"
-                app:layout_constraintTop_toBottomOf="@id/edt_businessname"
+                app:layout_constraintTop_toBottomOf="@id/edt_business_description"
                 android:layout_marginTop="@dimen/height_20x"
                 android:fontFamily="@font/outfit"
                 >
@@ -96,6 +101,7 @@
                 android:layout_height="wrap_content"
                 android:padding="@dimen/margin_12x"
                 android:background="@drawable/edittext"
+                android:textSize="16sp"
                 app:layout_constraintTop_toBottomOf="@id/edt_businessEmail"
                 android:layout_marginTop="@dimen/height_20x"
                 android:fontFamily="@font/outfit">
@@ -109,6 +115,7 @@
                 android:layout_height="wrap_content"
                 android:drawableEnd="@drawable/map"
                 android:padding="@dimen/margin_12x"
+                android:textSize="16sp"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/edt_businessPhone"
                 android:layout_marginTop="@dimen/height_20x"
@@ -122,6 +129,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/margin_12x"
+                android:textSize="16sp"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/edt_locations"
                 android:layout_marginTop="@dimen/height_20x"
