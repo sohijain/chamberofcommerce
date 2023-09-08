@@ -141,8 +141,8 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
             <ImageView
                 android:id="@+id/ivFav"
-                android:layout_width="@dimen/size_14"
-                android:layout_height="@dimen/size_14"
+                android:layout_width="@dimen/width_20x"
+                android:layout_height="@dimen/height_15x"
                 android:src="@drawable/ic_fav"
                 app:layout_constraintStart_toEndOf="@id/imageIV"
                 app:layout_constraintTop_toBottomOf="@id/ratingBar"

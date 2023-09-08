@@ -15,7 +15,7 @@ class CategoryListAdapter(private val name: List<String>) : RecyclerView.Adapter
         viewType: Int
     ): CategoryListAdapter.ViewHolder {
 
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_category,parent,false)
+        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_tag,parent,false)
         return ViewHolder(v)
 
     }
@@ -29,7 +29,7 @@ class CategoryListAdapter(private val name: List<String>) : RecyclerView.Adapter
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        var itemName : TextView = itemView.findViewById(R.id.business_listTV)
+        var itemName : TextView = itemView.findViewById(R.id.bmiTV)
     }
 
 }

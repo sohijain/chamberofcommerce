@@ -56,7 +56,7 @@
         android:id="@+id/showfiltersCC"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
+
         app:layout_constraintTop_toBottomOf="@id/searchView">
 
         <TextView
@@ -64,7 +64,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="left"
-            android:drawableEnd="@drawable/baseline_filter_list_24"
             android:text="@string/filters"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -388,9 +387,12 @@
                     android:id="@+id/tagRV"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    app:spanCount="5"
-                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:layoutManager="com.google.android.flexbox.FlexboxLayoutManager"
+                    app:flexDirection="row"
+                    app:flexWrap="wrap"
+                    app:justifyContent="flex_start"
+                    app:alignItems="flex_start"
+                    app:alignContent="flex_start"
                     tools:listitem="@layout/item_tag"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"

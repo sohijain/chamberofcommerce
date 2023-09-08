@@ -86,8 +86,10 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.ivFilter.setOnClickListener() {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
                 binding.showfiltersCC.visibility = View.GONE
+                binding.ivFilter.setImageResource(R.drawable.filters)
 
             } else {
+                binding.ivFilter.setImageResource(R.drawable.filterdown)
                 binding.showfiltersCC.visibility = View.VISIBLE
 
             }
@@ -152,10 +154,26 @@ class SearchRecentActivity : MyAppCompatActivity() {
             name.add("Advertising")
             name.add("Food and Beverage")
             adapter = CategoryListAdapter(name)
+            binding.tagRV.layoutManager = LinearLayoutManager(
+                this,
+                LinearLayoutManager.HORIZONTAL, false
+            )
             binding.tagRV.adapter = adapter
 
 
             }
+
+        binding.alphabeticalAtoZTV.setOnClickListener {
+            if (binding.alphabeticalAtoZTV.isChecked) {
+                binding.alphabeticalZtoATV.isChecked = false
+            }
+        }
+
+        binding.alphabeticalZtoATV.setOnClickListener {
+            if (binding.alphabeticalZtoATV.isChecked) {
+                binding.alphabeticalAtoZTV.isChecked = false
+            }
+        }
 
 
         binding.distanceTitleTV.setOnClickListener {
