@@ -28,9 +28,9 @@ class AboutUsActivity : AppCompatActivity() {
     private fun datainitialize(){
         clientList = mutableListOf<businessDetaildata>() as ArrayList<businessDetaildata>
         clientList.add(
-            businessDetaildata(R.drawable.comp))
-        clientList.add(businessDetaildata(R.drawable.comp2))
-        clientList.add(businessDetaildata(R.drawable.comp3))
+            businessDetaildata(R.drawable.officebuilding))
+        clientList.add(businessDetaildata(R.drawable.modernbuilding))
+        clientList.add(businessDetaildata(R.drawable.officebuilding))
 
         binding.ourClientsRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.HORIZONTAL,false)

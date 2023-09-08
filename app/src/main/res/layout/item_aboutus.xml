@@ -11,7 +11,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="@dimen/margin_10x"
-        app:cardCornerRadius="@dimen/margin_20x"
+        app:cardCornerRadius="@dimen/margin_10x"
         >
 
         <ImageView
@@ -22,7 +22,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:padding="@dimen/margin_20x"
-            android:src="@drawable/comp"/>
+            android:src="@drawable/officebuilding"/>
 
     </androidx.cardview.widget.CardView>
 

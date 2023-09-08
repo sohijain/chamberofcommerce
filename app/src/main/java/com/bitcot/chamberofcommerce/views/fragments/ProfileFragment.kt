@@ -71,8 +71,8 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
 
-        binding.contactUs.setOnClickListener {
-            val intent = Intent(activity, ContactUsActivity::class.java)
+        binding.logOutTv.setOnClickListener {
+            val intent = Intent(activity, SignInActivity::class.java)
             startActivity(intent)
         }
 
@@ -84,6 +84,12 @@ class ProfileFragment : MyBaseFragment(R.layout.fragment_profile) {
             val intent = Intent(activity, AboutUsActivity::class.java)
             startActivity(intent)
         }
+        binding.contactUs.setOnClickListener {
+            val intent = Intent(activity, ContactUsActivity::class.java)
+            startActivity(intent)
+        }
+
+
     }
 
 }
