@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce
 
 import android.app.Application
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.viewbinding.BuildConfig
 import com.bitcot.chamberofcommerce.constants.KBConstants.USER
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -28,7 +29,9 @@ class ChamberCommerceApp : Application() {
     override fun onCreate() {
         super.onCreate()
         registerActivityLifecycleCallbacks(COCAppLifeCycleTracker())
-
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         DEBUG = BuildConfig.DEBUG
     }
+
+
 }
