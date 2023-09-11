@@ -42,5 +42,6 @@ class FavouritesListActivity : MyAppCompatActivity() {
         adapters = SearchResultsAdapter(this)
         binding.recentSearchRV.adapter = adapters
 
+
     }
 }
