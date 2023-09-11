@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -19,6 +20,7 @@ import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.android.flexbox.FlexboxLayoutManager
 
 class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
@@ -154,10 +156,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
             name.add("Advertising")
             name.add("Food and Beverage")
             adapter = CategoryListAdapter(name)
-            binding.tagRV.layoutManager = LinearLayoutManager(
-                this,
-                LinearLayoutManager.HORIZONTAL, false
-            )
+
             binding.tagRV.adapter = adapter
 
 
@@ -176,51 +175,51 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
 
 
-        binding.distanceTitleTV.setOnClickListener {
-            if (binding.distanceCC.isVisible) {
-                binding.distanceCC.visibility = View.GONE
-                binding.distanceTitleTV.setCompoundDrawablesWithIntrinsicBounds(
-                    0,
-                    0,
-                    R.drawable.baseline_keyboard_arrow_down_24,
-                    0
-                )
-
-            } else {
-                binding.distanceTitleTV
-                    .setCompoundDrawablesWithIntrinsicBounds(
-                        0,
-                        0,
-                        R.drawable.baseline_keyboard_arrow_up_24,
-                        0
-                    )
-
-                binding.distanceCC.visibility = View.VISIBLE
-            }
-        }
-
-        binding.dateTitleTV.setOnClickListener {
-            if (binding.dateCC.isVisible) {
-                binding.dateCC.visibility = View.GONE
-                binding.dateTitleTV.setCompoundDrawablesWithIntrinsicBounds(
-                    0,
-                    0,
-                    R.drawable.baseline_keyboard_arrow_down_24,
-                    0
-                )
-
-            } else {
-                binding.dateTitleTV
-                    .setCompoundDrawablesWithIntrinsicBounds(
-                        0,
-                        0,
-                        R.drawable.baseline_keyboard_arrow_up_24,
-                        0
-                    )
-
-                binding.dateCC.visibility = View.VISIBLE
-            }
-        }
+//        binding.distanceTitleTV.setOnClickListener {
+//            if (binding.distanceCC.isVisible) {
+//                binding.distanceCC.visibility = View.GONE
+//                binding.distanceTitleTV.setCompoundDrawablesWithIntrinsicBounds(
+//                    0,
+//                    0,
+//                    R.drawable.baseline_keyboard_arrow_down_24,
+//                    0
+//                )
+//
+//            } else {
+//                binding.distanceTitleTV
+//                    .setCompoundDrawablesWithIntrinsicBounds(
+//                        0,
+//                        0,
+//                        R.drawable.baseline_keyboard_arrow_up_24,
+//                        0
+//                    )
+//
+//                binding.distanceCC.visibility = View.VISIBLE
+//            }
+//        }
+//
+//        binding.dateTitleTV.setOnClickListener {
+//            if (binding.dateCC.isVisible) {
+//                binding.dateCC.visibility = View.GONE
+//                binding.dateTitleTV.setCompoundDrawablesWithIntrinsicBounds(
+//                    0,
+//                    0,
+//                    R.drawable.baseline_keyboard_arrow_down_24,
+//                    0
+//                )
+//
+//            } else {
+//                binding.dateTitleTV
+//                    .setCompoundDrawablesWithIntrinsicBounds(
+//                        0,
+//                        0,
+//                        R.drawable.baseline_keyboard_arrow_up_24,
+//                        0
+//                    )
+//
+//                binding.dateCC.visibility = View.VISIBLE
+//            }
+//        }
     }
 
 
