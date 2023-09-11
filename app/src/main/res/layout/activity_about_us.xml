@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.AboutUsActivity">
+
+    <ImageView
+        android:id="@+id/companyIV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scaleType="fitXY"
+        app:layout_constraintTop_toTopOf="parent"
+        android:src="@drawable/aboutus">
+
+    </ImageView>
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/header_app">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_20x"
+        app:layout_constraintTop_toBottomOf="@id/companyIV">
+
+        <TextView
+            android:id="@+id/chamber_of_commerce"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:textSize="24sp"
+            android:textColor="@color/black"
+            android:fontFamily="@font/outfit_bold"
+            android:text="@string/coc">
+
+        </TextView>
+
+
+        <ImageView
+            android:id="@+id/company2IV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/chamber_of_commerce"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:src="@drawable/company2"
+            >
+        </ImageView>
+
+        <TextView
+            android:layout_width="190dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginEnd="@dimen/margin_10x"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            android:fontFamily="@font/outfit"
+            app:layout_constraintTop_toBottomOf="@id/chamber_of_commerce"
+            app:layout_constraintStart_toEndOf="@id/company2IV"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:text="@string/company_detail">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/company3TV_detail"
+            android:layout_width="190dp"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textSize="13sp"
+            android:paddingEnd="@dimen/padding_10x"
+            android:fontFamily="@font/outfit"
+            app:layout_constraintTop_toBottomOf="@id/company2IV"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:text="@string/company_detail">
+
+        </TextView>
+
+        <ImageView
+            android:id="@+id/company3IV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/company2IV"
+            android:src="@drawable/company3"
+            android:layout_marginTop="@dimen/margin_25x"
+            app:layout_constraintStart_toEndOf="@id/company3TV_detail">
+
+        </ImageView>
+
+
+            <ImageView
+                android:id="@+id/company4IV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintTop_toBottomOf="@id/company3TV_detail"
+                android:src="@drawable/company4"
+                android:layout_gravity="center">
+
+            </ImageView>
+
+        <TextView
+            android:id="@+id/our_missionTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/company4IV"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/our_mission"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:fontFamily="@font/outfit_bold"
+            android:layout_marginTop="@dimen/margin_20x">
+
+        </TextView>
+
+        <TextView
+            android:id="@+id/company_detailTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/our_missionTV"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/company_detail"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:fontFamily="@font/outfit"
+            android:layout_marginTop="@dimen/margin_10x">
+
+        </TextView>
+
+        <ImageView
+            android:id="@+id/company5IV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            app:layout_constraintTop_toBottomOf="@id/company_detailTV"
+            android:src="@drawable/company4"
+            android:layout_gravity="center">
+
+        </ImageView>
+
+        <TextView
+            android:id="@+id/our_clientsTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/company5IV"
+            app:layout_constraintStart_toStartOf="parent"
+            android:text="@string/our_clients"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:fontFamily="@font/outfit_bold"
+            android:layout_marginTop="@dimen/margin_20x">
+
+        </TextView>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/our_clientsRV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintTop_toBottomOf="@id/our_clientsTV"
+           >
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

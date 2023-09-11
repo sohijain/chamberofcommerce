@@ -113,10 +113,10 @@
     <string name="basic_detail"><u>Basic Detail</u></string>
     <string name="add_detail"><u>Additional Detail</u></string>
     <string name="type_listing"><font size="16">Type of Listing</font></string>
-    <string name="company_name">Company Name</string>
     <string name="position">Position</string>
     <string name="location">Location</string>
     <string name="business_email">Business Email</string>
+    <string name="business_description">Business Description</string>
     <string name="business_website">Business Website</string>
     <string name="business_phoneno">Business Phone Number</string>
     <string name="saveContinue">Save &amp; Continue</string>
@@ -259,7 +259,7 @@
     <string name="get_started">Get Started</string>
     <string name="done">Done</string>
 
-                    <!--  dialog offer-->
+    <!--  dialog offer-->
     <string name="starbucks">Starbucks </string>
     <string name="percentoff">Win 25% instant off code</string>
     <string name="offer_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, </string>
@@ -272,6 +272,11 @@
     <string name="terms">Terms &amp; Conditions</string>
     <string name="edit_profile">Edit Profile</string>
 
+<!--                                 About Us-->
 
+    <string name="coc">Chamber-Of-Commerce</string>
+    <string name="company_detail">At Bright Side Office Solutions, we\'re dedicated to making your workspace shine. Whether you\'re a small startup or a large corporation, we\'ve got the solutions you need to create productive and inspiring office environment. At Bright Side Office Solutions, we\'re dedicated to making your workspace shine.</string>
+    <string name="our_mission">Our Mission</string>
+    <string name="our_clients">Our Clients</string>
 
 </resources>
