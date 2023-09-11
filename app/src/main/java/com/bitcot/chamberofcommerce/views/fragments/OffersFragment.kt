@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnClickListener
+import android.widget.ImageView
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -21,7 +22,8 @@ import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
-class OffersFragment (private val onItemClick :onItemClickListener): MyBaseFragment(R.layout.fragment_offers) {
+class OffersFragment(private val onItemClick: onItemClickListener) :
+    MyBaseFragment(R.layout.fragment_offers) {
 
 
     private val binding by viewBinding(FragmentOffersBinding::bind)
@@ -58,12 +60,17 @@ class OffersFragment (private val onItemClick :onItemClickListener): MyBaseFragm
                 builder.setView(dialogView)
                 val alertDialog = builder.create()
                 alertDialog.setCancelable(true)
+                val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
+                ivClose.setOnClickListener() {
+                    alertDialog.dismiss()
+                }
+
                 alertDialog.show()
             }
 
         })
         binding.recentSearchRV.adapter = adapter
-        binding.header.ivAdd.visibility= View.VISIBLE
+        binding.header.ivAdd.visibility = View.VISIBLE
 
         binding.header.ivAdd.setOnClickListener {
             val intent = Intent(activity, CreateOffersActivity::class.java)
@@ -82,7 +89,8 @@ class OffersFragment (private val onItemClick :onItemClickListener): MyBaseFragm
         }
 
     }
-    public interface onItemClickListener{
+
+    public interface onItemClickListener {
         fun onBackClick()
     }
 }

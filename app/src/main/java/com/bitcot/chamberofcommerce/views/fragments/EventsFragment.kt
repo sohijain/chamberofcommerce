@@ -37,7 +37,7 @@ class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFrag
 
     val listing =
         arrayOf(
-            "Cultural and Arts Events","Recreational and Sporting Events","Educational and Workshops",
+           "Show All Categories" ,"Cultural and Arts Events","Recreational and Sporting Events","Educational and Workshops",
             "Community Service and Volunteering","Social and Networking Events","Health and Wellness Events",
             "Community Planning and Engagement","Women Welfare Event"
         )
