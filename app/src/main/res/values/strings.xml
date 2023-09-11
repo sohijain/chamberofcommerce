@@ -278,5 +278,10 @@
     <string name="company_detail">At Bright Side Office Solutions, we\'re dedicated to making your workspace shine. Whether you\'re a small startup or a large corporation, we\'ve got the solutions you need to create productive and inspiring office environment. At Bright Side Office Solutions, we\'re dedicated to making your workspace shine.</string>
     <string name="our_mission">Our Mission</string>
     <string name="our_clients">Our Clients</string>
+    <string name="bullted_list"><li> Buy any prepaid deals on nearbuy.com and enter code NBLUCKY and stand a chance to win a discount code worth Rs 500 on nearbuy.com.</li>
+        \n <li>No minimum purchase.</li>
+        \n <li>NBLUCKY code is applicable on all deals except Movies, Gift cards &amp; Home services.</li>
+        \n <li>Each person is eligible to apply the code every time they make a purchase on company.com.</li>
+    </string>
 
 </resources>

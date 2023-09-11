@@ -18,20 +18,32 @@ class SpinnerListAdapter(context: Context, resource: Int, objects: Array<String>
         return position != 0
     }
 
+
     @SuppressLint("ViewHolder")
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
 //        val view = super.getView(position, convertView, parent)
         val view = LayoutInflater.from(context).inflate(R.layout.spinner_typelisting, parent, false)
         val textView = view.findViewById<TextView>(android.R.id.text1)
+        // Get the data item for this position
+        val item = getItem(position)
+
+        if (item != null) {
+            textView.text = item.toString() // Set the text based on the data item
+            if (position == 0) {
+                textView.setTextColor(ContextCompat.getColor(context, R.color.grey)) // Adjust color if needed
+            } else {
+                textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
+            }
+        }
 
 
-
+/*
         if (position == 0) {
-
             textView.setTextColor(ContextCompat.getColor(context, R.color.gray)) // Adjust color if needed
         } else {
             textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
         }
+*/
 
         return view
     }
