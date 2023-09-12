@@ -71,8 +71,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
     }
 
-
-
     private fun OnClickTime() {
         val calendar = Calendar.getInstance()
         val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -180,7 +178,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         dialog.show()*/
 
     }
-
     override fun onItemsSelected(selectedItems: MutableSet<String>) {
         selectedItemsList.clear()
         selectedItemsList.addAll(selectedItems)

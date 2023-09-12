@@ -58,10 +58,10 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         {
             it?.let {
                 var updatedErrorMessage: String? = null
-                if (it.contains("_")){
+                if (it.contains("_")) {
                     updatedErrorMessage = it.replace("_", " ")
                     showSnackbar(updatedErrorMessage.toLowerCase())
-                }else{
+                } else {
                     updatedErrorMessage = it
                     showSnackbar(updatedErrorMessage.toLowerCase())
                 }
@@ -110,11 +110,16 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
 
     fun showKeyboard() {
         activity?.let {
-            val inputManager = it.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            val inputManager =
+                it.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             // check if no view has focus:
             val view = it.getCurrentFocus()
             view?.let {
-                inputManager.toggleSoftInputFromWindow(view.windowToken, InputMethodManager.SHOW_FORCED, 0)
+                inputManager.toggleSoftInputFromWindow(
+                    view.windowToken,
+                    InputMethodManager.SHOW_FORCED,
+                    0
+                )
             }
         }
     }
@@ -124,7 +129,11 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         val updatedMessgae: String = Html.fromHtml(text).toString()
 
         mBaseView?.let {
-            val snackbar = Snackbar.make(activity?.findViewById(android.R.id.content)!!, updatedMessgae.capitalize(), Snackbar.LENGTH_LONG)
+            val snackbar = Snackbar.make(
+                activity?.findViewById(android.R.id.content)!!,
+                updatedMessgae.capitalize(),
+                Snackbar.LENGTH_LONG
+            )
             snackbar.setDuration(2200)
             val snackbarView = snackbar.getView()
             activity?.let {
@@ -143,7 +152,11 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         val updatedMessgae: String = Html.fromHtml(text).toString()
 
         mBaseView?.let {
-            val snackbar = Snackbar.make(activity?.findViewById(android.R.id.content)!!, updatedMessgae.capitalize(), Snackbar.LENGTH_LONG)
+            val snackbar = Snackbar.make(
+                activity?.findViewById(android.R.id.content)!!,
+                updatedMessgae.capitalize(),
+                Snackbar.LENGTH_LONG
+            )
             snackbar.setDuration(duration)
             val snackbarView = snackbar.getView()
             activity?.let {
@@ -158,7 +171,7 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
 
     }
 
-     fun showProgress() {
+    fun showProgress() {
         hideKeyboard()
         if (mBaseView == null) {
             futureShowProgress = true
@@ -171,7 +184,7 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         }
     }
 
-     fun hideProgress() {
+    fun hideProgress() {
         futureShowProgress = false
         if (progressShown) {
             mBaseView?.removeView(mLoaderView)
@@ -185,7 +198,11 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         }
     }
 
-    protected fun showAlertDialogOk(title: String, message: String, listener: DialogInterface.OnClickListener) {
+    protected fun showAlertDialogOk(
+        title: String,
+        message: String,
+        listener: DialogInterface.OnClickListener
+    ) {
         context?.let {
             val builder = AlertDialog.Builder(it)
             builder.setTitle(title)

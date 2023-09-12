@@ -78,13 +78,14 @@
             app:layout_constraintTop_toBottomOf="@id/txt_percentoff">
 
             <TextView
-                android:id="@+id/edt_code"
+                android:id="@+id/txt_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:layout_constraintTop_toTopOf="parent"
                 android:layout_marginTop="@dimen/margin_15x"
                 app:layout_constraintStart_toStartOf="parent"
-                android:text="*******"
+                android:text="@string/starbucks"
+                android:inputType="textPassword"
                 android:textSize="15sp"
                 android:layout_marginStart="@dimen/margin_10x"
                 android:fontFamily="@font/outfit"
@@ -95,7 +96,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/show"
-                app:layout_constraintStart_toEndOf="@id/edt_code"
+                app:layout_constraintStart_toEndOf="@id/txt_code"
                 android:textColor="@color/dark_blue"
                 android:textSize="14sp"
                 android:layout_marginStart="@dimen/margin_30x"
