@@ -20,6 +20,7 @@ import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
@@ -67,6 +68,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         adapter?.onConnected = {
             showPopup(requireContext())
         }
+        adapter?.onImage = {
+            val intent = Intent(activity, BusinessDetailActivity::class.java)
+            startActivity(intent)
+        }
+
 
         binding.basedRecentSearchTagRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
@@ -75,6 +81,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
             adapters?.onConnected = {
                 showPopup(requireContext())
+            }
+            adapters?.onImage = {
+                val intent = Intent(activity, BusinessDetailActivity::class.java)
+                startActivity(intent)
             }
         }
         if (activity?.let {

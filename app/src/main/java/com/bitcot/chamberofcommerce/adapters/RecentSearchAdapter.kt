@@ -16,6 +16,7 @@ import com.bitcot.chamberofcommerce.R
 class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
+    var onImage: ((Int) -> Unit)? = null
 
     private var title =  arrayOf("Business Name 1","Business Name 2","Business Name 3","Business Name 4")
 
@@ -84,6 +85,9 @@ class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<Re
 
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
+            }
+            itemprofile.setOnClickListener {
+                onImage?.invoke(absoluteAdapterPosition)
             }
 
         }

@@ -271,8 +271,13 @@
     <string name="copy">Copy</string>
     <string name="terms">Terms &amp; Conditions</string>
     <string name="edit_profile">Edit Profile</string>
+    <string name="choose_option">Choose option!</string>
+    <string name="camera">Camera</string>
+    <string name="photo">Photo</string>
+    <string name="temp_images_dir">temp_images</string>
+    <string name="temp_images">temp_image.jpg</string>
 
-<!--                                 About Us-->
+    <!--                                 About Us-->
 
     <string name="coc">Chamber-Of-Commerce</string>
     <string name="company_detail">At Bright Side Office Solutions, we\'re dedicated to making your workspace shine. Whether you\'re a small startup or a large corporation, we\'ve got the solutions you need to create productive and inspiring office environment. At Bright Side Office Solutions, we\'re dedicated to making your workspace shine.</string>

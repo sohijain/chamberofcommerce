@@ -473,7 +473,17 @@
                     android:layout_height="1dp"
                     android:background="@color/gray"
                     android:layout_marginTop="@dimen/margin_4x"
-                    app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio"></View>
+                    app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio"/>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/addimgaesrecyclerview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/margin_20x"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/view5"
+                    app:layout_constraintStart_toStartOf="parent"/>
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/card_portfolio"
@@ -481,9 +491,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_16x"
                     app:cardElevation="0dp"
-                    app:layout_constraintTop_toBottomOf="@id/txt_add_portfolio">
+                    app:layout_constraintTop_toBottomOf="@id/addimgaesrecyclerview">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/addImagesLL"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/rectangleborder">
@@ -573,6 +584,17 @@
 
                         >
 
+                        <VideoView
+                            android:id="@+id/fullvideoIV"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/height_150x"
+                            android:scaleType="fitXY"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+
                         <ImageView
                             android:id="@+id/img_addVideo"
                             android:layout_width="wrap_content"
@@ -657,6 +679,18 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/rectangleborder">
+
+                        <ImageView
+                            android:id="@+id/fullimageIV"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/height_150x"
+                            android:src="@drawable/upload"
+                            android:scaleType="fitXY"
+                            android:visibility="gone"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
 
                         <ImageView
                             android:id="@+id/img_businessLogo"

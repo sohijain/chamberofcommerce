@@ -1,8 +1,11 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -17,7 +20,7 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
     val binding by viewBinding(ActivityFavouritesListBinding::inflate)
 
-    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
+    var adapters: SearchResultsAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +45,23 @@ class FavouritesListActivity : MyAppCompatActivity() {
         adapters = SearchResultsAdapter(this)
         binding.recentSearchRV.adapter = adapters
 
+        adapters?.onConnected = {
+            showPopup(this)
+        }
 
+
+    }
+
+    fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+
+        // You can customize the dialog further using alertDialogBuilder methods
+
+        val alertDialog = alertDialogBuilder.create()
+        alertDialog.show()
     }
 }

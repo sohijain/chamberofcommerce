@@ -27,7 +27,7 @@
                 <androidx.appcompat.widget.SearchView
                     android:id="@+id/searchView"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/height_40x"
+                    android:layout_height="@dimen/height_45x"
                     android:layout_marginStart="@dimen/margin_30x"
                     android:layout_marginTop="@dimen/margin_20x"
                     android:layout_marginEnd="@dimen/margin_80x"
@@ -37,12 +37,22 @@
                     app:queryHint="@string/search" />
 
                 <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignEnd="@+id/searchView"
+                    android:layout_alignBottom="@+id/searchView"
+                    android:src="@drawable/searchright"
+                    app:layout_constraintEnd_toEndOf="@id/searchView">
+
+                </ImageView>
+
+                <ImageView
                     android:id="@+id/filterIcon"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_alignParentRight="true"
                     android:layout_marginRight="@dimen/height_30x"
-                    android:layout_marginTop="@dimen/margin_30x"
+                    android:layout_marginTop="@dimen/margin_35x"
                     android:src="@drawable/graph" />
             </RelativeLayout>
 

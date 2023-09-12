@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_imgCardView"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/size_10"
+    android:layout_marginStart="@dimen/margin_5x"
+    android:layout_marginEnd="@dimen/margin_20x"
+    android:background="@color/ic_launcher_background"
+    app:cardElevation="@dimen/margin_6x"
+    app:strokeWidth="@dimen/height_2x"
+    app:layout_constraintTop_toBottomOf="@+id/homeTV"
+    android:layout_marginTop="@dimen/margin_10x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:id="@+id/profile_img"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:src="@drawable/business"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/delete"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:background="@drawable/baseline_close_24"
+            android:gravity="center"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_6"
+            app:layout_constraintTop_toTopOf="@id/profile_img"
+            android:visibility="visible"
+            android:layout_marginEnd="@dimen/margin_5x"
+            app:layout_constraintStart_toEndOf="@id/profile_img"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

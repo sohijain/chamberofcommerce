@@ -126,6 +126,7 @@
     <dimen name="width_350x">350dp</dimen>
 
     <!--heightValue-->
+    <dimen name="height_2x">2dp</dimen>
     <dimen name="height_5x">5dp</dimen>
     <dimen name="height_10x">10dp</dimen>
     <dimen name="height_15x">15dp</dimen>
