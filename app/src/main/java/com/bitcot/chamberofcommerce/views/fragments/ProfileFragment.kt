@@ -102,19 +102,22 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         alertDialogBuilder.setView(popupView)
         val btnlogout = popupView.findViewById<Button>(R.id.btn_logout)
         val btncancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val alertDialog = alertDialogBuilder.create()
         btnlogout.setOnClickListener {
+            SharedPrefManager.getInstance(context).clearPreference()
+            requireActivity().finishAffinity()
             val intent = Intent(requireContext(), MainActivity::class.java)
             startActivity(intent)
+
         }
         btncancel.setOnClickListener {
-
+            alertDialog.dismiss()
 //            val transaction = supportFragmentManager.beginTransaction()
 //            transaction.replace(R.id.fragment_container, ProfileFragment())
 //            transaction.addToBackStack(null) // Optional: Allows you to navigate back to the previous fragment
 //            transaction.commit()
         }
 
-        val alertDialog = alertDialogBuilder.create()
         alertDialog.show()
     }
 
