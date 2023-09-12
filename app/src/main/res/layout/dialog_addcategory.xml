@@ -56,18 +56,17 @@
 
         <Button
             android:id="@+id/btn_saveUpdate"
-            android:layout_width="match_parent"
+            android:layout_width="@dimen/width_150x"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_35x"
             android:layout_marginStart="@dimen/margin_35x"
             android:layout_marginTop="@dimen/height_20x"
-            android:background="@drawable/edittext"
-            android:padding="@dimen/padding_5x"
             android:text="@string/save_update"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/edt_Category"
-            android:fontFamily="@font/outfit">
+            android:fontFamily="@font/outfit"
+            style="@style/PrimaryColoredButton">
 
         </Button>
 

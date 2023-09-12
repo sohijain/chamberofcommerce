@@ -27,13 +27,16 @@ class MyProfileActivity : MyAppCompatActivity() {
         TODO("Not yet implemented")
     }
 
-    fun initViews(){
+    fun initViews() {
 
         binding.header.tvTitle.text = "My Profile"
 
         binding.btnEditprofile.setOnClickListener {
             val intent = Intent(this@MyProfileActivity, EditProfileActivity::class.java)
             startActivity(intent)
+        }
+        binding.cancel.setOnClickListener() {
+            finish()
         }
     }
 }

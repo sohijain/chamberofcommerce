@@ -166,11 +166,10 @@
         android:layout_marginTop="@dimen/margin_30x"
         android:text="@string/save_continue"
         android:textStyle="bold"
-        android:background="@color/primary"
-        android:textSize="14sp"
         android:gravity="center"
         android:textColor="@color/white"
-        android:fontFamily="@font/outfit"/>
+        android:fontFamily="@font/outfit"
+        style="@style/PrimaryColoredButton"/>
 </LinearLayout>
 
 </LinearLayout>

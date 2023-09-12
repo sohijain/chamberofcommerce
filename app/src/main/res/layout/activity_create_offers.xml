@@ -180,12 +180,10 @@
                 android:id="@+id/btn_saveSubmit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/margin_30x"
                 android:layout_marginTop="@dimen/height_30x"
-                android:layout_marginEnd="@dimen/margin_30x"
-                android:padding="@dimen/margin_15x"
                 android:text="@string/save_submit"
                 android:fontFamily="@font/outfit"
+                style="@style/PrimaryColoredButton"
                 app:layout_constraintTop_toBottomOf="@id/card_portfolio" />
 
 

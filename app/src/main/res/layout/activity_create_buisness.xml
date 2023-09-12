@@ -144,12 +144,10 @@
                 android:text="@string/save_submit"
                 android:layout_marginBottom="@dimen/margin_20x"
                 app:layout_constraintTop_toBottomOf="@id/edt_businessWebsite"
-                android:background="@drawable/edittext"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginTop="@dimen/height_30x"
-                android:padding="@dimen/margin_12x"
                 android:fontFamily="@font/outfit"
-                android:textSize="16sp">
+                style="@style/PrimaryColoredButton">
 
             </Button>
 

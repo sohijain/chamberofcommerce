@@ -5,6 +5,8 @@ import android.app.Dialog
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.util.Log
 import android.util.Patterns
 import android.view.Gravity
@@ -90,6 +92,39 @@ class SignUpActivity : MyAppCompatActivity() {
             intent = Intent(this@SignUpActivity, SignInActivity::class.java)
             startActivity(intent)
         }
+        binding.ivEye.setOnClickListener() {
+            if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                // Show Password
+                binding.edtPassword.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+
+            } else {
+                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                // Hide Password
+                binding.edtPassword.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.edtPassword.setSelection(binding.edtPassword.text.length);
+
+        }
+        binding.ivEye1.setOnClickListener() {
+            if (binding.edtVerifypassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                // Show Password
+                binding.edtVerifypassword.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+
+            } else {
+                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                // Hide Password
+                binding.edtVerifypassword.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.edtVerifypassword.setSelection(binding.edtVerifypassword.text.length);
+
+        }
+
     }
 
 
