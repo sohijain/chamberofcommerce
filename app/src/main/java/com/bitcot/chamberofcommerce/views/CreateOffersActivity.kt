@@ -15,18 +15,17 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateOffersBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import java.util.Calendar
 
 class CreateOffersActivity : MyAppCompatActivity() {
 
-    private val CAMERA_REQUEST = 1
-    private val GALLERY_REQUEST = 2
-    private var selectedImageBitmap: Bitmap? = null
-
-class CreateOffersActivity : AppCompatActivity() {
     private lateinit var datePickerTextView: TextView
     private var selectedYear = 0
     private var selectedMonth = 0
     private var selectedDay = 0
+    private val CAMERA_REQUEST = 1
+    private val GALLERY_REQUEST = 2
+    private var selectedImageBitmap: Bitmap? = null
     val binding by viewBinding(ActivityCreateOffersBinding::inflate)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -161,43 +160,40 @@ class CreateOffersActivity : AppCompatActivity() {
             binding.offerTitleErrorTV.text = "Field is required"
             binding.offerTitleErrorTV.visibility = View.VISIBLE
             return false
-        }
-        else if (!isValidName(binding.edtOffertitle.text.toString())){
+        } else if (!isValidName(binding.edtOffertitle.text.toString())) {
             binding.offerTitleErrorTV.text = "Invalid Field"
             binding.offerTitleErrorTV.visibility = View.VISIBLE
             return false
-        }
-        else if (binding.edtDescription.text.toString().isEmpty()) {
+        } else if (binding.edtDescription.text.toString().isEmpty()) {
             binding.descriptionErrorTV.text = "Field is required"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
-        }
-        else if (!isValidName(binding.edtDescription.text.toString())){
+        } else if (!isValidName(binding.edtDescription.text.toString())) {
             binding.descriptionErrorTV.text = "Invalid Field"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
-        }
-        else if (binding.edtTermsconditions.text.toString().isEmpty()) {
+        } else if (binding.edtTermsconditions.text.toString().isEmpty()) {
             binding.termsConditionErrorTV.text = "Field is required"
             binding.termsConditionErrorTV.visibility = View.VISIBLE
             binding.descriptionErrorTV.visibility = View.GONE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
-        }
-        else if (!isValidName(binding.edtTermsconditions.text.toString())){
+        } else if (!isValidName(binding.edtTermsconditions.text.toString())) {
             binding.termsConditionErrorTV.text = "Invalid Field"
             binding.termsConditionErrorTV.visibility = View.VISIBLE
             binding.descriptionErrorTV.visibility = View.GONE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
         }
-   return true
+        return true
     }
+
     private fun isValidName(name: String): Boolean {
         val regex = "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}\$"
         return name.matches(Regex(regex))
     }
+
 
 }
