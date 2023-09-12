@@ -40,7 +40,7 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
 
     fun initViews(){
 
-        binding.header.backIV.setOnClickListener { finish() }
+//        binding.header.backIV.setOnClickListener { finish() }
 
         binding.btnSend.setOnClickListener {
             hideKeyboard()

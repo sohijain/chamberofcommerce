@@ -38,7 +38,6 @@ class CreateBuisnessActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {
 
             }
-
             override fun onItemSelected(
                 parent: AdapterView<*>?,
                 view: View?,

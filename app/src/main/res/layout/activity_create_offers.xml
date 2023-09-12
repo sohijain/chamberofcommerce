@@ -39,6 +39,19 @@
                 app:layout_constraintTop_toTopOf="parent"
                 android:fontFamily="@font/outfit"/>
 
+            <TextView
+                android:id="@+id/offerTitleErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="@string/required"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/edt_promocode"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:fontFamily="@font/outfit"/>
+
 
             <EditText
                 android:id="@+id/edt_promocode"
@@ -52,12 +65,13 @@
                 android:fontFamily="@font/outfit"/>
 
             <TextView
-                android:id="@+id/edt_expirydate"
+                android:id="@+id/txt_expirydate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:background="@drawable/edittext"
                 android:hint="@string/expiry_date"
+                android:drawableEnd="@drawable/datepicker"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_promocode"
                 android:fontFamily="@font/outfit"/>
@@ -71,10 +85,25 @@
                 android:gravity="start"
                 android:hint="@string/descriptions1"
                 android:padding="@dimen/margin_12x"
-                app:layout_constraintTop_toBottomOf="@id/edt_expirydate"
+                app:layout_constraintTop_toBottomOf="@id/txt_expirydate"
                 android:fontFamily="@font/outfit">
 
             </EditText>
+
+            <TextView
+                android:id="@+id/descriptionErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="@string/required"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/edt_termsconditions"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:fontFamily="@font/outfit"/>
+
+
 
             <EditText
                 android:id="@+id/edt_termsconditions"
@@ -89,6 +118,20 @@
                 android:fontFamily="@font/outfit">
 
             </EditText>
+
+            <TextView
+                android:id="@+id/termsConditionErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:text="@string/required"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/txt_offer_images"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:fontFamily="@font/outfit"/>
+
 
             <TextView
                 android:id="@+id/txt_offer_images"
@@ -177,14 +220,14 @@
             </androidx.cardview.widget.CardView>
 
             <Button
-                android:id="@+id/btn_saveSubmit"
+                android:id="@+id/btn_saveContinue"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_30x"
                 android:layout_marginTop="@dimen/height_30x"
                 android:layout_marginEnd="@dimen/margin_30x"
                 android:padding="@dimen/margin_15x"
-                android:text="@string/save_submit"
+                android:text="@string/save_continue"
                 android:fontFamily="@font/outfit"
                 app:layout_constraintTop_toBottomOf="@id/card_portfolio" />
 

@@ -180,6 +180,7 @@
     <string name="offer_images">Offer Images </string>
     <string name="images_size">(1200*500)</string>
     <string name="save_continue">Save &amp; Continue</string>
+    <string name="required">Field is required</string>
 
     <!--     Offers     -->
     <string name="offer">Offers</string>
@@ -198,6 +199,8 @@
     <string name="contact_us">Contact Us</string>
     <string name="about">About</string>
     <string name="logout">Logout</string>
+    <string name="yes">Yes,log out</string>
+    <string name="logout_dialog">Are you sure you want to logout?</string>
     <string name="feature_bus">Featured Business</string>
     <string name="feature_offers">Featured Offers</string>
     <string name="business_list">Business Listing</string>
@@ -284,4 +287,6 @@
         \n <li>Each person is eligible to apply the code every time they make a purchase on company.com.</li>
     </string>
 
+<!--                             forgot password-->
+    <string name="forgot_cancel"><u>Cancel</u></string>
 </resources>

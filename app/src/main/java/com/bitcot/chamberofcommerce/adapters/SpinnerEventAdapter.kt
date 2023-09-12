@@ -23,15 +23,38 @@ class SpinnerEventAdapter (context: Context, resource: Int, objects: Array<Strin
         val view = LayoutInflater.from(context).inflate(R.layout.spinner_event, parent, false)
         val textView = view.findViewById<TextView>(android.R.id.text1)
 
+        val item = getItem(position)
 
-
-        if (position == 0) {
-
-            textView.setTextColor(ContextCompat.getColor(context, R.color.gray)) // Adjust color if needed
-        } else {
-            textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
+        if (item != null) {
+            textView.text = item.toString() // Set the text based on the data item
+            if (position == 0) {
+                textView.setTextColor(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.grey
+                    )
+                ) // Adjust color if needed
+            } else {
+                textView.setTextColor(
+                    ContextCompat.getColor(
+                        context,
+                        R.color.black
+                    )
+                ) // Adjust color if needed
+            }
         }
-
         return view
     }
-    }
+}
+//        if (position == 0) {
+//
+//            textView.setTextColor(ContextCompat.getColor(context, R.color.gray)) // Adjust color if needed
+//        } else {
+//            textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
+//        }
+//
+//        return view
+
+
+
+
