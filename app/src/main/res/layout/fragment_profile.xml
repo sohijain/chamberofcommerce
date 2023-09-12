@@ -1,184 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragment_container"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <include layout="@layout/side_header"
-        android:id="@+id/headerLL">
-    </include>
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/headerLL"
+        layout="@layout/side_header"></include>
 
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:paddingLeft="@dimen/padding_25x"
+        android:paddingRight="@dimen/padding_25x"
+        app:layout_constraintTop_toBottomOf="@id/headerLL">
+
+
+        <TextView
+            android:id="@+id/tvSignIn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/white"
-            android:paddingLeft="@dimen/padding_25x"
-            android:paddingRight="@dimen/padding_25x"
-            app:layout_constraintTop_toBottomOf="@id/headerLL"
-           >
+            android:layout_marginTop="@dimen/margin_25x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/ic_person"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/signin"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/myProfileTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/bgborder"
+            android:drawableStart="@drawable/ic_person"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/my_profile"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSignIn"
+
+            />
+
+        <TextView
+            android:id="@+id/changePasswordTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/pswd"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/change_password"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/myProfileTv"
+
+            />
+
+        <TextView
+            android:id="@+id/myBussinessTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/bgborder"
+            android:drawableStart="@drawable/ic_business_activity"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/my_bussiness"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/changePasswordTv"
+
+            />
+
+        <TextView
+            android:id="@+id/myBusninessActivityTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/bgborder"
+            android:drawableStart="@drawable/ic_business_activity"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/my_bussiness_activity"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/myBussinessTv"
+
+            />
 
 
-    <TextView
-        android:id="@+id/tvSignIn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:drawableStart="@drawable/ic_person"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/edittext"
-        android:padding="@dimen/height_10x"
-        android:text="@string/signin"
-        android:layout_marginTop="@dimen/margin_25x"
-        android:gravity="center_vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:fontFamily="@font/outfit"/>
+        <TextView
+            android:id="@+id/memberBenefitsTV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/ic_member_benefit"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/member_benefits"
+            app:layout_constraintTop_toBottomOf="@id/myBusninessActivityTV"
 
-    <TextView
-        android:id="@+id/myProfileTv"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:drawableStart="@drawable/ic_person"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
-        android:padding="@dimen/height_10x"
-        android:text="@string/my_profile"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvSignIn"
-        android:visibility="gone"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
-
-        />
-
-            <TextView
-                android:id="@+id/changePasswordTv"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawableStart="@drawable/pswd"
-                android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-                android:drawablePadding="@dimen/margin_20x"
-                android:background="@drawable/edittext"
-                android:padding="@dimen/height_10x"
-                android:text="@string/change_password"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/myProfileTv"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:fontFamily="@font/outfit"
-                android:gravity="center_vertical"
-
-                />
-
-            <TextView
-        android:id="@+id/myBussinessTv"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/my_bussiness"
-        android:drawableStart="@drawable/ic_business_activity"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
-        app:layout_constraintTop_toBottomOf="@id/changePasswordTv"
-        android:padding="@dimen/height_10x"
-        android:visibility="gone"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
-
-        />
-
-    <TextView
-        android:id="@+id/myBusninessActivityTV"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/my_bussiness_activity"
-        android:drawableStart="@drawable/ic_business_activity"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/bgborder"
-        app:layout_constraintTop_toBottomOf="@id/myBussinessTv"
-        android:padding="@dimen/height_10x"
-        android:visibility="gone"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
-
-        />
+            />
 
 
-    <TextView
-        android:id="@+id/memberBenefitsTV"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/member_benefits"
-        android:drawableStart="@drawable/ic_member_benefit"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/edittext"
-        app:layout_constraintTop_toBottomOf="@id/myBusninessActivityTV"
-        android:padding="@dimen/height_10x"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
+        <TextView
+            android:id="@+id/contactUs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/ic_contact"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/contact_us"
+            app:layout_constraintTop_toBottomOf="@id/memberBenefitsTV"
 
-        />
+            />
 
+        <TextView
+            android:id="@+id/aboutTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/ic_about"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/about"
+            app:layout_constraintTop_toBottomOf="@id/contactUs"
 
-    <TextView
-        android:id="@+id/contactUs"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/contact_us"
-        android:drawableStart="@drawable/ic_contact"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/edittext"
-        app:layout_constraintTop_toBottomOf="@id/memberBenefitsTV"
-        android:padding="@dimen/height_10x"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
-
-        />
-
-    <TextView
-        android:id="@+id/aboutTv"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/about"
-        android:drawableStart="@drawable/ic_about"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/edittext"
-        app:layout_constraintTop_toBottomOf="@id/contactUs"
-        android:padding="@dimen/height_10x"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
-
-        />
+            />
 
 
-    <TextView
-        android:id="@+id/logOutTv"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/logout"
-        android:drawableStart="@drawable/logout"
-        android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
-        android:drawablePadding="@dimen/margin_20x"
-        android:background="@drawable/edittext"
-        app:layout_constraintTop_toBottomOf="@id/aboutTv"
-        android:padding="@dimen/height_10x"
-        android:layout_marginTop="@dimen/margin_20x"
-        android:fontFamily="@font/outfit"
-        android:gravity="center_vertical"
+        <TextView
+            android:id="@+id/logOutTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_20x"
+            android:background="@drawable/edittext"
+            android:drawableStart="@drawable/logout"
+            android:drawableEnd="@drawable/baseline_keyboard_arrow_right_24"
+            android:drawablePadding="@dimen/margin_20x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center_vertical"
+            android:padding="@dimen/height_10x"
+            android:text="@string/logout"
+            app:layout_constraintTop_toBottomOf="@id/aboutTv"
 
-        />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

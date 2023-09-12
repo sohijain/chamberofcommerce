@@ -65,7 +65,9 @@
                 android:padding="@dimen/padding_12x"
                 android:hint="@string/lastname"
                 android:textColor="@color/black"
-                android:fontFamily="@font/outfit"/>
+                android:fontFamily="@font/outfit"
+                android:textSize="15sp"
+                />
 
             <EditText
                 android:id="@+id/tv_frequency"
@@ -76,7 +78,9 @@
                 android:hint="@string/email"
                 android:layout_marginTop="@dimen/height_15x"
                 android:textColor="@color/black"
-                android:fontFamily="@font/outfit"/>
+                android:fontFamily="@font/outfit"
+                android:textSize="15sp"
+                />
         </LinearLayout>
 
         <LinearLayout
@@ -94,7 +98,6 @@
                 android:background="@drawable/bgborder"
                 android:gravity="start"
                 android:hint="@string/type_your_message"
-                android:inputType="number"
                 android:padding="@dimen/padding_10x"
                 android:textColor="@color/black"
                 android:textSize="15sp"
@@ -115,7 +118,8 @@
                 android:layout_margin="@dimen/margin_5x"
                 app:layout_constraintStart_toStartOf="parent"
                 android:text="@string/checkmark"
-                app:layout_constraintTop_toTopOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent"
+                android:fontFamily="@font/outfit"/>
 
         </LinearLayout>
 
@@ -127,11 +131,10 @@
             android:layout_marginTop="@dimen/margin_20x"
             android:text="@string/save_continue"
             android:textStyle="bold"
-            android:background="@color/primary"
-            android:textSize="14sp"
             android:gravity="center"
             android:textColor="@color/white"
-            android:fontFamily="@font/outfit"/>
+            android:fontFamily="@font/outfit"
+            style="@style/PrimaryColoredButton"/>
 
        <androidx.constraintlayout.widget.ConstraintLayout
            android:layout_width="match_parent"

@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_80x"
-        android:src="@drawable/logo"
+        android:src="@drawable/coc"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -151,7 +151,6 @@
                 android:layout_marginEnd="@dimen/margin_23x"
                 android:background="@drawable/edittext"
                 android:inputType="textPassword"
-                android:drawableEnd="@drawable/myhealth"
                 android:cursorVisible="true"
                 android:hint="@string/password"
                 android:padding="@dimen/margin_12x"
@@ -159,6 +158,19 @@
                 android:fontFamily="@font/outfit">
 
             </EditText>
+            <ImageView
+                android:id="@+id/ivEye"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/myhealth"
+                android:layout_marginTop="42dp"
+                android:layout_marginEnd="@dimen/margin_40x"
+                app:layout_constraintTop_toBottomOf="@id/edt_email"
+                app:layout_constraintEnd_toEndOf="parent"
+                >
+
+            </ImageView>
+
 
             <EditText
                 android:id="@+id/edt_verifypassword"
@@ -169,7 +181,6 @@
                 android:layout_marginEnd="@dimen/margin_23x"
                 android:background="@drawable/edittext"
                 android:inputType="textPassword"
-                android:drawableEnd="@drawable/myhealth"
                 android:cursorVisible="true"
                 android:hint="@string/verifypass"
                 android:padding="@dimen/margin_12x"
@@ -177,10 +188,23 @@
                 android:fontFamily="@font/outfit">
 
             </EditText>
+            <ImageView
+                android:id="@+id/ivEye1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/myhealth"
+                android:layout_marginTop="42dp"
+                android:layout_marginEnd="@dimen/margin_40x"
+                app:layout_constraintTop_toBottomOf="@id/edt_password"
+                app:layout_constraintEnd_toEndOf="parent"
+                >
+
+            </ImageView>
 
 
 
-<!--            <com.google.android.material.textfield.TextInputLayout-->
+
+            <!--            <com.google.android.material.textfield.TextInputLayout-->
 <!--                android:id="@+id/edt_password"-->
 <!--                android:layout_width="match_parent"-->
 <!--                android:layout_height="wrap_content"-->
@@ -279,12 +303,10 @@
                 android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/height_30x"
                 android:layout_marginEnd="@dimen/margin_25x"
-                android:background="@drawable/edittext"
-                android:padding="@dimen/margin_12x"
                 android:text="@string/signupbtn"
-                android:textSize="18sp"
                 app:layout_constraintTop_toBottomOf="@id/edt_verifypassword"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                style="@style/PrimaryColoredButton">
 
             </Button>
 

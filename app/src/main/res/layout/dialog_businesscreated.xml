@@ -68,14 +68,12 @@
             android:layout_marginEnd="@dimen/margin_15x"
             android:layout_marginStart="@dimen/margin_15x"
             android:layout_marginTop="@dimen/height_30x"
-            android:background="@drawable/edittext"
-            android:paddingBottom="@dimen/margin_20x"
-            android:padding="@dimen/margin_8x"
             android:text="@string/ok"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             android:fontFamily="@font/outfit"
-            app:layout_constraintTop_toBottomOf="@id/txt_businessCreated_info">
+            app:layout_constraintTop_toBottomOf="@id/txt_businessCreated_info"
+            style="@style/PrimaryColoredButton">
 
         </Button>
 

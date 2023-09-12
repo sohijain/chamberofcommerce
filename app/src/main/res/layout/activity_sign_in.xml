@@ -90,7 +90,6 @@
                 android:layout_marginTop="@dimen/height_30x"
                 android:layout_marginEnd="@dimen/margin_25x"
                 android:background="@drawable/edittext"
-                android:drawableEnd="@drawable/myhealth"
                 android:hint="@string/password"
                 android:inputType="textPassword"
                 android:padding="@dimen/margin_12x"
@@ -98,6 +97,18 @@
                 app:layout_constraintTop_toBottomOf="@id/edt_email">
 
             </EditText>
+            <ImageView
+                android:id="@+id/ivEye"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/myhealth"
+                android:layout_marginTop="42dp"
+                android:layout_marginEnd="@dimen/margin_40x"
+                app:layout_constraintTop_toBottomOf="@id/edt_email"
+                app:layout_constraintEnd_toEndOf="parent"
+                >
+
+            </ImageView>
 
             <TextView
                 android:id="@+id/passwordErrorTV"
@@ -140,15 +151,12 @@
                 android:layout_marginStart="@dimen/margin_25x"
                 android:layout_marginTop="@dimen/margin_30x"
                 android:layout_marginEnd="@dimen/margin_25x"
-                android:background="@drawable/edittext"
-                android:backgroundTint="@color/purple"
                 android:gravity="center"
-                android:padding="@dimen/margin_12x"
                 android:text="@string/signin"
                 android:textColor="@color/white"
-                android:textSize="18sp"
                 app:layout_constraintTop_toBottomOf="@id/txt_forgot"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                style="@style/PrimaryColoredButton">
 
             </Button>
 

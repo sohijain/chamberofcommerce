@@ -1,11 +1,12 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
 import android.view.View
-import android.widget.Toast
+import android.widget.ImageView
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
@@ -18,6 +19,7 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
+
 class SignInActivity : MyAppCompatActivity() {
 
 
@@ -26,22 +28,25 @@ class SignInActivity : MyAppCompatActivity() {
     val viewModel: LoginViewModel by lazy {
         ViewModelProvider(this).get(LoginViewModel::class.java)
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(viewModel)
         intViews()
+       // showHidePass(binding.root)
 
     }
 
     override fun initObservers() {
-        viewModel.loginLiveData.observe(this,{
+        viewModel.loginLiveData.observe(this, {
             val role = ChamberCommerceApp.getUser(this)?.role
             if (role == "user") {
-                SharedPrefManager.getInstance(getApplication()).setPreference(Constants.IS_LOGIN, true)
+                SharedPrefManager.getInstance(getApplication())
+                    .setPreference(Constants.IS_LOGIN, true)
                 val intent = Intent(this, MainActivity::class.java)
                 startActivity(intent)
-            }else {
+            } else {
                 showSnackbar(resources.getString(R.string.wrongEmail))
             }
 
@@ -54,17 +59,33 @@ class SignInActivity : MyAppCompatActivity() {
         showSnackbar(message)
     }
 
-    fun intViews(){
+    fun intViews() {
 
         binding.btnSignin.setOnClickListener {
             hideKeyboard()
-            if (!isValidate()){
+            if (!isValidate()) {
 
-            }else{
+            } else {
                 setupData()
             }
         }
 
+        binding.ivEye.setOnClickListener() {
+            if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                // Show Password
+                binding.edtPassword.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+
+            } else {
+                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                // Hide Password
+                binding.edtPassword.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.edtPassword.setSelection(binding.edtPassword.text.length);
+
+        }
         binding.createAcc.setOnClickListener {
             val intent = Intent(this, SignUpActivity::class.java)
             startActivity(intent)
@@ -76,7 +97,23 @@ class SignInActivity : MyAppCompatActivity() {
 
     }
 
-    private fun isValidate() : Boolean {
+    fun showHidePass(view: View) {
+        if (view.id == R.id.ivEye) {
+            if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                (view as ImageView).setImageResource(R.drawable.myhealth)
+                // Show Password
+                binding.edtPassword.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+            } else {
+                (view as ImageView).setImageResource(R.drawable.myhealth)
+                // Hide Password
+                binding.edtPassword.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+        }
+    }
+
+    private fun isValidate(): Boolean {
         if (binding.edtEmail.text.toString().isEmpty()) {
             binding.emailErrorTV.text = "Field is required"
             binding.emailErrorTV.visibility = View.VISIBLE
@@ -100,14 +137,15 @@ class SignInActivity : MyAppCompatActivity() {
             return true
         }
     }
+
     private fun isValidEmail(email: String): Boolean {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 
-    fun setupData(){
+    fun setupData() {
         val obj = JSONObject()
-        obj.put("email",binding.edtEmail.text.toString())
-        obj.put("password",binding.edtPassword.text.toString())
+        obj.put("email", binding.edtEmail.text.toString())
+        obj.put("password", binding.edtPassword.text.toString())
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.viewLogin(gsonObject)

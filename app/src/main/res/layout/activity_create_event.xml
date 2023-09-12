@@ -27,7 +27,7 @@
 
 
     <EditText
-        android:id="@+id/et_name_value"
+        android:id="@+id/et_event_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:autofillHints=""
@@ -39,6 +39,19 @@
         android:textColor="@color/black"
         android:textSize="15sp"
         android:fontFamily="@font/outfit"/>
+
+        <TextView
+            android:id="@+id/eventNameErrorTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/margin_30x"
+            android:text="@string/required"
+            android:textColor="@color/red"
+            android:textSize="11sp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@+id/spinner_event"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:fontFamily="@font/outfit"/>
 
 
         <Spinner
@@ -70,7 +83,7 @@
         android:weightSum="2">
 
         <EditText
-            android:id="@+id/et_dose"
+            android:id="@+id/edt_description"
             android:layout_width="match_parent"
             android:layout_height="@dimen/height_150x"
             android:layout_marginTop="@dimen/margin_15x"
@@ -86,6 +99,18 @@
             android:fontFamily="@font/outfit"/>
 
     </LinearLayout>
+    <TextView
+        android:id="@+id/descriptionErrorTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/margin_30x"
+        android:text="@string/required"
+        android:textColor="@color/red"
+        android:textSize="11sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/tv_addImages"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:fontFamily="@font/outfit"/>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -94,7 +119,7 @@
         android:weightSum="2">
 
         <TextView
-            android:id="@+id/tv_treatment_duration"
+            android:id="@+id/tv_addImages"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/margin_5x"
@@ -171,17 +196,16 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/tv_cancel"
+        android:id="@+id/btn_saveContinue"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/margin_30x"
         android:text="@string/save_continue"
         android:textStyle="bold"
-        android:background="@color/primary"
-        android:textSize="14sp"
         android:gravity="center"
         android:textColor="@color/white"
-        android:fontFamily="@font/outfit"/>
+        android:fontFamily="@font/outfit"
+        style="@style/PrimaryColoredButton"/>
 </LinearLayout>
 
 </LinearLayout>

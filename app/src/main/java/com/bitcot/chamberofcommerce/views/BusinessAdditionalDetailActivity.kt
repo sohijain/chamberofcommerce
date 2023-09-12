@@ -138,8 +138,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         startActivityForResult(intent, SELECT_VIDEO_REQUEST)
     }
 
-
-
     private fun OnClickTime() {
         val calendar = Calendar.getInstance()
         val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
@@ -206,7 +204,6 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         builder.show()
 
     }
-
     override fun onItemsSelected(selectedItems: MutableSet<String>) {
         selectedItemsList.clear()
         selectedItemsList.addAll(selectedItems)
