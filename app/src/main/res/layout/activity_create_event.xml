@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-  >
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
 
 <include
@@ -75,6 +78,30 @@
             android:layout_marginTop="@dimen/height_15x"
             android:textColor="@color/black"
             android:fontFamily="@font/outfit"/>
+
+        <EditText
+            android:id="@+id/tv_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext"
+            android:padding="@dimen/padding_12x"
+            android:hint="@string/time_"
+            android:drawableEnd="@drawable/timeimg"
+            android:layout_marginTop="@dimen/height_15x"
+            android:textColor="@color/black"
+            android:fontFamily="@font/outfit"/>
+
+        <EditText
+            android:id="@+id/tv_venue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/edittext"
+            android:padding="@dimen/padding_12x"
+            android:hint="@string/venue"
+            android:drawableEnd="@drawable/venueimg"
+            android:layout_marginTop="@dimen/height_15x"
+            android:textColor="@color/black"
+            android:fontFamily="@font/outfit"/>
     </LinearLayout>
 
     <LinearLayout
@@ -87,12 +114,9 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/height_150x"
             android:layout_marginTop="@dimen/margin_15x"
-            android:layout_weight="1"
-            android:autofillHints=""
             android:background="@drawable/bgborder"
             android:gravity="start"
             android:hint="@string/descriptions"
-            android:inputType="number"
             android:padding="@dimen/padding_10x"
             android:textColor="@color/black"
             android:textSize="15sp"
@@ -209,3 +233,4 @@
 </LinearLayout>
 
 </LinearLayout>
+</ScrollView>

@@ -95,6 +95,8 @@
     <string name="catrgory">Category</string>
     <string name="all_categories">Show All Categories</string>
     <string name="from_to">From To</string>
+    <string name="time_">Time</string>
+    <string name="venue">Venue</string>
     <string name="add_images">Add Images</string>
     <string name="drag_drop">Drag &amp; drop</string>
     <string name="your_file">your file here or browse file</string>

@@ -31,5 +31,9 @@ class EditProfileActivity : MyAppCompatActivity() {
             val intent = Intent(this@EditProfileActivity, MyProfileActivity::class.java)
             startActivity(intent)
         }
+
+        binding.cancel.setOnClickListener() {
+            finish()
+        }
     }
 }
