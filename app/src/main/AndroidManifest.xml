@@ -15,8 +15,16 @@
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
         <activity
-            android:name=".views.ImageViewActivity"
+            android:name=".views.EmailVerificationActivity"
             android:exported="false" />
+        <activity
+            android:name=".views.PasswordResetActivity"
+            android:exported="false" />
+        <activity
+            android:name=".views.ChangePasswordActivity"
+            android:exported="false" /> <!-- <activity -->
+        <!-- android:name=".views.ImageViewActivity" -->
+        <!-- android:exported="false" /> -->
         <activity
             android:name=".views.AboutUsActivity"
             android:exported="false" />

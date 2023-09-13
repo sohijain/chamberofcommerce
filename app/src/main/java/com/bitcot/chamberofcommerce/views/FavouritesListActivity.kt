@@ -6,12 +6,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
+import com.bitcot.chamberofcommerce.databinding.ActivityAboutUsBinding.inflate
 import com.bitcot.chamberofcommerce.databinding.ActivityFavouritesListBinding
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -21,7 +24,7 @@ class FavouritesListActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivityFavouritesListBinding::inflate)
 
     var adapters: SearchResultsAdapter? = null
-
+    var adapter: CategoryListAdapter?= null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -48,6 +51,94 @@ class FavouritesListActivity : MyAppCompatActivity() {
         adapters?.onConnected = {
             showPopup(this)
         }
+        binding.ivFilter.setOnClickListener {
+            if (binding.showfiltersCC.visibility == View.VISIBLE) {
+                binding.showfiltersCC.visibility = View.GONE
+                binding.ivFilter.setImageResource(R.drawable.filters)
+
+            } else {
+                binding.ivFilter.setImageResource(R.drawable.filterdown)
+                binding.showfiltersCC.visibility = View.VISIBLE
+
+            }
+        }
+
+//        binding.recentSearchTV.setOnClickListener {
+//            binding.showfiltersCC.visibility = View.VISIBLE
+//        }
+
+        binding.sortbyTV.setOnClickListener {
+            if (binding.sortbyCC.isVisible) {
+                binding.sortbyCC.visibility = View.GONE
+                binding.sortbyTV.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.baseline_keyboard_arrow_down_24,
+                    0
+                )
+
+            } else {
+                binding.sortbyTV
+                    .setCompoundDrawablesWithIntrinsicBounds(
+                        0,
+                        0,
+                        R.drawable.baseline_keyboard_arrow_up_24,
+                        0
+                    )
+
+                binding.sortbyCC.visibility = View.VISIBLE
+            }
+        }
+
+        binding.categoriesTitleTV.setOnClickListener {
+            if (binding.tagRV.isVisible){
+                binding.tagRV.visibility = View.GONE
+
+                binding.categoriesTitleTV.setCompoundDrawablesWithIntrinsicBounds(
+                    0,
+                    0,
+                    R.drawable.baseline_keyboard_arrow_down_24,
+                    0
+                )
+
+            } else {
+                binding.categoriesTitleTV
+                    .setCompoundDrawablesWithIntrinsicBounds(
+                        0,
+                        0,
+                        R.drawable.baseline_keyboard_arrow_up_24,
+                        0
+                    )
+
+                binding.tagRV.visibility = View.VISIBLE
+            }
+            var name : ArrayList<String> =  ArrayList()
+            name.add("Architecture")
+            name.add("Aviation")
+            name.add("Accounts")
+            name.add("Attorneys")
+            name.add("Event Management")
+            name.add("Advertising")
+            name.add("Food and Beverage")
+            adapter = CategoryListAdapter(name)
+
+            binding.tagRV.adapter = adapter
+
+
+        }
+
+        binding.alphabeticalAtoZTV.setOnClickListener {
+            if (binding.alphabeticalAtoZTV.isChecked) {
+                binding.alphabeticalZtoATV.isChecked = false
+            }
+        }
+
+        binding.alphabeticalZtoATV.setOnClickListener {
+            if (binding.alphabeticalZtoATV.isChecked) {
+                binding.alphabeticalAtoZTV.isChecked = false
+            }
+        }
+
 
 
     }
