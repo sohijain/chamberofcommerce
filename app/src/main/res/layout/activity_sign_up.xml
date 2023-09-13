@@ -65,7 +65,8 @@
                 android:hint="@string/name"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/txt_signup"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
 
@@ -95,7 +96,8 @@
                 android:hint="@string/lastname"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_name"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
 
@@ -125,7 +127,8 @@
                 android:hint="@string/email"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_lastname"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
 
@@ -155,7 +158,8 @@
                 android:hint="@string/password"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_email"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
             <ImageView
@@ -185,7 +189,8 @@
                 android:hint="@string/verifypass"
                 android:padding="@dimen/margin_12x"
                 app:layout_constraintTop_toBottomOf="@id/edt_password"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
             <ImageView

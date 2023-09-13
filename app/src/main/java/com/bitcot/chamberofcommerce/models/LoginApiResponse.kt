@@ -33,21 +33,20 @@ class LoginApiResponse : BaseApiResponse(){
                     }
                 }
             }
-            else {
+
                 if (jsonObject.has("code")) {
                     loginApi.code = jsonObject.get("code").asString
                 }
                 if (jsonObject.has("message")) {
                     loginApi.message = jsonObject.get("message").asString
                 }
-                if (jsonObject.has("error")) {
+               /* if (jsonObject.has("error")) {
                     loginApi.code = jsonObject.get("error").asString
                 }
                 if (jsonObject.has("errorMessages")) {
                     loginApi.code = jsonObject.get("errorMessages").asString
-                }
+                }*/
 
-            }
             return loginApi
         }
 

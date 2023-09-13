@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -16,11 +17,12 @@ import org.json.JSONObject
 
 class ForgotPasswordActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivityForgotPasswordBinding::inflate)
-    private var errormsg : String?= null
+    private var errormsg: String? = null
 
-    val viewModel : ForgotPasswordViewModel by lazy {
+    val viewModel: ForgotPasswordViewModel by lazy {
         ViewModelProvider(this).get(ForgotPasswordViewModel::class.java)
     }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -29,8 +31,16 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        viewModel.forgotLiveData.observe(this,{
-
+        viewModel.forgotLiveData.observe(this, {
+            if (it != null) {
+                showToast(it)
+                val intent = Intent(this, SignInActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+        })
+        viewModel.errorMediatorLiveData.observe(this, {
+            showSnackbar(it)
         })
     }
 
@@ -38,39 +48,38 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
         showSnackbar(it)
     }
 
-    fun initViews(){
+    fun initViews() {
 
 //        binding.header.backIV.setOnClickListener { finish() }
 
         binding.btnSend.setOnClickListener {
             hideKeyboard()
-            if (!validate()){
+            if (!validate()) {
                 Log.d("SnackbarDebug", "initViews: Validation failed")
                 showSnackbar(errormsg)
-            }
-            else{
+            } else {
                 Log.d("SnackbarDebug", "initViews: Validation passed, calling setupData()")
-              setupData()
+                setupData()
             }
         }
 
     }
 
-    fun validate() : Boolean{
-        if (!FormValidator.requiredField(binding.emailET.text.toString(),1)){
+    fun validate(): Boolean {
+        if (!FormValidator.requiredField(binding.emailET.text.toString(), 1)) {
             errormsg = "Please enter email"
             return false
         }
-        if (!FormValidator.validateEmail(binding.emailET.text.toString())){
+        if (!FormValidator.validateEmail(binding.emailET.text.toString())) {
             errormsg = "Please enter valid email"
             return false
         }
         return true
     }
 
-    fun setupData(){
+    fun setupData() {
         val obj = JSONObject()
-        obj.put("email",binding.emailET.text.toString())
+        obj.put("email", binding.emailET.text.toString())
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.viewForgot(gsonObject)
