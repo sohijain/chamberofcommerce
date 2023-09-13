@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 
 class LoginViewModel(application: Application) : MyBaseViewModel(application){
     val loginLiveData: MutableLiveData<Boolean> = MutableLiveData()
+    val signUPLiveData: MutableLiveData<Boolean> = MutableLiveData()
 
     fun viewLogin(gsonObject: JsonObject){
         CoroutineScope(exceptionHandler).launch {
@@ -62,12 +63,12 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                         .setPreference(KBConstants.USER_ID, loginData._id!!)
                     SharedPrefManager.getInstance(getApplication())
                         .setPreference(KBConstants.AUTH_TOKEN, apiResponse.token)
-                    loginLiveData.postValue(true)
+                    signUPLiveData.postValue(true)
                 }catch (e: Exception) {
                     isLoading.postValue(LoaderStatus.success)
                 }
             }else{
-                   errorLiveData.postValue(apiResponse?.message)
+                  // errorLiveData.postValue(apiResponse?.message)
                    isLoading.postValue(LoaderStatus.success)
             }
         }
