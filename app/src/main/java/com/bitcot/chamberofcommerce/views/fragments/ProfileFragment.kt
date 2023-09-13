@@ -14,6 +14,7 @@ import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.AboutUsActivity
+import com.bitcot.chamberofcommerce.views.ChangePasswordActivity
 import com.bitcot.chamberofcommerce.views.ContactUsActivity
 import com.bitcot.chamberofcommerce.views.MyBussinessActivity
 import com.bitcot.chamberofcommerce.views.CreateBuisnessActivity
@@ -91,6 +92,10 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         }
         binding.contactUs.setOnClickListener {
             val intent = Intent(activity, ContactUsActivity::class.java)
+            startActivity(intent)
+        }
+        binding.changePasswordTv.setOnClickListener {
+            val intent = Intent(activity, ChangePasswordActivity::class.java)
             startActivity(intent)
         }
     }

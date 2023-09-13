@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -26,6 +27,11 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(viewModel)
         initViews()
+
+        binding.btnSend.setOnClickListener {
+            val intent = Intent(this,EmailVerificationActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     override fun initObservers() {
