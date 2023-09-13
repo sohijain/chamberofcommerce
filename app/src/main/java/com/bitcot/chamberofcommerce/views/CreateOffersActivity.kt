@@ -32,7 +32,12 @@ class CreateOffersActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
-
+        binding.txtExpirydate.setOnClickListener {
+            showDatePickerDialog()
+        }
+        binding.btnSaveContinue.setOnClickListener {
+            isValidate()
+        }
 
     }
 
@@ -121,12 +126,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                 }
             }
         }
-        binding.txtExpirydate.setOnClickListener {
-            showDatePickerDialog()
-        }
-        binding.btnSaveContinue.setOnClickListener {
-            isValidate()
-        }
+
 
     }
 
