@@ -15,6 +15,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -97,7 +98,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         val params: FrameLayout.LayoutParams =
             snackBarView.layoutParams as FrameLayout.LayoutParams
 
-        params.gravity = Gravity.TOP
+        params.gravity = Gravity.BOTTOM
         snackBarView.setBackgroundColor(ContextCompat.getColor(this, snackbarBg))
         val textView =
             snackBarView.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
@@ -108,9 +109,9 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
     }
 
     //To show toast message
-//    protected fun showToast(message: String) {
-//        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-//    }
+    protected fun showToast(message: String) {
+       Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
 
     private val defaultDialogClickListener = DialogInterface.OnClickListener { dialog, which ->
         dialog.dismiss()

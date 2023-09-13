@@ -15,6 +15,7 @@ import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Response
 import kotlin.coroutines.CoroutineContext
@@ -41,7 +42,11 @@ open class MyBaseViewModel(application: Application) : AndroidViewModel(applicat
         exception.printStackTrace()
     }
 
-    protected val retrofitManager: RetrofitManager by lazy { RetrofitManager.getInstance(getApplication()) }
+    protected val retrofitManager: RetrofitManager by lazy {
+        RetrofitManager.getInstance(
+            getApplication()
+        )
+    }
 
 
     init {
@@ -87,13 +92,29 @@ open class MyBaseViewModel(application: Application) : AndroidViewModel(applicat
             if (response.errorBody() != null) {
                 val jsonString = response.errorBody()!!.string()
                 if (jsonString.contains("{")) {
-                    val errorModel = ErrorResponse(jsonString)
-                    if(errorModel?.message != null){
-                        errorLiveData.postValue(errorModel?.message)
-                    }else{
-                        errorLiveData.postValue(errorModel.message)
+                    try {
+                        // Parse the JSON string into a JSON object
+                        val jsonObject = JSONObject(jsonString)
 
+                        // Extract the value of the "messages" field
+                        val messages = jsonObject.getString("messages")
+                        // Now, 'messages' contains the value "Firebase: Error (auth/user-not-found)."
+
+                        errorLiveData.postValue(messages)
+
+                        // You can use 'messages' as needed in your Kotlin Android application.
+                    } catch (e: JSONException) {
+                        // Handle any JSON parsing errors here
+                        e.printStackTrace()
                     }
+
+                    /*  val errorModel = ErrorResponse(jsonString)
+                      if (errorModel?.messages != null) {
+                          errorLiveData.postValue(errorModel?.messages)
+                      } else {
+                          errorLiveData.postValue(errorModel.messages)
+
+                      }*/
                 } else {
                     errorLiveData.postValue(response.message())
                 }

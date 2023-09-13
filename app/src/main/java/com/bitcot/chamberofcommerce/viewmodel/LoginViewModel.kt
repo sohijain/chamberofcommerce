@@ -38,8 +38,8 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                     isLoading.postValue(LoaderStatus.success)
                 }
                 }else{
-//                    errorLiveData.postValue(response.errorBody().toString())
-//                    isLoading.postValue(LoaderStatus.success)
+                    errorLiveData.postValue("Invalid User Credentials")
+                    isLoading.postValue(LoaderStatus.success)
                 }
             }
 //            isLoading.postValue(LoaderStatus.success)
@@ -50,8 +50,8 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
             isLoading.postValue(LoaderStatus.loading)
             val request = retrofitManager.getAuthApi()
             val response = request.register(gsonObject)
+            val apiResponse = response.body()
             if (isResponseSuccess(response)){
-                val apiResponse = response.body()
                 try {
                     val loginData: LoginData = apiResponse?.loginData!!
                     val gson = Gson()
@@ -67,8 +67,8 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                     isLoading.postValue(LoaderStatus.success)
                 }
             }else{
-//                    errorLiveData.postValue(response.errorBody().toString())
-//                    isLoading.postValue(LoaderStatus.success)
+                   errorLiveData.postValue(apiResponse?.message)
+                   isLoading.postValue(LoaderStatus.success)
             }
         }
 //            isLoading.postValue(LoaderStatus.success)

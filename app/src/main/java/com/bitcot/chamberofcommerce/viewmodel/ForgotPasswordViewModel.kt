@@ -9,26 +9,25 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class ForgotPasswordViewModel(appliction: Application) : MyBaseViewModel(appliction) {
-    val forgotLiveData : MutableLiveData<Boolean> = MutableLiveData()
+    val forgotLiveData: MutableLiveData<String> = MutableLiveData()
 
-    fun viewForgot(gsonObject: JsonObject){
+    fun viewForgot(gsonObject: JsonObject) {
 
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = retrofitManager.getAuthApi()
             val response = request.forgotpassword(gsonObject)
-            if (isResponseSuccess(response)){
-                val apiResponse = response.body()
-                if (apiResponse?.status == true){
-                    forgotLiveData.postValue(true)
-                    errorLiveData.postValue("Password reset email sent. Check your inbox.")
+            val apiResponse = response.body()
+            if (isResponseSuccess(response)) {
+                if (apiResponse?.status == true) {
+                    forgotLiveData.postValue("Password reset email sent. Check your inbox.")
+                } else if (apiResponse?.status == false) {
+                    errorLiveData.postValue(apiResponse.message)
+                } else {
+                    errorLiveData.postValue(apiResponse?.message)
                 }
-                else if (apiResponse?.status == false){
-                    errorLiveData.postValue("User Not Found")
-                }
-                else  {
-                    errorLiveData.postValue("Error")
-                }
+            } else {
+              //  errorLiveData.postValue(apiResponse?.message)
             }
             isLoading.postValue(LoaderStatus.success)
         }

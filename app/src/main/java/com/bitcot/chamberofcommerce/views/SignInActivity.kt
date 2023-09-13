@@ -34,7 +34,6 @@ class SignInActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(viewModel)
         intViews()
-       // showHidePass(binding.root)
 
     }
 
@@ -51,6 +50,9 @@ class SignInActivity : MyAppCompatActivity() {
             }
 
 
+        })
+        viewModel.errorMediatorLiveData.observe(this, {
+            showSnackbar(it)
         })
     }
 
@@ -97,21 +99,6 @@ class SignInActivity : MyAppCompatActivity() {
 
     }
 
-    fun showHidePass(view: View) {
-        if (view.id == R.id.ivEye) {
-            if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
-                (view as ImageView).setImageResource(R.drawable.myhealth)
-                // Show Password
-                binding.edtPassword.transformationMethod =
-                    HideReturnsTransformationMethod.getInstance()
-            } else {
-                (view as ImageView).setImageResource(R.drawable.myhealth)
-                // Hide Password
-                binding.edtPassword.transformationMethod =
-                    PasswordTransformationMethod.getInstance()
-            }
-        }
-    }
 
     private fun isValidate(): Boolean {
         if (binding.edtEmail.text.toString().isEmpty()) {

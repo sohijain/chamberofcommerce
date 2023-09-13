@@ -6,7 +6,7 @@ import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class ForgotApiResponse : BaseApiResponse() {
-    class ForgotApiDeserializer : JsonDeserializer<ForgotApiResponse>{
+    class ForgotApiDeserializer : JsonDeserializer<ForgotApiResponse> {
         override fun deserialize(
             json: JsonElement?,
             typeOfT: Type?,
@@ -16,21 +16,21 @@ class ForgotApiResponse : BaseApiResponse() {
             val jsonObject = json!!.asJsonObject
             if (jsonObject.has("status")) {
                 forgotApi.status = jsonObject.get("status").asBoolean
-            }else{
-                if (jsonObject.has("code")){
-                    forgotApi.code = jsonObject.get("code").asString
-                }
-                if (jsonObject.has("message")){
-                    forgotApi.message = jsonObject.get("message").asString
-                }
-                if (jsonObject.has("error")) {
-                    forgotApi.code = jsonObject.get("error").asString
-                }
-                if (jsonObject.has("errorMessages")) {
-                    forgotApi.code = jsonObject.get("errorMessages").asString
-                }
-
             }
+            if (jsonObject.has("code")) {
+                forgotApi.code = jsonObject.get("code").asString
+            }
+            if (jsonObject.has("messages")) {
+                forgotApi.message = jsonObject.get("messages").asString
+            }
+            /*  if (jsonObject.has("error")) {
+                  forgotApi.code = jsonObject.get("error").asString
+              }
+              if (jsonObject.has("errorMessages")) {
+                  forgotApi.code = jsonObject.get("errorMessages").asString
+              }
+  */
+
             return forgotApi
         }
 

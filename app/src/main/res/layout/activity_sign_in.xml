@@ -64,7 +64,8 @@
                 app:layout_constraintTop_toBottomOf="@id/text_signin"
                 android:hint="@string/email"
                 android:padding="@dimen/margin_12x"
-                android:fontFamily="@font/outfit">
+                android:fontFamily="@font/outfit"
+                android:singleLine="true">
 
             </EditText>
 
@@ -94,7 +95,8 @@
                 android:inputType="textPassword"
                 android:padding="@dimen/margin_12x"
                 android:fontFamily="@font/outfit"
-                app:layout_constraintTop_toBottomOf="@id/edt_email">
+                app:layout_constraintTop_toBottomOf="@id/edt_email"
+                android:singleLine="true">
 
             </EditText>
             <ImageView
