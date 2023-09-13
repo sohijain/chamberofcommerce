@@ -24,8 +24,8 @@ class SplashActivity : MyAppCompatActivity() {
         initViews()
     }
 
-    private fun initViews() {
-        Handler(Looper.getMainLooper()).postDelayed({
+    fun initViews() {
+        Handler().postDelayed(Runnable {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
             finish()
@@ -39,8 +39,6 @@ class SplashActivity : MyAppCompatActivity() {
     }
 
     override fun onErrorCalled(it: String?) {
-        it?.let {
-            showSnackbar(it)
-        }
+       showSnackbar(it)
     }
 }

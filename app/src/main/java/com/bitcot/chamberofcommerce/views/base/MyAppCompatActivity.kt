@@ -29,7 +29,7 @@ import com.google.android.material.snackbar.Snackbar
 
 abstract class MyAppCompatActivity : AppCompatActivity() {
     protected val TAG = this.javaClass.simpleName
-    protected val WAIT_TIME: Long = 500
+    protected val WAIT_TIME: Long = 5900
 
     private var mBaseView: ViewGroup? = null
     private var mLoaderView: View? = null

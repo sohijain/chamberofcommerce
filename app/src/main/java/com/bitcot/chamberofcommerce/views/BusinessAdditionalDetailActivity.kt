@@ -3,8 +3,10 @@ package com.bitcot.chamberofcommerce.views
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 
@@ -16,6 +18,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.*
 import androidx.appcompat.widget.AppCompatButton
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -23,7 +26,9 @@ import com.bitcot.chamberofcommerce.adapters.ImagesAdapter
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
+import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONObject
 import java.util.Calendar
@@ -33,20 +38,26 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
     private lateinit var selectedImages: MutableList<Bitmap>
     private lateinit var imagesAdapter: UploadImageAdapter
-
     private val REQUEST_CAMERA = 1
     private val REQUEST_GALLERY = 2
     private val SELECT_VIDEO_REQUEST = 100
     private var selectedImageBitmap: Bitmap? = null
+    private val TIME_PICKER_INTERVAL = 15
+    var time: String? = ""
+    var railwayFormat1: String? = ""
+    var railwayFormat2: String? = ""
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
+
+    val viewModel by lazy {
+        ViewModelProvider(this).get(CategoryViewModel::class.java)
+    }
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = mutableListOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         initUI()
@@ -65,17 +76,18 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
         }
 
-
-//        binding.edtBrandcolor.setOnClickListener {
-//            showColorPicker()
-//        }
-
         binding.timePicker.setOnClickListener {
-            OnClickTime()
+            viewModel.updateTime()
+            setUpTime("StartOne")
+            pickTime()
         }
         binding.timePickerTo.setOnClickListener {
-            OnClickTime()
+            viewModel.updateTime()
+            setUpTime("EndOne")
+            pickTime()
         }
+
+
         binding.btnSaveSubmit.setOnClickListener {
             showCreatedDialog()
         }
@@ -119,6 +131,9 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 //        }
 
 
+    }
+    fun setUpTime(data: String) {
+        this.time = data
     }
 
     private fun showVideoSelectionDialog() {
@@ -339,6 +354,102 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
                 binding.txtDragDrop2.visibility = View.GONE
                 binding.txtBrowseFiles.visibility = View.GONE
             }
+        }
+    }
+
+    fun pickTime() {
+        val dialog = BottomSheetDialog(this)
+        val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
+        val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
+        setTimePickerInterval(timePicker)
+//        timePicker.currentMinute * TIME_PICKER_INTERVAL
+//        timePicker.minute * TIME_PICKER_INTERVAL
+        val done = view.findViewById<TextView>(R.id.done)
+        dialog.setCancelable(false)
+        dialog.setContentView(view)
+        dialog.show()
+        dialog.onBackPressed()
+        timePicker.setOnTimeChangedListener { _, hour, minute ->
+//           minute * TIME_PICKER_INTERVAL
+
+            var hour = hour
+            var am_pm = ""
+            // AM_PM decider logic
+//            when {
+//                hour == 0 -> {
+//                    hour += 12
+//                    am_pm = "AM"
+//                }
+//
+//                hour == 12 -> am_pm = "PM"
+//                hour > 12 -> {
+//                    hour -= 12
+//                    am_pm = "PM"
+//                }
+//
+//                else -> am_pm = "AM"
+//            }
+
+            val hours = if (hour < 10) "0" + hour else hour
+            val min = if (minute < 1) "0" + minute * 15 else minute * 15
+
+            // display format of time
+            val msg = "$hours:$min $am_pm"
+            val correctMsg = "$hours:$min"
+            if (am_pm.contains("PM")) {
+                val railwayHour = 12 + hour
+                Log.d(TAG, "pickTime: $railwayHour")
+            }
+            val railwayHour =
+                if (am_pm.contains("PM") && hour < 12) 12 + hour else if (am_pm.contains("AM") && hour == 12) "00" else hour
+
+            Log.d(TAG, "24hr $railwayHour")
+            val railwayData = "$railwayHour:$min"
+            changeTime(msg, correctMsg)
+
+        }
+        done.setOnClickListener {
+            dialog.dismiss()
+
+        }
+
+    }
+
+    fun changeTime(msg: String, railWayData: String) {
+//        checkOne = false
+        viewModel.timeLiveData.postValue(time)
+        Log.d(TAG, "changeTime: $time")
+        viewModel.timeLiveData.observe(this, {
+            if (it.equals("StartOne")) {
+                binding.timePicker.setText(msg)
+                railwayFormat1 = railWayData
+                Log.d(TAG, "abcd $railwayFormat1")
+            } else if (it.equals("EndOne")) {
+                binding.timePickerTo.setText(msg)
+                railwayFormat2 = railWayData
+            }
+        })
+
+    }
+
+    private fun setTimePickerInterval(timePicker: TimePicker) {
+        try {
+            val minutePicker = timePicker.findViewById(
+                Resources.getSystem().getIdentifier(
+                    "minute", "id", "android"
+                )
+            ) as NumberPicker
+            minutePicker.minValue = 0
+            minutePicker.maxValue = 60 / TIME_PICKER_INTERVAL - 1
+            val displayedValues: MutableList<String> = ArrayList()
+            var i = 0
+            while (i < 60) {
+                displayedValues.add(String.format("%02d", i))
+                i += TIME_PICKER_INTERVAL
+            }
+            minutePicker.displayedValues = displayedValues.toTypedArray()
+        } catch (e: Exception) {
+            Log.e(TAG, "Exception: $e")
         }
     }
 

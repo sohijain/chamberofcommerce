@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class CategoryViewModel(application: Application) : MyBaseViewModel(application)  {
+    val timeLiveData : MutableLiveData<String> = MutableLiveData()
     var addCategoryLiveData : MutableLiveData<CategoryData> = MutableLiveData()
 
     fun viewaddCategory(gsonObject: JsonObject){
@@ -27,5 +28,9 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
             }
             isLoading.postValue(LoaderStatus.success)
         }
+    }
+
+    fun updateTime(){
+        timeLiveData.value =""
     }
 }
