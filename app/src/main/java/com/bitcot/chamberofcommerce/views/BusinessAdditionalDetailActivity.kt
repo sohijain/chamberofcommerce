@@ -25,8 +25,11 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
+import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
+import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
 import com.flask.colorpicker.ColorPickerView
 import com.flask.colorpicker.OnColorChangedListener
@@ -34,10 +37,13 @@ import com.flask.colorpicker.OnColorSelectedListener
 import com.flask.colorpicker.builder.ColorPickerClickListener
 import com.flask.colorpicker.builder.ColorPickerDialogBuilder
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.gson.JsonParser
+import org.json.JSONArray
+import org.json.JSONObject
 import java.util.*
 
 
-class BusinessAdditionalDetailActivity : AppCompatActivity(),
+class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     MultipleSelectionBottomSheet.MultipleSelectionListener, OnColorSelectedListener {
 
     private lateinit var selectedImages: MutableList<Bitmap>
@@ -50,6 +56,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(),
     var time: String? = ""
     var railwayFormat1: String? = ""
     var railwayFormat2: String? = ""
+    lateinit var userId: String
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -57,11 +64,19 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(),
         ViewModelProvider(this).get(CategoryViewModel::class.java)
     }
 
+    val createViewModel: BusinessViewModel by lazy {
+        ViewModelProvider(this).get(BusinessViewModel::class.java)
+    }
+
+
+
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = mutableListOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(createViewModel)
+        userId = intent.getStringExtra("UserId").toString()
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         initUI()
@@ -93,6 +108,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(),
 
 
         binding.btnSaveSubmit.setOnClickListener {
+
             showCreatedDialog()
         }
         binding.edtBrandcolor.setOnClickListener(){
@@ -123,22 +139,17 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(),
             showVideoSelectionDialog()
         }
 
-//
-//        binding.edtBrandcolor.setOnClickListener {
-//            ColorPickerDialog.newBuilder()
-//                .setDialogType(ColorPickerDialog.TYPE_PRESETS)
-//                .setDialogId(0)
-//                .setPresets(resources.getIntArray(R.array.color_presets)) // Define your color presets in resources
-//                .setOnColorSelectedListener(object : OnColorSelectedListener {
-//                    override fun onColorSelected(dialogId: Int, color: Int) {
-//                        // Set the selected color to the TextView
-//                        binding.edtBrandcolor.setBackgroundColor(color)
-//                    }
-//                })
-//                .show(this)
-//        }
 
+    }
 
+    override fun initObservers() {
+       createViewModel.CreateNewBusinessLiveData.observe(this,{
+           setupData()
+       })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it)
     }
 
     fun setUpTime(data: String) {
@@ -568,5 +579,94 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(),
         currentBackgroundColor = selectedColor
             //  root.setBackgroundColor(selectedColor)
     }
+
+    fun setupData(){
+        val name = sharedPrefManager.getPreference(KBConstants.BUSINESS_NAME)
+        val email = sharedPrefManager.getPreference(KBConstants.BUSINESS_EMAIL)
+        val phone = sharedPrefManager.getPreference(KBConstants.BUSINESS_PHONENUMBER)
+        val website = sharedPrefManager.getPreference(KBConstants.BUSINESS_WEBSITE)
+        val location = sharedPrefManager.getPreference(KBConstants.BUSINESS_LOCATION)
+        val description = sharedPrefManager.getPreference(KBConstants.BUSINESS_DESCRIPTION)
+
+        val obj = JSONObject()
+        obj.put("user_id", userId)
+        obj.put( "business_type_id" , "")
+        obj.put("name", name)
+        obj.put("email", email )
+        obj.put("phone", phone)
+        obj.put("website", website)
+        obj.put("company_name", "")
+        obj.put("position" , "")
+        obj.put("location", location )
+        obj.put("city", "")
+        obj.put("zipcode","")
+        obj.put("country", "")
+        obj.put("brand_color", "")
+        obj.put("latitude","" )
+        obj.put("longitude" , "")
+        obj.put("announcement", "")
+        obj.put("description", description)
+        obj.put("about_company", "")
+
+        val category = JSONObject()
+        category.put("id", "")
+        category.put("name","")
+
+        val portfolio = JSONObject()
+        portfolio.put("name" , "")
+        portfolio.put("url", "")
+        portfolio.put("order","")
+        portfolio.put("type","")
+
+        val linkedIn = JSONObject()
+        linkedIn.put("name", "LinkedIn")
+        linkedIn.put("url", binding.edtLinkedin.text.toString())
+        linkedIn.put("order", "1")
+        val facebook = JSONObject()
+        facebook.put("name", "Facebook")
+        facebook.put("url", binding.edtFacebook.text.toString())
+        facebook.put("order", "2")
+
+        val twitter = JSONObject()
+        twitter.put("name", "Twitter")
+        twitter.put("url", binding.edtTwitter.text.toString())
+        twitter.put("order", "3")
+        val instagram = JSONObject()
+        instagram.put("name", "Instagram")
+        instagram.put("url", binding.edtTwitter.text.toString())
+        instagram.put("order", "4")
+
+        val operationHours = JSONObject()
+        operationHours.put("day","")
+        operationHours.put("start_time","")
+        operationHours.put("end_time" ,"")
+        operationHours.put("is_available", "")
+        operationHours.put("order","")
+
+        val categoryarray = JSONArray()
+        categoryarray.put(category)
+
+        val portfolioarray = JSONArray()
+        portfolioarray.put(portfolio)
+
+        val socialMediaarray = JSONArray()
+        socialMediaarray.put(linkedIn)
+        socialMediaarray.put(facebook)
+        socialMediaarray.put(twitter)
+        socialMediaarray.put(instagram)
+
+        val operatingHoursarray = JSONArray()
+        operatingHoursarray.put(operationHours)
+
+        obj.put("category",categoryarray)
+        obj.put("portfolio",portfolioarray)
+        obj.put("social_media_link",socialMediaarray)
+        obj.put("operating_hours",operatingHoursarray)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        createViewModel.CreateNewBusiness(gsonObject)
+    }
+
+
 
 }

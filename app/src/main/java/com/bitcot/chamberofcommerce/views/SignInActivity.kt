@@ -39,11 +39,13 @@ class SignInActivity : MyAppCompatActivity() {
 
     override fun initObservers() {
         viewModel.loginLiveData.observe(this, {
+            val userId = ChamberCommerceApp.getUser(this)?._id
             val role = ChamberCommerceApp.getUser(this)?.role
             if (role == "user") {
                 SharedPrefManager.getInstance(getApplication())
                     .setPreference(Constants.IS_LOGIN, true)
                 val intent = Intent(this, MainActivity::class.java)
+                intent.putExtra("UserId",userId)
                 startActivity(intent)
             } else {
                 showSnackbar(resources.getString(R.string.wrongEmail))

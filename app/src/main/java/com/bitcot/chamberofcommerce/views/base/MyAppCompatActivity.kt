@@ -24,6 +24,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.enums.ErrorMessageType
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.helpers.SafeClickListener
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.android.material.snackbar.Snackbar
 
@@ -49,10 +50,10 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
     }
 
     //Get the instance of sharedPreferenceManager
-//    val sharedPrefManager: SharedPrefManager
-//        get() {
-//            return SharedPrefManager.getInstance(this)
-//        }
+    val sharedPrefManager: SharedPrefManager
+        get() {
+            return SharedPrefManager.getInstance(this)
+        }
 
     //To hide Keyboard
     fun hideKeyboard() {
