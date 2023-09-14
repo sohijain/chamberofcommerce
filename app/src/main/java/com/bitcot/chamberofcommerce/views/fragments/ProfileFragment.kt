@@ -53,11 +53,14 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             binding.myBussinessTv.visibility = View.VISIBLE
             binding.myBusninessActivityTV.visibility = View.VISIBLE
             binding.tvSignIn.visibility = View.GONE
+            binding.logOutTv.visibility = View.VISIBLE
         } else {
             binding.myProfileTv.visibility = View.GONE
             binding.myBussinessTv.visibility = View.GONE
             binding.myBusninessActivityTV.visibility = View.GONE
             binding.tvSignIn.visibility = View.VISIBLE
+            binding.logOutTv.visibility = View.GONE
+
         }
 
         binding.myProfileTv.setOnClickListener {
