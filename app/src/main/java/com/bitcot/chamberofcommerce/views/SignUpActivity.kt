@@ -38,21 +38,20 @@ class SignUpActivity : MyAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
         intViews()
     }
 
     override fun initObservers() {
-        viewModel.loginLiveData.observe(this, {
-            if (it != null) {
-                val role = ChamberCommerceApp.getUser(this)?.role
-                if (role == "user") {
+        viewModel.signUPLiveData.observe(this, {
+            if (it) {
                     SharedPrefManager.getInstance(getApplication())
                         .setPreference(Constants.IS_LOGIN, true)
                     showSuccessAlert()
-                }
             }
 
         })
+
         viewModel.errorMediatorLiveData.observe(this, {
             showSnackbar(it)
         })
