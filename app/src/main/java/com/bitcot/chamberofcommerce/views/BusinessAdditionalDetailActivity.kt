@@ -5,36 +5,40 @@ import android.app.AlertDialog
 import android.app.TimePickerDialog
 import android.content.ContentValues.TAG
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.ImagesAdapter
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
+import com.flask.colorpicker.ColorPickerView
+import com.flask.colorpicker.OnColorChangedListener
+import com.flask.colorpicker.OnColorSelectedListener
+import com.flask.colorpicker.builder.ColorPickerClickListener
+import com.flask.colorpicker.builder.ColorPickerDialogBuilder
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import com.google.gson.JsonParser
-import org.json.JSONObject
-import java.util.Calendar
+import java.util.*
 
 
-class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionBottomSheet.MultipleSelectionListener {
+class BusinessAdditionalDetailActivity : AppCompatActivity(),
+    MultipleSelectionBottomSheet.MultipleSelectionListener, OnColorSelectedListener {
 
     private lateinit var selectedImages: MutableList<Bitmap>
     private lateinit var imagesAdapter: UploadImageAdapter
@@ -91,8 +95,12 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         binding.btnSaveSubmit.setOnClickListener {
             showCreatedDialog()
         }
+        binding.edtBrandcolor.setOnClickListener(){
+            showColorPickerDialog()
+        }
 
-        binding.recyclerview.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.recyclerview.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
         binding.recyclerview.adapter = selectedItemsAdapter
 
@@ -132,6 +140,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
 
     }
+
     fun setUpTime(data: String) {
         this.time = data
     }
@@ -204,6 +213,7 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         val alertDialog = alertDialogBuilder.create()
         alertDialog.show()
     }
+
     private fun showCreatedDialog() {
         val builder = AlertDialog.Builder(this, R.style.CustomAlertDialog)
             .create()
@@ -219,11 +229,12 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         builder.show()
 
     }
+
     override fun onItemsSelected(selectedItems: MutableSet<String>) {
         selectedItemsList.clear()
         selectedItemsList.addAll(selectedItems)
         selectedItemsAdapter.notifyDataSetChanged()
-        Log.i(application.javaClass.name,"selectedItems..."+selectedItems)
+        Log.i(application.javaClass.name, "selectedItems..." + selectedItems)
     }
 
     private fun initButtonListeners() {
@@ -255,7 +266,8 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
 
     private fun initUI() {
         // Initialize the RecyclerView for selected images
-        binding.addimgaesrecyclerview.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        binding.addimgaesrecyclerview.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         binding.addimgaesrecyclerview.adapter = imagesAdapter
         binding.addimgaesrecyclerview.visibility = View.VISIBLE
     }
@@ -453,5 +465,108 @@ class BusinessAdditionalDetailActivity : AppCompatActivity(), MultipleSelectionB
         }
     }
 
+    /*
+        fun showColorPickerDialog(view: View) {
+            ColorPickerDialog.newBuilder()
+                .setDialogType(ColorPickerDialog.TYPE_PRESETS)
+                .setDialogId(0)
+                .setColor(selectedColor) // Initial color
+                .setPresets(intArrayOf(Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW))
+                .setOnColorSelectedListener(object : OnColorSelectedListener {
+                    override fun onColorSelected(selectedColor: Int) {
+                        selectedColor = color
+                    }
+                })
+                .setPositiveButton("OK") { _, _ ->
+                    // Handle the selected color here
+                    colorPickerButton.setBackgroundColor(selectedColor)
+                }
+                .setNegativeButton("Cancel") { dialog, _ ->
+                    dialog.dismiss()
+                }
+                .show(this)
+        }
+    */
+    // Called when the "Pick a Color" button is clicked.
+/*
+    fun showColorPickerDialog(view: View) {
+        ColorPickerDialogBuilder
+            .setDialogType(ColorPickerDialog.TYPE_PRESETS)
+            .setDialogId(0)
+            .setColor(Color.BLACK) // Initial color
+            .setPresets(intArrayOf(Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW))
+            .setOnColorSelectedListener(this)
+            .show(this)
+    }
+*/
+// Called when the "Pick a Color" button is clicked.
+    private var currentBackgroundColor: Int = -0x1
+
+    fun showColorPickerDialog() {
+        val context: Context = this
+
+        ColorPickerDialogBuilder
+            .with(context)
+            .setTitle("Select Color")
+            .initialColor(currentBackgroundColor)
+            .wheelType(ColorPickerView.WHEEL_TYPE.FLOWER)
+            .density(12)
+            .setOnColorChangedListener(OnColorChangedListener { selectedColor -> // Handle on color change
+                Log.d("ColorPicker", "onColorChanged: 0x" + Integer.toHexString(selectedColor))
+            })
+            .setOnColorSelectedListener(OnColorSelectedListener { selectedColor ->
+
+/*
+                toast(
+                    "onColorSelected: 0x" + Integer.toHexString(
+                        selectedColor
+                    )
+                )
+*/
+            })
+            .setPositiveButton("ok",
+                ColorPickerClickListener { dialog, selectedColor, allColors ->
+                    changeBackgroundColor(selectedColor)
+                    if (allColors != null) {
+                        var sb: StringBuilder? = null
+                        for (color in allColors) {
+                            if (color == null) continue
+                            if (sb == null) sb = StringBuilder("Color List:")
+                            sb.append(
+                                """
+                        
+                        #${Integer.toHexString(color).uppercase(Locale.getDefault())}
+                        """.trimIndent()
+                            )
+                            binding.edtBrandcolor.setText("#" + Integer.toHexString(color))
+
+                        }
+
+                        // if (sb != null)
+                        /* Toast.makeText(
+                            applicationContext,
+                            sb.toString(),
+                            Toast.LENGTH_SHORT
+                        ).show()*/
+                    }
+                })
+            .setNegativeButton("cancel", DialogInterface.OnClickListener { dialog, which -> })
+            .showColorEdit(true)
+            .setColorEditTextColor(
+                ContextCompat.getColor(
+                    this,
+                    android.R.color.holo_blue_bright
+                )
+            )
+            .build()
+            .show()  }
+
+    override fun onColorSelected(selectedColor: Int) {
+      //  colorPickerButton.setBackgroundColor(selectedColor)
+    }
+    private fun changeBackgroundColor(selectedColor: Int) {
+        currentBackgroundColor = selectedColor
+            //  root.setBackgroundColor(selectedColor)
+    }
 
 }
