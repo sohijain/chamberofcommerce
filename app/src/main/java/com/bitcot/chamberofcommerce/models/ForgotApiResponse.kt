@@ -21,7 +21,7 @@ class ForgotApiResponse : BaseApiResponse() {
                 forgotApi.code = jsonObject.get("code").asString
             }
             if (jsonObject.has("messages")) {
-                forgotApi.message = jsonObject.get("messages").asString
+                forgotApi.messages = jsonObject.get("messages").asString
             }
             /*  if (jsonObject.has("error")) {
                   forgotApi.code = jsonObject.get("error").asString

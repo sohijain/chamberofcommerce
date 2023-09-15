@@ -99,7 +99,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         val params: FrameLayout.LayoutParams =
             snackBarView.layoutParams as FrameLayout.LayoutParams
 
-        params.gravity = Gravity.BOTTOM
+        params.gravity = Gravity.TOP
         snackBarView.setBackgroundColor(ContextCompat.getColor(this, snackbarBg))
         val textView =
             snackBarView.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)

@@ -33,7 +33,7 @@ class AddCategoryApiResponse : BaseApiResponse(){
                     addcategoryApi.code = jsonObject.get("code").asString
                 }
                 if (jsonObject.has("messages")) {
-                    addcategoryApi.message = jsonObject.get("messages").asString
+                    addcategoryApi.messages = jsonObject.get("messages").asString
                 }
                 if (jsonObject.has("error")) {
                     addcategoryApi.code = jsonObject.get("error").asString

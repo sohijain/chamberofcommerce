@@ -22,9 +22,9 @@ class ForgotPasswordViewModel(appliction: Application) : MyBaseViewModel(applict
                 if (apiResponse?.status == true) {
                     forgotLiveData.postValue("Password reset email sent. Check your inbox.")
                 } else if (apiResponse?.status == false) {
-                    errorLiveData.postValue(apiResponse.message)
+                    errorLiveData.postValue(apiResponse.messages)
                 } else {
-                    errorLiveData.postValue(apiResponse?.message)
+                    errorLiveData.postValue(apiResponse?.messages)
                 }
             } else {
               //  errorLiveData.postValue(apiResponse?.message)

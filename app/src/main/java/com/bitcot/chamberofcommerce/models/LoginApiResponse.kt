@@ -38,7 +38,7 @@ class LoginApiResponse : BaseApiResponse(){
                     loginApi.code = jsonObject.get("code").asString
                 }
                 if (jsonObject.has("message")) {
-                    loginApi.message = jsonObject.get("message").asString
+                    loginApi.messages = jsonObject.get("message").asString
                 }
                /* if (jsonObject.has("error")) {
                     loginApi.code = jsonObject.get("error").asString

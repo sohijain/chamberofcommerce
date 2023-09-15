@@ -24,8 +24,8 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
                     CreateNewBusinessLiveData.postValue(apiResponse.createNewBusinessData)
 
                 } else {
-                    if (!apiResponse!!.message.isNullOrEmpty())
-                        errorLiveData.postValue(apiResponse.message)
+                    if (!apiResponse!!.messages.isNullOrEmpty())
+                        errorLiveData.postValue(apiResponse.messages)
                 }
             }
             isLoading.postValue(LoaderStatus.success)

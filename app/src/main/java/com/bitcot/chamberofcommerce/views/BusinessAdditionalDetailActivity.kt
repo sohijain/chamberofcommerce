@@ -56,7 +56,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     var time: String? = ""
     var railwayFormat1: String? = ""
     var railwayFormat2: String? = ""
-    lateinit var userId: String
+    lateinit var name: String
+    lateinit var description: String
+    lateinit var email: String
+    lateinit var phone: String
+    lateinit var location: String
+    lateinit var website: String
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -76,7 +81,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
-        userId = intent.getStringExtra("UserId").toString()
+        name = intent.getStringExtra(KBConstants.BUSINESS_NAME).toString()
+        description = intent.getStringExtra(KBConstants.BUSINESS_DESCRIPTION).toString()
+        email = intent.getStringExtra(KBConstants.BUSINESS_EMAIL).toString()
+        phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
+        location = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
+        website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         initUI()
@@ -108,7 +118,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
 
         binding.btnSaveSubmit.setOnClickListener {
-
+            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
+            setupData()
             showCreatedDialog()
         }
         binding.edtBrandcolor.setOnClickListener(){
@@ -143,13 +154,96 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun initObservers() {
-       createViewModel.CreateNewBusinessLiveData.observe(this,{
+       createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
+           Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
+           // Handle the LiveData update here, e.g., update UI or show a dialog
            setupData()
        })
     }
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
+    }
+
+    fun setupData() {
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val obj = JSONObject()
+        obj.put("user_id", UserId)
+        obj.put( "business_type_id" , "")
+        obj.put("name", name)
+        obj.put("email", email )
+        obj.put("phone", phone)
+        obj.put("website", website)
+        obj.put("company_name", "company_name")
+        obj.put("position" , "position_name")
+        obj.put("location", location )
+        obj.put("city", "")
+        obj.put("zipcode","")
+        obj.put("country", "")
+        obj.put("brand_color", binding.edtBrandcolor.text.toString())
+        obj.put("latitude","" )
+        obj.put("longitude" , "")
+        obj.put("announcement", "")
+        obj.put("description", description)
+        obj.put("about_company", "")
+
+        val category = JSONObject()
+        category.put("id", "")
+        category.put("name","")
+
+        val portfolio = JSONObject()
+        portfolio.put("name" , "")
+        portfolio.put("url", "")
+        portfolio.put("order","")
+        portfolio.put("type","")
+
+        val linkedIn = JSONObject()
+        linkedIn.put("name", "LinkedIn")
+        linkedIn.put("url", binding.edtLinkedin.text.toString())
+        linkedIn.put("order", "1")
+        val facebook = JSONObject()
+        facebook.put("name", "Facebook")
+        facebook.put("url", binding.edtFacebook.text.toString())
+        facebook.put("order", "2")
+
+        val twitter = JSONObject()
+        twitter.put("name", "Twitter")
+        twitter.put("url", binding.edtTwitter.text.toString())
+        twitter.put("order", "3")
+        val instagram = JSONObject()
+        instagram.put("name", "Instagram")
+        instagram.put("url", binding.edtTwitter.text.toString())
+        instagram.put("order", "4")
+
+        val operationHours = JSONObject()
+        operationHours.put("day","")
+        operationHours.put("start_time",binding.timePicker.text.toString())
+        operationHours.put("end_time" ,binding.timePickerTo.text.toString())
+        operationHours.put("is_available", 0)
+        operationHours.put("order",1)
+
+        val categoryarray = JSONArray()
+        categoryarray.put(category)
+
+        val portfolioarray = JSONArray()
+        portfolioarray.put(portfolio)
+
+        val socialMediaarray = JSONArray()
+        socialMediaarray.put(linkedIn)
+        socialMediaarray.put(facebook)
+        socialMediaarray.put(twitter)
+        socialMediaarray.put(instagram)
+
+        val operatingHoursarray = JSONArray()
+        operatingHoursarray.put(operationHours)
+
+        obj.put("category",categoryarray)
+        obj.put("portfolio",portfolioarray)
+        obj.put("social_media_link",socialMediaarray)
+        obj.put("operating_hours",operatingHoursarray)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        createViewModel.CreateNewBusiness(gsonObject)
     }
 
     fun setUpTime(data: String) {
@@ -580,92 +674,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             //  root.setBackgroundColor(selectedColor)
     }
 
-    fun setupData(){
-        val name = sharedPrefManager.getPreference(KBConstants.BUSINESS_NAME)
-        val email = sharedPrefManager.getPreference(KBConstants.BUSINESS_EMAIL)
-        val phone = sharedPrefManager.getPreference(KBConstants.BUSINESS_PHONENUMBER)
-        val website = sharedPrefManager.getPreference(KBConstants.BUSINESS_WEBSITE)
-        val location = sharedPrefManager.getPreference(KBConstants.BUSINESS_LOCATION)
-        val description = sharedPrefManager.getPreference(KBConstants.BUSINESS_DESCRIPTION)
 
-        val obj = JSONObject()
-        obj.put("user_id", userId)
-        obj.put( "business_type_id" , "")
-        obj.put("name", name)
-        obj.put("email", email )
-        obj.put("phone", phone)
-        obj.put("website", website)
-        obj.put("company_name", "")
-        obj.put("position" , "")
-        obj.put("location", location )
-        obj.put("city", "")
-        obj.put("zipcode","")
-        obj.put("country", "")
-        obj.put("brand_color", "")
-        obj.put("latitude","" )
-        obj.put("longitude" , "")
-        obj.put("announcement", "")
-        obj.put("description", description)
-        obj.put("about_company", "")
-
-        val category = JSONObject()
-        category.put("id", "")
-        category.put("name","")
-
-        val portfolio = JSONObject()
-        portfolio.put("name" , "")
-        portfolio.put("url", "")
-        portfolio.put("order","")
-        portfolio.put("type","")
-
-        val linkedIn = JSONObject()
-        linkedIn.put("name", "LinkedIn")
-        linkedIn.put("url", binding.edtLinkedin.text.toString())
-        linkedIn.put("order", "1")
-        val facebook = JSONObject()
-        facebook.put("name", "Facebook")
-        facebook.put("url", binding.edtFacebook.text.toString())
-        facebook.put("order", "2")
-
-        val twitter = JSONObject()
-        twitter.put("name", "Twitter")
-        twitter.put("url", binding.edtTwitter.text.toString())
-        twitter.put("order", "3")
-        val instagram = JSONObject()
-        instagram.put("name", "Instagram")
-        instagram.put("url", binding.edtTwitter.text.toString())
-        instagram.put("order", "4")
-
-        val operationHours = JSONObject()
-        operationHours.put("day","")
-        operationHours.put("start_time","")
-        operationHours.put("end_time" ,"")
-        operationHours.put("is_available", "")
-        operationHours.put("order","")
-
-        val categoryarray = JSONArray()
-        categoryarray.put(category)
-
-        val portfolioarray = JSONArray()
-        portfolioarray.put(portfolio)
-
-        val socialMediaarray = JSONArray()
-        socialMediaarray.put(linkedIn)
-        socialMediaarray.put(facebook)
-        socialMediaarray.put(twitter)
-        socialMediaarray.put(instagram)
-
-        val operatingHoursarray = JSONArray()
-        operatingHoursarray.put(operationHours)
-
-        obj.put("category",categoryarray)
-        obj.put("portfolio",portfolioarray)
-        obj.put("social_media_link",socialMediaarray)
-        obj.put("operating_hours",operatingHoursarray)
-        val gsonParser = JsonParser()
-        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        createViewModel.CreateNewBusiness(gsonObject)
-    }
 
 
 

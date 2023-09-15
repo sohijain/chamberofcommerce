@@ -28,16 +28,16 @@ class CreateNewBusinessApiResponse : BaseApiResponse(){
                 createNewBusinessApi.code = jsonObject.get("code").asString
             }
             if (jsonObject.has("message")){
-                createNewBusinessApi.message = jsonObject.get("message").asString
+                createNewBusinessApi.messages = jsonObject.get("message").asString
             }
             if (jsonObject.has("error")){
-                createNewBusinessApi.message = jsonObject.get("error").asString
+                createNewBusinessApi.error = jsonObject.get("error").asString
             }
             if (jsonObject.has("errorMessages")){
-                createNewBusinessApi.message = jsonObject.get("errorMessages").asString
+                createNewBusinessApi.errorMessages = jsonObject.get("errorMessages").asString
             }
             if (jsonObject.has("validationMessages")){
-                createNewBusinessApi.message = jsonObject.get("validationMessages").asString
+                createNewBusinessApi.messages = jsonObject.get("validationMessages").asString
             }
             return createNewBusinessApi
         }

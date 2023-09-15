@@ -3,28 +3,44 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityMyProfileBinding
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
+import com.bitcot.chamberofcommerce.models.gson.GetUserData
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class MyProfileActivity : MyAppCompatActivity() {
 
+
     val binding by viewBinding(ActivityMyProfileBinding::inflate)
+
+    val viewModel: GetUserViewModel by lazy {
+        ViewModelProvider(this).get(GetUserViewModel::class.java)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        if (UserId != null) {
+            viewModel.getUser(UserId)
+        }
         initViews()
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+        viewModel.getUserLiveData.observe(this, {
+            setUpDetals(it)
+        })
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it)
     }
 
     fun initViews() {
@@ -37,6 +53,22 @@ class MyProfileActivity : MyAppCompatActivity() {
         }
         binding.cancel.setOnClickListener() {
             finish()
+        }
+
+        binding.edtEmail.isEnabled = false
+        binding.edtFirstname.isEnabled = false
+        binding.edtLastname.isEnabled = false
+    }
+
+    fun setUpDetals(obj: GetUserData){
+        if (obj.first_name != null && obj.first_name != "") {
+            binding.edtFirstname.setText(obj.first_name)
+        }
+        if (obj.last_name != null && obj.last_name != "") {
+            binding.edtLastname.setText(obj.last_name)
+        }
+        if (obj.email != null && obj.email != "") {
+            binding.edtEmail.setText(obj.email)
         }
     }
 }

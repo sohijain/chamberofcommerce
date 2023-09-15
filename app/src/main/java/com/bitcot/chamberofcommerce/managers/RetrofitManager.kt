@@ -9,10 +9,12 @@ import com.bitcot.chamberofcommerce.managers.utils.ConnectivityInterceptor
 import com.bitcot.chamberofcommerce.models.AddCategoryApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.ForgotApiResponse
+import com.bitcot.chamberofcommerce.models.GetUserApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.bitcot.chamberofcommerce.repository.BusinessApi
 import com.bitcot.chamberofcommerce.repository.CategoryApi
+import com.bitcot.chamberofcommerce.repository.ProfileApi
 import com.google.gson.GsonBuilder
 //import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import okhttp3.Interceptor
@@ -70,6 +72,14 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     AddCategoryApiResponse::class.java,
                     AddCategoryApiResponse.AddCategoryApiDeserializer()
                 )
+                .registerTypeAdapter(
+                    CreateNewBusinessApiResponse::class.java,
+                    CreateNewBusinessApiResponse.CreateNewBusinessDeserializer()
+                )
+                .registerTypeAdapter(
+                    GetUserApiResponse::class.java,
+                    GetUserApiResponse.getUserDeserilaizer()
+                )
                 .create()
 
             retrofit = Retrofit.Builder()
@@ -99,6 +109,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     .registerTypeAdapter(
                         CreateNewBusinessApiResponse::class.java,
                         CreateNewBusinessApiResponse.CreateNewBusinessDeserializer()
+                    )
+                    .registerTypeAdapter(
+                        GetUserApiResponse::class.java,
+                        GetUserApiResponse.getUserDeserilaizer()
                     )
                     .create()
 
@@ -137,7 +151,11 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
     }
 
     fun business(): BusinessApi? {
-        return getUserRetrofit(baseContext).create(BusinessApi::class.java)
+        return retrofit.create(BusinessApi::class.java)
+    }
+
+    fun userData(): ProfileApi? {
+        return retrofit.create(ProfileApi::class.java)
     }
 
 }

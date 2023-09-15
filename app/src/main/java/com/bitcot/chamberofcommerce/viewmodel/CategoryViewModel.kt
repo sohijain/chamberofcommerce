@@ -23,7 +23,7 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
                 if (apiResponse!!.status == true){
                     addCategoryLiveData.postValue(apiResponse.addCategory)
                 }else{
-                    errorLiveData.postValue(apiResponse.message)
+                    errorLiveData.postValue(apiResponse.messages)
                 }
             }
             isLoading.postValue(LoaderStatus.success)

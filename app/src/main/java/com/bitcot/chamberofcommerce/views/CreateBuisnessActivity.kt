@@ -53,19 +53,16 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         }
         binding.btnSubmit.setOnClickListener {
             intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
+            intent.putExtra(KBConstants.BUSINESS_NAME,binding.edtBusinessName.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_DESCRIPTION,binding.edtBusinessDescription.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_EMAIL,binding.edtBusinessEmail.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_PHONENUMBER,binding.edtBusinessPhone.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_LOCATION,binding.edtLocations.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_WEBSITE,binding.edtBusinessWebsite.text.toString())
             startActivity(intent)
         }
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
-
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_DESCRIPTION, binding.edtBusinessDescription.text.toString())
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_PHONENUMBER, binding.edtBusinessPhone.text.toString())
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_LOCATION, binding.edtLocations.text.toString())
-        sharedPrefManager.setPreference(KBConstants.BUSINESS_WEBSITE, binding.edtBusinessWebsite.text.toString())
-
-
 
     }
 
