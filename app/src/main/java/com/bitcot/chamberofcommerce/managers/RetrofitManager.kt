@@ -80,6 +80,11 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     GetUserApiResponse::class.java,
                     GetUserApiResponse.getUserDeserilaizer()
                 )
+//                .registerTypeAdapter(
+//                    BusinessListApiResponse::class.java,
+//                    BusinessListApiResponse.BusinessListApiResponseDeserializer()
+//                )
+
                 .create()
 
             retrofit = Retrofit.Builder()

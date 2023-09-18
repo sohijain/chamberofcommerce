@@ -1,22 +1,18 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
-import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
-import com.bitcot.chamberofcommerce.databinding.ActivityAboutUsBinding.inflate
 import com.bitcot.chamberofcommerce.databinding.ActivityFavouritesListBinding
-import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class FavouritesListActivity : MyAppCompatActivity() {
@@ -45,7 +41,13 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
-        adapters = SearchResultsAdapter(this)
+        adapters = SearchResultsAdapter(this,object : SearchResultsAdapter.OnItemClickListener{
+            override fun itemClick(position: Int) {
+                val intent = Intent(this@FavouritesListActivity,BusinessDetailActivity::class.java)
+                startActivity(intent)
+            }
+
+        })
         binding.recentSearchRV.adapter = adapters
 
         adapters?.onConnected = {
@@ -63,9 +65,7 @@ class FavouritesListActivity : MyAppCompatActivity() {
             }
         }
 
-//        binding.recentSearchTV.setOnClickListener {
-//            binding.showfiltersCC.visibility = View.VISIBLE
-//        }
+
 
         binding.sortbyTV.setOnClickListener {
             if (binding.sortbyCC.isVisible) {
@@ -138,8 +138,6 @@ class FavouritesListActivity : MyAppCompatActivity() {
                 binding.alphabeticalAtoZTV.isChecked = false
             }
         }
-
-
 
     }
 

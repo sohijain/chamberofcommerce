@@ -10,11 +10,10 @@ import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
+class SearchResultsAdapter(private val context: Context, private val listener: OnItemClickListener): RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
@@ -42,6 +41,8 @@ class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<S
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
         holder.itemDetail.setImageResource(image[position])
+        holder.openTV.setOnClickListener { listener.itemClick(position) }
+
 //        holder.itemImage.setImageResource(image[position])
 
         holder.ratingBar.rating = ratings[position] // Set the rating value
@@ -72,6 +73,7 @@ class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<S
         var itemDetail: ImageView
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
         var ivFav: ImageView
+        var openTV : TextView
 
 
 
@@ -80,6 +82,8 @@ class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<S
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
             itemDetail = itemView.findViewById(R.id.imageIV)
             ivFav = itemView.findViewById(R.id.ivFav)
+            openTV = itemView.findViewById(R.id.openTV)
+
 
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
@@ -92,6 +96,8 @@ class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<S
                 updateFavImage() // Update the color based on the favorite status
             }
 
+
+
         }
 
         private fun updateFavImage() {
@@ -99,6 +105,11 @@ class SearchResultsAdapter(private val context: Context): RecyclerView.Adapter<S
             val favImage = if (isFav) R.drawable.ic_fav else R.drawable.baseline_favorite
             ivFav.setImageResource(favImage)
         }
+
+
+    }
+    interface OnItemClickListener{
+        fun itemClick(position: Int)
     }
 
 }

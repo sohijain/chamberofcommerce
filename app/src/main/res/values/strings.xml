@@ -310,12 +310,24 @@
     <string name="pswd_reset_title">Your password has been successfully reset.Click below to login magically</string>
     <string name="continues">Continue</string>
 
-<!--                         email verification-->
+    <!--                         email verification-->
 
     <string name="check_email">Check Your Email</string>
     <string name="pswd_reset_link">We sent a password reset link to</string>
     <string name="verify_email">johnsnow@gmail.com </string>
     <string name="receive_email"><u>Didn’t receive the email?</u></string>
     <string name="click_resend">Click to Resend</string>
+
+            <!--                 event detail-->
+    <string name="events_name">Immersive “brand experiences”</string>
+    <string name="calendar">August08 - September08,2023</string>
+    <string name="timing">10:00 AM</string>
+    <string name="venue_loc">Venue</string>
+    <string name="invite_your_friends">Invite your friends </string>
+    <string name="shared">and enjoy a shared experience </string>
+    <string name="about_event">About Event</string>
+    <string name="about_event_detail">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</string>
+    <string name="interested">I\'m Interested</string>
+
 </resources>
 
