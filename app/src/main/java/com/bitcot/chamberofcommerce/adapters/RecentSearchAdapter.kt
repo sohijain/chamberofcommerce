@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
+class RecentSearchAdapter(private val context: Context, private val listener : OnItemClickListener): RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
@@ -37,7 +37,7 @@ class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<Re
         holder.itemTitle.text = title[position]
 //        holder.itemDetail.text = details[position]
         holder.itemprofile.setImageResource(image[position])
-
+        holder.open.setOnClickListener { listener.itemClick(position) }
         holder.ratingBar.rating = ratings[position] // Set the rating value
 
         // Set rating color based on the rating value
@@ -75,6 +75,7 @@ class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<Re
         var itemDetail: TextView
         var innerRecyclerView: RecyclerView = itemView.findViewById(R.id.recentSearchRV)
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
+        var open : TextView = itemView.findViewById(R.id.openTV)
 
 
         init {
@@ -91,6 +92,9 @@ class RecentSearchAdapter(private val context: Context): RecyclerView.Adapter<Re
             }
 
         }
+    }
+    interface OnItemClickListener{
+        fun itemClick(position: Int)
     }
 
 }

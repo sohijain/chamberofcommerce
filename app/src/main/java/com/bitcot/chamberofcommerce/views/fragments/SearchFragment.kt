@@ -62,7 +62,14 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        adapter = RecentSearchAdapter(requireContext())
+        adapter =
+            RecentSearchAdapter(requireContext(), object : RecentSearchAdapter.OnItemClickListener {
+                override fun itemClick(position: Int) {
+                    val intent = Intent(activity, BusinessDetailActivity::class.java)
+                    startActivity(intent)
+                }
+
+            })
         binding.recentSearchRV.adapter = adapter
 
         adapter?.onConnected = {
@@ -76,7 +83,13 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         binding.basedRecentSearchTagRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
-            adapters = RecentSearchTagAdapter(requireContext())
+            adapters = RecentSearchTagAdapter(requireContext(),object :RecentSearchTagAdapter.OnItemClickListener{
+                override fun itemClick(position: Int) {
+                    val intent = Intent(activity, BusinessDetailActivity::class.java)
+                    startActivity(intent)
+                }
+
+            })
             binding.basedRecentSearchTagRV.adapter = adapters
 
             adapters?.onConnected = {

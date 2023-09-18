@@ -13,24 +13,26 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
+class RecentSearchTagAdapter(private val context: Context,private val listener : RecentSearchTagAdapter.OnItemClickListener): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
 
-    private var title =  arrayOf("One","Two","Three","Four")
+    private var title = arrayOf("One", "Two", "Three", "Four")
 
     private var ratings = arrayOf(4.5f, 3.0f, 5.0f, 2.5f)
 
 //    private var details = arrayOf("open","open","open","open")
 
-    private var image = arrayOf(R.drawable.comp3, R.drawable.comp, R.drawable.comp2,
+    private var image = arrayOf(
+        R.drawable.comp3, R.drawable.comp, R.drawable.comp2,
         R.drawable.businessdetail
     )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_recent_searches,parent,false)
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_recent_searches, parent, false)
         return ViewHolder(v)
     }
 
@@ -38,7 +40,7 @@ class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter
         holder.itemTitle.text = title[position]
 //        holder.itemDetail.text = details[position]
         holder.itemprofile.setImageResource(image[position])
-
+        holder.open.setOnClickListener { listener.itemClick(position) }
         holder.ratingBar.rating = ratings[position] // Set the rating value
 
         // Set rating color based on the rating value
@@ -46,12 +48,12 @@ class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter
         holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
 
 
-
         val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
         val tagAdapter = TagsListAdapter(tags)
-        val layoutManager = LinearLayoutManager(holder.itemView.context, LinearLayoutManager.HORIZONTAL, false)
+        val layoutManager =
+            LinearLayoutManager(holder.itemView.context, LinearLayoutManager.HORIZONTAL, false)
 
         // Access innerRecyclerView property from ViewHolder
         holder.innerRecyclerView.layoutManager = layoutManager
@@ -71,14 +73,14 @@ class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter
         }
     }
 
-    inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var itemImage: ImageView
         var itemprofile: ImageView
         var itemTitle: TextView
         var itemDetail: TextView
         var innerRecyclerView: RecyclerView = itemView.findViewById(R.id.recentSearchRV)
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
-
+        var open : TextView = itemView.findViewById(R.id.openTV)
         init {
             itemprofile = itemView.findViewById(R.id.imageIV)
             itemImage = itemView.findViewById(R.id.scanIV)
@@ -92,6 +94,10 @@ class RecentSearchTagAdapter(private val context: Context): RecyclerView.Adapter
                 onImage?.invoke(absoluteAdapterPosition)
             }
         }
+
     }
 
+    interface OnItemClickListener{
+        fun itemClick(position: Int)
+    }
 }

@@ -7,22 +7,18 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
-import com.bitcot.chamberofcommerce.adapters.TagsListAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
-import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
-import com.google.android.flexbox.FlexboxLayoutManager
 
-class SearchRecentActivity : MyAppCompatActivity() {
+class SearchRecentActivity (): MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
     private lateinit var categoryList : ArrayList<CategoryListData>
 
@@ -52,7 +48,13 @@ class SearchRecentActivity : MyAppCompatActivity() {
             this,
             LinearLayoutManager.VERTICAL, false
         )
-        adapters = SearchResultsAdapter(this)
+        adapters = SearchResultsAdapter(this,object : SearchResultsAdapter.OnItemClickListener{
+            override fun itemClick(position: Int) {
+              val intent = Intent(this@SearchRecentActivity,BusinessDetailActivity::class.java)
+                startActivity(intent)
+            }
+
+        })
         binding.recentSearchRV.adapter = adapters
 
         adapters?.onConnected = {
