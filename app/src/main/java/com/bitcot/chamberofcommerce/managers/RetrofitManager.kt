@@ -96,63 +96,13 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
 
         }
 
-        private fun getUserRetrofit(context: Context): Retrofit {
-
-            if (bussinessRetrofit == null) {
-                val interceptor = Interceptor { chain ->
-                    val request = chain.request().newBuilder().header("Accept", "*/*")
-                        .header("Content-Type", "application/json")
-                        .build()
-
-                    chain.proceed(request)
-                }
-                val gson = GsonBuilder()
-                    .registerTypeAdapter(
-                        AddCategoryApiResponse::class.java,
-                        AddCategoryApiResponse.AddCategoryApiDeserializer()
-                    )
-                    .registerTypeAdapter(
-                        CreateNewBusinessApiResponse::class.java,
-                        CreateNewBusinessApiResponse.CreateNewBusinessDeserializer()
-                    )
-                    .registerTypeAdapter(
-                        GetUserApiResponse::class.java,
-                        GetUserApiResponse.getUserDeserilaizer()
-                    )
-                    .create()
-
-
-                val httpClient: OkHttpClient.Builder =
-                    OkHttpClient.Builder().addInterceptor(interceptor)
-                        .addInterceptor(ConnectivityInterceptor(context))
-                        .followRedirects(false)
-                        .connectTimeout(200, TimeUnit.SECONDS).readTimeout(200, TimeUnit.SECONDS);
-
-                if (ChamberCommerceApp.DEBUG) {
-                    val logInterceptor = HttpLoggingInterceptor()
-                    logInterceptor.level = HttpLoggingInterceptor.Level.BODY
-                    httpClient.addInterceptor(logInterceptor)
-                }
-
-
-                bussinessRetrofit =
-                    Retrofit.Builder().baseUrl(context.getString(R.string.base_url))
-                        .addConverterFactory(GsonConverterFactory.create(gson))
-//                        .addCallAdapterFactory(CoroutineCallAdapterFactory())
-                        .client(httpClient.build())
-                        .build()
-            }
-
-            return bussinessRetrofit!!
-
-        }
     }
     fun getAuthApi(): AuthApi {
         return retrofit.create(AuthApi::class.java)
     }
 
     fun category(): CategoryApi? {
-        return getUserRetrofit(baseContext).create(CategoryApi::class.java)
+        return retrofit.create(CategoryApi::class.java)
     }
 
     fun business(): BusinessApi? {

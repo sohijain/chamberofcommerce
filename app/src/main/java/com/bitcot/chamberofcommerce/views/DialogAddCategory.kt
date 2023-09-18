@@ -38,7 +38,6 @@ class DialogAddCategory : MyBaseDialogFragment(R.layout.dialog_addcategory) {
 
         viewModel.addCategoryLiveData.observe(this,{
 
-            setupData()
             dialog?.dismiss()
 
         })
@@ -57,30 +56,17 @@ class DialogAddCategory : MyBaseDialogFragment(R.layout.dialog_addcategory) {
     fun initViews() {
 
         binding.btnSaveUpdate.setOnClickListener {
-            hideKeyboard()
-            if (!validateForm()) {
-                showSnackbar(errormsg!!)
-            } else {
-                if (setupData()!=null){
 
-                    //   setupData()
-                    it.isClickable = false
-                    Log.d("message", "messages")
-
-                } else if (setupData()==null) {
-                    //  dialog?.dismiss()
-
-                    it.isClickable = false
-                    Log.d("message", "messages")
-
-                } else {
-                    it.isClickable = false
-                    Log.d("message", "messages")
-
-                }
-            }
-
+            setupData()
         }
+//            hideKeyboard()
+//            if (!validateForm()) {
+//                setupData()
+//            } else {
+//
+//            }
+//
+//        }
     }
 
     fun setupData(){

@@ -14,9 +14,11 @@ import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.android.libraries.places.api.Places
 
 
 class CreateBuisnessActivity : MyAppCompatActivity() {
+
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
 
@@ -33,6 +35,8 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
+        Places.initialize(applicationContext, "AIzaSyDde_nXhslWQKBZEE7ze6L_vPS0nRA0ww8")
+
         initViews()
 
     }
@@ -71,8 +75,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         }
 
 
-
-
         binding.headerLL.tvTitle.setText("Create a Business")
 
 
@@ -82,7 +84,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             intent.putExtra(KBConstants.BUSINESS_DESCRIPTION,binding.edtBusinessDescription.text.toString())
             intent.putExtra(KBConstants.BUSINESS_EMAIL,binding.edtBusinessEmail.text.toString())
             intent.putExtra(KBConstants.BUSINESS_PHONENUMBER,binding.edtBusinessPhone.text.toString())
-            intent.putExtra(KBConstants.BUSINESS_LOCATION,binding.edtLocations.text.toString())
+//            intent.putExtra(KBConstants.BUSINESS_LOCATION,binding.edtLocations.text.toString())
             intent.putExtra(KBConstants.BUSINESS_WEBSITE,binding.edtBusinessWebsite.text.toString())
             startActivity(intent)
         }
@@ -90,5 +92,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
     }
+
 
 }

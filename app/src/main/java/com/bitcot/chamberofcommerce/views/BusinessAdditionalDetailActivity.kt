@@ -62,6 +62,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var phone: String
     lateinit var location: String
     lateinit var website: String
+    private var isAvailable = 0
+    private lateinit var operationHours: JSONObject
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -81,6 +83,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
+        operationHours = JSONObject()
         name = intent.getStringExtra(KBConstants.BUSINESS_NAME).toString()
         description = intent.getStringExtra(KBConstants.BUSINESS_DESCRIPTION).toString()
         email = intent.getStringExtra(KBConstants.BUSINESS_EMAIL).toString()
@@ -150,6 +153,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showVideoSelectionDialog()
         }
 
+        binding.checkbox.setOnClickListener {
+            // Toggle the state between 1 and 0
+            isAvailable = if (isAvailable == 1) 0 else 1
+
+        }
+
 
     }
 
@@ -177,18 +186,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("company_name", "company_name")
         obj.put("position" , "position_name")
         obj.put("location", location )
-        obj.put("city", "")
-        obj.put("zipcode","")
-        obj.put("country", "")
+        obj.put("city", "TamilNadu")
+        obj.put("zipcode","600015")
+        obj.put("country", "India")
         obj.put("brand_color", binding.edtBrandcolor.text.toString())
-        obj.put("latitude","" )
-        obj.put("longitude" , "")
+        obj.put("latitude", 40.7128);
+        obj.put("longitude", -74.0060);
         obj.put("announcement", "")
         obj.put("description", description)
         obj.put("about_company", "")
 
         val category = JSONObject()
-        category.put("id", "")
+        category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
         category.put("name","")
 
         val portfolio = JSONObject()
@@ -216,10 +225,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         instagram.put("order", "4")
 
         val operationHours = JSONObject()
-        operationHours.put("day","")
+        operationHours.put("day","Monday")
         operationHours.put("start_time",binding.timePicker.text.toString())
         operationHours.put("end_time" ,binding.timePickerTo.text.toString())
-        operationHours.put("is_available", 0)
+        operationHours.put("is_available", isAvailable)
         operationHours.put("order",1)
 
         val categoryarray = JSONArray()
@@ -342,6 +351,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         Log.i(application.javaClass.name, "selectedItems..." + selectedItems)
     }
 
+
     private fun initButtonListeners() {
         val buttons = listOf(
             binding.btnMon,
@@ -355,17 +365,36 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         var currentSelectedButton: AppCompatButton? = null
 
         for (button in buttons) {
-            button.setOnClickListener {
+            button.setOnClickListener { view ->
                 // Deselect the previously selected button
                 currentSelectedButton?.setBackgroundColor(resources.getColor(R.color.white))
                 currentSelectedButton?.setBackgroundResource(R.drawable.btn_days_background)
 
                 // Set the background color of the clicked button to black
-                button.setBackgroundColor(resources.getColor(R.color.grey))
+                view.setBackgroundColor(resources.getColor(R.color.grey))
 
                 // Update the reference to the currently selected button
-                currentSelectedButton = button
+                currentSelectedButton = view as AppCompatButton
+
+                // Update the "day" key in operationHours JSON object
+                val day = getDayName(view as AppCompatButton)
+                operationHours.put("day", day)
+
+                // Now operationHours JSON object contains the selected day
             }
+        }
+    }
+
+    private fun getDayName(button: AppCompatButton): String {
+        return when (button) {
+            binding.btnMon -> "Monday"
+            binding.btnTue -> "Tuesday"
+            binding.btnWed -> "Wednesday"
+            binding.btnThur -> "Thursday"
+            binding.btnFri -> "Friday"
+            binding.btnSat -> "Saturday"
+            binding.btnSun -> "Sunday"
+            else -> ""
         }
     }
 
@@ -533,21 +562,24 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     fun changeTime(msg: String, railWayData: String) {
-//        checkOne = false
         viewModel.timeLiveData.postValue(time)
         Log.d(TAG, "changeTime: $time")
         viewModel.timeLiveData.observe(this, {
             if (it.equals("StartOne")) {
-                binding.timePicker.setText(msg)
+                // Remove extra spaces and quotation marks from the time string
+                val formattedMsg = msg.trim()
+                binding.timePicker.setText(formattedMsg)
                 railwayFormat1 = railWayData
                 Log.d(TAG, "abcd $railwayFormat1")
             } else if (it.equals("EndOne")) {
-                binding.timePickerTo.setText(msg)
+                // Remove extra spaces and quotation marks from the time string
+                val formattedMsg = msg.trim()
+                binding.timePickerTo.setText(formattedMsg)
                 railwayFormat2 = railWayData
             }
         })
-
     }
+
 
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {

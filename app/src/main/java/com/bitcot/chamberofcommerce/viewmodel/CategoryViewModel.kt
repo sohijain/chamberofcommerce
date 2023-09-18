@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.viewmodel
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
@@ -12,6 +14,7 @@ import kotlinx.coroutines.launch
 class CategoryViewModel(application: Application) : MyBaseViewModel(application)  {
     val timeLiveData : MutableLiveData<String> = MutableLiveData()
     var addCategoryLiveData : MutableLiveData<CategoryData> = MutableLiveData()
+    val CategoryListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
 
     fun viewaddCategory(gsonObject: JsonObject){
         CoroutineScope(exceptionHandler).launch {
@@ -32,5 +35,23 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
 
     fun updateTime(){
         timeLiveData.value =""
+    }
+
+    fun getBusniessTypeLIst() {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).category()
+            val response = request?.getallCategory()
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    CategoryListLiveData.postValue(apiResponse.categoryList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
     }
 }

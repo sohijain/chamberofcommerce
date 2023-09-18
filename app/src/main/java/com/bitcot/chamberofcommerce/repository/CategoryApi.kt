@@ -1,14 +1,20 @@
 package com.bitcot.chamberofcommerce.repository
 
 import com.bitcot.chamberofcommerce.models.AddCategoryApiResponse
+import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
+import com.bitcot.chamberofcommerce.models.CategoryListApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface CategoryApi {
 
     @POST("category")
     suspend fun addCategory(@Body gsonObject: JsonObject) : Response<AddCategoryApiResponse>
+
+    @GET("category?limit=100")
+    suspend fun getallCategory() : Response<CategoryListApiResponse>
 }

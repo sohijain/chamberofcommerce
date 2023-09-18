@@ -11,6 +11,7 @@ import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
 class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
