@@ -13,7 +13,8 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/margin_50x"
         app:layout_constraintTop_toBottomOf="@id/headerLL">
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -37,15 +38,6 @@
 
                 app:searchIcon="@null" />
 
-<!--            <ImageView-->
-<!--                android:id="@+id/filterIcon"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:layout_marginEnd="@dimen/margin_10x"-->
-<!--                android:layout_marginBottom="@dimen/margin_10x"-->
-<!--                android:src="@drawable/baseline_keyboard_arrow_down_24"-->
-<!--                app:layout_constraintBottom_toBottomOf="@+id/spinner_all_categories"-->
-<!--                app:layout_constraintEnd_toEndOf="@+id/spinner_all_categories" />-->
 
 
             <androidx.recyclerview.widget.RecyclerView

@@ -117,6 +117,8 @@
     <dimen name="width_120x">120dp</dimen>
     <dimen name="width_130x">130dp</dimen>
     <dimen name="width_150x">150dp</dimen>
+    <dimen name="width_160x">160dp</dimen>
+    <dimen name="width_170x">170dp</dimen>
     <dimen name="width_180x">180dp</dimen>
     <dimen name="width_200x">200dp</dimen>
     <dimen name="width_240x">240dp</dimen>

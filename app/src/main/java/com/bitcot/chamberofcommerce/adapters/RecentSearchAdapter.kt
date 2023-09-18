@@ -18,7 +18,7 @@ class RecentSearchAdapter(private val context: Context, private val listener : O
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
 
-    private var title =  arrayOf("Business Name 1","Business Name 2","Business Name 3","Business Name 4")
+    private var title =  arrayOf("Business","Business","Business","Business")
 
     private var ratings = arrayOf(4.5f, 3.0f, 5.0f, 2.5f)
 //

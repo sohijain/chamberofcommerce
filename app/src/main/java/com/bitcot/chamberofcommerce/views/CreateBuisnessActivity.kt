@@ -14,7 +14,6 @@ import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
-import com.google.android.libraries.places.api.Places
 
 
 class CreateBuisnessActivity : MyAppCompatActivity() {
@@ -35,7 +34,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
-        Places.initialize(applicationContext, "AIzaSyDde_nXhslWQKBZEE7ze6L_vPS0nRA0ww8")
 
         initViews()
 

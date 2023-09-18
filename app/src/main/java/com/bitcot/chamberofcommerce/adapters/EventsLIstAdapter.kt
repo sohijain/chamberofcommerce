@@ -14,7 +14,7 @@ import de.hdodenhof.circleimageview.CircleImageView
 
 class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
-    private var title =  arrayOf("One","Two","Three","Four")
+    private var title =  arrayOf("One","Two","Three","Four","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen")
 
 //    private var details = arrayOf("open","open","open","open")
 //
