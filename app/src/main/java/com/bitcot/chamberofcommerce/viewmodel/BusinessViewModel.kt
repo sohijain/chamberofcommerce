@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.viewmodel
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.CreateNewBusinessData
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
@@ -10,6 +12,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class BusinessViewModel(application: Application) : MyBaseViewModel(application) {
+
+    val BusniessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
 
     val CreateNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
 
@@ -26,6 +30,25 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
                 } else {
                     if (!apiResponse!!.messages.isNullOrEmpty())
                         errorLiveData.postValue(apiResponse.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    var specialityMap: Map<String?, List<BusinessTypeListData>> = mutableMapOf()
+    fun getBusniessTypeLIst() {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).business()
+            val response = request?.getBusinessTypeList()
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    BusniessTypeListLiveData.postValue(apiResponse.BusinessTypeList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
                 }
             }
             isLoading.postValue(LoaderStatus.success)

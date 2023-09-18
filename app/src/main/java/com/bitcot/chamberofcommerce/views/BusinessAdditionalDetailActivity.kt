@@ -169,7 +169,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val obj = JSONObject()
         obj.put("user_id", UserId)
-        obj.put( "business_type_id" , "")
+        obj.put( "business_type_id" , "1QcJ6u1CdjtkJzRCZMYC")
         obj.put("name", name)
         obj.put("email", email )
         obj.put("phone", phone)

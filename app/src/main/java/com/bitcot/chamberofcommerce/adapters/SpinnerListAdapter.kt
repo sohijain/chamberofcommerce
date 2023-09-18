@@ -1,6 +1,5 @@
 package com.bitcot.chamberofcommerce.adapters
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -9,41 +8,32 @@ import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
+import kotlin.collections.ArrayList
 
-class SpinnerListAdapter(context: Context, resource: Int, objects: Array<String>):
-    ArrayAdapter<String>(context, resource, objects){
+class SpinnerListAdapter(context: Context, resource: Int, objects: ArrayList<BusinessTypeListData>) :
+    ArrayAdapter<BusinessTypeListData>(context, resource, objects) {
 
     override fun isEnabled(position: Int): Boolean {
         // Disable the hint item so that it's not selectable
         return position != 0
     }
 
-
-    @SuppressLint("ViewHolder")
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-//        val view = super.getView(position, convertView, parent)
-        val view = LayoutInflater.from(context).inflate(R.layout.spinner_typelisting, parent, false)
+        val view = convertView ?: LayoutInflater.from(context)
+            .inflate(R.layout.spinner_typelisting, parent, false)
+
         val textView = view.findViewById<TextView>(android.R.id.text1)
-        // Get the data item for this position
         val item = getItem(position)
 
         if (item != null) {
-            textView.text = item.toString() // Set the text based on the data item
+            textView.text = item.name
             if (position == 0) {
-                textView.setTextColor(ContextCompat.getColor(context, R.color.grey)) // Adjust color if needed
+                textView.setTextColor(ContextCompat.getColor(context, R.color.grey))
             } else {
-                textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
+                textView.setTextColor(ContextCompat.getColor(context, R.color.black))
             }
         }
-
-
-/*
-        if (position == 0) {
-            textView.setTextColor(ContextCompat.getColor(context, R.color.gray)) // Adjust color if needed
-        } else {
-            textView.setTextColor(ContextCompat.getColor(context, R.color.black)) // Adjust color if needed
-        }
-*/
 
         return view
     }

@@ -1,19 +1,18 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
-import android.provider.SyncStateContract
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Spinner
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
+import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 
@@ -21,21 +20,39 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
 
-    val listing =
-        arrayOf(
-          "Type of Listing",  "Accounting", "Advertising", "Business Service", "Construction", "Education",
-            "Entertainment", "Finance", "Food and Beverages", "Government", "Health and Beauty",
-            "Information & Technology", "Manufacturers and Distributors", "Organizations",
-            "Retail and Repair", "Real Estate", "Tourism", "Transportation"
-        )
+    val createViewModel: BusinessViewModel by lazy {
+        ViewModelProvider(this).get(BusinessViewModel::class.java)
+    }
+
+
+    val businessTYpeList: ArrayList<BusinessTypeListData> = ArrayList()
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        binding.headerLL.tvTitle.setText("Create a Business")
+        setUpLoader(createViewModel)
+        initViews()
+
+    }
+
+    override fun initObservers() {
+        createViewModel.BusniessTypeListLiveData.observe(this, {
+
+
+        })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        TODO("Not yet implemented")
+    }
+
+    fun initViews(){
+
         val spinner = findViewById<Spinner>(R.id.spinner_typeListing)
-        val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, listing)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, businessTYpeList)
+        adapter.setDropDownViewResource(R.layout.spinner_typelisting) // Set the dropdown item layout
         spinner.adapter = adapter
         spinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -47,10 +64,18 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                 position: Int,
                 id: Long
             ) {
+                createViewModel.getBusniessTypeLIst()
                 spinner.setSelection(position)
             }
 
         }
+
+
+
+
+        binding.headerLL.tvTitle.setText("Create a Business")
+
+
         binding.btnSubmit.setOnClickListener {
             intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
             intent.putExtra(KBConstants.BUSINESS_NAME,binding.edtBusinessName.text.toString())
@@ -64,14 +89,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
-    }
-
-    override fun initObservers() {
-        TODO("Not yet implemented")
-    }
-
-    override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
     }
 
 }
