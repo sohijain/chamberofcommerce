@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:padding="@dimen/padding_15x"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.RateReviewActivity">
+
+   <ImageView
+       android:id="@+id/ivBack"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       app:layout_constraintTop_toTopOf="parent"
+       android:layout_marginTop="@dimen/margin_15x"
+       app:layout_constraintStart_toStartOf="parent"
+       android:src="@drawable/baseline_arrow_back_ios_24"
+       android:padding="@dimen/padding_5x">
+
+   </ImageView>
+
+   <TextView
+       android:id="@+id/tvTitle"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:layout_marginStart="@dimen/margin_10x"
+       android:layout_marginTop="@dimen/margin_15x"
+       android:fontFamily="@font/outfit"
+       android:text="@string/bright_side"
+       android:textColor="@color/black"
+       android:textSize="22sp"
+       android:textStyle="bold"
+       app:layout_constraintStart_toEndOf="@+id/ivBack"
+       app:layout_constraintTop_toTopOf="parent" />
+
+   <TextView
+       android:id="@+id/tvPost"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       android:fontFamily="@font/outfit"
+       android:layout_marginTop="@dimen/margin_20x"
+       android:text="@string/post"
+       android:textColor="@color/dark_blue"
+       android:textSize="16sp"
+       app:layout_constraintEnd_toEndOf="parent"
+       app:layout_constraintTop_toTopOf="parent" />
+
+   <androidx.cardview.widget.CardView
+       android:layout_width="@dimen/width_60x"
+       android:layout_height="@dimen/height_60x"
+       android:id="@+id/profileCV"
+       app:cardCornerRadius="@dimen/margin_60x"
+       android:layout_marginTop="@dimen/margin_30x"
+       android:layout_marginStart="@dimen/margin_40x"
+       app:layout_constraintTop_toBottomOf="@id/tvTitle"
+       app:layout_constraintStart_toStartOf="parent"
+       >
+
+
+      <de.hdodenhof.circleimageview.CircleImageView
+          android:layout_width="@dimen/width_60x"
+          android:layout_height="@dimen/height_60x"
+          android:id = "@+id/profileIV"
+          android:background="@color/black"/>
+
+      <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="B"
+          android:textColor="@color/white"
+          android:textStyle="bold"
+          android:textSize="@dimen/size_30"
+          android:layout_marginStart="@dimen/margin_20x"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:fontFamily="@font/outfit">
+
+      </TextView>
+
+   </androidx.cardview.widget.CardView>
+
+   <TextView
+       android:id="@+id/profileTV"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       app:layout_constraintTop_toBottomOf="@id/tvTitle"
+       app:layout_constraintStart_toEndOf="@id/profileCV"
+       android:layout_marginStart="@dimen/margin_10x"
+       android:layout_marginTop="@dimen/margin_30x"
+       android:textColor="@color/black"
+       android:textSize="20sp"
+       android:fontFamily="@font/outfit"
+       android:text="@string/profile_name">
+
+   </TextView>
+
+   <TextView
+       android:id="@+id/postTV"
+       android:layout_width="wrap_content"
+       android:layout_height="wrap_content"
+       app:layout_constraintTop_toBottomOf="@id/profileTV"
+       app:layout_constraintStart_toEndOf="@id/profileCV"
+       android:layout_marginStart="@dimen/margin_10x"
+       android:textColor="@color/grey"
+       android:textSize="16sp"
+       android:fontFamily="@font/outfit"
+       android:text="@string/posting">
+
+   </TextView>
+   <RatingBar
+       android:id="@+id/ratingBar"
+       android:layout_width="0dp"
+       android:layout_height="@dimen/height_40x"
+       android:scaleX="0.8"
+       android:scaleY="0.8"
+       android:transformPivotX="8dp"
+       android:transformPivotY="10dp"
+       android:progressTint="@color/yellow"
+       app:layout_constraintStart_toEndOf="@id/profileCV"
+       app:layout_constraintTop_toBottomOf="@+id/postTV"
+       android:layout_marginTop="@dimen/margin_20x"
+       />
+
+   <androidx.cardview.widget.CardView
+       android:layout_width="match_parent"
+       android:layout_height="wrap_content"
+       android:id="@+id/shareCV"
+       android:layout_marginTop="@dimen/margin_30x"
+       android:layout_marginStart="@dimen/margin_40x"
+       android:layout_marginEnd="@dimen/margin_40x"
+       app:layout_constraintTop_toBottomOf="@id/ratingBar"
+       app:layout_constraintStart_toStartOf="parent"
+       app:layout_constraintEnd_toEndOf="parent"
+       >
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:background="@drawable/edittext">
+
+         <TextView
+             android:layout_width="match_parent"
+             android:layout_height="wrap_content"
+             android:text="@string/share_experience"
+             app:layout_constraintTop_toTopOf="parent"
+             app:layout_constraintStart_toStartOf="parent"
+             app:layout_constraintEnd_toEndOf="parent"
+             android:layout_marginEnd="@dimen/margin_10x"
+             android:layout_marginStart="@dimen/margin_10x"
+             android:paddingBottom="@dimen/padding_10x"
+             android:fontFamily="@font/outfit"
+             android:textSize="16sp"
+             android:layout_marginTop="@dimen/margin_10x"
+            >
+
+         </TextView>
+
+
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+   </androidx.cardview.widget.CardView>
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

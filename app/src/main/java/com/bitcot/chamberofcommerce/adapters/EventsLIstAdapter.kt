@@ -4,6 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView.OnItemClickListener
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.cardview.widget.CardView
@@ -12,7 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import de.hdodenhof.circleimageview.CircleImageView
 
-class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
+class EventsLIstAdapter(private val listener : OnItemClickListener): RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
     private var title =  arrayOf("One","Two","Three","Four")
 
@@ -28,6 +29,7 @@ class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
+        holder.itemEvent.setOnClickListener { listener.itemClick(position) }
 //        holder.itemDetail.text = details[position]
 //        holder.itemImage.setImageResource(image[position])
 
@@ -41,14 +43,20 @@ class EventsLIstAdapter: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
         var itemImage: CircleImageView
         var itemTitle: TextView
         var itemDetail: TextView
+        var itemEvent : CardView
 
 
         init {
             itemImage = itemView.findViewById(R.id.profileIV)
             itemTitle = itemView.findViewById(R.id.profileNameTV)
             itemDetail = itemView.findViewById(R.id.immeriveTV)
+            itemEvent = itemView.findViewById(R.id.profileCV)
 
         }
     }
+    interface OnItemClickListener{
+        fun itemClick(position: Int)
+    }
+
 
 }

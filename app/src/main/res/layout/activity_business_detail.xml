@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -131,6 +131,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/margin_10x"
                     android:src="@drawable/contact"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
 
@@ -185,7 +187,7 @@
                     android:id="@+id/phoneTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_10x"
+                    android:layout_marginStart="@dimen/margin_5x"
                     android:text="@string/phone"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -197,7 +199,7 @@
                     android:id="@+id/emailTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_20x"
+                    android:layout_marginStart="@dimen/margin_25x"
                     android:text="@string/email"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -207,7 +209,7 @@
                     android:id="@+id/directiontV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_15x"
+                    android:layout_marginStart="@dimen/margin_20x"
                     android:text="@string/direction"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -217,7 +219,7 @@
                     android:id="@+id/webtV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_15x"
+                    android:layout_marginStart="@dimen/margin_10x"
                     android:text="@string/website"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -603,15 +605,114 @@
 
             </View>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/imagesRV"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/profile"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:layout_constraintTop_toBottomOf="@id/view5"
+                android:padding="@dimen/margin_10x"
+                tools:ignore="MissingConstraints">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="@dimen/width_60x"
+                    android:layout_height="@dimen/height_60x"
+                    android:id="@+id/profileCV"
+                    app:cardCornerRadius="@dimen/margin_60x"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    >
+
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:layout_width="@dimen/width_60x"
+                        android:layout_height="@dimen/height_60x"
+                        android:id = "@+id/profileIV"
+                        android:background="@color/black"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="B"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/size_30"
+                        android:layout_marginStart="@dimen/margin_20x"
+                        android:layout_marginTop="@dimen/margin_10x"
+                        android:fontFamily="@font/outfit">
+
+                    </TextView>
+
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/profileNameTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toEndOf="@id/profileCV"
+                    android:textSize="20sp"
+                    android:text="@string/rate_review"
+                    android:textColor="@color/black"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginTop="@dimen/margin_20x"
+                    app:layout_constraintTop_toBottomOf="@id/profileCV"
+                    android:fontFamily="@font/outfit"/>
+
+
+                <TextView
+                    android:id="@+id/share_reviewTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10x"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:text="@string/rate_review_share"
+                    android:textColor="@color/grey"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/profileNameTV"
+                    android:fontFamily="@font/outfit"/>
+
+                <TextView
+                    android:id="@+id/clickHereTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10x"
+                    android:layout_marginTop="@dimen/margin_5x"
+                    android:text="@string/click_here"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="16sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/share_reviewTv"
+                    android:fontFamily="@font/outfit"/>
+
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/view6"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
                 android:layout_marginTop="@dimen/margin_10x"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/view5"
-                tools:listitem="@layout/item_businessdetail" />
+                android:background="@color/gray"
+                app:layout_constraintTop_toBottomOf="@id/profile">
+
+            </View>
+
+
+
+<!--            <androidx.recyclerview.widget.RecyclerView-->
+<!--                android:id="@+id/imagesRV"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginTop="@dimen/margin_10x"-->
+<!--                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/view5"-->
+<!--                tools:listitem="@layout/item_businessdetail" />-->
 
             <TextView
                 android:id="@+id/reviewsTV"
@@ -622,7 +723,7 @@
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/imagesRV"
+                app:layout_constraintTop_toBottomOf="@id/view6"
                 android:fontFamily="@font/outfit">
 
             </TextView>
@@ -632,7 +733,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_10x"
-                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/reviewsTV"
                 tools:listitem="@layout/item_reviews_list" />
@@ -642,4 +742,4 @@
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
