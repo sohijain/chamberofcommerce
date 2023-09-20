@@ -34,7 +34,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     private var location: String = ""
     private lateinit var autocompleteSessionToken: AutocompleteSessionToken
 
-
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
 
     val createViewModel: BusinessViewModel by lazy {
@@ -45,19 +44,50 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     val businessTYpeList: ArrayList<BusinessTypeListData> = ArrayList()
 
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
-
         autocompleteSessionToken = AutocompleteSessionToken.newInstance()
         initViews()
 
     }
 
+    var selectedItemId: String = "";
     override fun initObservers() {
         createViewModel.BusniessTypeListLiveData.observe(this, {
+            val businessType = BusinessTypeListData()
+            businessType.name = "Type of listing"
+            it.add(0, businessType)
+            val customDropDownAdapter = CustomDropDownAdapter(this, it)
+
+            /*  val adapter = SpinnerListAdapter(this,android.R.layout.simple_spinner_item, it)
+              adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) */// Set the dropdown item layout
+            binding.spinnerTypeListing.adapter = customDropDownAdapter
+            binding.spinnerTypeListing.onItemSelectedListener =
+                object : AdapterView.OnItemSelectedListener {
+                    override fun onItemSelected(
+                        parent: AdapterView<*>?,
+                        view: View?,
+                        position: Int,
+                        id: Long
+                    ) {
+
+                        if (position != 0) {
+                            val selectedItem = it[position]
+                            selectedItemId =
+                                selectedItem._id.toString() // Replace '_id' with the actual property name if needed
+
+                        }
+
+                        // Now, 'selectedItemId' contains the ID of the selected item.
+                        // You can use it as needed.
+                    }
+
+                    override fun onNothingSelected(parent: AdapterView<*>?) {
+                        // This method is called when nothing is selected. You can handle this case as needed.
+                    }
+                }
 
 
         })
@@ -67,27 +97,12 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         TODO("Not yet implemented")
     }
 
-    fun initViews(){
+    fun initViews() {
+        createViewModel.getBusniessTypeLIst()
 
-        val spinner = findViewById<Spinner>(R.id.spinner_typeListing)
-        val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, businessTYpeList)
+        /*val adapter = SpinnerListAdapter(this, R.layout.spinner_typelisting, businessTYpeList)
         adapter.setDropDownViewResource(R.layout.spinner_typelisting) // Set the dropdown item layout
-        spinner.adapter = adapter
-        spinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-
-            }
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                createViewModel.getBusniessTypeLIst()
-                spinner.setSelection(position)
-            }
-
-        }
+        spinner.adapter = adapter*/
 
 
         binding.headerLL.tvTitle.setText("Create a Business")
@@ -95,12 +110,22 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
-            intent.putExtra(KBConstants.BUSINESS_NAME,binding.edtBusinessName.text.toString())
-            intent.putExtra(KBConstants.BUSINESS_DESCRIPTION,binding.edtBusinessDescription.text.toString())
-            intent.putExtra(KBConstants.BUSINESS_EMAIL,binding.edtBusinessEmail.text.toString())
-            intent.putExtra(KBConstants.BUSINESS_PHONENUMBER,binding.edtBusinessPhone.text.toString())
+            intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
+            intent.putExtra(
+                KBConstants.BUSINESS_DESCRIPTION,
+                binding.edtBusinessDescription.text.toString()
+            )
+            intent.putExtra(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
+            intent.putExtra(
+                KBConstants.BUSINESS_PHONENUMBER,
+                binding.edtBusinessPhone.text.toString()
+            )
 //            intent.putExtra(KBConstants.BUSINESS_LOCATION,binding.edtLocations.text.toString())
-            intent.putExtra(KBConstants.BUSINESS_WEBSITE,binding.edtBusinessWebsite.text.toString())
+            intent.putExtra(
+                KBConstants.BUSINESS_WEBSITE,
+                binding.edtBusinessWebsite.text.toString()
+            )
+            intent.putExtra(KBConstants.BUSINESS_TYPE_LISTING, selectedItemId)
             startActivity(intent)
         }
 
@@ -154,6 +179,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
 
     )
+
     private fun setLocationName(name: String?) {
         createViewModel.locationName.postValue(location)
         createViewModel.locationName.observe(this, Observer {
