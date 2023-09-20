@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.repository
 
 
+import com.bitcot.chamberofcommerce.models.ChangePasswordApiResponse
 import com.bitcot.chamberofcommerce.models.ForgotApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.google.gson.JsonObject
@@ -18,5 +19,8 @@ interface AuthApi {
 
     @POST("auth/user/forgot-password")
     suspend fun forgotpassword(@Body gsonObject: JsonObject): Response<ForgotApiResponse>
+
+    @PUT("auth/user/change-password")
+    suspend fun changepassword(@Body gsonObject: JsonObject): Response<ChangePasswordApiResponse>
 
 }

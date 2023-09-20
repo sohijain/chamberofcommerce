@@ -3,24 +3,98 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityChangePasswordBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityForgotPasswordBinding
+import com.bitcot.chamberofcommerce.helpers.FormValidator
+import com.bitcot.chamberofcommerce.viewmodel.ChangePasswordViewModel
+import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
-class ChangePasswordActivity : AppCompatActivity() {
+class ChangePasswordActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivityChangePasswordBinding::inflate)
+
+    val viewModel by lazy {
+        ViewModelProvider(this).get(ChangePasswordViewModel::class.java)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
+        initViews()
 
-        binding.btnResetPswd.setOnClickListener {
-            val intent = Intent(this,PasswordResetActivity::class.java)
+
+    }
+
+    override fun initObservers() {
+        viewModel.changepasswordLiveData.observe(this, {
+            val intent = Intent(this, PasswordResetActivity::class.java)
             startActivity(intent)
+        })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it)
+    }
+
+    fun initViews(){
+        binding.btnResetPswd.setOnClickListener {
+            hideKeyboard()
+            if (validate()) {
+                setPassword()
+            }
         }
         binding.txtBackToLogin.setOnClickListener {
             val intent = Intent(this,SignInActivity::class.java)
             startActivity(intent)
         }
+    }
+
+    fun validate(): Boolean {
+        var formOk = true
+
+        if (!FormValidator.requiredField(binding.passwordET.text.toString(), 6)) {
+            formOk = false
+            binding.text1.visibility = View.VISIBLE
+            binding.text2.visibility = View.VISIBLE
+        }
+
+        if (FormValidator.requiredField(binding.passwordET.text.toString(), 6)) {
+            binding.text1.visibility = View.INVISIBLE
+        }
+        if (!formOk)
+            return formOk
+
+
+        if (binding.passwordET.text.toString() != binding.confirmPasswordET.text.toString()) {
+            formOk = false
+//            binding.text2.visibility = View.VISIBLE
+            showSnackbar("Confirm Password Doesn't Match")
+        }
+
+        if (binding.passwordET.text.toString() == binding.confirmPasswordET.text.toString()) {
+            binding.text2.visibility = View.INVISIBLE
+        }
+
+        if (!formOk)
+            return formOk
+
+        return formOk
+    }
+
+    fun setPassword() {
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val jsonObject = JSONObject()
+        jsonObject.put("user_id", UserId)
+        jsonObject.put("old_password", binding.passwordET.text.toString())
+        jsonObject.put("new_password", binding.confirmPasswordET.text.toString())
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(jsonObject.toString()).asJsonObject
+        viewModel.changepassword(gsonObject)
     }
 }
