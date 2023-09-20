@@ -37,7 +37,7 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
         timeLiveData.value =""
     }
 
-    fun getBusniessTypeLIst() {
+    fun getcategoryList() {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).category()

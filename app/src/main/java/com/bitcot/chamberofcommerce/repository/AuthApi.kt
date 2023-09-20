@@ -20,7 +20,7 @@ interface AuthApi {
     @POST("auth/user/forgot-password")
     suspend fun forgotpassword(@Body gsonObject: JsonObject): Response<ForgotApiResponse>
 
-    @PUT("auth/user/change-password")
+    @POST("auth/user/change-password")
     suspend fun changepassword(@Body gsonObject: JsonObject): Response<ChangePasswordApiResponse>
 
 }
