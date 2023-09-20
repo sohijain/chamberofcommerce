@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.adapters
 
 import android.content.Context
+import android.text.Layout
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -50,7 +51,7 @@ class EventsLIstAdapter(private val listener : OnItemClickListener): RecyclerVie
             itemImage = itemView.findViewById(R.id.profileIV)
             itemTitle = itemView.findViewById(R.id.profileNameTV)
             itemDetail = itemView.findViewById(R.id.immeriveTV)
-            itemEvent = itemView.findViewById(R.id.profileCV)
+            itemEvent = itemView.findViewById(R.id.eventsCV)
 
         }
     }

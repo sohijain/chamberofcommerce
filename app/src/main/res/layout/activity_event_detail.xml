@@ -27,7 +27,7 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       app:layout_constraintTop_toBottomOf="@id/companyIV"
-      android:padding="@dimen/margin_20x"
+      android:padding="@dimen/margin_18x"
       >
 
       <TextView
@@ -60,7 +60,7 @@
           android:text="@string/events_name"
           android:textColor="@color/black"
           android:layout_marginTop="@dimen/margin_25x"
-          android:textSize="25sp"
+          android:textSize="24sp"
           android:fontFamily="@font/outfit_bold">
 
       </TextView>
@@ -236,7 +236,7 @@
                   app:layout_constraintTop_toTopOf="parent"
                   android:text="@string/invite_your_friends"
                   android:textColor="@color/black"
-                  android:layout_marginTop="@dimen/margin_15x"
+                  android:layout_marginTop="@dimen/margin_18x"
                   android:textSize="24sp"
                   android:fontFamily="@font/outfit_regular">
 
@@ -258,21 +258,29 @@
               <androidx.cardview.widget.CardView
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
-                  app:cardCornerRadius="@dimen/margin_10x"
                   app:layout_constraintTop_toTopOf="parent"
                   app:layout_constraintEnd_toEndOf="parent">
 
-                  <ImageView
+                  <androidx.constraintlayout.widget.ConstraintLayout
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      app:layout_constraintTop_toTopOf="parent"
-                      app:layout_constraintEnd_toEndOf="parent"
-                      android:padding="@dimen/padding_10x"
-                      android:layout_marginEnd="@dimen/margin_10x"
-                      android:layout_marginTop="@dimen/margin_35x"
-                      android:src="@drawable/share">
+                      android:padding="@dimen/padding_12x"
+                      android:layout_marginTop="@dimen/margin_30x"
+                      android:background="@drawable/edittext">
 
-                  </ImageView>
+                      <ImageView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          app:layout_constraintTop_toTopOf="parent"
+                          app:layout_constraintStart_toStartOf="parent"
+                          app:layout_constraintEnd_toEndOf="parent"
+                          android:src="@drawable/share">
+
+                      </ImageView>
+
+                  </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
               </androidx.cardview.widget.CardView>
 
@@ -286,7 +294,7 @@
               app:layout_constraintStart_toStartOf="parent"
               android:text="@string/about_event"
               android:textColor="@color/black"
-              android:layout_marginTop="@dimen/margin_20x"
+              android:layout_marginTop="@dimen/margin_24x"
               android:textSize="24sp"
               android:fontFamily="@font/outfit_regular">
 

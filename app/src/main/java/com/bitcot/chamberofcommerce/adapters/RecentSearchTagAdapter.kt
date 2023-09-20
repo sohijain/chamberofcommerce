@@ -90,9 +90,9 @@ class RecentSearchTagAdapter(private val context: Context,private val listener :
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
             }
-            itemprofile.setOnClickListener {
-                onImage?.invoke(absoluteAdapterPosition)
-            }
+//            itemprofile.setOnClickListener {
+//                onImage?.invoke(absoluteAdapterPosition)
+//            }
         }
 
     }

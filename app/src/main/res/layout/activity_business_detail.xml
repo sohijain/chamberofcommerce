@@ -141,7 +141,7 @@
                     android:id="@+id/emailIV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_35x"
+                    android:layout_marginStart="@dimen/margin_40x"
                     android:src="@drawable/email"
                     app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
 
@@ -149,7 +149,7 @@
                     android:id="@+id/directionIV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_35x"
+                    android:layout_marginStart="@dimen/margin_40x"
                     android:src="@drawable/direction"
                     app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
 
@@ -157,7 +157,7 @@
                     android:id="@+id/webIV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_35x"
+                    android:layout_marginStart="@dimen/margin_40x"
                     android:src="@drawable/web"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
@@ -166,7 +166,7 @@
                     android:id="@+id/shareIV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_35x"
+                    android:layout_marginStart="@dimen/margin_40x"
                     android:src="@drawable/shareimg"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
@@ -199,7 +199,7 @@
                     android:id="@+id/emailTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_25x"
+                    android:layout_marginStart="@dimen/margin_30x"
                     android:text="@string/email"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -219,7 +219,7 @@
                     android:id="@+id/webtV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_10x"
+                    android:layout_marginStart="@dimen/margin_15x"
                     android:text="@string/website"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"
@@ -230,7 +230,7 @@
                     android:id="@+id/shareTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_10x"
+                    android:layout_marginStart="@dimen/margin_20x"
                     android:text="@string/share"
                     android:fontFamily="@font/outfit"
                     android:textColor="@color/black"

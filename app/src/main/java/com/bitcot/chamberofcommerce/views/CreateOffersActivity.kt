@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.View
+import android.widget.DatePicker
 import androidx.appcompat.app.AlertDialog
 import android.widget.TextView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -15,14 +16,13 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateOffersBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class CreateOffersActivity : MyAppCompatActivity() {
-
-    private lateinit var datePickerTextView: TextView
-    private var selectedYear = 0
-    private var selectedMonth = 0
-    private var selectedDay = 0
+    private val calendar = Calendar.getInstance()
+    private val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     private val CAMERA_REQUEST = 1
     private val GALLERY_REQUEST = 2
     private var selectedImageBitmap: Bitmap? = null
@@ -32,6 +32,8 @@ class CreateOffersActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
+        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
+        dateTextView.text = dateTextView.hint
         binding.txtExpirydate.setOnClickListener {
             showDatePickerDialog()
         }
@@ -126,33 +128,26 @@ class CreateOffersActivity : MyAppCompatActivity() {
                 }
             }
         }
-
-
     }
-
     private fun showDatePickerDialog() {
-        val calendar = Calendar.getInstance()
-        val year = calendar.get(Calendar.YEAR)
-        val month = calendar.get(Calendar.MONTH)
-        val day = calendar.get(Calendar.DAY_OF_MONTH)
-
+        val dateSetListener = DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
+            calendar.set(Calendar.YEAR, year)
+            calendar.set(Calendar.MONTH, monthOfYear)
+            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+            updateDateInView()
+        }
         val datePickerDialog = DatePickerDialog(
             this,
-            DatePickerDialog.OnDateSetListener { view, year, monthOfYear, dayOfMonth ->
-                // Update the selected date
-                selectedYear = year
-                selectedMonth = monthOfYear
-                selectedDay = dayOfMonth
-
-                // Display the selected date
-                val selectedDate = "$selectedDay/${selectedMonth + 1}/$selectedYear"
-                datePickerTextView.text = selectedDate
-            },
-            year, month, day
+            dateSetListener,
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
         )
-
-        // Show the Date Picker dialog
         datePickerDialog.show()
+    }
+    private fun updateDateInView() {
+        val dateTextView = findViewById<TextView>(R.id.txt_expirydate)
+        dateTextView.text = dateFormat.format(calendar.time)
     }
 
     private fun isValidate(): Boolean {

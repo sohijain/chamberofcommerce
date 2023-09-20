@@ -24,7 +24,7 @@
        android:layout_width="wrap_content"
        android:layout_height="wrap_content"
        android:layout_marginStart="@dimen/margin_10x"
-       android:layout_marginTop="@dimen/margin_15x"
+       android:layout_marginTop="@dimen/margin_18x"
        android:fontFamily="@font/outfit"
        android:text="@string/bright_side"
        android:textColor="@color/black"
