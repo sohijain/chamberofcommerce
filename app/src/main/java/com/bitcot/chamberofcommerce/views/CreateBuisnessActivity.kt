@@ -2,21 +2,37 @@ package com.bitcot.chamberofcommerce.views
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.Spinner
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultCallback
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
+import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.model.AutocompleteSessionToken
+import com.google.android.libraries.places.api.model.Place
+import com.google.android.libraries.places.widget.Autocomplete
+import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
 
 
 class CreateBuisnessActivity : MyAppCompatActivity() {
+
+    private var location: String = ""
+    private lateinit var autocompleteSessionToken: AutocompleteSessionToken
 
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
@@ -35,6 +51,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(createViewModel)
 
+        autocompleteSessionToken = AutocompleteSessionToken.newInstance()
         initViews()
 
     }
@@ -89,6 +106,61 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
         binding.headerLL.ivBack.visibility = View.GONE
+
+        binding.edtLocations.setOnClickListener {
+            createViewModel.setLocation()
+            startAutocompleteIntent((getString(R.string.location)))
+        }
+    }
+
+    private fun startAutocompleteIntent(location: String) {
+
+        // Set the fields to specify which types of place data to
+        // return after the user has made a selection.
+        val fields = listOf(Place.Field.ID, Place.Field.ADDRESS)
+        this.location = location
+
+
+        // Build the autocomplete intent with field, country, and type filters applied
+        val intent =
+            Autocomplete.IntentBuilder(AutocompleteActivityMode.FULLSCREEN, fields).build(this)
+        startAutocomplete.launch(intent)
+    }
+
+    private val startAutocomplete: ActivityResultLauncher<Intent> = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+        (ActivityResultCallback<ActivityResult> { result: ActivityResult ->
+            val status = Autocomplete.getStatusFromIntent(result.data)
+            COCLog.e(TAG, status.toString())
+            if (result.getResultCode() === RESULT_OK) {
+                val intent: Intent? = result.data
+                if (intent != null) {
+
+                    val place = Autocomplete.getPlaceFromIntent(intent)
+                    setLocationName(place.address)
+                    // Write a method to read the address components from the Place
+                    // and populate the form with the address components
+                    COCLog.d(TAG, "Place: " + place.address)
+
+
+                }
+            } else if (result.getResultCode() === RESULT_CANCELED) {
+                // The user canceled the operation.
+
+                COCLog.i(TAG, "User canceled autocomplete")
+            }
+
+        } as ActivityResultCallback<ActivityResult>?)!!
+
+
+    )
+    private fun setLocationName(name: String?) {
+        createViewModel.locationName.postValue(location)
+        createViewModel.locationName.observe(this, Observer {
+            if (it == getString(R.string.location)) {
+                binding.edtLocations.setText(name)
+            }
+        })
     }
 
 

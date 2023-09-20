@@ -97,6 +97,10 @@
             <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
             <!-- </intent-filter> -->
         </activity>
+
+        <meta-data
+            android:name="com.google.android.geo.APT_KEY"
+            android:value="@string/map_key"/>
         <activity
             android:name=".views.SearchRecentActivity"
             android:exported="false" />

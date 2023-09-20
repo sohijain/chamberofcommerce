@@ -7,6 +7,7 @@ import androidx.viewbinding.BuildConfig
 import com.bitcot.chamberofcommerce.constants.KBConstants.USER
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.LoginData
+import com.google.android.libraries.places.api.Places
 import com.google.gson.Gson
 
 
@@ -30,6 +31,12 @@ class ChamberCommerceApp : Application() {
         super.onCreate()
         registerActivityLifecycleCallbacks(COCAppLifeCycleTracker())
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        if (!Places.isInitialized()) {
+            Places.initialize(
+                this,
+                getString(R.string.map_key)
+            )
+        }
         DEBUG = BuildConfig.DEBUG
     }
 

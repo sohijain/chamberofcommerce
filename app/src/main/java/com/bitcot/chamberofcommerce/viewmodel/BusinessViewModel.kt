@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 class BusinessViewModel(application: Application) : MyBaseViewModel(application) {
 
     val BusniessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
-
+    val locationName: MutableLiveData<String> = MutableLiveData()
     val CreateNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
 
     fun CreateNewBusiness(gsonObject: JsonObject) {
@@ -53,5 +53,9 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             }
             isLoading.postValue(LoaderStatus.success)
         }
+    }
+
+    fun setLocation() {
+        locationName.value = ""
     }
 }

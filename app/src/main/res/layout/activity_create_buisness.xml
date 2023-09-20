@@ -117,6 +117,8 @@
                 android:drawableEnd="@drawable/map"
                 android:padding="@dimen/margin_12x"
                 android:textSize="16sp"
+                android:clickable="true"
+                android:focusable="false"
                 android:background="@drawable/edittext"
                 app:layout_constraintTop_toBottomOf="@id/edt_businessPhone"
                 android:layout_marginTop="@dimen/height_20x"
