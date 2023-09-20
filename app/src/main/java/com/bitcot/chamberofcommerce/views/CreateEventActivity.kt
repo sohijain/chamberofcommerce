@@ -1,25 +1,29 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.drawable.BitmapDrawable
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.View
 import android.widget.AdapterView
-import android.widget.ImageView
+import android.widget.DatePicker
 import android.widget.Spinner
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerEventAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateEventBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class CreateEventActivity : MyAppCompatActivity() {
-
+    private val calendar = Calendar.getInstance()
+    private val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
     private val CAMERA_REQUEST = 1
     private val GALLERY_REQUEST = 2
 
@@ -38,6 +42,8 @@ class CreateEventActivity : MyAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+
+        updateDateInView()
         val spinner = findViewById<Spinner>(R.id.spinner_event)
 
         val adapter = SpinnerEventAdapter(this, R.layout.spinner_event, listing)
@@ -60,6 +66,11 @@ class CreateEventActivity : MyAppCompatActivity() {
 
         binding.btnSaveContinue.setOnClickListener {
             isValidate()
+        }
+        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
+        dateTextView.text = dateTextView.hint
+        binding.tvFrequency.setOnClickListener {
+            showDatePickerDialog()
         }
 
     }
@@ -148,6 +159,29 @@ class CreateEventActivity : MyAppCompatActivity() {
                 }
             }
         }
+
+    }
+
+    private fun showDatePickerDialog() {
+        val dateSetListener = DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
+            calendar.set(Calendar.YEAR, year)
+            calendar.set(Calendar.MONTH, monthOfYear)
+            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+            updateDateInView()
+        }
+
+        val datePickerDialog = DatePickerDialog(
+            this,
+            dateSetListener,
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        )
+        datePickerDialog.show()
+    }
+    private fun updateDateInView() {
+        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
+        dateTextView.text = dateFormat.format(calendar.time)
     }
     private fun isValidate(): Boolean {
         if (binding.etEventName.text.toString().isEmpty()) {

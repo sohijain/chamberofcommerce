@@ -88,9 +88,9 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
             }
-            itemDetail.setOnClickListener {
-                onImage?.invoke(absoluteAdapterPosition)
-            }
+//            itemDetail.setOnClickListener {
+//                onImage?.invoke(absoluteAdapterPosition)
+//            }
             ivFav.setOnClickListener {
                 isFav = !isFav // Toggle the favorite status
                 updateFavImage() // Update the color based on the favorite status

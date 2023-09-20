@@ -15,12 +15,11 @@ import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
-import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
-class SearchRecentActivity (): MyAppCompatActivity() {
+class SearchRecentActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
-    private lateinit var categoryList : ArrayList<CategoryListData>
+
 
      var adapter: CategoryListAdapter?= null
 
@@ -51,8 +50,9 @@ class SearchRecentActivity (): MyAppCompatActivity() {
         adapters = SearchResultsAdapter(this,object : SearchResultsAdapter.OnItemClickListener{
             override fun itemClick(position: Int) {
               val intent = Intent(this@SearchRecentActivity,BusinessDetailActivity::class.java)
-                startActivity(intent)
+              startActivity(intent)
             }
+
 
         })
         binding.recentSearchRV.adapter = adapters
@@ -66,7 +66,7 @@ class SearchRecentActivity (): MyAppCompatActivity() {
         }
         if (this.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
-            } == true) {
+            }) {
             binding.header.ivFav.visibility = View.VISIBLE
             binding.header.ivFav.setImageResource(R.drawable.baseline_favorite)
 
@@ -77,7 +77,7 @@ class SearchRecentActivity (): MyAppCompatActivity() {
         binding.header.ivFav.setOnClickListener {
             if (this.let {
                     SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
-                } == true) {
+                }) {
                 val intent = Intent(this, FavouritesListActivity::class.java)
                 startActivity(intent)
             }
@@ -87,7 +87,7 @@ class SearchRecentActivity (): MyAppCompatActivity() {
             }
         }
 
-        binding.ivFilter.setOnClickListener() {
+        binding.ivFilter.setOnClickListener {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
                 binding.showfiltersCC.visibility = View.GONE
                 binding.ivFilter.setImageResource(R.drawable.filters)
@@ -149,7 +149,7 @@ class SearchRecentActivity (): MyAppCompatActivity() {
 
                 binding.tagRV.visibility = View.VISIBLE
             }
-            var name : ArrayList<String> =  ArrayList()
+            val name : ArrayList<String> =  ArrayList()
             name.add("Architecture")
             name.add("Aviation")
             name.add("Accounts")
@@ -227,7 +227,7 @@ class SearchRecentActivity (): MyAppCompatActivity() {
 
 
 
-    fun showPopup(context: Context) {
+    private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
 

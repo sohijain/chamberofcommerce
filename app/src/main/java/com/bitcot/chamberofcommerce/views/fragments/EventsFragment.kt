@@ -23,6 +23,7 @@ import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
+import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.MainActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
@@ -71,7 +72,13 @@ class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFrag
 binding.headerLL.ivAdd.visibility= View.VISIBLE
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),
             LinearLayoutManager.VERTICAL,false)
-        adapters = EventsLIstAdapter()
+        adapters = EventsLIstAdapter(object :EventsLIstAdapter.OnItemClickListener{
+            override fun itemClick(position: Int) {
+              val intent = Intent(activity,EventDetailActivity::class.java)
+              startActivity(intent)
+            }
+
+        })
         binding.recentSearchRV.adapter = adapters
 
         binding.headerLL.ivAdd.setOnClickListener {
@@ -82,10 +89,12 @@ binding.headerLL.ivAdd.visibility= View.VISIBLE
         binding.headerLL.ivBack.setOnClickListener {
           onItemClick.onBackClick()
         }
+        binding.headerLL.ivBack.visibility = View.GONE
 
     }
     public interface onItemClickListener{
         fun onBackClick()
+
     }
 
 

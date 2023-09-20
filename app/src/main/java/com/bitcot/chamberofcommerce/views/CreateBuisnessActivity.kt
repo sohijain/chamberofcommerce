@@ -88,7 +88,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         }
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
-
+        binding.headerLL.ivBack.visibility = View.GONE
     }
 
 

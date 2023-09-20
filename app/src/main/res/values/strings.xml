@@ -249,6 +249,9 @@
     <string name="saturday">Saturday</string>
     <string name="reviews">Reviews</string>
     <string name="reviewtext">B</string>
+    <string name="rate_review">Rate and review</string>
+    <string name="rate_review_share">Share your experience to help others</string>
+    <string name="click_here"><u>Click Here</u></string>
 
     <!--    Member Benifits-->
 
@@ -318,7 +321,7 @@
     <string name="receive_email"><u>Didn’t receive the email?</u></string>
     <string name="click_resend">Click to Resend</string>
 
-            <!--                 event detail-->
+    <!--                 event detail-->
     <string name="events_name">Immersive “brand experiences”</string>
     <string name="calendar">August08 - September08,2023</string>
     <string name="timing">10:00 AM</string>
@@ -328,6 +331,13 @@
     <string name="about_event">About Event</string>
     <string name="about_event_detail">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</string>
     <string name="interested">I\'m Interested</string>
+
+<!--                           RateReview-->
+    <string name="bright_side">Bright Side Office Solutions</string>
+    <string name="post"><u>Post</u></string>
+    <string name="profile_name">Brandon Ping</string>
+    <string name="posting">Posting publicly</string>
+    <string name="share_experience">Share details of your own experience at this place</string>
 
 </resources>
 

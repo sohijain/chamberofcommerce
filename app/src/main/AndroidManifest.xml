@@ -18,6 +18,9 @@
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".views.RateReviewActivity"
+            android:exported="false" />
+        <activity
             android:name=".views.EventDetailActivity"
             android:exported="false" />
         <activity
