@@ -15,15 +15,20 @@
         app:layout_constraintTop_toTopOf="parent"
         android:gravity="center_vertical"
         android:fontFamily="@font/outfit"
+        android:padding="@dimen/padding_10x"
+
         />
 
     <ImageView
+        android:id="@+id/ivArrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginEnd="@dimen/margin_5x"
         app:tint="@color/grey"
+        android:visibility="gone"
+        android:padding="@dimen/padding_10x"
         android:src="@drawable/baseline_keyboard_arrow_down_24">
 
     </ImageView>

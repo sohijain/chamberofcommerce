@@ -62,6 +62,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var phone: String
     lateinit var location: String
     lateinit var website: String
+    lateinit var listingId: String
     private var isAvailable = 0
     private lateinit var operationHours: JSONObject
 
@@ -74,7 +75,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     val createViewModel: BusinessViewModel by lazy {
         ViewModelProvider(this).get(BusinessViewModel::class.java)
     }
-
 
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
@@ -90,6 +90,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
         location = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
+        listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         initUI()
@@ -125,7 +126,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             setupData()
             showCreatedDialog()
         }
-        binding.edtBrandcolor.setOnClickListener(){
+        binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
         }
 
@@ -163,11 +164,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun initObservers() {
-       createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
-           Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-           // Handle the LiveData update here, e.g., update UI or show a dialog
-           setupData()
-       })
+        createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
+            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
+            // Handle the LiveData update here, e.g., update UI or show a dialog
+            setupData()
+        })
     }
 
     override fun onErrorCalled(it: String?) {
@@ -178,16 +179,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val obj = JSONObject()
         obj.put("user_id", UserId)
-        obj.put( "business_type_id" , "1QcJ6u1CdjtkJzRCZMYC")
+        obj.put("business_type_id", listingId)
         obj.put("name", name)
-        obj.put("email", email )
+        obj.put("email", email)
         obj.put("phone", phone)
         obj.put("website", website)
         obj.put("company_name", "company_name")
-        obj.put("position" , "position_name")
-        obj.put("location", location )
+        obj.put("position", "position_name")
+        obj.put("location", location)
         obj.put("city", "TamilNadu")
-        obj.put("zipcode","600015")
+        obj.put("zipcode", "600015")
         obj.put("country", "India")
         obj.put("brand_color", binding.edtBrandcolor.text.toString())
         obj.put("latitude", 40.7128);
@@ -198,13 +199,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         val category = JSONObject()
         category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
-        category.put("name","")
+        category.put("name", "")
 
         val portfolio = JSONObject()
-        portfolio.put("name" , "")
+        portfolio.put("name", "")
         portfolio.put("url", "")
-        portfolio.put("order","")
-        portfolio.put("type","")
+        portfolio.put("order", "")
+        portfolio.put("type", "")
 
         val linkedIn = JSONObject()
         linkedIn.put("name", "LinkedIn")
@@ -225,11 +226,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         instagram.put("order", "4")
 
         val operationHours = JSONObject()
-        operationHours.put("day","Monday")
-        operationHours.put("start_time",binding.timePicker.text.toString())
-        operationHours.put("end_time" ,binding.timePickerTo.text.toString())
+        operationHours.put("day", "Monday")
+        operationHours.put("start_time", binding.timePicker.text.toString())
+        operationHours.put("end_time", binding.timePickerTo.text.toString())
         operationHours.put("is_available", isAvailable)
-        operationHours.put("order",1)
+        operationHours.put("order", 1)
 
         val categoryarray = JSONArray()
         categoryarray.put(category)
@@ -246,10 +247,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val operatingHoursarray = JSONArray()
         operatingHoursarray.put(operationHours)
 
-        obj.put("category",categoryarray)
-        obj.put("portfolio",portfolioarray)
-        obj.put("social_media_link",socialMediaarray)
-        obj.put("operating_hours",operatingHoursarray)
+        obj.put("category", categoryarray)
+        obj.put("portfolio", portfolioarray)
+        obj.put("social_media_link", socialMediaarray)
+        obj.put("operating_hours", operatingHoursarray)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         createViewModel.CreateNewBusiness(gsonObject)
@@ -696,18 +697,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 )
             )
             .build()
-            .show()  }
+            .show()
+    }
 
     override fun onColorSelected(selectedColor: Int) {
-      //  colorPickerButton.setBackgroundColor(selectedColor)
+        //  colorPickerButton.setBackgroundColor(selectedColor)
     }
+
     private fun changeBackgroundColor(selectedColor: Int) {
         currentBackgroundColor = selectedColor
-            //  root.setBackgroundColor(selectedColor)
+        //  root.setBackgroundColor(selectedColor)
     }
-
-
-
 
 
 }
