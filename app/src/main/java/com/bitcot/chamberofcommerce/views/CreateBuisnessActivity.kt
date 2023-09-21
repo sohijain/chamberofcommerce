@@ -120,13 +120,14 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                 KBConstants.BUSINESS_PHONENUMBER,
                 binding.edtBusinessPhone.text.toString()
             )
-//            intent.putExtra(KBConstants.BUSINESS_LOCATION,binding.edtLocations.text.toString())
             intent.putExtra(
                 KBConstants.BUSINESS_WEBSITE,
                 binding.edtBusinessWebsite.text.toString()
             )
             intent.putExtra(KBConstants.BUSINESS_TYPE_LISTING, selectedItemId)
+            intent.putExtra(KBConstants.BUSINESS_LOCATION, binding.edtLocations.text.toString())
             startActivity(intent)
+
         }
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
@@ -163,9 +164,36 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
                     val place = Autocomplete.getPlaceFromIntent(intent)
                     setLocationName(place.address)
+                    val locationName = place.address
+                    val city = place.name
+                    val zipcode = if (place.addressComponents?.asList()?.any { it.types.contains("postal_code") } == true) {
+                        place.addressComponents?.asList()?.find { it.types.contains("postal_code") }?.name ?: ""
+                    } else {
+                        ""
+                    }
+
+                    val country = if (place.addressComponents?.asList()?.any { it.types.contains("country") } == true) {
+                        place.addressComponents?.asList()?.find { it.types.contains("country") }?.name ?: ""
+                    } else {
+                        ""
+
+                    }
+
+                    val latitude = place.latLng?.latitude ?: 0.0
+                    val longitude = place.latLng?.longitude ?: 0.0
+
+
+                    intent.putExtra("locationName", locationName)
+                    intent.putExtra("city", city)
+                    intent.putExtra("zipcode", zipcode)
+                    intent.putExtra("country", country)
+                    intent.putExtra("latitude", latitude)
+                    intent.putExtra("longitude", longitude)
+
                     // Write a method to read the address components from the Place
                     // and populate the form with the address components
                     COCLog.d(TAG, "Place: " + place.address)
+                    Log.d(TAG, "Place: " + place.toString())
 
 
                 }

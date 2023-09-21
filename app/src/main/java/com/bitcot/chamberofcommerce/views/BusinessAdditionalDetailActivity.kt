@@ -58,9 +58,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     var railwayFormat2: String? = ""
     lateinit var name: String
     lateinit var description: String
+    lateinit var locationName: String
+    lateinit var city: String
+    lateinit var latitude: String
+    lateinit var longitude: String
     lateinit var email: String
     lateinit var phone: String
-    lateinit var location: String
+    lateinit var zipcode: String
+    lateinit var country: String
     lateinit var website: String
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
@@ -69,6 +74,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     var orderCounter = 0
     private var selectedDay: String = ""
     private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
+
+
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -89,11 +96,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         setContentView(binding.root)
         setUpLoader(createViewModel)
         operationHours = JSONObject()
+        locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
+        city = intent.getStringExtra("city").toString()
+        zipcode = intent.getStringExtra("zipcode").toString()
+        country = intent.getStringExtra("country").toString()
+        latitude = intent.getDoubleExtra("latitude", 0.0).toString()
+        longitude = intent.getDoubleExtra("longitude", 0.0).toString()
         name = intent.getStringExtra(KBConstants.BUSINESS_NAME).toString()
         description = intent.getStringExtra(KBConstants.BUSINESS_DESCRIPTION).toString()
         email = intent.getStringExtra(KBConstants.BUSINESS_EMAIL).toString()
         phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
-        location = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
         selectedImages = mutableListOf()
@@ -418,13 +430,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("website", website)
         obj.put("company_name", "company_name")
         obj.put("position", "position_name")
-        obj.put("location", "location")
-        obj.put("city", "TamilNadu")
-        obj.put("zipcode", "600015")
-        obj.put("country", "India")
+        obj.put("location", locationName)
+        obj.put("city", city)
+        obj.put("zipcode", zipcode)
+        obj.put("country", country)
         obj.put("brand_color", binding.edtBrandcolor.text.toString())
-        obj.put("latitude", 40.7128);
-        obj.put("longitude", -74.0060);
+        obj.put("latitude", latitude);
+        obj.put("longitude", longitude);
         obj.put("announcement", "")
         obj.put("description", description)
         obj.put("about_company", "")

@@ -14,6 +14,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -108,29 +109,30 @@ class SignUpActivity : MyAppCompatActivity() {
         }
         binding.ivEye.setOnClickListener() {
             if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
-                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                  (binding.ivEye).setImageResource(R.drawable.baseline_visibility_24)
                 // Show Password
                 binding.edtPassword.transformationMethod =
                     HideReturnsTransformationMethod.getInstance()
 
             } else {
-                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                 (binding.ivEye).setImageResource(R.drawable.baseline_visibility_off_24)
                 // Hide Password
                 binding.edtPassword.transformationMethod =
                     PasswordTransformationMethod.getInstance()
             }
             binding.edtPassword.setSelection(binding.edtPassword.text.length);
 
+
         }
         binding.ivEye1.setOnClickListener() {
             if (binding.edtVerifypassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
-                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                  (binding.ivEye1).setImageResource(R.drawable.baseline_visibility_24)
                 // Show Password
                 binding.edtVerifypassword.transformationMethod =
                     HideReturnsTransformationMethod.getInstance()
 
             } else {
-                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                (binding.ivEye1).setImageResource(R.drawable.baseline_visibility_off_24)
                 // Hide Password
                 binding.edtVerifypassword.transformationMethod =
                     PasswordTransformationMethod.getInstance()
