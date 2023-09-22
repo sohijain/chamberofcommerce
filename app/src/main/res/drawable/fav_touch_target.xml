@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The actual touchable area (adjust padding as needed) -->
+    <item android:drawable="@android:color/transparent" android:padding="@dimen/padding_5x" />
+    <!-- The icon you want to display in the center -->
+    <item android:id="@+id/likeIcon" android:drawable="@drawable/likeicon" />
+</layer-list>

@@ -163,7 +163,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun initObservers() {
-       createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
+       createViewModel.createNewBusinessLiveData.observe(this, { createNewBusinessData ->
            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
            // Handle the LiveData update here, e.g., update UI or show a dialog
            setupData()
@@ -252,7 +252,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("operating_hours",operatingHoursarray)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        createViewModel.CreateNewBusiness(gsonObject)
+        createViewModel.createNewBusiness(gsonObject)
     }
 
     fun setUpTime(data: String) {

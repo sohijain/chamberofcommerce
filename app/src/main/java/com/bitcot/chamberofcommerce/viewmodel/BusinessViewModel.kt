@@ -13,11 +13,11 @@ import kotlinx.coroutines.launch
 
 class BusinessViewModel(application: Application) : MyBaseViewModel(application) {
 
-    val BusniessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
+     val businessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
 
-    val CreateNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
+    val createNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
 
-    fun CreateNewBusiness(gsonObject: JsonObject) {
+    fun createNewBusiness(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = retrofitManager.business()
@@ -25,7 +25,7 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    CreateNewBusinessLiveData.postValue(apiResponse.createNewBusinessData)
+                    createNewBusinessLiveData.postValue(apiResponse.createNewBusinessData)
 
                 } else {
                     if (!apiResponse!!.messages.isNullOrEmpty())
@@ -45,7 +45,7 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    BusniessTypeListLiveData.postValue(apiResponse.BusinessTypeList)
+                    businessTypeListLiveData.postValue(apiResponse.businessTypeList)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)

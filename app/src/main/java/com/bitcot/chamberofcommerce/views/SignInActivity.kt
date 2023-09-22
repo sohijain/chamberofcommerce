@@ -7,6 +7,7 @@ import android.text.method.PasswordTransformationMethod
 import android.util.Patterns
 import android.view.View
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
@@ -68,9 +69,11 @@ class SignInActivity : MyAppCompatActivity() {
         binding.btnSignin.setOnClickListener {
             hideKeyboard()
             if (!isValidate()) {
-
+                
             } else {
                 setupData()
+                Toast.makeText(this,"signed successfully",Toast.LENGTH_SHORT).show()
+
             }
         }
 
@@ -104,20 +107,20 @@ class SignInActivity : MyAppCompatActivity() {
 
     private fun isValidate(): Boolean {
         if (binding.edtEmail.text.toString().isEmpty()) {
-            binding.emailErrorTV.text = "Field is required"
+            binding.emailErrorTV.text = "required"
             binding.emailErrorTV.visibility = View.VISIBLE
             return false
         } else if (!isValidEmail(binding.edtEmail.text.toString())) {
-            binding.emailErrorTV.text = "Invalidate Email Format"
+            binding.emailErrorTV.text = "invalidate"
             binding.emailErrorTV.visibility = View.VISIBLE
             return false
         } else if (binding.edtPassword.text.toString().isEmpty()) {
-            binding.passwordErrorTV.text = "Field is required"
+            binding.passwordErrorTV.text = "required"
             binding.passwordErrorTV.visibility = View.VISIBLE
             binding.emailErrorTV.visibility = View.GONE
             return false
         } else if (binding.edtPassword.text.toString().length < 6) {
-            binding.passwordErrorTV.text = "Password must be of 6 characters"
+            binding.passwordErrorTV.text = "invalidate"
             binding.passwordErrorTV.visibility = View.VISIBLE
             return false
         } else {

@@ -8,7 +8,7 @@ import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class BusinessTypeListApiResponse : BaseApiResponse() {
-    var BusinessTypeList: ArrayList<BusinessTypeListData> = ArrayList()
+    var businessTypeList: ArrayList<BusinessTypeListData> = ArrayList()
     var count: Int? = null
 
     class BusinessTypeListDeserializer : JsonDeserializer<BusinessTypeListApiResponse> {
@@ -28,7 +28,7 @@ class BusinessTypeListApiResponse : BaseApiResponse() {
                         val businessTypeList = bodyObject.getAsJsonArray("businessTypeList")
                         for (element in businessTypeList) {
                             val BusinessTypeListData = JsonUtils.parseJson<BusinessTypeListData>(element.toString())
-                            busniesstypelistApiResponse.BusinessTypeList.add(BusinessTypeListData)
+                            busniesstypelistApiResponse.businessTypeList.add(BusinessTypeListData)
                         }
                     }
 

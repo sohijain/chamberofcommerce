@@ -40,7 +40,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        createViewModel.BusniessTypeListLiveData.observe(this, {
+        createViewModel.businessTypeListLiveData.observe(this, {
 
 
         })

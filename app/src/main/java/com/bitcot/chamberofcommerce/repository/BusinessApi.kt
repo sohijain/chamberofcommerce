@@ -1,6 +1,6 @@
 package com.bitcot.chamberofcommerce.repository
 
-import com.bitcot.chamberofcommerce.models.AddCategoryApiResponse
+import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.google.gson.JsonObject
@@ -16,4 +16,7 @@ interface BusinessApi {
 
     @GET("businessType?limit=100")
     suspend fun getBusinessTypeList() : Response<BusinessTypeListApiResponse>
+
+    @GET("business?limit=10&offset=1&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    suspend fun getBusinessListing(): Response<BusinessListApiResponse>
 }

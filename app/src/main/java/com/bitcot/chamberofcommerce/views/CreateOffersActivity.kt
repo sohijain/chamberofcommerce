@@ -32,8 +32,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
-        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
-        dateTextView.text = dateTextView.hint
+
         binding.txtExpirydate.setOnClickListener {
             showDatePickerDialog()
         }
@@ -77,7 +76,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
             builder.show()
         }
         binding.headerLL.tvTitle.setText("Create Offers")
-        binding.headerLL.ivBack.setOnClickListener { finish() }
+
     }
 
     private fun openCamera() {
@@ -152,31 +151,31 @@ class CreateOffersActivity : MyAppCompatActivity() {
 
     private fun isValidate(): Boolean {
         if (binding.edtOffertitle.text.toString().isEmpty()) {
-            binding.offerTitleErrorTV.text = "Field is required"
+            binding.offerTitleErrorTV.text = "required"
             binding.offerTitleErrorTV.visibility = View.VISIBLE
             return false
         } else if (!isValidName(binding.edtOffertitle.text.toString())) {
-            binding.offerTitleErrorTV.text = "Invalid Field"
+            binding.offerTitleErrorTV.text = "invalidate"
             binding.offerTitleErrorTV.visibility = View.VISIBLE
             return false
         } else if (binding.edtDescription.text.toString().isEmpty()) {
-            binding.descriptionErrorTV.text = "Field is required"
+            binding.descriptionErrorTV.text = "required"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
         } else if (!isValidName(binding.edtDescription.text.toString())) {
-            binding.descriptionErrorTV.text = "Invalid Field"
+            binding.descriptionErrorTV.text = "Invalidate"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
         } else if (binding.edtTermsconditions.text.toString().isEmpty()) {
-            binding.termsConditionErrorTV.text = "Field is required"
+            binding.termsConditionErrorTV.text = "required"
             binding.termsConditionErrorTV.visibility = View.VISIBLE
             binding.descriptionErrorTV.visibility = View.GONE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
         } else if (!isValidName(binding.edtTermsconditions.text.toString())) {
-            binding.termsConditionErrorTV.text = "Invalid Field"
+            binding.termsConditionErrorTV.text = "Invalidate"
             binding.termsConditionErrorTV.visibility = View.VISIBLE
             binding.descriptionErrorTV.visibility = View.GONE
             binding.offerTitleErrorTV.visibility = View.GONE

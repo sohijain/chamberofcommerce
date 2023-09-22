@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
@@ -41,7 +42,7 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position]
         holder.itemDetail.setImageResource(image[position])
-        holder.openTV.setOnClickListener { listener.itemClick(position) }
+        holder.cardView.setOnClickListener { listener.itemClick(position) }
 
 //        holder.itemImage.setImageResource(image[position])
 
@@ -73,7 +74,7 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
         var itemDetail: ImageView
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
         var ivFav: ImageView
-        var openTV : TextView
+        var cardView : CardView
 
 
 
@@ -82,7 +83,7 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
             itemDetail = itemView.findViewById(R.id.imageIV)
             ivFav = itemView.findViewById(R.id.ivFav)
-            openTV = itemView.findViewById(R.id.openTV)
+            cardView = itemView.findViewById(R.id.searchResultCV)
 
 
             itemImage.setOnClickListener {

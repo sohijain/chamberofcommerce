@@ -68,7 +68,7 @@ class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFrag
 
     fun iniViews(){
 
-        binding.headerLL.tvTitle.text = "Event"
+        binding.headerLL.tvTitle.text = "Events"
 binding.headerLL.ivAdd.visibility= View.VISIBLE
         binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),
             LinearLayoutManager.VERTICAL,false)
