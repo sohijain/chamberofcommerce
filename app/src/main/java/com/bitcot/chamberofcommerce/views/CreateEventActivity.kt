@@ -225,7 +225,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             }
             builder.show()
         }
-        binding.header.ivBack.setOnClickListener { finish() }
+
     }
 
     private fun openCamera() {

@@ -4,22 +4,19 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.MotionEvent
 import android.view.View
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.RecyclerView.Recycler
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.OffersListAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
-import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
@@ -30,12 +27,16 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     private val binding by viewBinding(FragmentSearchBinding::bind)
 
+    val businessListingViewModel: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
+    }
 
     var adapter: RecentSearchAdapter? = null
     var adapters: RecentSearchTagAdapter? = null
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
+        setUpLoader(businessListingViewModel)
     }
 
 
@@ -44,8 +45,13 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+        businessListingViewModel.businessListingLiveData.observe(this) {
+         if (it!=null){
+             adapters!!.updateBusinessList(it)
+         }
+        }
     }
+
 
     fun iniViews() {
 
@@ -99,7 +105,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 val intent = Intent(activity, BusinessDetailActivity::class.java)
                 startActivity(intent)
             }
+            businessListingViewModel.getBusinessListing()
         }
+
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
@@ -138,5 +146,6 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         val alertDialog = alertDialogBuilder.create()
         alertDialog.show()
     }
+
 
 }

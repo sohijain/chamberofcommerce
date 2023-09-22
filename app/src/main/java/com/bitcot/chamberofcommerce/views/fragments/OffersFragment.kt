@@ -137,9 +137,9 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
             binding.offersListRV.adapter = offerListAdapter
         }
 
-        binding.header.ivBack.setOnClickListener {
-            onItemClick.onBackClick()
-        }
+//        binding.header.ivBack.setOnClickListener {
+//            onItemClick.onBackClick()
+//        }
 
     }
 
