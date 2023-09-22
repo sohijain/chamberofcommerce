@@ -123,7 +123,7 @@ class BusinessDetailActivity : AppCompatActivity() {
 
   private  fun updateFavImage() {
         // Change the image of ivFav based on the isFav status
-        val favImage = if (isFav) R.drawable.likeicon else R.drawable.baseline_favorite
+        val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
         binding.likeIV.setImageResource(favImage)
     }
         private fun datainitialize() {

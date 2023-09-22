@@ -71,10 +71,10 @@ class ChangePasswordActivity : MyAppCompatActivity() {
             return formOk
 
 
-        if (binding.passwordET.text.toString() != binding.confirmPasswordET.text.toString()) {
+        if (binding.passwordET.text.toString() == binding.confirmPasswordET.text.toString()) {
             formOk = false
 //            binding.text2.visibility = View.VISIBLE
-            showSnackbar("Confirm Password Doesn't Match")
+            showSnackbar("Old and Current Password could not be same")
         }
 
         if (binding.passwordET.text.toString() == binding.confirmPasswordET.text.toString()) {

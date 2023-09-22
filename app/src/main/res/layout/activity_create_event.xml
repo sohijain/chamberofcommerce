@@ -79,7 +79,7 @@
             android:textColor="@color/black"
             android:fontFamily="@font/outfit"/>
 
-        <EditText
+        <TextView
             android:id="@+id/tv_time"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
