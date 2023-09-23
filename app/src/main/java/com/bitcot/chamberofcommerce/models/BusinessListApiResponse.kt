@@ -5,6 +5,7 @@ import com.bitcot.chamberofcommerce.models.gson.BusinessListingData
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.google.gson.Gson
+import com.google.gson.JsonArray
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
@@ -23,17 +24,20 @@ class BusinessListApiResponse : BaseApiResponse() {
 
             val businessListApi = BusinessListApiResponse()
             val jsonObject = json!!.asJsonObject
-            if (jsonObject.has("status") && jsonObject.get("status").asBoolean) {
-                if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
-                    val bodyObject = jsonObject.getAsJsonObject("body")
+            if (jsonObject.has("status")) {
+                businessListApi.status = jsonObject.get("status").asBoolean
+                if (businessListApi.status == true){
+                    if (jsonObject.get("listing") is JsonArray) {
+                        if (jsonObject.has("listing")){
+                            val obj = jsonObject.get("listing").asJsonArray
+                            for (i in obj){
+                                val businessList : Listing = JsonUtils.parseJson<Listing>(i.toString())
+                                businessListApi.businessList.add(businessList)
 
-                    if (bodyObject.has("listing") && bodyObject.get("listing").isJsonArray) {
-                        val businessListing = bodyObject.getAsJsonArray("listing")
-                        for (element in businessListing) {
-                            val businessListingData = JsonUtils.parseJson<Listing>(element.toString())
-                            businessListApi.businessList.add(businessListingData)
+                            }
                         }
                     }
+
                 } else {
                     if (jsonObject.has("code")) {
                         businessListApi.code = jsonObject.get("code").asString

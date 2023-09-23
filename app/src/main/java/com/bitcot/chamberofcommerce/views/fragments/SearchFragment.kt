@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
@@ -16,6 +17,7 @@ import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
@@ -25,18 +27,27 @@ import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
+
     private val binding by viewBinding(FragmentSearchBinding::bind)
+
+    var businesslistadapter: RecentSearchTagAdapter? = null
+
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
 
     var adapter: RecentSearchAdapter? = null
-    var adapters: RecentSearchTagAdapter? = null
+
+    //    var adapters: RecentSearchTagAdapter? = null
+
+    var businessList: ArrayList<Listing> = ArrayList()
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
+        businessListingViewModel.getBusinessListing()
     }
 
 
@@ -45,15 +56,33 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     }
 
     override fun initObservers() {
-        businessListingViewModel.businessListingLiveData.observe(this) {
-         if (it!=null){
-             adapters!!.updateBusinessList(it)
-         }
-        }
+        businessListingViewModel.businessListingLiveData.observe(this, {
+            Log.d(TAG, "businesslistsize: ${it.size}")
+            businessList = it
+            businesslistadapter?.updateBusinessList(businessList)
+
+
+        })
     }
 
 
     fun iniViews() {
+
+        businesslistadapter = RecentSearchTagAdapter(requireContext())
+
+        binding.basedRecentSearchTagRV.adapter = businesslistadapter
+        binding.basedRecentSearchTagRV.layoutManager =
+            LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+
+
+        businesslistadapter?.onConnected = {
+            showPopup(requireContext())
+        }
+        businesslistadapter?.onImage = {
+            val intent = Intent(activity, BusinessDetailActivity::class.java)
+            startActivity(intent)
+        }
+
 
         binding.filterIcon.setOnClickListener {
             val intent = Intent(activity, SearchRecentActivity::class.java)
@@ -78,6 +107,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             })
         binding.recentSearchRV.adapter = adapter
 
+
+
         adapter?.onConnected = {
             showPopup(requireContext())
         }
@@ -87,26 +118,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         }
 
 
-        binding.basedRecentSearchTagRV.apply {
-            layoutManager = GridLayoutManager(activity, 2)
-            adapters = RecentSearchTagAdapter(requireContext(),object :RecentSearchTagAdapter.OnItemClickListener{
-                override fun itemClick(position: Int) {
-                    val intent = Intent(activity, BusinessDetailActivity::class.java)
-                    startActivity(intent)
-                }
 
-            })
-            binding.basedRecentSearchTagRV.adapter = adapters
-
-            adapters?.onConnected = {
-                showPopup(requireContext())
-            }
-            adapters?.onImage = {
-                val intent = Intent(activity, BusinessDetailActivity::class.java)
-                startActivity(intent)
-            }
-            businessListingViewModel.getBusinessListing()
-        }
 
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)

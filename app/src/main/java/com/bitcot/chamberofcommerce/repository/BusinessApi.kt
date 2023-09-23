@@ -17,6 +17,6 @@ interface BusinessApi {
     @GET("businessType?limit=100")
     suspend fun getBusinessTypeList() : Response<BusinessTypeListApiResponse>
 
-    @GET("business?limit=10&offset=1&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?limit=100&offset=1&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(): Response<BusinessListApiResponse>
 }
