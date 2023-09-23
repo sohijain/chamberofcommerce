@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.adapters
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,10 +15,11 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessListingData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 
 class RecentSearchTagAdapter(private val context: Context,private val listener : RecentSearchTagAdapter.OnItemClickListener): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
-    var businessList: ArrayList<Listing> = arrayListOf()
+    var businessList: ArrayList<BusinessListingData> = arrayListOf()
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
@@ -43,30 +45,30 @@ class RecentSearchTagAdapter(private val context: Context,private val listener :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentItem = businessList[position]
 
-        holder.itemTitle.text = "${currentItem.companyName}"
+        holder.itemTitle.text = "${currentItem.listing.companyName}"
 
 //        holder.itemDetail.text = details[position]
 //        holder.itemprofile.setImageResource(image[position])
         if (currentItem.portfolio!=null){
-            holder.itemprofile.load(currentItem.portfolio)
+            holder.itemprofile.load(currentItem.listing.portfolio.get(0).url)
         }
         else{
             holder.itemprofile.load(R.drawable.splash)
         }
 
-        holder.open.text = "${currentItem.isOpen}"
+        holder.open.text = "${currentItem.listing.isOpen}"
         holder.cardview.setOnClickListener { listener.itemClick(position) }
-        holder.ratingBar.rating = currentItem.averageRating!!.toFloat() // Set the rating value
+        holder.ratingBar.rating = currentItem.listing.averageRating?.toFloat()?:1f // Set the rating value
 
         // Set rating color based on the rating value
-        val ratingColor = getRatingColor(currentItem.averageRating!!.toFloat())
+        val ratingColor = getRatingColor(currentItem.listing.averageRating?.toFloat()?:1f)
         holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
 
 
 //        val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
-        val tagAdapter = TagsListAdapter(currentItem.category)
+        val tagAdapter = TagsListAdapter(currentItem.listing.category)
         val layoutManager =
             LinearLayoutManager(holder.itemView.context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -108,13 +110,17 @@ class RecentSearchTagAdapter(private val context: Context,private val listener :
 //            itemprofile.setOnClickListener {
 //                onImage?.invoke(absoluteAdapterPosition)
 //            }
+
+            Log.d("Adapter", "Initial businessList size: ${businessList.size}")
         }
 
     }
 
-    fun updateBusinessList(list: ArrayList<Listing>) {
+    fun updateBusinessList(list: ArrayList<BusinessListingData>) {
         this.businessList = list
         notifyDataSetChanged()
+
+        Log.d("Adapter", "Updated businessList size: ${businessList.size}")
     }
 
 

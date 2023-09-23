@@ -12,7 +12,7 @@ import java.lang.reflect.Type
 
 class BusinessListApiResponse : BaseApiResponse() {
 //    var businessList : BusinessListingData?= null
-    var businessList : ArrayList<Listing> = ArrayList()
+    var businessList : ArrayList<BusinessListingData> = ArrayList()
 
     class BusinessListApiResponseDeserializer : JsonDeserializer<BusinessListApiResponse> {
         override fun deserialize(
@@ -30,7 +30,7 @@ class BusinessListApiResponse : BaseApiResponse() {
                     if (bodyObject.has("listing") && bodyObject.get("listing").isJsonArray) {
                         val businessListing = bodyObject.getAsJsonArray("listing")
                         for (element in businessListing) {
-                            val businessListingData = JsonUtils.parseJson<Listing>(element.toString())
+                            val businessListingData = JsonUtils.parseJson<BusinessListingData>(element.toString())
                             businessListApi.businessList.add(businessListingData)
                         }
                     }

@@ -47,7 +47,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
          if (it!=null){
-             adapters!!.updateBusinessList(it)
+             adapters?.updateBusinessList(it)
          }
         }
     }
