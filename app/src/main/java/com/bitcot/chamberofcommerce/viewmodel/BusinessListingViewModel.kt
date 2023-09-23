@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 
 class BusinessListingViewModel(application: Application):MyBaseViewModel(application) {
 
-    val businessListingLiveData: MutableLiveData<ArrayList<Listing>> = MutableLiveData()
+    val businessListingLiveData: MutableLiveData<ArrayList<BusinessListingData>> = MutableLiveData()
 
     fun getBusinessListing() {
         CoroutineScope(exceptionHandler).launch {

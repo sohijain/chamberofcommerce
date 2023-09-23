@@ -1,6 +1,5 @@
 package com.bitcot.chamberofcommerce.adapters
 
-import android.content.ContentValues
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.Log
@@ -16,47 +15,60 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessListingData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 
-class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
-    val businessList: ArrayList<Listing> = ArrayList()
+class RecentSearchTagAdapter(private val context: Context,private val listener : RecentSearchTagAdapter.OnItemClickListener): RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
+    var businessList: ArrayList<BusinessListingData> = arrayListOf()
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
 
-    override fun onCreateViewHolder(
-        parent: ViewGroup, viewType: Int
-    ): RecentSearchTagAdapter.ViewHolder {
-        return ViewHolder(
-            LayoutInflater.from(context).inflate(R.layout.item_recent_searches, parent, false)
-        )
+//    private var title = arrayOf("One", "Two", "Three", "Four")
+
+//    private var ratings = arrayOf(4.5f, 3.0f, 5.0f, 2.5f)
+
+//    private var details = arrayOf("open","open","open","open")
+
+//    private var image = arrayOf(
+//        R.drawable.comp3, R.drawable.comp, R.drawable.comp2,
+//        R.drawable.businessdetail
+//    )
+
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_recent_searches, parent, false)
+        return ViewHolder(v)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val currentItem = businessList[position]
 
-        holder.itemTitle.text = "${currentItem.companyName}"
+        holder.itemTitle.text = "${currentItem.listing.companyName}"
 
+//        holder.itemDetail.text = details[position]
+//        holder.itemprofile.setImageResource(image[position])
         if (currentItem.portfolio!=null){
-            holder.itemprofile.load(currentItem.portfolio)
+            holder.itemprofile.load(currentItem.listing.portfolio.get(0).url)
         }
         else{
             holder.itemprofile.load(R.drawable.splash)
         }
 
-        holder.open.text = "${currentItem.isOpen}"
-//        holder.cardview.setOnClickListener { listener.itemClick(position) }
-        holder.ratingBar.rating = currentItem.averageRating!!.toFloat() // Set the rating value
+        holder.open.text = "${currentItem.listing.isOpen}"
+        holder.cardview.setOnClickListener { listener.itemClick(position) }
+        holder.ratingBar.rating = currentItem.listing.averageRating?.toFloat()?:1f // Set the rating value
 
         // Set rating color based on the rating value
-        val ratingColor = getRatingColor(currentItem.averageRating!!.toFloat())
+        val ratingColor = getRatingColor(currentItem.listing.averageRating?.toFloat()?:1f)
         holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
 
 
 //        val tags = listOf("Tag 1", "Tag 2", "Tag 3") // Replace with your actual data
 
         // Set up the inner RecyclerView adapter
-        val tagAdapter = TagsListAdapter(currentItem.category)
+        val tagAdapter = TagsListAdapter(currentItem.listing.category)
         val layoutManager =
             LinearLayoutManager(holder.itemView.context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -66,7 +78,6 @@ class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentS
     }
 
     override fun getItemCount(): Int {
-        Log.d(ContentValues.TAG, "getItemCount: ${businessList.size}")
         return businessList.size
     }
 
@@ -91,19 +102,25 @@ class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentS
             itemprofile = itemView.findViewById(R.id.imageIV)
             itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
+            cardview = itemView.findViewById(R.id.recentSearchCV)
 
             itemImage.setOnClickListener {
                 onConnected?.invoke(absoluteAdapterPosition)
             }
+//            itemprofile.setOnClickListener {
+//                onImage?.invoke(absoluteAdapterPosition)
+//            }
 
+            Log.d("Adapter", "Initial businessList size: ${businessList.size}")
         }
 
     }
 
-    fun updateBusinessList(list: List<Listing>) {
-       businessList.clear()
-        businessList.addAll(list)
+    fun updateBusinessList(list: ArrayList<BusinessListingData>) {
+        this.businessList = list
         notifyDataSetChanged()
+
+        Log.d("Adapter", "Updated businessList size: ${businessList.size}")
     }
 
 
