@@ -86,17 +86,19 @@
             <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
             <!-- </intent-filter> -->
         </activity>
+<!--
         <activity
             android:name=".views.CreateBuisnessActivity"
             android:exported="false">
 
-            <!-- <intent-filter> -->
-            <!-- <action android:name="android.intent.action.MAIN" /> -->
+            &lt;!&ndash; <intent-filter> &ndash;&gt;
+            &lt;!&ndash; <action android:name="android.intent.action.MAIN" /> &ndash;&gt;
 
 
-            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
-            <!-- </intent-filter> -->
+            &lt;!&ndash; <category android:name="android.intent.category.LAUNCHER" /> &ndash;&gt;
+            &lt;!&ndash; </intent-filter> &ndash;&gt;
         </activity>
+-->
 
         <meta-data
             android:name="com.google.android.geo.APT_KEY"
@@ -126,7 +128,7 @@
             android:name=".views.base.launch.GetStartedActivity"
             android:exported="false" />
         <activity
-            android:name=".views.base.launch.SplashActivity"
+            android:name=".views.CreateBuisnessActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

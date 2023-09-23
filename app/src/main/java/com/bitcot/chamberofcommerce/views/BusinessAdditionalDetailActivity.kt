@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
@@ -27,6 +28,7 @@ import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
+import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -69,13 +71,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var website: String
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
-//    private var isAvailable = 0
+
+    //    private var isAvailable = 0
     private lateinit var operationHours: JSONObject
     var orderCounter = 0
     private var selectedDay: String = ""
     private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
-
-
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -170,41 +171,85 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showVideoSelectionDialog()
         }
 
+/* "operating_hours": [
+    {
+      "day": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "is_available": 0,
+      "order": 0
+    }
+  ]*/
+
+        binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                val data = DayTimeData()
+                val startTime = binding.timePicker.text.toString()
+                val endTime = binding.timePickerTo.text.toString()
+                data.startTime = startTime
+                data.endTime = endTime
+                when (selectedDay) {
+                    "Monday" -> {
+                        data.day = "Monday"
+                        // Check if data for Monday already exists in the list
+                        val existingData = dayTimeDataList.find { it.day == "Monday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Tuesday" -> {
+                        data.day = "Tuesday"
+                        val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Wednesday" -> {
+                        data.day = "Wednesday"
+                        val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Thursday" -> {
+                        data.day = "Thursday"
+                        val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Friday" -> {
+                        data.day = "Friday"
+                        val existingData = dayTimeDataList.find { it.day == "Friday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Saturday" -> {
+                        data.day = "Saturday"
+                        val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Sunday" -> {
+                        data.day = "Sunday"
+                        val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                }
+
+                // Checkbox is checked
+                // Perform your actions when the checkbox is checked
+            } else {
+                // Checkbox is not checked
+                // Perform your actions when the checkbox is unchecked
+            }
+            COCLog.d(TAG,"dayTimeDataList.."+dayTimeDataList.toString())
+        }
 
         binding.btnMon.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
-
-            selectedTimesMap["Monday"] = Pair(startTime, endTime)
-            // Check if data for Monday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Monday" }
-
-            if (existingData != null) {
-                // Monday data already exists, update it
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                // Monday data doesn't exist, create a new entry and assign the order
-                val newMondayData = DayTimeData("Monday")
-                newMondayData.startTime = startTime
-                newMondayData.endTime = endTime
-                dayTimeDataList.add(newMondayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newMondayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Monday"
             updateDayButtonColors()
         }
 
         binding.btnTue.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
+          /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
             // Get the selected time from the time picker
             val startTime = binding.timePicker.text.toString()
             val endTime = binding.timePickerTo.text.toString()
@@ -230,157 +275,34 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 // Reset the time picker values only when adding a new entry
                 binding.timePicker.text = ""
                 binding.timePickerTo.text = ""
-            }
+            }*/
             selectedDay = "Tuesday"
             updateDayButtonColors()
         }
 
         binding.btnWed.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
-
-            selectedTimesMap["Wednesday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-
-            if (existingData != null) {
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                val newWednesdayData = DayTimeData("Wednesday")
-                newWednesdayData.startTime = startTime
-                newWednesdayData.endTime = endTime
-                dayTimeDataList.add(newWednesdayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newWednesdayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Wednesday"
             updateDayButtonColors()
         }
 
         binding.btnThur.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
-
-            selectedTimesMap["Thursday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Thursday" }
-
-            if (existingData != null) {
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                val newThursdayData = DayTimeData("Thursday")
-                newThursdayData.startTime = startTime
-                newThursdayData.endTime = endTime
-                dayTimeDataList.add(newThursdayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newThursdayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Thursday"
             updateDayButtonColors()
         }
 
         binding.btnFri.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
 
-            selectedTimesMap["Friday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Friday" }
-
-            if (existingData != null) {
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                val newFridayData = DayTimeData("Friday")
-                newFridayData.startTime = startTime
-                newFridayData.endTime = endTime
-                dayTimeDataList.add(newFridayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newFridayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Friday"
             updateDayButtonColors()
         }
 
         binding.btnSat.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
 
-            selectedTimesMap["Saturday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Saturday" }
-
-            if (existingData != null) {
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                val newSaturdayData = DayTimeData("Saturday")
-                newSaturdayData.startTime = startTime
-                newSaturdayData.endTime = endTime
-                dayTimeDataList.add(newSaturdayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newSaturdayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Saturday"
             updateDayButtonColors()
         }
 
         binding.btnSun.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
-
-            selectedTimesMap["Sunday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Sunday" }
-
-            if (existingData != null) {
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                val newSundayData = DayTimeData("Sunday")
-                newSundayData.startTime = startTime
-                newSundayData.endTime = endTime
-                dayTimeDataList.add(newSundayData)
-
-                // Assign the order based on the orderCounter and increment it
-                newSundayData.order = ++orderCounter
-
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }
             selectedDay = "Sunday"
             updateDayButtonColors()
         }
@@ -389,15 +311,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private fun updateDayButtonColors() {
-        binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnWed.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnThur.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnFri.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnSat.setBackgroundResource(R.drawable.btn_days_background)
-        binding.btnSun.setBackgroundResource(R.drawable.btn_days_background)
+        /* binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnWed.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnThur.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnFri.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnSat.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnSun.setBackgroundResource(R.drawable.btn_days_background)*/
+        binding.checkbox.isChecked = false
         when (selectedDay) {
-            "Monday" -> binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
+            "Monday" -> {
+                binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
+            }
             "Tuesday" -> binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
             "Wednesday" -> binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
             "Thursday" -> binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
@@ -474,7 +399,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (i in 0 until 7) {
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
-            operationHours.put("day",getDayOfWeekName(i))
+            operationHours.put("day", getDayOfWeekName(i))
             operationHours.put("start_time", dayTimeData?.startTime ?: "")
             operationHours.put("end_time", dayTimeData?.endTime ?: "")
             operationHours.put("is_available", isAvailable[i])
@@ -498,14 +423,30 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("category", categoryarray)
         obj.put("portfolio", portfolioarray)
         obj.put("social_media_link", socialMediaarray)
-        obj.put("operating_hours", operatingHoursarray)
+        obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         createViewModel.CreateNewBusiness(gsonObject)
     }
+    fun createOperatingHoursJson(dayTimeDataList: List<DayTimeData>): JSONArray {
+        val jsonArray = JSONArray()
 
+        for (dayTimeData in dayTimeDataList) {
+            val jsonObject = JSONObject()
+            jsonObject.put("day", dayTimeData.day)
+            jsonObject.put("start_time", dayTimeData.startTime)
+            jsonObject.put("end_time", dayTimeData.endTime)
+            jsonObject.put("is_available", 0) // Set your desired default value for is_available
+            jsonObject.put("order", dayTimeData.order)
+
+            jsonArray.put(jsonObject)
+        }
+
+        return jsonArray
+    }
     fun getDayOfWeekName(dayIndex: Int): String {
-        val daysOfWeek = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        val daysOfWeek =
+            listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
         return daysOfWeek[dayIndex]
     }
 
@@ -514,7 +455,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     data class DayTimeData(
-        val day: String,
+        var day: String = "",
         var startTime: String = "",
         var endTime: String = "",
         var order: Int = 0
