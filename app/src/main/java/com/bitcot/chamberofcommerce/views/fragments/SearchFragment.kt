@@ -58,8 +58,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this, {
             Log.d(TAG, "businesslistsize: ${it.size}")
-            businessList = it
-            businesslistadapter?.updateBusinessList(businessList)
+            businesslistadapter?.updateBusinessList(it)
+            businessList = it as ArrayList<Listing>
 
 
         })
