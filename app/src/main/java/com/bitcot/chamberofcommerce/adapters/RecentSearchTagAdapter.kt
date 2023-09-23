@@ -89,7 +89,7 @@ class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentS
         var open : TextView = itemView.findViewById(R.id.openTV)
         init {
             itemprofile = itemView.findViewById(R.id.imageIV)
-            itemImage = itemView.findViewById(R.id.recentSearchCV)
+            itemImage = itemView.findViewById(R.id.scanIV)
             itemTitle = itemView.findViewById(R.id.bussinessNameTV)
 
             itemImage.setOnClickListener {

@@ -12,8 +12,9 @@ import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class BusinessListApiResponse : BaseApiResponse() {
-//    var businessList : BusinessListingData?= null
-    var businessList : ArrayList<Listing> = ArrayList()
+    //    var businessList : BusinessListingData?= null
+    var businessList: ArrayList<Listing> = ArrayList()
+    var total: Int? = null
 
     class BusinessListApiResponseDeserializer : JsonDeserializer<BusinessListApiResponse> {
         override fun deserialize(
@@ -26,36 +27,45 @@ class BusinessListApiResponse : BaseApiResponse() {
             val jsonObject = json!!.asJsonObject
             if (jsonObject.has("status")) {
                 businessListApi.status = jsonObject.get("status").asBoolean
-                if (businessListApi.status == true){
-                    if (jsonObject.get("listing") is JsonArray) {
-                        if (jsonObject.has("listing")){
-                            val obj = jsonObject.get("listing").asJsonArray
-                            for (i in obj){
-                                val businessList : Listing = JsonUtils.parseJson<Listing>(i.toString())
+                if (businessListApi.status == true) {
+                    if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
+                        val bodyObject = jsonObject.getAsJsonObject("body")
+                        if (bodyObject.has("listing") && bodyObject.get("listing").isJsonArray) {
+                            val obj = bodyObject.get("listing").asJsonArray
+                            for (i in obj) {
+                                val businessList: Listing =
+                                    JsonUtils.parseJson<Listing>(i.toString())
                                 businessListApi.businessList.add(businessList)
-
                             }
                         }
-                    }
+                        if (bodyObject.has("total")) {
+                            businessListApi.total = bodyObject.get("total").asInt
+                        }
 
-                } else {
-                    if (jsonObject.has("code")) {
-                        businessListApi.code = jsonObject.get("code").asString
                     }
-                    if (jsonObject.has("messages")) {
-                        businessListApi.messages = jsonObject.get("messages").asString
-                    }
+                }
+                else{
                     if (jsonObject.has("error")) {
-                        businessListApi.code = jsonObject.get("error").asString
+                        businessListApi.error = jsonObject.get("error").asString
                     }
                     if (jsonObject.has("errorMessages")) {
-                        businessListApi.code = jsonObject.get("errorMessages").asString
+                        businessListApi.errorMessages = jsonObject.get("errorMessages").asString
                     }
                     if (jsonObject.has("validationMessages")) {
-                        businessListApi.code = jsonObject.get("validationMessages").asString
+                        businessListApi.validationMessages = jsonObject.get("validationMessages").asString
                     }
                 }
             }
+
+            if (jsonObject.has("code")) {
+                businessListApi.code = jsonObject.get("code").asString
+            }
+            if (jsonObject.has("messages")) {
+                businessListApi.messages = jsonObject.get("messages").asString
+            }
+
+
+
             return businessListApi
         }
 
