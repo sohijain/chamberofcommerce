@@ -119,7 +119,6 @@ class RecentSearchTagAdapter(private val context: Context,private val listener :
     fun updateBusinessList(list: ArrayList<BusinessListingData>) {
         this.businessList = list
         notifyDataSetChanged()
-
         Log.d("Adapter", "Updated businessList size: ${businessList.size}")
     }
 
