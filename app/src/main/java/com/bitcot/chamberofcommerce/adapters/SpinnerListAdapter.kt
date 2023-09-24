@@ -26,6 +26,7 @@ class SpinnerListAdapter(context: Context, resource: Int, objects: ArrayList<Bus
         val textView = view.findViewById<TextView>(android.R.id.text1)
         val item = getItem(position)
 
+/*
         if (item != null) {
             textView.text = item.name
             if (position == 0) {
@@ -34,6 +35,7 @@ class SpinnerListAdapter(context: Context, resource: Int, objects: ArrayList<Bus
                 textView.setTextColor(ContextCompat.getColor(context, R.color.black))
             }
         }
+*/
 
         return view
     }

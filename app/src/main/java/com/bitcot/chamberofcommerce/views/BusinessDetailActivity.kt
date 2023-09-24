@@ -23,7 +23,7 @@ class BusinessDetailActivity : AppCompatActivity() {
     private var adapter: RecyclerView.Adapter<BusinessDetailAdapter.ViewHolder>? = null
     private var adapters: RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>? = null
     private lateinit var businessList: ArrayList<businessDetaildata>
-    var isfav: Boolean = false
+    var isFav: Boolean = false
 
     val binding by viewBinding(ActivityBusinessDetailBinding::inflate)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +52,7 @@ class BusinessDetailActivity : AppCompatActivity() {
 
 
         binding.likeIV.setOnClickListener {
-            isfav = !isfav // Toggle the favorite status
+            isFav = !isFav // Toggle the favorite status
             updateFavImage()
         }
 
@@ -126,7 +126,7 @@ class BusinessDetailActivity : AppCompatActivity() {
 
   private  fun updateFavImage() {
         // Change the image of ivFav based on the isFav status
-        val favImage = if (isfav) R.drawable.baseline_favorite else R.drawable.likeicon
+        val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
         binding.likeIV.setImageResource(favImage)
     }
         private fun datainitialize() {

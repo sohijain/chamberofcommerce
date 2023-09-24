@@ -9,10 +9,12 @@ import com.bitcot.chamberofcommerce.managers.utils.ConnectivityInterceptor
 import com.bitcot.chamberofcommerce.models.AddCategoryApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
+import com.bitcot.chamberofcommerce.models.ChangePasswordApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.ForgotApiResponse
 import com.bitcot.chamberofcommerce.models.GetUserApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
+import com.bitcot.chamberofcommerce.models.*
 import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.bitcot.chamberofcommerce.repository.BusinessApi
 import com.bitcot.chamberofcommerce.repository.CategoryApi
@@ -82,6 +84,18 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     GetUserApiResponse::class.java,
                     GetUserApiResponse.getUserDeserilaizer()
                 )
+                .registerTypeAdapter(
+                    ChangePasswordApiResponse::class.java,
+                    ChangePasswordApiResponse.ChangePasswordApiDeserializer()
+                )
+                .registerTypeAdapter(
+                    BusinessTypeListApiResponse::class.java,
+                    BusinessTypeListApiResponse.BusinessTypeListDeserializer()
+                )
+//                .registerTypeAdapter(
+//                    BusinessListApiResponse::class.java,
+//                    BusinessListApiResponse.BusinessListApiResponseDeserializer()
+//                )
                 .registerTypeAdapter(
                     BusinessTypeListApiResponse::class.java,
                     BusinessTypeListApiResponse.BusinessTypeListDeserializer()

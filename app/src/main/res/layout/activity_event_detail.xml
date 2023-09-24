@@ -38,7 +38,7 @@
           app:layout_constraintStart_toStartOf="parent"
           android:text="@string/about"
           android:textColor="@color/black"
-          android:textSize="25sp"
+          android:textSize="20sp"
           android:fontFamily="@font/outfit">
 
       </TextView>
@@ -47,7 +47,7 @@
           android:id="@+id/view"
           android:layout_width="match_parent"
           android:layout_height="1dp"
-          android:backgroundTint="@color/gray"
+          android:backgroundTint="@color/grey_text"
           app:layout_constraintTop_toBottomOf="@id/aboutTv">
 
       </View>
@@ -59,8 +59,8 @@
           app:layout_constraintStart_toStartOf="parent"
           android:text="@string/events_name"
           android:textColor="@color/black"
-          android:layout_marginTop="@dimen/margin_25x"
-          android:textSize="24sp"
+          android:layout_marginTop="@dimen/margin_10x"
+          android:textSize="20sp"
           android:fontFamily="@font/outfit_bold">
 
       </TextView>
@@ -99,7 +99,7 @@
                   android:layout_marginStart="@dimen/margin_10x"
                   android:layout_marginTop="@dimen/margin_8x"
                   android:gravity="center"
-                  android:textSize="16sp"
+                  android:textSize="14sp"
                   android:fontFamily="@font/outfit">
 
               </TextView>
@@ -135,7 +135,7 @@
                   android:gravity="center"
                   android:layout_marginStart="@dimen/margin_12x"
                   android:layout_marginTop="@dimen/margin_15x"
-                  android:textSize="16sp"
+                  android:textSize="14sp"
                   android:fontFamily="@font/outfit">
 
               </TextView>
@@ -170,7 +170,7 @@
                   android:gravity="center"
                   android:layout_marginStart="@dimen/margin_15x"
                   android:layout_marginTop="@dimen/margin_12x"
-                  android:textSize="16sp"
+                  android:textSize="14sp"
                   android:fontFamily="@font/outfit">
 
               </TextView>
@@ -205,7 +205,7 @@
                   android:gravity="center"
                   android:layout_marginStart="@dimen/margin_15x"
                   android:layout_marginTop="@dimen/margin_15x"
-                  android:textSize="16sp"
+                  android:textSize="14sp"
                   android:fontFamily="@font/outfit">
 
               </TextView>
@@ -216,7 +216,7 @@
               android:id="@+id/viewTwo"
               android:layout_width="match_parent"
               android:layout_height="1dp"
-              android:backgroundTint="@color/gray"
+              android:backgroundTint="@color/grey"
               android:layout_marginTop="@dimen/margin_15x"
               app:layout_constraintTop_toBottomOf="@id/venueTv">
 
@@ -236,8 +236,8 @@
                   app:layout_constraintTop_toTopOf="parent"
                   android:text="@string/invite_your_friends"
                   android:textColor="@color/black"
-                  android:layout_marginTop="@dimen/margin_18x"
-                  android:textSize="24sp"
+                  android:layout_marginTop="@dimen/margin_10x"
+                  android:textSize="20sp"
                   android:fontFamily="@font/outfit_regular">
 
               </TextView>
@@ -250,7 +250,7 @@
                   app:layout_constraintTop_toBottomOf="@id/inviteTv"
                   android:text="@string/shared"
                   android:textColor="@color/grey"
-                  android:textSize="16sp"
+                  android:textSize="14sp"
                   android:fontFamily="@font/outfit_regular">
 
               </TextView>
@@ -295,7 +295,7 @@
               android:text="@string/about_event"
               android:textColor="@color/black"
               android:layout_marginTop="@dimen/margin_24x"
-              android:textSize="24sp"
+              android:textSize="20sp"
               android:fontFamily="@font/outfit_regular">
 
           </TextView>
@@ -309,7 +309,7 @@
               android:text="@string/about_event_detail"
               android:textColor="@color/black"
               android:layout_marginTop="@dimen/margin_6x"
-              android:textSize="16sp"
+              android:textSize="14sp"
               android:fontFamily="@font/outfit_regular">
 
           </TextView>

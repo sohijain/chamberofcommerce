@@ -13,11 +13,11 @@ import kotlinx.coroutines.launch
 
 class BusinessViewModel(application: Application) : MyBaseViewModel(application) {
 
-     val businessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
+    val BusniessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
+    val locationName: MutableLiveData<String> = MutableLiveData()
+    val CreateNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
 
-    val createNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
-
-    fun createNewBusiness(gsonObject: JsonObject) {
+    fun CreateNewBusiness(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = retrofitManager.business()
@@ -25,7 +25,7 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    createNewBusinessLiveData.postValue(apiResponse.createNewBusinessData)
+                    CreateNewBusinessLiveData.postValue(apiResponse.createNewBusinessData)
 
                 } else {
                     if (!apiResponse!!.messages.isNullOrEmpty())
@@ -45,7 +45,7 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    businessTypeListLiveData.postValue(apiResponse.businessTypeList)
+                    BusniessTypeListLiveData.postValue(apiResponse.BusinessTypeList)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
@@ -53,5 +53,9 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
             }
             isLoading.postValue(LoaderStatus.success)
         }
+    }
+
+    fun setLocation() {
+        locationName.value = ""
     }
 }

@@ -79,13 +79,13 @@ class SignInActivity : MyAppCompatActivity() {
 
         binding.ivEye.setOnClickListener() {
             if (binding.edtPassword.transformationMethod == PasswordTransformationMethod.getInstance()) {
-                //  (binding.ivEye).setImageResource(R.drawable.myhealth)
+                  (binding.ivEye).setImageResource(R.drawable.baseline_visibility_24)
                 // Show Password
                 binding.edtPassword.transformationMethod =
                     HideReturnsTransformationMethod.getInstance()
 
             } else {
-                // (view as ImageView).setImageResource(R.drawable.myhealth)
+                (binding.ivEye).setImageResource(R.drawable.baseline_visibility_off_24)
                 // Hide Password
                 binding.edtPassword.transformationMethod =
                     PasswordTransformationMethod.getInstance()

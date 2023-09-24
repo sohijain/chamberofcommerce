@@ -9,26 +9,23 @@
 
    <ImageView
        android:id="@+id/ivBack"
-       android:layout_width="wrap_content"
-       android:layout_height="wrap_content"
-       app:layout_constraintTop_toTopOf="parent"
-       android:layout_marginTop="@dimen/margin_15x"
-       app:layout_constraintStart_toStartOf="parent"
+       android:layout_width="@dimen/width_30x"
+       android:layout_height="@dimen/height_30x"
+       android:padding="@dimen/padding_5x"
        android:src="@drawable/baseline_arrow_back_ios_24"
-       android:padding="@dimen/padding_5x">
-
-   </ImageView>
+       app:layout_constraintStart_toStartOf="parent"
+       app:layout_constraintTop_toTopOf="parent"
+       android:visibility="visible"/>
 
    <TextView
        android:id="@+id/tvTitle"
        android:layout_width="wrap_content"
        android:layout_height="wrap_content"
-       android:layout_marginStart="@dimen/margin_10x"
-       android:layout_marginTop="@dimen/margin_18x"
+       android:layout_marginTop="@dimen/margin_3x"
        android:fontFamily="@font/outfit"
        android:text="@string/bright_side"
        android:textColor="@color/black"
-       android:textSize="22sp"
+       android:textSize="18sp"
        android:textStyle="bold"
        app:layout_constraintStart_toEndOf="@+id/ivBack"
        app:layout_constraintTop_toTopOf="parent" />
@@ -38,7 +35,7 @@
        android:layout_width="wrap_content"
        android:layout_height="wrap_content"
        android:fontFamily="@font/outfit"
-       android:layout_marginTop="@dimen/margin_20x"
+       android:layout_marginTop="@dimen/margin_5x"
        android:text="@string/post"
        android:textColor="@color/dark_blue"
        android:textSize="16sp"
@@ -115,53 +112,34 @@
        android:transformPivotX="8dp"
        android:transformPivotY="10dp"
        android:progressTint="@color/yellow"
-       app:layout_constraintStart_toEndOf="@id/profileCV"
+       android:layout_marginStart="@dimen/margin_30x"
+       app:layout_constraintStart_toStartOf="@id/profileCV"
        app:layout_constraintTop_toBottomOf="@+id/postTV"
        android:layout_marginTop="@dimen/margin_20x"
        />
 
-   <androidx.cardview.widget.CardView
+
+   <LinearLayout
        android:layout_width="match_parent"
        android:layout_height="wrap_content"
-       android:id="@+id/shareCV"
-       android:layout_marginTop="@dimen/margin_30x"
-       android:layout_marginStart="@dimen/margin_40x"
-       android:layout_marginEnd="@dimen/margin_40x"
-       app:layout_constraintTop_toBottomOf="@id/ratingBar"
-       app:layout_constraintStart_toStartOf="parent"
-       app:layout_constraintEnd_toEndOf="parent"
-       >
+       app:layout_constraintTop_toBottomOf="@+id/ratingBar">
 
-      <androidx.constraintlayout.widget.ConstraintLayout
+      <EditText
+          android:id="@+id/edt_description"
           android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:background="@drawable/edittext">
+          android:layout_height="@dimen/height_100x"
+          android:layout_marginTop="@dimen/margin_20x"
+          android:layout_marginStart="@dimen/margin_20x"
+          android:layout_marginEnd="@dimen/margin_20x"
+          android:background="@drawable/bgborder"
+          android:gravity="start"
+          android:hint="@string/share_experience"
+          android:padding="@dimen/padding_10x"
+          android:textColor="@color/black"
+          android:textSize="15sp"
+          android:fontFamily="@font/outfit"/>
 
-         <TextView
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:text="@string/share_experience"
-             app:layout_constraintTop_toTopOf="parent"
-             app:layout_constraintStart_toStartOf="parent"
-             app:layout_constraintEnd_toEndOf="parent"
-             android:layout_marginEnd="@dimen/margin_10x"
-             android:layout_marginStart="@dimen/margin_10x"
-             android:paddingBottom="@dimen/padding_10x"
-             android:fontFamily="@font/outfit"
-             android:textSize="16sp"
-             android:layout_marginTop="@dimen/margin_10x"
-            >
-
-         </TextView>
-
-
-
-      </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-   </androidx.cardview.widget.CardView>
-
-
+   </LinearLayout>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

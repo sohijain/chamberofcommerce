@@ -8,7 +8,7 @@ import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class BusinessTypeListApiResponse : BaseApiResponse() {
-    var businessTypeList: ArrayList<BusinessTypeListData> = ArrayList()
+    var BusinessTypeList: ArrayList<BusinessTypeListData> = ArrayList()
     var count: Int? = null
 
     class BusinessTypeListDeserializer : JsonDeserializer<BusinessTypeListApiResponse> {
@@ -19,31 +19,34 @@ class BusinessTypeListApiResponse : BaseApiResponse() {
         ): BusinessTypeListApiResponse? {
             val busniesstypelistApiResponse = BusinessTypeListApiResponse()
             val jsonObject = json!!.asJsonObject
+            if (jsonObject.has("status")) {
+                busniesstypelistApiResponse.status = jsonObject.get("status").asBoolean
+            }
 
-            if (jsonObject.has("status") && jsonObject.get("status").asBoolean) {
-                if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
-                    val bodyObject = jsonObject.getAsJsonObject("body")
+            if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
+                val bodyObject = jsonObject.getAsJsonObject("body")
 
-                    if (bodyObject.has("businessTypeList") && bodyObject.get("businessTypeList").isJsonArray) {
-                        val businessTypeList = bodyObject.getAsJsonArray("businessTypeList")
-                        for (element in businessTypeList) {
-                            val BusinessTypeListData = JsonUtils.parseJson<BusinessTypeListData>(element.toString())
-                            busniesstypelistApiResponse.businessTypeList.add(BusinessTypeListData)
-                        }
-                    }
-
-                    if (bodyObject.has("total")) {
-                        busniesstypelistApiResponse.count = bodyObject.get("total").asInt
+                if (bodyObject.has("businessTypeList") && bodyObject.get("businessTypeList").isJsonArray) {
+                    val businessTypeList = bodyObject.getAsJsonArray("businessTypeList")
+                    for (element in businessTypeList) {
+                        val BusinessTypeListData =
+                            JsonUtils.parseJson<BusinessTypeListData>(element.toString())
+                        busniesstypelistApiResponse.BusinessTypeList.add(BusinessTypeListData)
                     }
                 }
-            } else {
-                if (jsonObject.has("code")) {
-                    busniesstypelistApiResponse.code = jsonObject.get("code").asString
-                }
-                if (jsonObject.has("messages")) {
-                    busniesstypelistApiResponse.messages = jsonObject.get("messages").asString
+
+                if (bodyObject.has("total")) {
+                    busniesstypelistApiResponse.count = bodyObject.get("total").asInt
                 }
             }
+
+            if (jsonObject.has("code")) {
+                busniesstypelistApiResponse.code = jsonObject.get("code").asString
+            }
+            if (jsonObject.has("messages")) {
+                busniesstypelistApiResponse.messages = jsonObject.get("messages").asString
+            }
+
 
             return busniesstypelistApiResponse
         }

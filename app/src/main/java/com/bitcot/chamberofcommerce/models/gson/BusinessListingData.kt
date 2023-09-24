@@ -92,7 +92,7 @@ data class Listing (
     @SerializedName("is_review_rating"   ) var isReviewRating   : Int?                      = null,
     @SerializedName("is_open"            ) var isOpen           : Int?                      = null,
     @SerializedName("total_reviews"      ) var totalReviews     : Int?                      = null,
-    @SerializedName("average_rating"     ) var averageRating    : Int?                      = null,
+    @SerializedName("average_rating"     ) var averageRating    : Float?                      = null,
     @SerializedName("category"           ) var category         : ArrayList<Category>       = arrayListOf(),
     @SerializedName("portfolio"          ) var portfolio        : ArrayList<Portfolio>      = arrayListOf(),
     @SerializedName("social"             ) var social           : ArrayList<Social>         = arrayListOf(),

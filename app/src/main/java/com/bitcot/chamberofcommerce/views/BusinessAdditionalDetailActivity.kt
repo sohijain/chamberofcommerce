@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
@@ -27,6 +28,7 @@ import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
+import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -58,12 +60,24 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     var railwayFormat2: String? = ""
     lateinit var name: String
     lateinit var description: String
+    lateinit var locationName: String
+    lateinit var city: String
+    lateinit var latitude: String
+    lateinit var longitude: String
     lateinit var email: String
     lateinit var phone: String
-    lateinit var location: String
+    lateinit var zipcode: String
+    lateinit var country: String
     lateinit var website: String
-    private var isAvailable = 0
+    val isAvailable = IntArray(7) { 0 }
+    lateinit var listingId: String
+
+    //    private var isAvailable = 0
     private lateinit var operationHours: JSONObject
+    var orderCounter = 0
+    private var selectedDay: String = ""
+    private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
+
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -76,7 +90,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
 
-
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = mutableListOf<String>()
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -84,16 +97,21 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         setContentView(binding.root)
         setUpLoader(createViewModel)
         operationHours = JSONObject()
+        locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
+        city = intent.getStringExtra("city").toString()
+        zipcode = intent.getStringExtra("zipcode").toString()
+        country = intent.getStringExtra("country").toString()
+        latitude = intent.getDoubleExtra("latitude", 0.0).toString()
+        longitude = intent.getDoubleExtra("longitude", 0.0).toString()
         name = intent.getStringExtra(KBConstants.BUSINESS_NAME).toString()
         description = intent.getStringExtra(KBConstants.BUSINESS_DESCRIPTION).toString()
         email = intent.getStringExtra(KBConstants.BUSINESS_EMAIL).toString()
         phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
-        location = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
+        listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         initUI()
-        initButtonListeners()
         initButtonListener()
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
@@ -125,7 +143,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             setupData()
             showCreatedDialog()
         }
-        binding.edtBrandcolor.setOnClickListener(){
+        binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
         }
 
@@ -153,21 +171,173 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showVideoSelectionDialog()
         }
 
-        binding.checkbox.setOnClickListener {
-            // Toggle the state between 1 and 0
-            isAvailable = if (isAvailable == 1) 0 else 1
+/* "operating_hours": [
+    {
+      "day": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "is_available": 0,
+      "order": 0
+    }
+  ]*/
 
+        binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                val data = DayTimeData()
+                val startTime = binding.timePicker.text.toString()
+                val endTime = binding.timePickerTo.text.toString()
+                data.startTime = startTime
+                data.endTime = endTime
+                when (selectedDay) {
+                    "Monday" -> {
+                        data.day = "Monday"
+                        // Check if data for Monday already exists in the list
+                        val existingData = dayTimeDataList.find { it.day == "Monday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Tuesday" -> {
+                        data.day = "Tuesday"
+                        val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Wednesday" -> {
+                        data.day = "Wednesday"
+                        val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Thursday" -> {
+                        data.day = "Thursday"
+                        val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Friday" -> {
+                        data.day = "Friday"
+                        val existingData = dayTimeDataList.find { it.day == "Friday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Saturday" -> {
+                        data.day = "Saturday"
+                        val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                    "Sunday" -> {
+                        data.day = "Sunday"
+                        val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                        if(existingData==null)
+                        dayTimeDataList.add(data)
+                    }
+                }
+
+                // Checkbox is checked
+                // Perform your actions when the checkbox is checked
+            } else {
+                // Checkbox is not checked
+                // Perform your actions when the checkbox is unchecked
+            }
+            COCLog.d(TAG,"dayTimeDataList.."+dayTimeDataList.toString())
+        }
+
+        binding.btnMon.setOnClickListener {
+            selectedDay = "Monday"
+            updateDayButtonColors()
+        }
+
+        binding.btnTue.setOnClickListener {
+          /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
+            // Get the selected time from the time picker
+            val startTime = binding.timePicker.text.toString()
+            val endTime = binding.timePickerTo.text.toString()
+
+            selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
+            // Check if data for Tuesday already exists in the list
+            val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+
+            if (existingData != null) {
+                // Tuesday data already exists, update it
+                existingData.startTime = startTime
+                existingData.endTime = endTime
+            } else {
+                // Tuesday data doesn't exist, create a new entry and assign the order
+                val newTuesdayData = DayTimeData("Tuesday")
+                newTuesdayData.startTime = startTime
+                newTuesdayData.endTime = endTime
+                dayTimeDataList.add(newTuesdayData)
+
+                // Assign the order based on the orderCounter and increment it
+                newTuesdayData.order = ++orderCounter
+
+                // Reset the time picker values only when adding a new entry
+                binding.timePicker.text = ""
+                binding.timePickerTo.text = ""
+            }*/
+            selectedDay = "Tuesday"
+            updateDayButtonColors()
+        }
+
+        binding.btnWed.setOnClickListener {
+            selectedDay = "Wednesday"
+            updateDayButtonColors()
+        }
+
+        binding.btnThur.setOnClickListener {
+            selectedDay = "Thursday"
+            updateDayButtonColors()
+        }
+
+        binding.btnFri.setOnClickListener {
+
+            selectedDay = "Friday"
+            updateDayButtonColors()
+        }
+
+        binding.btnSat.setOnClickListener {
+
+            selectedDay = "Saturday"
+            updateDayButtonColors()
+        }
+
+        binding.btnSun.setOnClickListener {
+            selectedDay = "Sunday"
+            updateDayButtonColors()
         }
 
 
     }
 
+    private fun updateDayButtonColors() {
+        /* binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnWed.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnThur.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnFri.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnSat.setBackgroundResource(R.drawable.btn_days_background)
+         binding.btnSun.setBackgroundResource(R.drawable.btn_days_background)*/
+        binding.checkbox.isChecked = false
+        when (selectedDay) {
+            "Monday" -> {
+                binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
+            }
+            "Tuesday" -> binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
+            "Wednesday" -> binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
+            "Thursday" -> binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
+            "Friday" -> binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
+            "Saturday" -> binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
+            "Sunday" -> binding.btnSun.setBackgroundColor(resources.getColor(R.color.purple))
+        }
+    }
+
     override fun initObservers() {
-       createViewModel.createNewBusinessLiveData.observe(this, { createNewBusinessData ->
-           Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-           // Handle the LiveData update here, e.g., update UI or show a dialog
-           setupData()
-       })
+        createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
+            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
+            // Handle the LiveData update here, e.g., update UI or show a dialog
+            setupData()
+        })
     }
 
     override fun onErrorCalled(it: String?) {
@@ -178,33 +348,33 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val obj = JSONObject()
         obj.put("user_id", UserId)
-        obj.put( "business_type_id" , "1QcJ6u1CdjtkJzRCZMYC")
+        obj.put("business_type_id", listingId)
         obj.put("name", name)
-        obj.put("email", email )
+        obj.put("email", email)
         obj.put("phone", phone)
         obj.put("website", website)
         obj.put("company_name", "company_name")
-        obj.put("position" , "position_name")
-        obj.put("location", location )
-        obj.put("city", "TamilNadu")
-        obj.put("zipcode","600015")
-        obj.put("country", "India")
+        obj.put("position", "position_name")
+        obj.put("location", locationName)
+        obj.put("city", city)
+        obj.put("zipcode", zipcode)
+        obj.put("country", country)
         obj.put("brand_color", binding.edtBrandcolor.text.toString())
-        obj.put("latitude", 40.7128);
-        obj.put("longitude", -74.0060);
+        obj.put("latitude", latitude);
+        obj.put("longitude", longitude);
         obj.put("announcement", "")
         obj.put("description", description)
         obj.put("about_company", "")
 
         val category = JSONObject()
         category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
-        category.put("name","")
+        category.put("name", "")
 
         val portfolio = JSONObject()
-        portfolio.put("name" , "")
+        portfolio.put("name", "")
         portfolio.put("url", "")
-        portfolio.put("order","")
-        portfolio.put("type","")
+        portfolio.put("order", "")
+        portfolio.put("type", "")
 
         val linkedIn = JSONObject()
         linkedIn.put("name", "LinkedIn")
@@ -224,12 +394,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         instagram.put("url", binding.edtTwitter.text.toString())
         instagram.put("order", "4")
 
-        val operationHours = JSONObject()
-        operationHours.put("day","Monday")
-        operationHours.put("start_time",binding.timePicker.text.toString())
-        operationHours.put("end_time" ,binding.timePickerTo.text.toString())
-        operationHours.put("is_available", isAvailable)
-        operationHours.put("order",1)
+        val operatingHoursarray = JSONArray()
+
+        for (i in 0 until 7) {
+            val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
+            val operationHours = JSONObject()
+            operationHours.put("day", getDayOfWeekName(i))
+            operationHours.put("start_time", dayTimeData?.startTime ?: "")
+            operationHours.put("end_time", dayTimeData?.endTime ?: "")
+            operationHours.put("is_available", isAvailable[i])
+            operationHours.put("order", dayTimeData?.order ?: 0)
+            operatingHoursarray.put(operationHours)
+        }
 
         val categoryarray = JSONArray()
         categoryarray.put(category)
@@ -243,21 +419,49 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         socialMediaarray.put(twitter)
         socialMediaarray.put(instagram)
 
-        val operatingHoursarray = JSONArray()
-        operatingHoursarray.put(operationHours)
 
-        obj.put("category",categoryarray)
-        obj.put("portfolio",portfolioarray)
-        obj.put("social_media_link",socialMediaarray)
-        obj.put("operating_hours",operatingHoursarray)
+        obj.put("category", categoryarray)
+        obj.put("portfolio", portfolioarray)
+        obj.put("social_media_link", socialMediaarray)
+        obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        createViewModel.createNewBusiness(gsonObject)
+        createViewModel.CreateNewBusiness(gsonObject)
+    }
+    fun createOperatingHoursJson(dayTimeDataList: List<DayTimeData>): JSONArray {
+        val jsonArray = JSONArray()
+
+        for (dayTimeData in dayTimeDataList) {
+            val jsonObject = JSONObject()
+            jsonObject.put("day", dayTimeData.day)
+            jsonObject.put("start_time", dayTimeData.startTime)
+            jsonObject.put("end_time", dayTimeData.endTime)
+            jsonObject.put("is_available", 0) // Set your desired default value for is_available
+            jsonObject.put("order", dayTimeData.order)
+
+            jsonArray.put(jsonObject)
+        }
+
+        return jsonArray
+    }
+    fun getDayOfWeekName(dayIndex: Int): String {
+        val daysOfWeek =
+            listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        return daysOfWeek[dayIndex]
     }
 
     fun setUpTime(data: String) {
         this.time = data
     }
+
+    data class DayTimeData(
+        var day: String = "",
+        var startTime: String = "",
+        var endTime: String = "",
+        var order: Int = 0
+    )
+
+    val dayTimeDataList = mutableListOf<DayTimeData>()
 
     private fun showVideoSelectionDialog() {
         val dialogBuilder = AlertDialog.Builder(this)
@@ -314,7 +518,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     }
 
-
     fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_addcategory, null)
@@ -349,53 +552,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         selectedItemsList.addAll(selectedItems)
         selectedItemsAdapter.notifyDataSetChanged()
         Log.i(application.javaClass.name, "selectedItems..." + selectedItems)
-    }
-
-
-    private fun initButtonListeners() {
-        val buttons = listOf(
-            binding.btnMon,
-            binding.btnTue,
-            binding.btnWed,
-            binding.btnThur,
-            binding.btnFri,
-            binding.btnSat,
-            binding.btnSun
-        )
-        var currentSelectedButton: AppCompatButton? = null
-
-        for (button in buttons) {
-            button.setOnClickListener { view ->
-                // Deselect the previously selected button
-                currentSelectedButton?.setBackgroundColor(resources.getColor(R.color.white))
-                currentSelectedButton?.setBackgroundResource(R.drawable.btn_days_background)
-
-                // Set the background color of the clicked button to black
-                view.setBackgroundColor(resources.getColor(R.color.grey))
-
-                // Update the reference to the currently selected button
-                currentSelectedButton = view as AppCompatButton
-
-                // Update the "day" key in operationHours JSON object
-                val day = getDayName(view as AppCompatButton)
-                operationHours.put("day", day)
-
-                // Now operationHours JSON object contains the selected day
-            }
-        }
-    }
-
-    private fun getDayName(button: AppCompatButton): String {
-        return when (button) {
-            binding.btnMon -> "Monday"
-            binding.btnTue -> "Tuesday"
-            binding.btnWed -> "Wednesday"
-            binding.btnThur -> "Thursday"
-            binding.btnFri -> "Friday"
-            binding.btnSat -> "Saturday"
-            binding.btnSun -> "Sunday"
-            else -> ""
-        }
     }
 
     private fun initUI() {
@@ -460,6 +616,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     binding.txtDragDrop3.visibility = View.GONE
                     binding.txtBrowseFilesHere.visibility = View.INVISIBLE
                 }
+
                 REQUEST_GALLERY -> {
                     val imageUri = data?.data
                     val imageBitmap = MediaStore.Images.Media.getBitmap(contentResolver, imageUri)
@@ -602,41 +759,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
-    /*
-        fun showColorPickerDialog(view: View) {
-            ColorPickerDialog.newBuilder()
-                .setDialogType(ColorPickerDialog.TYPE_PRESETS)
-                .setDialogId(0)
-                .setColor(selectedColor) // Initial color
-                .setPresets(intArrayOf(Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW))
-                .setOnColorSelectedListener(object : OnColorSelectedListener {
-                    override fun onColorSelected(selectedColor: Int) {
-                        selectedColor = color
-                    }
-                })
-                .setPositiveButton("OK") { _, _ ->
-                    // Handle the selected color here
-                    colorPickerButton.setBackgroundColor(selectedColor)
-                }
-                .setNegativeButton("Cancel") { dialog, _ ->
-                    dialog.dismiss()
-                }
-                .show(this)
-        }
-    */
-    // Called when the "Pick a Color" button is clicked.
-/*
-    fun showColorPickerDialog(view: View) {
-        ColorPickerDialogBuilder
-            .setDialogType(ColorPickerDialog.TYPE_PRESETS)
-            .setDialogId(0)
-            .setColor(Color.BLACK) // Initial color
-            .setPresets(intArrayOf(Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW))
-            .setOnColorSelectedListener(this)
-            .show(this)
-    }
-*/
-// Called when the "Pick a Color" button is clicked.
     private var currentBackgroundColor: Int = -0x1
 
     fun showColorPickerDialog() {
@@ -696,18 +818,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 )
             )
             .build()
-            .show()  }
+            .show()
+    }
 
     override fun onColorSelected(selectedColor: Int) {
-      //  colorPickerButton.setBackgroundColor(selectedColor)
+        //  colorPickerButton.setBackgroundColor(selectedColor)
     }
+
     private fun changeBackgroundColor(selectedColor: Int) {
         currentBackgroundColor = selectedColor
-            //  root.setBackgroundColor(selectedColor)
+        //  root.setBackgroundColor(selectedColor)
     }
-
-
-
 
 
 }
