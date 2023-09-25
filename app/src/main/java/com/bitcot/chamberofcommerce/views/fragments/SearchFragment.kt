@@ -32,7 +32,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     }
 
     var adapter: RecentSearchAdapter? = null
-    var adapters: RecentSearchTagAdapter? = null
+    var businessListAdapter: RecentSearchTagAdapter? = null
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
@@ -47,7 +47,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
          if (it!=null){
-             adapters?.updateBusinessList(it)
+             businessListAdapter?.updateBusinessList(it)
          }
         }
     }
@@ -86,27 +86,13 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             startActivity(intent)
         }
 
-
-        binding.basedRecentSearchTagRV.apply {
-            layoutManager = GridLayoutManager(activity, 2)
-            adapters = RecentSearchTagAdapter(requireContext(),object :RecentSearchTagAdapter.OnItemClickListener{
-                override fun itemClick(position: Int) {
-                    val intent = Intent(activity, BusinessDetailActivity::class.java)
-                    startActivity(intent)
-                }
-
-            })
-            binding.basedRecentSearchTagRV.adapter = adapters
-
-            adapters?.onConnected = {
-                showPopup(requireContext())
-            }
-            adapters?.onImage = {
-                val intent = Intent(activity, BusinessDetailActivity::class.java)
-                startActivity(intent)
-            }
-            businessListingViewModel.getBusinessListing()
+        businessListAdapter = RecentSearchTagAdapter(requireContext())
+        binding.basedRecentSearchTagRV.adapter = businessListAdapter
+        binding.basedRecentSearchTagRV.apply{
+            layoutManager = GridLayoutManager(activity,2)
         }
+
+            businessListingViewModel.getBusinessListing()
 
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
