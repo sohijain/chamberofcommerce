@@ -1,6 +1,9 @@
 package com.bitcot.chamberofcommerce.adapters
 
 
+import android.content.ContentValues
+import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,25 +13,30 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.Category
 import com.bitcot.chamberofcommerce.models.gson.Listing
 
-class TagsListAdapter(private val tags: ArrayList<Category>) : RecyclerView.Adapter<TagsListAdapter.ViewHolder>() {
-    var businessList: ArrayList<Listing> = arrayListOf()
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_tag, parent, false)
-        return ViewHolder(view)
+class TagsListAdapter(var context: Context) : RecyclerView.Adapter<TagsListAdapter.ViewHolder>() {
+    var businessList: ArrayList<Category> = arrayListOf()
+    override fun onCreateViewHolder(
+        parent: ViewGroup, viewType: Int
+    ): TagsListAdapter.ViewHolder {
+        return ViewHolder(
+            LayoutInflater.from(context).inflate(R.layout.item_tag, parent, false)
+        )
     }
-
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val currentItem = businessList[position]
-        holder.bind(currentItem.category)
+        if (businessList[position].name?.isEmpty() == true){
+
+        }else{
+            holder.item.text =" ${businessList[position].name}"
+        }
     }
 
-    override fun getItemCount(): Int = tags.size
+    override fun getItemCount(): Int {
+        return businessList.size
+    }
+
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bind(tag: ArrayList<Category>) {
-            val textView: TextView = itemView.findViewById(R.id.bmiTV)
-            textView.text = tag.toString()
-        }
+        val item : TextView = itemView.findViewById(R.id.bmiTV)
     }
 }
 
