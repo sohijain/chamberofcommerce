@@ -1,0 +1,54 @@
+package com.bitcot.chamberofcommerce.viewmodel
+
+import android.app.Application
+import androidx.lifecycle.MutableLiveData
+import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.models.gson.CreateNewBusinessMarketingData
+import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
+import com.google.gson.JsonObject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(application) {
+
+    val businessMarketingLiveData: MutableLiveData<ArrayList<BusinessMarketingListData>> = MutableLiveData()
+    val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> = MutableLiveData()
+
+    fun getBusinessMarketingList(gsonObject: Int) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
+            val response = request?.getBusinessMarketingListApi(gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    businessMarketingLiveData.postValue(apiResponse.businessList)
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun createNewBusinessMarketing(gsonObject: JsonObject) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.business()
+            val response = request?.createBusinessMarketingApi(gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    createNewBusinessMarketingLiveData.postValue(apiResponse.createNewBusinessMarketingData)
+
+                } else {
+                    if (!apiResponse!!.messages.isNullOrEmpty())
+                        errorLiveData.postValue(apiResponse.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+}

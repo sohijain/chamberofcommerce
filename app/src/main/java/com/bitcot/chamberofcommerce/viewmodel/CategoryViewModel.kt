@@ -6,6 +6,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 class CategoryViewModel(application: Application) : MyBaseViewModel(application)  {
     val timeLiveData : MutableLiveData<String> = MutableLiveData()
     var addCategoryLiveData : MutableLiveData<CategoryData> = MutableLiveData()
-    val CategoryListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
+    val CategoryListLiveData: MutableLiveData<ArrayList<CategoryListData>> = MutableLiveData()
 
     fun viewaddCategory(gsonObject: JsonObject){
         CoroutineScope(exceptionHandler).launch {
@@ -37,7 +38,7 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
         timeLiveData.value =""
     }
 
-    fun getcategoryList() {
+    fun getCategoryList() {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).category()

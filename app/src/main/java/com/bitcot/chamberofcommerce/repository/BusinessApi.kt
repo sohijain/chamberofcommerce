@@ -1,13 +1,16 @@
 package com.bitcot.chamberofcommerce.repository
 
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
+import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
+import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
 import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface BusinessApi {
 
@@ -19,4 +22,11 @@ interface BusinessApi {
 
     @GET("business?limit=100&offset=1&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(): Response<BusinessListApiResponse>
+
+    @GET("business-marketing")
+    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int): Response<BusinessMarketingListApiResponse>
+
+    /** For both Events & Offers */
+    @POST("business-marketing")
+    suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
 }

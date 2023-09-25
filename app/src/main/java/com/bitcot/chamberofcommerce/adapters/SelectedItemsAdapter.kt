@@ -7,8 +7,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SelectedItemsAdapter(private val items: MutableList<String>) :
+class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
     RecyclerView.Adapter<SelectedItemsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -18,7 +19,7 @@ class SelectedItemsAdapter(private val items: MutableList<String>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(items[position])
+        items[position].name?.let { holder.bind(it) }
     }
 
     override fun getItemCount(): Int {
@@ -26,7 +27,8 @@ class SelectedItemsAdapter(private val items: MutableList<String>) :
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val selectedItemTextView: TextView = itemView.findViewById(R.id.selectedItemTextView)
+        private val selectedItemTextView: TextView =
+            itemView.findViewById(R.id.selectedItemTextView)
         private val ivClose: ImageView = itemView.findViewById(R.id.ivClose)
 
         fun bind(item: String) {

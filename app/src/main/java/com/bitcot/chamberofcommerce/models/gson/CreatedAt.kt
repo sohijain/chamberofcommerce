@@ -2,7 +2,7 @@ package com.bitcot.chamberofcommerce.models.gson
 
 import com.google.gson.annotations.SerializedName
 
-class CreatedUpdatedData (
+class CreatedAt (
     @SerializedName("_seconds")
     var _seconds: Int? = null,
     @SerializedName("_nanoseconds")

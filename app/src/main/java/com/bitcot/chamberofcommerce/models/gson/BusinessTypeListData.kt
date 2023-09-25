@@ -8,7 +8,7 @@ data class BusinessTypeListData (
     @SerializedName("active")
     var active: Int? = null,
     @SerializedName("created_at")
-    var created_at: CreatedUpdatedData? = null,
+    var created_at: CreatedAt? = null,
     @SerializedName("deleted_at")
     var deleted_at: String? = null,
     @SerializedName("is_deleted")
@@ -18,5 +18,5 @@ data class BusinessTypeListData (
     @SerializedName("status")
     var status: String?= null,
     @SerializedName("updated_at")
-    var updated_at: CreatedUpdatedData? = null
+    var updated_at: UpdatedAt? = null
 )
