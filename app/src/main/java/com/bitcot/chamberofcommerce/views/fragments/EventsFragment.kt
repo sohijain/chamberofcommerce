@@ -1,46 +1,48 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageButton
-import android.widget.Spinner
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
-import com.bitcot.chamberofcommerce.adapters.OfferAdapter
-import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
-import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
-import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
-import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
+import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
-import com.bitcot.chamberofcommerce.views.MainActivity
-import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
 
-class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFragment(R.layout.fragment_events) {
+class EventsFragment(private val onItemClick: onItemClickListener) :
+    MyBaseFragment(R.layout.fragment_events) {
 
-    private var mCtx : Context ?= null
+    private var mCtx: Context? = null
     private var adapters: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>? = null
 
     private val binding by viewBinding(FragmentEventsBinding::bind)
 
+    val businessMarketingListViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessMarketingViewModel::class.java)
+    }
+
     val listing =
         arrayOf(
-           "Show All Categories" ,"Cultural and Arts Events","Recreational and Sporting Events","Educational and Workshops",
-            "Community Service and Volunteering","Social and Networking Events","Health and Wellness Events",
-            "Community Planning and Engagement","Women Welfare Event"
+            "Show All Categories",
+            "Cultural and Arts Events",
+            "Recreational and Sporting Events",
+            "Educational and Workshops",
+            "Community Service and Volunteering",
+            "Social and Networking Events",
+            "Health and Wellness Events",
+            "Community Planning and Engagement",
+            "Women Welfare Event"
         )
 
     override fun onErrorCalled(it: String?) {
@@ -48,7 +50,9 @@ class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFrag
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+        businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
+            // handle business marketing list api response
+        }
     }
 
     override fun onAttach(context: Context) {
@@ -60,22 +64,30 @@ class EventsFragment(private val onItemClick :onItemClickListener ) : MyBaseFrag
         super.onViewCreated(view, savedInstanceState)
 //        val spinner = findViewById<Spinner>(R.id.spinner_event)
 
-        val adapter = mCtx?.let { SpinnerAllCategories(it, R.layout.spinner_allcategories, listing) }
+        val adapter =
+            mCtx?.let { SpinnerAllCategories(it, R.layout.spinner_allcategories, listing) }
         adapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-         binding.spinnerAllCategories.adapter = adapter
+        binding.spinnerAllCategories.adapter = adapter
         iniViews()
     }
 
-    fun iniViews(){
+    private fun iniViews() {
+        val obj = JSONObject()
+        obj.put("limit", 10)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        businessMarketingListViewModel.getBusinessMarketingList(10)
 
         binding.headerLL.tvTitle.text = "Events"
-binding.headerLL.ivAdd.visibility= View.VISIBLE
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(requireContext(),
-            LinearLayoutManager.VERTICAL,false)
-        adapters = EventsLIstAdapter(object :EventsLIstAdapter.OnItemClickListener{
+        binding.headerLL.ivAdd.visibility = View.VISIBLE
+        binding.recentSearchRV.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.VERTICAL, false
+        )
+        adapters = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
             override fun itemClick(position: Int) {
-              val intent = Intent(activity,EventDetailActivity::class.java)
-              startActivity(intent)
+                val intent = Intent(activity, EventDetailActivity::class.java)
+                startActivity(intent)
             }
 
         })
@@ -87,12 +99,13 @@ binding.headerLL.ivAdd.visibility= View.VISIBLE
         }
 
         binding.headerLL.ivBack.setOnClickListener {
-          onItemClick.onBackClick()
+            onItemClick.onBackClick()
         }
         binding.headerLL.ivBack.visibility = View.GONE
 
     }
-    public interface onItemClickListener{
+
+    public interface onItemClickListener {
         fun onBackClick()
 
     }
