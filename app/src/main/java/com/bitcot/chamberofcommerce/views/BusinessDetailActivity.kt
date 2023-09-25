@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -82,28 +81,32 @@ class BusinessDetailActivity : AppCompatActivity() {
             emailIntent.data = Uri.parse("mailto:$recipientEmail")
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, subject)
             emailIntent.putExtra(Intent.EXTRA_TEXT, message)
+            (emailIntent.resolveActivity(packageManager) != null)
+                startActivity(emailIntent)
 
-            startActivity(emailIntent)
         }
 
         binding.directionIV.setOnClickListener {
-            val latitude = 12.345678 // Replace with the desired latitude
-            val longitude = 45.678901 // Replace with the desired longitude
-            val locationName = "Destination" // Replace with the location name
+            val locationUri = Uri.parse("geo:0,0?q=Your+Destination+Name")
 
-            val uri = Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude($locationName)")
-            val mapIntent = Intent(Intent.ACTION_VIEW, uri)
-            mapIntent.setPackage("com.google.android.apps.maps") // Use Google Maps
+            // Create an Intent with the ACTION_VIEW action and the location Uri
+            val mapIntent = Intent(Intent.ACTION_VIEW, locationUri)
 
+            // Set the package to Google Maps to ensure it's opened in Google Maps
+            mapIntent.setPackage("com.google.android.apps.maps")
+
+            // Check if Google Maps is installed on the device
             if (mapIntent.resolveActivity(packageManager) != null) {
+                // Start the Google Maps activity
                 startActivity(mapIntent)
             } else {
-                // Handle the case where a map app is not available on the device.
-                // You can display a message or use a different mapping service.
-                Toast.makeText(this, "No map app available", Toast.LENGTH_SHORT).show()
+                // If Google Maps is not installed, you can provide a fallback action or message
+                // For example, you can open a web browser with Google Maps website.
+                val mapUrl = "https://www.google.com/maps/search/?api=1&query=Your+Destination+Name"
+                val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(mapUrl))
+                startActivity(webIntent)
             }
         }
-
         binding.webIV.setOnClickListener {
             val websiteUrl = "https://www.bitcot.com"
             val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
