@@ -11,11 +11,16 @@ import android.view.View
 import android.widget.DatePicker
 import androidx.appcompat.app.AlertDialog
 import android.widget.TextView
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateOffersBinding
+import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -28,6 +33,10 @@ class CreateOffersActivity : MyAppCompatActivity() {
     private var selectedImageBitmap: Bitmap? = null
     val binding by viewBinding(ActivityCreateOffersBinding::inflate)
 
+    private val businessMarketingViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this)[BusinessMarketingViewModel::class.java]
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -37,7 +46,21 @@ class CreateOffersActivity : MyAppCompatActivity() {
             showDatePickerDialog()
         }
         binding.btnSaveContinue.setOnClickListener {
-            isValidate()
+            if (isValidate()) {
+                val obj = JSONObject()
+                val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                obj.put("title", binding.edtOffertitle.text.toString().trim())
+                obj.put("description", binding.edtDescription.text.toString().trim())
+                obj.put("event_type", 0)
+                obj.put("image", "")
+                obj.put("start_date", "")
+                obj.put("end_date", binding.txtExpirydate.text.toString().trim())
+                obj.put("user_id", userId)
+                obj.put("business_id", "oTxdilF4RXtQZvXdzVA7")
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
+            }
         }
 
     }
@@ -128,13 +151,15 @@ class CreateOffersActivity : MyAppCompatActivity() {
             }
         }
     }
+
     private fun showDatePickerDialog() {
-        val dateSetListener = DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
-            calendar.set(Calendar.YEAR, year)
-            calendar.set(Calendar.MONTH, monthOfYear)
-            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-            updateDateInView()
-        }
+        val dateSetListener =
+            DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
+                calendar.set(Calendar.YEAR, year)
+                calendar.set(Calendar.MONTH, monthOfYear)
+                calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                updateDateInView()
+            }
         val datePickerDialog = DatePickerDialog(
             this,
             dateSetListener,
@@ -144,6 +169,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
         )
         datePickerDialog.show()
     }
+
     private fun updateDateInView() {
         val dateTextView = findViewById<TextView>(R.id.txt_expirydate)
         dateTextView.text = dateFormat.format(calendar.time)

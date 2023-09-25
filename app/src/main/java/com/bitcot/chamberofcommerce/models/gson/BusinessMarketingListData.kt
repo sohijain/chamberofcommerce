@@ -1,0 +1,26 @@
+package com.bitcot.chamberofcommerce.models.gson
+
+import com.google.gson.annotations.SerializedName
+
+class BusinessMarketingListData(
+    @SerializedName("_id")
+    var id: String? = null,
+    @SerializedName("title")
+    var title: String? = null,
+    @SerializedName("description")
+    var description: String? = null,
+    @SerializedName("start_date")
+    var startDate: String? = null,
+    @SerializedName("end_date")
+    var endDate: String? = null,
+    @SerializedName("deleted_at")
+    var deletedAt: String? = null,
+    @SerializedName("promocode")
+    var promoCode: String? = null,
+    @SerializedName("user_id")
+    var userId: String? = null,
+    @SerializedName("terms_and_conditions")
+    var termsAndConditions: String? = null,
+    @SerializedName("business_id")
+    var businessId: String? = null
+)

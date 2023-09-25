@@ -20,10 +20,15 @@ import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerEventAdapter
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateEventBinding
+import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.google.gson.JsonParser
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.ArrayList
 import java.util.Calendar
@@ -41,14 +46,23 @@ class CreateEventActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivityCreateEventBinding::inflate)
 
     val viewModel by lazy {
-        ViewModelProvider(this).get(CategoryViewModel::class.java)
+        ViewModelProvider(this)[CategoryViewModel::class.java]
+    }
+
+    private val businessMarketingViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this)[BusinessMarketingViewModel::class.java]
     }
 
     val listing =
         arrayOf(
-            "Cultural and Arts Events","Recreational and Sporting Events","Educational and Workshops",
-            "Community Service and Volunteering","Social and Networking Events","Health and Wellness Events",
-            "Community Planning and Engagement","Women Welfare Event"
+            "Cultural and Arts Events",
+            "Recreational and Sporting Events",
+            "Educational and Workshops",
+            "Community Service and Volunteering",
+            "Social and Networking Events",
+            "Health and Wellness Events",
+            "Community Planning and Engagement",
+            "Women Welfare Event"
         )
 
     // Variable to store the selected image
@@ -67,6 +81,7 @@ class CreateEventActivity : MyAppCompatActivity() {
         spinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) {
             }
+
             override fun onItemSelected(
                 parent: AdapterView<*>?,
                 view: View?,
@@ -80,7 +95,21 @@ class CreateEventActivity : MyAppCompatActivity() {
         initViews()
 
         binding.btnSaveContinue.setOnClickListener {
-            isValidate()
+            if (isValidate()) {
+                val obj = JSONObject()
+                val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                obj.put("title", binding.etEventName.text.toString().trim())
+                obj.put("description", binding.edtDescription.text.toString().trim())
+                obj.put("event_type", 1)
+                obj.put("image", "")
+                obj.put("start_date", "")
+                obj.put("end_date", binding.tvFrequency.text.toString().trim())
+                obj.put("user_id", userId)
+                obj.put("business_id", "Zveqq76BiTelSpyauOBM")
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
+            }
         }
         val dateTextView = findViewById<TextView>(R.id.tv_frequency)
         dateTextView.text = dateTextView.hint
@@ -151,6 +180,7 @@ class CreateEventActivity : MyAppCompatActivity() {
         }
 
     }
+
     fun changeTime(msg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
         Log.d(TAG, "changeTime: $time")
@@ -164,6 +194,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             }
         })
     }
+
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {
             val minutePicker = timePicker.findViewById(
@@ -280,12 +311,13 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     private fun showDatePickerDialog() {
-        val dateSetListener = DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
-            calendar.set(Calendar.YEAR, year)
-            calendar.set(Calendar.MONTH, monthOfYear)
-            calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-            updateDateInView()
-        }
+        val dateSetListener =
+            DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
+                calendar.set(Calendar.YEAR, year)
+                calendar.set(Calendar.MONTH, monthOfYear)
+                calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                updateDateInView()
+            }
 
         val datePickerDialog = DatePickerDialog(
             this,
@@ -296,10 +328,12 @@ class CreateEventActivity : MyAppCompatActivity() {
         )
         datePickerDialog.show()
     }
+
     private fun updateDateInView() {
         val dateTextView = findViewById<TextView>(R.id.tv_frequency)
         dateTextView.text = dateFormat.format(calendar.time)
     }
+
     private fun isValidate(): Boolean {
         if (binding.etEventName.text.toString().isEmpty()) {
             binding.eventNameErrorTV.text = "Field is required"
@@ -320,8 +354,9 @@ class CreateEventActivity : MyAppCompatActivity() {
             binding.eventNameErrorTV.visibility = View.GONE
             return false
         }
-       return true
+        return true
     }
+
     private fun isValidName(name: String): Boolean {
         val regex = "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}\$"
         return name.matches(Regex(regex))
