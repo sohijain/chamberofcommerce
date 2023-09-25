@@ -160,24 +160,24 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             selectedTimesMap["Monday"] = Pair(startTime, endTime)
             // Check if data for Monday already exists in the list
             val existingData = dayTimeDataList.find { it.day == "Monday" }
-        binding.cardAddBusinessLogo.setOnClickListener {
-            // Show a dialog with options: Camera and Photos
-            val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-            builder.setTitle("Choose an option!")
-            builder.setItems(arrayOf("Camera", "Photos")) { dialog, which ->
-                when (which) {
-                    0 -> captureImageFromCamera()
-                    1 -> pickImageFromGallery()
+            binding.cardAddBusinessLogo.setOnClickListener {
+                // Show a dialog with options: Camera and Photos
+                val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+                builder.setTitle("Choose an option!")
+                builder.setItems(arrayOf("Camera", "Photos")) { dialog, which ->
+                    when (which) {
+                        0 -> captureImageFromCamera()
+                        1 -> pickImageFromGallery()
+                    }
                 }
+                builder.show()
             }
-            builder.show()
         }
+            binding.cardAddVideo.setOnClickListener {
+//                showVideoSelectionDialog()
+            }
 
-        binding.cardAddVideo.setOnClickListener {
-            showVideoSelectionDialog()
-        }
-
-/* "operating_hours": [
+            /* "operating_hours": [
     {
       "day": "string",
       "start_time": "string",
@@ -187,75 +187,81 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
   ]*/
 
-        binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
-            if (isChecked) {
-                val data = DayTimeData()
-                val startTime = binding.timePicker.text.toString()
-                val endTime = binding.timePickerTo.text.toString()
-                data.startTime = startTime
-                data.endTime = endTime
-                when (selectedDay) {
-                    "Monday" -> {
-                        data.day = "Monday"
-                        // Check if data for Monday already exists in the list
-                        val existingData = dayTimeDataList.find { it.day == "Monday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
+            binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+                if (isChecked) {
+                    val data = DayTimeData()
+                    val startTime = binding.timePicker.text.toString()
+                    val endTime = binding.timePickerTo.text.toString()
+                    data.startTime = startTime
+                    data.endTime = endTime
+                    when (selectedDay) {
+                        "Monday" -> {
+                            data.day = "Monday"
+                            // Check if data for Monday already exists in the list
+                            val existingData = dayTimeDataList.find { it.day == "Monday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Tuesday" -> {
+                            data.day = "Tuesday"
+                            val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Wednesday" -> {
+                            data.day = "Wednesday"
+                            val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Thursday" -> {
+                            data.day = "Thursday"
+                            val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Friday" -> {
+                            data.day = "Friday"
+                            val existingData = dayTimeDataList.find { it.day == "Friday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Saturday" -> {
+                            data.day = "Saturday"
+                            val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
+
+                        "Sunday" -> {
+                            data.day = "Sunday"
+                            val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                            if (existingData == null)
+                                dayTimeDataList.add(data)
+                        }
                     }
-                    "Tuesday" -> {
-                        data.day = "Tuesday"
-                        val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                    "Wednesday" -> {
-                        data.day = "Wednesday"
-                        val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                    "Thursday" -> {
-                        data.day = "Thursday"
-                        val existingData = dayTimeDataList.find { it.day == "Thursday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                    "Friday" -> {
-                        data.day = "Friday"
-                        val existingData = dayTimeDataList.find { it.day == "Friday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                    "Saturday" -> {
-                        data.day = "Saturday"
-                        val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                    "Sunday" -> {
-                        data.day = "Sunday"
-                        val existingData = dayTimeDataList.find { it.day == "Sunday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
+
+                    // Checkbox is checked
+                    // Perform your actions when the checkbox is checked
+                } else {
+                    // Checkbox is not checked
+                    // Perform your actions when the checkbox is unchecked
                 }
-
-                // Checkbox is checked
-                // Perform your actions when the checkbox is checked
-            } else {
-                // Checkbox is not checked
-                // Perform your actions when the checkbox is unchecked
+                COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
             }
-            COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
-        }
 
-        binding.btnMon.setOnClickListener {
-            selectedDay = "Monday"
-            updateDayButtonColors()
-        }
+            binding.btnMon.setOnClickListener {
+                selectedDay = "Monday"
+                updateDayButtonColors()
+            }
 
-        binding.btnTue.setOnClickListener {
-            /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
+            binding.btnTue.setOnClickListener {
+                /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
               // Get the selected time from the time picker
               val startTime = binding.timePicker.text.toString()
               val endTime = binding.timePickerTo.text.toString()
@@ -282,64 +288,65 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                   binding.timePicker.text = ""
                   binding.timePickerTo.text = ""
               }*/
-            selectedDay = "Tuesday"
-            updateDayButtonColors()
-        }
-
-        binding.btnWed.setOnClickListener {
-            selectedDay = "Wednesday"
-            updateDayButtonColors()
-        }
-
-        binding.btnThur.setOnClickListener {
-            selectedDay = "Thursday"
-            updateDayButtonColors()
-        }
-
-        binding.btnFri.setOnClickListener {
-
-            selectedDay = "Friday"
-            updateDayButtonColors()
-        }
-
-        binding.btnSat.setOnClickListener {
-
-            selectedDay = "Saturday"
-            updateDayButtonColors()
-        }
-
-        binding.btnSun.setOnClickListener {
-            selectedDay = "Sunday"
-            updateDayButtonColors()
-        }
-
-        binding.businessLogoCC.setOnClickListener {
-            dialog = BottomSheetDialog(this)
-            val view = layoutInflater.inflate(R.layout.item_media, null)
-            val camera = view.findViewById<TextView>(R.id.mediaTV)
-            val photo = view.findViewById<TextView>(R.id.noTv)
-            val cancel = view.findViewById<TextView>(R.id.cancelTv)
-            dialog?.setCancelable(true)
-            dialog?.setContentView(view)
-
-            if (!isFinishing) {
-                dialog?.show()
+                selectedDay = "Tuesday"
+                updateDayButtonColors()
             }
 
-            photo.setOnClickListener {
-                pickImageFromGallery()
+            binding.btnWed.setOnClickListener {
+                selectedDay = "Wednesday"
+                updateDayButtonColors()
             }
 
-            camera.setOnClickListener {
-                captureImageFromCamera()
-                dialog?.dismiss()
+            binding.btnThur.setOnClickListener {
+                selectedDay = "Thursday"
+                updateDayButtonColors()
             }
 
-            cancel.setOnClickListener {
-                dialog?.dismiss()
-                dialog?.dismiss()
+            binding.btnFri.setOnClickListener {
+
+                selectedDay = "Friday"
+                updateDayButtonColors()
             }
-        }
+
+            binding.btnSat.setOnClickListener {
+
+                selectedDay = "Saturday"
+                updateDayButtonColors()
+            }
+
+            binding.btnSun.setOnClickListener {
+                selectedDay = "Sunday"
+                updateDayButtonColors()
+            }
+
+            binding.businessLogoCC.setOnClickListener {
+                dialog = BottomSheetDialog(this)
+                val view = layoutInflater.inflate(R.layout.item_media, null)
+                val camera = view.findViewById<TextView>(R.id.mediaTV)
+                val photo = view.findViewById<TextView>(R.id.noTv)
+                val cancel = view.findViewById<TextView>(R.id.cancelTv)
+                dialog?.setCancelable(true)
+                dialog?.setContentView(view)
+
+                if (!isFinishing) {
+                    dialog?.show()
+                }
+
+                photo.setOnClickListener {
+                    pickImageFromGallery()
+                }
+
+                camera.setOnClickListener {
+                    captureImageFromCamera()
+                    dialog?.dismiss()
+                }
+
+                cancel.setOnClickListener {
+                    dialog?.dismiss()
+                    dialog?.dismiss()
+                }
+            }
+
     }
     private fun updateDayButtonColors() {
         /* binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
