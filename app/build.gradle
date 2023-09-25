@@ -5,6 +5,8 @@ plugins {
     id 'kotlin-parcelize'
     id "kotlin-kapt"
     id 'dagger.hilt.android.plugin'
+    id 'com.google.gms.google-services'
+//    id 'com.google.firebase.crashlytics'
 }
 
 android {
@@ -152,8 +154,10 @@ dependencies {
 //    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
 
     //Crashlystics
-    implementation 'com.google.firebase:firebase-crashlytics-ktx:18.3.2'
-    implementation 'com.google.firebase:firebase-analytics-ktx:21.2.0'
+//    implementation 'com.google.firebase:firebase-crashlytics-ktx:18.4.3'
+    implementation 'com.google.firebase:firebase-analytics-ktx:21.3.0'
+    implementation(platform("com.google.firebase:firebase-bom:32.3.1"))
+    implementation 'com.google.firebase:firebase-storage-ktx:20.2.1'
     implementation 'com.google.android.gms:play-services-base:18.2.0'
 
     //Encrypt DB
@@ -183,5 +187,14 @@ dependencies {
 
     implementation 'com.google.android.libraries.places:places:3.0.0'
 
+    implementation ('com.github.dhaval2404:imagepicker:2.1'){
+        because 'to pick or capture image '
+    }
+    implementation ('com.github.dhaval2404:imagepicker:2.1'){
+        because('link log to class/method ')
+    }
+
+    implementation 'com.google.firebase:firebase-auth:22.1.2'
+    implementation 'com.google.firebase:firebase-database:20.2.2'
 
 }

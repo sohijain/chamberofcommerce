@@ -50,12 +50,29 @@ class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentS
             holder.rating.rating = businessList[position].averageRating ?: 0f
         }
 
-        val currentBusiness = businessList[position]
+//        val isOpen = businessList[position].isOpen == 1 // Assuming isOpen is an Int field (0 or 1)
 
-        // Set the data for the inner CategoryAdapter
+        // Set the open/close text based on isOpen
+        if (businessList[position].isOpen == 1) {
+            holder.open.text = "Open"
+            holder.open.setTextColor(ContextCompat.getColor(context, R.color.green))
+            holder.open.setBackgroundResource(R.drawable.boxborder) // Replace with your drawable resource
+        } else {
+            holder.open.text = "Close"
+            holder.open.setTextColor(ContextCompat.getColor(context, R.color.red))
+            holder.open.setBackgroundResource(R.drawable.boxredbored) // Replace with your drawable resource
+        }
+
+        val currentBusiness = businessList[position]
         holder.recyclerView.adapter = categoryAdapter
         categoryAdapter.businessList = currentBusiness.category // Pass the entire ArrayList<Category>
         categoryAdapter.notifyDataSetChanged()
+
+        if (currentBusiness.category.isEmpty()) {
+            holder.recyclerView.visibility = View.GONE
+        } else {
+            holder.recyclerView.visibility = View.VISIBLE
+        }
     }
 
     override fun getItemCount(): Int {
@@ -83,7 +100,9 @@ class RecentSearchTagAdapter(var context: Context): RecyclerView.Adapter<RecentS
     fun updateBusinessList(list: List<Listing>) {
        businessList.clear()
         businessList.addAll(list)
+        businessList.sortWith(compareBy { it.companyName?.toLowerCase() })
         notifyDataSetChanged()
+
     }
 
 

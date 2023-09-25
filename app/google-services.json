@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "62020870335",
+    "project_id": "chamberofcommerce-2e50d",
+    "storage_bucket": "chamberofcommerce-2e50d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62020870335:android:7623b2eb5f0e8f3ca7260a",
+        "android_client_info": {
+          "package_name": "com.bitcot.chamberofcommerce.staging"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "62020870335-eba0i678pfpocnf2pi6ojvlild7uurdj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCO2v1X-lJGmqS4gXssykhZXGZukOfleT8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "62020870335-eba0i678pfpocnf2pi6ojvlild7uurdj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

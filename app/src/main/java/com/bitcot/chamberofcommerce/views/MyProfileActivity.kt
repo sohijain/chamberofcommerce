@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
+import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -12,9 +14,10 @@ import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.models.gson.GetUserData
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.github.dhaval2404.imagepicker.ImagePicker
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 class MyProfileActivity : MyAppCompatActivity() {
-
 
     val binding by viewBinding(ActivityMyProfileBinding::inflate)
 
@@ -59,7 +62,6 @@ class MyProfileActivity : MyAppCompatActivity() {
         binding.edtFirstname.isEnabled = false
         binding.edtLastname.isEnabled = false
     }
-
     fun setUpDetals(obj: GetUserData){
         if (obj.first_name != null && obj.first_name != "") {
             binding.edtFirstname.setText(obj.first_name)
@@ -71,4 +73,5 @@ class MyProfileActivity : MyAppCompatActivity() {
             binding.edtEmail.setText(obj.email)
         }
     }
+
 }

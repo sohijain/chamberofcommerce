@@ -2,22 +2,16 @@ package com.bitcot.chamberofcommerce.views
 
 
 import android.app.AlertDialog
-import android.app.TimePickerDialog
-import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.os.Bundle
-import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -36,10 +30,12 @@ import com.flask.colorpicker.OnColorChangedListener
 import com.flask.colorpicker.OnColorSelectedListener
 import com.flask.colorpicker.builder.ColorPickerClickListener
 import com.flask.colorpicker.builder.ColorPickerDialogBuilder
+import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.util.*
 
 
@@ -48,8 +44,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private lateinit var selectedImages: MutableList<Bitmap>
     private lateinit var imagesAdapter: UploadImageAdapter
-    private val REQUEST_CAMERA = 1
-    private val REQUEST_GALLERY = 2
+    private val REQUEST_CAMERA = 1001
+    private val REQUEST_GALLERY = 1002
     private val SELECT_VIDEO_REQUEST = 100
     private var selectedImageBitmap: Bitmap? = null
     private val TIME_PICKER_INTERVAL = 15
@@ -69,13 +65,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var website: String
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
-//    private var isAvailable = 0
+    var dialog: BottomSheetDialog? = null
     private lateinit var operationHours: JSONObject
     var orderCounter = 0
     private var selectedDay: String = ""
     private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
-
-
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -110,8 +104,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
         selectedImages = mutableListOf()
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
-        initUI()
-        initButtonListener()
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
         binding.headerLL.tvTitle.setText("Create a Business")
@@ -150,26 +142,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
         binding.recyclerview.adapter = selectedItemsAdapter
-
-
-
-        binding.cardAddBusinessLogo.setOnClickListener {
-            // Show a dialog with options: Camera and Photos
-            val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-            builder.setTitle("Choose an option!")
-            builder.setItems(arrayOf("Camera", "Photos")) { dialog, which ->
-                when (which) {
-                    0 -> captureImageFromCamera()
-                    1 -> pickImageFromGallery()
-                }
-            }
-            builder.show()
-        }
-
-        binding.cardAddVideo.setOnClickListener {
-            showVideoSelectionDialog()
-        }
-
 
         binding.btnMon.setOnClickListener {
             isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
@@ -385,9 +357,34 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             updateDayButtonColors()
         }
 
+        binding.businessLogoCC.setOnClickListener {
+            dialog = BottomSheetDialog(this)
+            val view = layoutInflater.inflate(R.layout.item_media, null)
+            val camera = view.findViewById<TextView>(R.id.mediaTV)
+            val photo = view.findViewById<TextView>(R.id.noTv)
+            val cancel = view.findViewById<TextView>(R.id.cancelTv)
+            dialog?.setCancelable(true)
+            dialog?.setContentView(view)
 
+            if (!isFinishing) {
+                dialog?.show()
+            }
+
+            photo.setOnClickListener {
+                pickImageFromGallery()
+            }
+
+            camera.setOnClickListener {
+                captureImageFromCamera()
+                dialog?.dismiss()
+            }
+
+            cancel.setOnClickListener {
+                dialog?.dismiss()
+                dialog?.dismiss()
+            }
+        }
     }
-
     private fun updateDayButtonColors() {
         binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
         binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
@@ -474,7 +471,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (i in 0 until 7) {
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
-            operationHours.put("day",getDayOfWeekName(i))
+            operationHours.put("day", getDayOfWeekName(i))
             operationHours.put("start_time", dayTimeData?.startTime ?: "")
             operationHours.put("end_time", dayTimeData?.endTime ?: "")
             operationHours.put("is_available", isAvailable[i])
@@ -505,7 +502,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     fun getDayOfWeekName(dayIndex: Int): String {
-        val daysOfWeek = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        val daysOfWeek =
+            listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
         return daysOfWeek[dayIndex]
     }
 
@@ -521,61 +519,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     )
 
     val dayTimeDataList = mutableListOf<DayTimeData>()
-
-    private fun showVideoSelectionDialog() {
-        val dialogBuilder = AlertDialog.Builder(this)
-        dialogBuilder.setTitle("Select a Video")
-        dialogBuilder.setItems(arrayOf("Gallery")) { dialog, which ->
-            when (which) {
-                0 -> openGallery()
-            }
-        }
-        val dialog = dialogBuilder.create()
-        dialog.show()
-    }
-
-    private fun openGallery() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
-        startActivityForResult(intent, SELECT_VIDEO_REQUEST)
-    }
-
-    private fun OnClickTime() {
-        val calendar = Calendar.getInstance()
-        val currentHour = calendar.get(Calendar.HOUR_OF_DAY)
-        val currentMinute = calendar.get(Calendar.MINUTE)
-
-        val timePickerDialog = TimePickerDialog(
-            this,
-            R.style.DialogTheme,
-            { _, hour, minute ->
-                var hr = hour
-                var am_pm = ""
-                when {
-                    hour == 0 -> {
-                        hr += 12
-                        am_pm = "AM"
-                    }
-
-                    hr == 12 -> am_pm = "PM"
-                    hr > 12 -> {
-                        hr -= 12
-                        am_pm = "PM"
-                    }
-
-                    else -> am_pm = "AM"
-                }
-                val selectedTime = "$hr:$minute"
-                binding.timePicker.text = selectedTime
-            },
-            currentHour,
-            currentMinute,
-            false
-        )
-
-        timePickerDialog.show()
-
-
-    }
 
     fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
@@ -613,46 +556,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         Log.i(application.javaClass.name, "selectedItems..." + selectedItems)
     }
 
-    private fun initUI() {
-        // Initialize the RecyclerView for selected images
-        binding.addimgaesrecyclerview.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        binding.addimgaesrecyclerview.adapter = imagesAdapter
-        binding.addimgaesrecyclerview.visibility = View.VISIBLE
-    }
-
-    private fun initButtonListener() {
-        // Set an onClickListener for the "Add Images" layout
-        binding.addImagesLL.setOnClickListener {
-            showImageSourceDialog()
-        }
-    }
-
-    private fun showImageSourceDialog() {
-        val options = arrayOf("Camera", "Photos")
-
-        AlertDialog.Builder(this)
-            .setTitle("Choose an option!")
-            .setItems(options) { _, which ->
-                when (which) {
-                    0 -> captureImageFromCamera()
-                    1 -> pickImageFromGallery()
-                }
-            }
-            .show()
-    }
-
     private fun captureImageFromCamera() {
-        val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-        if (intent.resolveActivity(packageManager) != null) {
-            startActivityForResult(intent, REQUEST_CAMERA)
-        }
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(REQUEST_CAMERA)
     }
 
     private fun pickImageFromGallery() {
-        val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        intent.type = "image/*"
-        startActivityForResult(intent, REQUEST_GALLERY)
+        ImagePicker.with(this).galleryOnly()
+            .crop()
+            .start(REQUEST_GALLERY)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -661,63 +574,38 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         if (resultCode == RESULT_OK) {
             when (requestCode) {
                 REQUEST_CAMERA -> {
-                    val imageBitmap = data?.extras?.get("data") as Bitmap
-                    selectedImages.add(imageBitmap)
-                    imagesAdapter.notifyDataSetChanged()
-
-                    val photo = data?.extras?.get("data") as Bitmap?
-                    // Set this photo as the selected image
-                    selectedImageBitmap = photo
-                    // You can set this photo in your ImageView or upload it as needed.
-                    binding.fullimageIV.setImageBitmap(photo)
-                    binding.fullimageIV.visibility = View.VISIBLE
                     binding.imgBusinessLogo.visibility = View.GONE
                     binding.txtDragDrop3.visibility = View.GONE
-                    binding.txtBrowseFilesHere.visibility = View.INVISIBLE
+                    binding.txtBrowseFilesHere.visibility = View.GONE
+                    binding.fullimageIV.visibility = View.VISIBLE
+                    binding.fullimageIV.setImageURI(data!!.data)
+
+                    // Get the file name from the Uri
+                    val f = File(data.data.toString())
+                    val imageName: String = f.name
+
+                    // Call the uploadImage method with the image name
+                    FirebaseStorageManager().uploadImage(this, data.data!!, imageName)
                 }
 
                 REQUEST_GALLERY -> {
-                    val imageUri = data?.data
-                    val imageBitmap = MediaStore.Images.Media.getBitmap(contentResolver, imageUri)
-                    selectedImages.add(imageBitmap)
-                    imagesAdapter.notifyDataSetChanged()
+                    binding.imgBusinessLogo.visibility = View.GONE
+                    binding.txtDragDrop3.visibility = View.GONE
+                    binding.txtBrowseFilesHere.visibility = View.GONE
+                    binding.fullimageIV.visibility = View.VISIBLE
+                    binding.fullimageIV.setImageURI(data!!.data)
 
-                    val selectedImageUri = data?.data
-                    val resolver = contentResolver
-                    try {
-                        // Load the selected image as a bitmap
-                        val inputStream = resolver.openInputStream(selectedImageUri!!)
-                        val selectedImage = BitmapFactory.decodeStream(inputStream)
-                        // Set this image as the selected image
-                        selectedImageBitmap = selectedImage
-                        // You can set this image in your ImageView or upload it as needed.
-                        binding.fullimageIV.setImageBitmap(selectedImage)
-                        binding.fullimageIV.visibility = View.VISIBLE
-                        binding.imgBusinessLogo.visibility = View.GONE
-                        binding.txtDragDrop3.visibility = View.GONE
-                        binding.txtBrowseFilesHere.visibility = View.INVISIBLE
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
+                    // Get the file name from the Uri
+                    val f = File(data.data.toString())
+                    val imageName: String = f.name
+
+                    // Call the uploadImage method with the image name
+                    FirebaseStorageManager().uploadImage(this, data.data!!, imageName)
                 }
             }
         }
-
-        if (requestCode == SELECT_VIDEO_REQUEST && resultCode == RESULT_OK && data != null) {
-            val videoUri = data.data
-            if (videoUri != null) {
-                // Set the video URI to the VideoView
-
-                binding.fullvideoIV.setVideoURI(videoUri)
-                // Start playing the video
-                binding.fullvideoIV.start()
-                binding.fullvideoIV.visibility = View.VISIBLE
-                binding.imgAddVideo.visibility = View.GONE
-                binding.txtDragDrop2.visibility = View.GONE
-                binding.txtBrowseFiles.visibility = View.GONE
-            }
-        }
     }
+
 
     fun pickTime() {
         val dialog = BottomSheetDialog(this)
@@ -796,7 +684,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         })
     }
 
-
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {
             val minutePicker = timePicker.findViewById(
@@ -819,7 +706,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private var currentBackgroundColor: Int = -0x1
-
     fun showColorPickerDialog() {
         val context: Context = this
 
