@@ -2,7 +2,6 @@ package com.bitcot.chamberofcommerce.models.gson
 
 import com.google.gson.annotations.SerializedName
 
-
 data class BusinessListingData(
     @SerializedName("status"             ) var status             : Boolean? = null,
     @SerializedName("code"               ) var code               : Int?     = null,
@@ -11,13 +10,16 @@ data class BusinessListingData(
     @SerializedName("error"              ) var error              : String?  = null,
     @SerializedName("errorMessages"      ) var errorMessages      : String?  = null,
     @SerializedName("validationMessages" ) var validationMessages : String?  = null,
-    @SerializedName("category"           ) var  category : ArrayList<Category>       = arrayListOf(),
-    @SerializedName("portfolio"          ) var portfolio        : ArrayList<Portfolio>      = arrayListOf(),
-    @SerializedName("social"             ) var social           : ArrayList<Social>         = arrayListOf(),
-    @SerializedName("operatingHours"     ) var operatingHours   : ArrayList<OperatingHours> = arrayListOf(),
-    @SerializedName("review"             ) var review           : ArrayList<Review>         = arrayListOf(),
-    @SerializedName("listing"            ) var listing        : ArrayList<Listing> = arrayListOf()
+    @SerializedName("category"           ) var  category          : Category,
+    @SerializedName("portfolio"          ) var portfolio        : Portfolio,
+    @SerializedName("social"             ) var social           : Social,
+    @SerializedName("operatingHours"     ) var operatingHours   : OperatingHours,
+    @SerializedName("review"             ) var review           : Review,
+    @SerializedName("listing"            ) var listing        : Listing
+
 )
+
+
 data class Category (
     @SerializedName("_id"         ) var Id         : String? = null,
     @SerializedName("category_id" ) var categoryId : String? = null,
