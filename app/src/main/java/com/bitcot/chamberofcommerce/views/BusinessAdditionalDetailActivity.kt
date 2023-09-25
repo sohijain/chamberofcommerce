@@ -3,22 +3,18 @@ package com.bitcot.chamberofcommerce.views
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
-import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -29,6 +25,7 @@ import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -43,6 +40,7 @@ import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.*
+import kotlin.collections.ArrayList
 
 
 class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
@@ -89,13 +87,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         ViewModelProvider(this).get(BusinessViewModel::class.java)
     }
 
+    private var categoryListData = ArrayList<CategoryListData>()
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
-    private val selectedItemsList = mutableListOf<String>()
+    private val selectedItemsList = mutableListOf<CategoryListData>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
+        viewModel.getCategoryList()
         operationHours = JSONObject()
         locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         city = intent.getStringExtra("city").toString()
@@ -121,9 +121,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
         binding.tvCategory.setOnClickListener {
             // showCustomDialog()
-            val dialog = MultipleSelectionBottomSheet()
+            val dialog = MultipleSelectionBottomSheet(categoryListData)
             dialog.show(supportFragmentManager, "multipleSelectionDialog")
-
         }
 
         binding.timePicker.setOnClickListener {
@@ -151,8 +150,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
         binding.recyclerview.adapter = selectedItemsAdapter
-
-
 
         binding.cardAddBusinessLogo.setOnClickListener {
             // Show a dialog with options: Camera and Photos
@@ -193,44 +190,44 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         data.day = "Monday"
                         // Check if data for Monday already exists in the list
                         val existingData = dayTimeDataList.find { it.day == "Monday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Tuesday" -> {
                         data.day = "Tuesday"
                         val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Wednesday" -> {
                         data.day = "Wednesday"
                         val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Thursday" -> {
                         data.day = "Thursday"
                         val existingData = dayTimeDataList.find { it.day == "Thursday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Friday" -> {
                         data.day = "Friday"
                         val existingData = dayTimeDataList.find { it.day == "Friday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Saturday" -> {
                         data.day = "Saturday"
                         val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                     "Sunday" -> {
                         data.day = "Sunday"
                         val existingData = dayTimeDataList.find { it.day == "Sunday" }
-                        if(existingData==null)
-                        dayTimeDataList.add(data)
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                 }
 
@@ -240,7 +237,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 // Checkbox is not checked
                 // Perform your actions when the checkbox is unchecked
             }
-            COCLog.d(TAG,"dayTimeDataList.."+dayTimeDataList.toString())
+            COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
         }
 
         binding.btnMon.setOnClickListener {
@@ -249,33 +246,33 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnTue.setOnClickListener {
-          /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
+            /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
+              // Get the selected time from the time picker
+              val startTime = binding.timePicker.text.toString()
+              val endTime = binding.timePickerTo.text.toString()
 
-            selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
-            // Check if data for Tuesday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+              selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
+              // Check if data for Tuesday already exists in the list
+              val existingData = dayTimeDataList.find { it.day == "Tuesday" }
 
-            if (existingData != null) {
-                // Tuesday data already exists, update it
-                existingData.startTime = startTime
-                existingData.endTime = endTime
-            } else {
-                // Tuesday data doesn't exist, create a new entry and assign the order
-                val newTuesdayData = DayTimeData("Tuesday")
-                newTuesdayData.startTime = startTime
-                newTuesdayData.endTime = endTime
-                dayTimeDataList.add(newTuesdayData)
+              if (existingData != null) {
+                  // Tuesday data already exists, update it
+                  existingData.startTime = startTime
+                  existingData.endTime = endTime
+              } else {
+                  // Tuesday data doesn't exist, create a new entry and assign the order
+                  val newTuesdayData = DayTimeData("Tuesday")
+                  newTuesdayData.startTime = startTime
+                  newTuesdayData.endTime = endTime
+                  dayTimeDataList.add(newTuesdayData)
 
-                // Assign the order based on the orderCounter and increment it
-                newTuesdayData.order = ++orderCounter
+                  // Assign the order based on the orderCounter and increment it
+                  newTuesdayData.order = ++orderCounter
 
-                // Reset the time picker values only when adding a new entry
-                binding.timePicker.text = ""
-                binding.timePickerTo.text = ""
-            }*/
+                  // Reset the time picker values only when adding a new entry
+                  binding.timePicker.text = ""
+                  binding.timePickerTo.text = ""
+              }*/
             selectedDay = "Tuesday"
             updateDayButtonColors()
         }
@@ -338,6 +335,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             // Handle the LiveData update here, e.g., update UI or show a dialog
             setupData()
         })
+        viewModel.CategoryListLiveData.observe(this, {
+            if (it != null)
+                setUpCategoryList(it)
+        })
+    }
+    private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
+        categoryListData.clear()
+        categoryListData.addAll(categoryListData1)
+       /* val dialog = MultipleSelectionBottomSheet(categoryListData)
+        dialog.show(supportFragmentManager, "multipleSelectionDialog")
+*/
     }
 
     override fun onErrorCalled(it: String?) {
@@ -428,6 +436,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         createViewModel.CreateNewBusiness(gsonObject)
     }
+
     fun createOperatingHoursJson(dayTimeDataList: List<DayTimeData>): JSONArray {
         val jsonArray = JSONArray()
 
@@ -444,6 +453,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         return jsonArray
     }
+
     fun getDayOfWeekName(dayIndex: Int): String {
         val daysOfWeek =
             listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -547,11 +557,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     }
 
-    override fun onItemsSelected(selectedItems: MutableSet<String>) {
+    override fun onItemsSelected(selectedItems: MutableSet<CategoryListData>) {
         selectedItemsList.clear()
         selectedItemsList.addAll(selectedItems)
         selectedItemsAdapter.notifyDataSetChanged()
-        Log.i(application.javaClass.name, "selectedItems..." + selectedItems)
+        Log.i(application.javaClass.name, "selectedItems..." + selectedItems.toString())
     }
 
     private fun initUI() {

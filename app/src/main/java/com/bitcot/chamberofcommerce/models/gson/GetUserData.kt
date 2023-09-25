@@ -10,7 +10,7 @@ class GetUserData (
     @SerializedName("active")
     var active: String? = null,
     @SerializedName("created_at")
-    var created_at: CreatedUpdatedData? = null,
+    var created_at: UpdatedAt? = null,
     @SerializedName("last_name")
     var last_name: String? = null,
     @SerializedName("deleted_at")
@@ -28,5 +28,5 @@ class GetUserData (
     @SerializedName("refresh_token")
     var refresh_token: String?= null,
     @SerializedName("updated_at")
-    var updated_at: CreatedUpdatedData? = null
+    var updated_at: UpdatedAt? = null
     )

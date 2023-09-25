@@ -105,6 +105,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     BusinessListApiResponse::class.java,
                     BusinessListApiResponse.BusinessListApiResponseDeserializer()
                 )
+                .registerTypeAdapter(
+                    CategoryListApiResponse::class.java,
+                    CategoryListApiResponse.CategoryListDeserializer()
+                )
 
                 .create()
 

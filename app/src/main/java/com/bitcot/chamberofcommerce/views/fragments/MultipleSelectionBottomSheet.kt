@@ -6,15 +6,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
+import com.bitcot.chamberofcommerce.adapters.CustomAdapter
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
+class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListData>) : BottomSheetDialogFragment() {
 
     private lateinit var listView: ListView
     private lateinit var confirmButton: TextView
@@ -67,10 +67,10 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
         "Transportation"
     )
 
-    private val selectedItems = mutableSetOf<String>()
+    private val selectedItems = mutableSetOf<CategoryListData>()
 
     interface MultipleSelectionListener {
-        fun onItemsSelected(selectedItems: MutableSet<String>)
+        fun onItemsSelected(selectedItems: MutableSet<CategoryListData>)
     }
 
     override fun onCreateView(
@@ -85,12 +85,14 @@ class MultipleSelectionBottomSheet : BottomSheetDialogFragment() {
         /*   val colorAccent = requireContext().getColor(R.color.primary)
            confirmButton.setBackgroundColor(colorAccent)
    */
-        listView.adapter =
-            ArrayAdapter(requireContext(), android.R.layout.simple_list_item_multiple_choice, items)
+        val customAdapter = CustomAdapter(requireContext(), categoryListData)
+        listView.adapter = customAdapter
+     /*   listView.adapter =
+            ArrayAdapter(requireContext(), android.R.layout.simple_list_item_multiple_choice, categoryListData)*/
         listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
 
         listView.setOnItemClickListener { _, _, position, _ ->
-            val selectedItem = items[position]
+            val selectedItem = categoryListData[position]
             if (selectedItems.contains(selectedItem)) {
                 selectedItems.remove(selectedItem)
             } else {

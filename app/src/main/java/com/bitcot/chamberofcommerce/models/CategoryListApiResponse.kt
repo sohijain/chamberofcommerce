@@ -2,13 +2,14 @@ package com.bitcot.chamberofcommerce.models
 
 import com.bitcot.chamberofcommerce.helpers.JsonUtils
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class CategoryListApiResponse : BaseApiResponse() {
-    var categoryList: ArrayList<BusinessTypeListData> = ArrayList()
+    var categoryList: ArrayList<CategoryListData> = ArrayList()
     var count: Int? = null
 
     class CategoryListDeserializer : JsonDeserializer<CategoryListApiResponse> {
@@ -21,13 +22,14 @@ class CategoryListApiResponse : BaseApiResponse() {
             val jsonObject = json!!.asJsonObject
 
             if (jsonObject.has("status") && jsonObject.get("status").asBoolean) {
+                categorylistApiResponse.status= true
                 if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
                     val bodyObject = jsonObject.getAsJsonObject("body")
 
                     if (bodyObject.has("categoryList") && bodyObject.get("categoryList").isJsonArray) {
                         val businessTypeList = bodyObject.getAsJsonArray("categoryList")
                         for (element in businessTypeList) {
-                            val categoryListData = JsonUtils.parseJson<BusinessTypeListData>(element.toString())
+                            val categoryListData = JsonUtils.parseJson<CategoryListData>(element.toString())
                             categorylistApiResponse.categoryList.add(categoryListData)
                         }
                     }
