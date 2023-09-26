@@ -8,7 +8,9 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -70,6 +72,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
     var dialog: BottomSheetDialog? = null
+    private val portfolio = JSONObject()
 
     //    private var isAvailable = 0
     private lateinit var operationHours: JSONObject
@@ -151,203 +154,169 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
         binding.recyclerview.adapter = selectedItemsAdapter
 
-        binding.btnMon.setOnClickListener {
-            isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-            // Get the selected time from the time picker
-            val startTime = binding.timePicker.text.toString()
-            val endTime = binding.timePickerTo.text.toString()
+        binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+            if (isChecked) {
+                val data = DayTimeData()
+                val startTime = binding.timePicker.text.toString()
+                val endTime = binding.timePickerTo.text.toString()
+                data.startTime = startTime
+                data.endTime = endTime
+                when (selectedDay) {
+                    "Monday" -> {
+                        data.day = "Monday"
+                        // Check if data for Monday already exists in the list
+                        val existingData = dayTimeDataList.find { it.day == "Monday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
 
-            selectedTimesMap["Monday"] = Pair(startTime, endTime)
-            // Check if data for Monday already exists in the list
-            val existingData = dayTimeDataList.find { it.day == "Monday" }
-            binding.cardAddBusinessLogo.setOnClickListener {
-                // Show a dialog with options: Camera and Photos
-                val builder = androidx.appcompat.app.AlertDialog.Builder(this)
-                builder.setTitle("Choose an option!")
-                builder.setItems(arrayOf("Camera", "Photos")) { dialog, which ->
-                    when (which) {
-                        0 -> captureImageFromCamera()
-                        1 -> pickImageFromGallery()
+                    "Tuesday" -> {
+                        data.day = "Tuesday"
+                        val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
+
+                    "Wednesday" -> {
+                        data.day = "Wednesday"
+                        val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
+
+                    "Thursday" -> {
+                        data.day = "Thursday"
+                        val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
+
+                    "Friday" -> {
+                        data.day = "Friday"
+                        val existingData = dayTimeDataList.find { it.day == "Friday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
+
+                    "Saturday" -> {
+                        data.day = "Saturday"
+                        val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
+                    }
+
+                    "Sunday" -> {
+                        data.day = "Sunday"
+                        val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                        if (existingData == null)
+                            dayTimeDataList.add(data)
                     }
                 }
-                builder.show()
+
+                // Checkbox is checked
+                // Perform your actions when the checkbox is checked
+            } else {
+                // Checkbox is not checked
+                // Perform your actions when the checkbox is unchecked
+            }
+            COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
+        }
+
+        binding.btnMon.setOnClickListener {
+            selectedDay = "Monday"
+            updateDayButtonColors()
+        }
+
+        binding.btnTue.setOnClickListener {
+            /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
+          // Get the selected time from the time picker
+          val startTime = binding.timePicker.text.toString()
+          val endTime = binding.timePickerTo.text.toString()
+
+          selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
+          // Check if data for Tuesday already exists in the list
+          val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+
+          if (existingData != null) {
+              // Tuesday data already exists, update it
+              existingData.startTime = startTime
+              existingData.endTime = endTime
+          } else {
+              // Tuesday data doesn't exist, create a new entry and assign the order
+              val newTuesdayData = DayTimeData("Tuesday")
+              newTuesdayData.startTime = startTime
+              newTuesdayData.endTime = endTime
+              dayTimeDataList.add(newTuesdayData)
+
+              // Assign the order based on the orderCounter and increment it
+              newTuesdayData.order = ++orderCounter
+
+              // Reset the time picker values only when adding a new entry
+              binding.timePicker.text = ""
+              binding.timePickerTo.text = ""
+          }*/
+            selectedDay = "Tuesday"
+            updateDayButtonColors()
+        }
+
+        binding.btnWed.setOnClickListener {
+            selectedDay = "Wednesday"
+            updateDayButtonColors()
+        }
+
+        binding.btnThur.setOnClickListener {
+            selectedDay = "Thursday"
+            updateDayButtonColors()
+        }
+
+        binding.btnFri.setOnClickListener {
+
+            selectedDay = "Friday"
+            updateDayButtonColors()
+        }
+
+        binding.btnSat.setOnClickListener {
+
+            selectedDay = "Saturday"
+            updateDayButtonColors()
+        }
+
+        binding.btnSun.setOnClickListener {
+            selectedDay = "Sunday"
+            updateDayButtonColors()
+        }
+
+        binding.businessLogoCC.setOnClickListener {
+            dialog = BottomSheetDialog(this)
+            val view = layoutInflater.inflate(R.layout.item_media, null)
+            val camera = view.findViewById<TextView>(R.id.mediaTV)
+            val photo = view.findViewById<TextView>(R.id.noTv)
+            val cancel = view.findViewById<TextView>(R.id.cancelTv)
+            dialog?.setCancelable(true)
+            dialog?.setContentView(view)
+
+            if (!isFinishing) {
+                dialog?.show()
+            }
+
+            photo.setOnClickListener {
+                pickImageFromGallery()
+                dialog?.dismiss()
+            }
+
+            camera.setOnClickListener {
+                captureImageFromCamera()
+                dialog?.dismiss()
+            }
+
+            cancel.setOnClickListener {
+                dialog?.dismiss()
+                dialog?.dismiss()
             }
         }
-            binding.cardAddVideo.setOnClickListener {
-//                showVideoSelectionDialog()
-            }
-
-            /* "operating_hours": [
-    {
-      "day": "string",
-      "start_time": "string",
-      "end_time": "string",
-      "is_available": 0,
-      "order": 0
-    }
-  ]*/
-
-            binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
-                if (isChecked) {
-                    val data = DayTimeData()
-                    val startTime = binding.timePicker.text.toString()
-                    val endTime = binding.timePickerTo.text.toString()
-                    data.startTime = startTime
-                    data.endTime = endTime
-                    when (selectedDay) {
-                        "Monday" -> {
-                            data.day = "Monday"
-                            // Check if data for Monday already exists in the list
-                            val existingData = dayTimeDataList.find { it.day == "Monday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Tuesday" -> {
-                            data.day = "Tuesday"
-                            val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Wednesday" -> {
-                            data.day = "Wednesday"
-                            val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Thursday" -> {
-                            data.day = "Thursday"
-                            val existingData = dayTimeDataList.find { it.day == "Thursday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Friday" -> {
-                            data.day = "Friday"
-                            val existingData = dayTimeDataList.find { it.day == "Friday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Saturday" -> {
-                            data.day = "Saturday"
-                            val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-
-                        "Sunday" -> {
-                            data.day = "Sunday"
-                            val existingData = dayTimeDataList.find { it.day == "Sunday" }
-                            if (existingData == null)
-                                dayTimeDataList.add(data)
-                        }
-                    }
-
-                    // Checkbox is checked
-                    // Perform your actions when the checkbox is checked
-                } else {
-                    // Checkbox is not checked
-                    // Perform your actions when the checkbox is unchecked
-                }
-                COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
-            }
-
-            binding.btnMon.setOnClickListener {
-                selectedDay = "Monday"
-                updateDayButtonColors()
-            }
-
-            binding.btnTue.setOnClickListener {
-                /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-              // Get the selected time from the time picker
-              val startTime = binding.timePicker.text.toString()
-              val endTime = binding.timePickerTo.text.toString()
-
-              selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
-              // Check if data for Tuesday already exists in the list
-              val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-
-              if (existingData != null) {
-                  // Tuesday data already exists, update it
-                  existingData.startTime = startTime
-                  existingData.endTime = endTime
-              } else {
-                  // Tuesday data doesn't exist, create a new entry and assign the order
-                  val newTuesdayData = DayTimeData("Tuesday")
-                  newTuesdayData.startTime = startTime
-                  newTuesdayData.endTime = endTime
-                  dayTimeDataList.add(newTuesdayData)
-
-                  // Assign the order based on the orderCounter and increment it
-                  newTuesdayData.order = ++orderCounter
-
-                  // Reset the time picker values only when adding a new entry
-                  binding.timePicker.text = ""
-                  binding.timePickerTo.text = ""
-              }*/
-                selectedDay = "Tuesday"
-                updateDayButtonColors()
-            }
-
-            binding.btnWed.setOnClickListener {
-                selectedDay = "Wednesday"
-                updateDayButtonColors()
-            }
-
-            binding.btnThur.setOnClickListener {
-                selectedDay = "Thursday"
-                updateDayButtonColors()
-            }
-
-            binding.btnFri.setOnClickListener {
-
-                selectedDay = "Friday"
-                updateDayButtonColors()
-            }
-
-            binding.btnSat.setOnClickListener {
-
-                selectedDay = "Saturday"
-                updateDayButtonColors()
-            }
-
-            binding.btnSun.setOnClickListener {
-                selectedDay = "Sunday"
-                updateDayButtonColors()
-            }
-
-            binding.businessLogoCC.setOnClickListener {
-                dialog = BottomSheetDialog(this)
-                val view = layoutInflater.inflate(R.layout.item_media, null)
-                val camera = view.findViewById<TextView>(R.id.mediaTV)
-                val photo = view.findViewById<TextView>(R.id.noTv)
-                val cancel = view.findViewById<TextView>(R.id.cancelTv)
-                dialog?.setCancelable(true)
-                dialog?.setContentView(view)
-
-                if (!isFinishing) {
-                    dialog?.show()
-                }
-
-                photo.setOnClickListener {
-                    pickImageFromGallery()
-                }
-
-                camera.setOnClickListener {
-                    captureImageFromCamera()
-                    dialog?.dismiss()
-                }
-
-                cancel.setOnClickListener {
-                    dialog?.dismiss()
-                    dialog?.dismiss()
-                }
-            }
 
     }
+
     private fun updateDayButtonColors() {
         /* binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
          binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
@@ -361,6 +330,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Monday" -> {
                 binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
             }
+
             "Tuesday" -> binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
             "Wednesday" -> binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
             "Thursday" -> binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
@@ -381,12 +351,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 setUpCategoryList(it)
         })
     }
+
     private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
         categoryListData.clear()
         categoryListData.addAll(categoryListData1)
-       /* val dialog = MultipleSelectionBottomSheet(categoryListData)
-        dialog.show(supportFragmentManager, "multipleSelectionDialog")
-*/
+        /* val dialog = MultipleSelectionBottomSheet(categoryListData)
+         dialog.show(supportFragmentManager, "multipleSelectionDialog")
+ */
     }
 
     override fun onErrorCalled(it: String?) {
@@ -567,37 +538,59 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         if (resultCode == RESULT_OK) {
             when (requestCode) {
-                REQUEST_CAMERA -> {
-                    binding.imgBusinessLogo.visibility = View.GONE
-                    binding.txtDragDrop3.visibility = View.GONE
-                    binding.txtBrowseFilesHere.visibility = View.GONE
-                    binding.fullimageIV.visibility = View.VISIBLE
-                    binding.fullimageIV.setImageURI(data!!.data)
+                REQUEST_CAMERA, REQUEST_GALLERY -> {
+                    val imageUri = data?.data
 
-                    // Get the file name from the Uri
-                    val f = File(data.data.toString())
-                    val imageName: String = f.name
+                    if (imageUri != null) {
+                        // Get the file name from the Uri
+                        val imageName = getFileNameFromUri(imageUri)
+                        Log.d("Image Upload", "Image Name: $imageName") // Debug logging
 
-                    // Call the uploadImage method with the image name
-                    FirebaseStorageManager().uploadImage(this, data.data!!, imageName)
-                }
+                        if (!imageName.isNullOrEmpty()) {
+                            binding.imgBusinessLogo.visibility = View.GONE
+                            binding.txtDragDrop3.visibility = View.GONE
+                            binding.txtBrowseFilesHere.visibility = View.GONE
+                            binding.fullimageIV.visibility = View.VISIBLE
+                            binding.fullimageIV.setImageURI(imageUri)
 
-                REQUEST_GALLERY -> {
-                    binding.imgBusinessLogo.visibility = View.GONE
-                    binding.txtDragDrop3.visibility = View.GONE
-                    binding.txtBrowseFilesHere.visibility = View.GONE
-                    binding.fullimageIV.visibility = View.VISIBLE
-                    binding.fullimageIV.setImageURI(data!!.data)
-
-                    // Get the file name from the Uri
-                    val f = File(data.data.toString())
-                    val imageName: String = f.name
-
-                    // Call the uploadImage method with the image name
-                    FirebaseStorageManager().uploadImage(this, data.data!!, imageName)
+                            // Call the uploadImage method with the image name
+                            FirebaseStorageManager().uploadImage(this, imageUri, imageName)
+                        } else {
+                            // Handle the case where imageName is empty or null
+                            Log.e("Image Upload", "Invalid Image Name")
+                        }
+                    } else {
+                        // Handle the case where data.data is null
+                        Log.e("Image Upload", "Image Uri is null")
+                    }
                 }
             }
         }
+    }
+
+
+    private fun getFileNameFromUri(uri: Uri): String {
+        var result: String? = null
+        if (uri.scheme == "content") {
+            val cursor = contentResolver.query(uri, null, null, null, null)
+            try {
+                if (cursor != null && cursor.moveToFirst()) {
+                    result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+                    Log.d("Image Upload", "Using DISPLAY_NAME: $result")
+                }
+            } finally {
+                cursor?.close()
+            }
+        }
+        if (result == null) {
+            result = uri.path
+            val cut = result?.lastIndexOf('/')
+            if (cut != -1) {
+                result = result?.substring(cut!! + 1)
+            }
+            Log.d("Image Upload", "Using path: $result")
+        }
+        return result ?: "unknown"
     }
 
 

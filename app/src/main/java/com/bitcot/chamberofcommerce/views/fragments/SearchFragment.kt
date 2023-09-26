@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
@@ -90,6 +91,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
         binding.basedRecentSearchTagRV.apply{
             layoutManager = GridLayoutManager(activity,2)
+        }
+        businessListAdapter?.onConnected = {
+            val intent = Intent(activity, BusinessDetailActivity::class.java)
+//            intent.putExtra("id", practitionersList.get(it).id.toString())
+            startActivity(intent)
         }
 
             businessListingViewModel.getBusinessListing()
