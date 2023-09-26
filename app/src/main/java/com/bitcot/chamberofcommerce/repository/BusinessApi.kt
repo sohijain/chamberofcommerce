@@ -1,11 +1,13 @@
 package com.bitcot.chamberofcommerce.repository
 
+import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
 import com.google.gson.JsonObject
+import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -29,4 +31,11 @@ interface BusinessApi {
     /** For both Events & Offers */
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
+
+    @GET("business/DLtmJhw5xVDh8qby0oj7/favorite")
+    suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
+
+//    @GET("business/7qD66epMyuqSXEDVePYl/favorite")
+//    suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
+
 }
