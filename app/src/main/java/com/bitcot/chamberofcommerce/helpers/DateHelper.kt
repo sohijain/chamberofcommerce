@@ -133,6 +133,31 @@ object DateHelper {
         }
     }
 
+    fun formatDateToDayWithLeadingZero(date: Date): String {
+        val dateFormat = SimpleDateFormat("dd", Locale.US)
+        return dateFormat.format(date)
+    }
+
+    fun formatMonthToString(date: Date): String {
+        val dateFormat = SimpleDateFormat("MMM", Locale.US)
+        return dateFormat.format(date)
+    }
+
+    fun formatDate(dateString: String): String {
+        val inputDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.US)
+        val outputDateFormat = SimpleDateFormat("MMMM dd", Locale.US)
+
+        val date = inputDateFormat.parse(dateString)
+        return outputDateFormat.format(date)
+    }
+    fun formatDate1(dateString: String): String {
+        val inputDateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.US)
+        val outputDateFormat = SimpleDateFormat("MMMM dd, yyyy", Locale.US)
+
+        val date = inputDateFormat.parse(dateString)
+        return outputDateFormat.format(date)
+    }
+
     fun getDateFromString(date: String) : Date {
 
         val cal = Calendar.getInstance()
