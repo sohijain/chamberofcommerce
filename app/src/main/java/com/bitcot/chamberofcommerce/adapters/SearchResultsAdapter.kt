@@ -14,7 +14,10 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 
-class SearchResultsAdapter(private val context: Context, private val listener: OnItemClickListener): RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
+class SearchResultsAdapter(
+    private val context: Context,
+    private val listener: OnItemClickListener
+) : RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
 
     var onConnected: ((Int) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
@@ -26,16 +29,19 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
 
 //    private var details = arrayOf("open","open","open","open")
 
-    private var image = arrayOf(R.drawable.business, R.drawable.comp2, R.drawable.comp,
+    private var image = arrayOf(
+        R.drawable.business, R.drawable.comp2, R.drawable.comp,
         R.drawable.businessdetail
     )
-    private var title = arrayOf("Business Name 1", "Business Name 2","Business Name 3",
+    private var title = arrayOf(
+        "Business Name 1", "Business Name 2", "Business Name 3",
         "Business Name 4"
     )
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_search_results,parent,false)
+        val v =
+            LayoutInflater.from(parent.context).inflate(R.layout.item_search_results, parent, false)
         return ViewHolder(v)
     }
 
@@ -43,6 +49,12 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
         holder.itemTitle.text = title[position]
         holder.itemDetail.setImageResource(image[position])
         holder.cardView.setOnClickListener { listener.itemClick(position) }
+        holder.ivFav.setOnClickListener {
+            listener.fav(position)
+            isFav = !isFav // Toggle the favorite status
+            val favImage = if (isFav) R.drawable.ic_fav else R.drawable.baseline_favorite
+            holder.ivFav.setImageResource(favImage)
+        }
 
 //        holder.itemImage.setImageResource(image[position])
 
@@ -68,14 +80,13 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
         }
     }
 
-    inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         var itemImage: ImageView
         var itemTitle: TextView
         var itemDetail: ImageView
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
         var ivFav: ImageView
-        var cardView : CardView
-
+        var cardView: CardView
 
 
         init {
@@ -92,25 +103,19 @@ class SearchResultsAdapter(private val context: Context, private val listener: O
 //            itemDetail.setOnClickListener {
 //                onImage?.invoke(absoluteAdapterPosition)
 //            }
-            ivFav.setOnClickListener {
-                isFav = !isFav // Toggle the favorite status
-                updateFavImage() // Update the color based on the favorite status
-            }
-
-
-
-        }
-
-        private fun updateFavImage() {
-            // Change the image of ivFav based on the isFav status
-            val favImage = if (isFav) R.drawable.ic_fav else R.drawable.baseline_favorite
-            ivFav.setImageResource(favImage)
+            /* ivFav.setOnClickListener {
+                 isFav = !isFav // Toggle the favorite status
+                 updateFavImage() // Update the color based on the favorite status
+             }*/
         }
 
 
     }
-    interface OnItemClickListener{
+
+    interface OnItemClickListener {
         fun itemClick(position: Int)
+        fun fav(position: Int)
+
     }
 
 }

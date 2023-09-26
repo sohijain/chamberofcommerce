@@ -105,6 +105,15 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     BusinessListApiResponse::class.java,
                     BusinessListApiResponse.BusinessListApiResponseDeserializer()
                 )
+                .registerTypeAdapter(
+                    BusinessFavouriteApiResponse::class.java,
+                    BusinessFavouriteApiResponse.BusinessFavApiResponseDeserializer()
+                )
+                .registerTypeAdapter(
+                    RateReviewApiResponse::class.java,
+                    RateReviewApiResponse.RateReviewApiDeserializer()
+                )
+
 
                 .create()
 
@@ -134,6 +143,9 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
         return retrofit.create(ProfileApi::class.java)
     }
     fun getBusinessList(): BusinessApi? {
+        return retrofit.create(BusinessApi::class.java)
+    }
+    fun addremoveFav(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
 

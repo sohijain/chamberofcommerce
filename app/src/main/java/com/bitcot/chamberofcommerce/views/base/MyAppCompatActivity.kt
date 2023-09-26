@@ -284,4 +284,6 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+
+
 }

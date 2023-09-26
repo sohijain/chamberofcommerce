@@ -7,21 +7,31 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
 class SearchRecentActivity : MyAppCompatActivity() {
+    lateinit var listingId: String
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
+    val businessFavViewModel: BusinessFavViewModel by lazy {
+        ViewModelProvider(this).get(BusinessFavViewModel::class.java)
 
-     var adapter: CategoryListAdapter?= null
+    }
+
+    var adapter: CategoryListAdapter?= null
 
     //    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
     var adapters: SearchResultsAdapter? = null
@@ -29,16 +39,27 @@ class SearchRecentActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initViews()
-
+        listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+      businessFavViewModel.businessFavViewModel.observe(this){
+
+      }
     }
 
     override fun onErrorCalled(it: String?) {
         TODO("Not yet implemented")
     }
+//    fun setupData(){
+//        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+//        val obj = JSONObject()
+//        obj.put("user_id", UserId)
+//        obj.put("business_type_id", listingId)
+//        val gsonParser = JsonParser()
+//        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+//        businessFavViewModel.isFavourite(gsonObject)
+//    }
 
     fun initViews() {
 
@@ -51,6 +72,17 @@ class SearchRecentActivity : MyAppCompatActivity() {
             override fun itemClick(position: Int) {
               val intent = Intent(this@SearchRecentActivity,BusinessDetailActivity::class.java)
               startActivity(intent)
+            }
+
+            override fun fav(position: Int) {
+
+                val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                val obj = JSONObject()
+                obj.put("user_id", UserId)
+                obj.put("business_type_id", listingId)
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                businessFavViewModel.isFavourite(gsonObject)
             }
 
 
@@ -74,6 +106,8 @@ class SearchRecentActivity : MyAppCompatActivity() {
             binding.header.ivFav.visibility = View.VISIBLE
             binding.header.ivFav.setImageResource(R.drawable.fav_border)
         }
+
+
         binding.header.ivFav.setOnClickListener {
             if (this.let {
                     SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
@@ -175,6 +209,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 binding.alphabeticalAtoZTV.isChecked = false
             }
         }
+
 
 
 //        binding.distanceTitleTV.setOnClickListener {
