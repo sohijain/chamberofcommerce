@@ -12,6 +12,8 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface BusinessApi {
@@ -32,10 +34,6 @@ interface BusinessApi {
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
 
-    @GET("business/DLtmJhw5xVDh8qby0oj7/favorite")
-    suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
-
-//    @GET("business/7qD66epMyuqSXEDVePYl/favorite")
-//    suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
-
+    @PUT("business/{business_id}/favorite")
+    suspend fun addRemoveFavorite(@Path("business_id") businessId : String, @Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
 }

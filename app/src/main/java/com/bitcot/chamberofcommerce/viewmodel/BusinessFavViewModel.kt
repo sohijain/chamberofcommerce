@@ -15,11 +15,11 @@ class BusinessFavViewModel(application: Application) : MyBaseViewModel(applicati
     val businessFavViewModel: MutableLiveData<Favorite> = MutableLiveData()
 
     //    private var isFavorited: Boolean = false
-    fun isFavourite(gsonObject: JsonObject) {
+    fun isFavourite(businessId: String, gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).addremoveFav()
-            val response = request?.addremoveFavorite(gsonObject)
+            val response = request?.addRemoveFavorite(businessId, gsonObject)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {

@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
+import android.widget.ToggleButton
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
@@ -50,21 +51,16 @@ class SearchResultsAdapter(
         holder.itemDetail.setImageResource(image[position])
         holder.cardView.setOnClickListener { listener.itemClick(position) }
         holder.ivFav.setOnClickListener {
-            listener.fav(position)
-            isFav = !isFav // Toggle the favorite status
-            val favImage = if (isFav) R.drawable.ic_fav else R.drawable.baseline_favorite
-            holder.ivFav.setImageResource(favImage)
+            if (holder.ivFav.isChecked) {
+                listener.fav(position, 0)
+            } else {
+                listener.fav(position, 1)
+            }
         }
 
-//        holder.itemImage.setImageResource(image[position])
-
         holder.ratingBar.rating = ratings[position] // Set the rating value
-
-        // Set rating color based on the rating value
         val ratingColor = getRatingColor(ratings[position])
         holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
-
-
     }
 
     override fun getItemCount(): Int {
@@ -85,7 +81,7 @@ class SearchResultsAdapter(
         var itemTitle: TextView
         var itemDetail: ImageView
         var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
-        var ivFav: ImageView
+        var ivFav: ToggleButton
         var cardView: CardView
 
 
@@ -114,7 +110,7 @@ class SearchResultsAdapter(
 
     interface OnItemClickListener {
         fun itemClick(position: Int)
-        fun fav(position: Int)
+        fun fav(position: Int, isSelected : Int)
 
     }
 

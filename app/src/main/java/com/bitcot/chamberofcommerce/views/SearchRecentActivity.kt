@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
@@ -74,17 +75,15 @@ class SearchRecentActivity : MyAppCompatActivity() {
               startActivity(intent)
             }
 
-            override fun fav(position: Int) {
-
+            override fun fav(position: Int, isSelected : Int) {
                 val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
                 val obj = JSONObject()
                 obj.put("user_id", UserId)
-                obj.put("business_type_id", listingId)
+                obj.put("is_favorite", isSelected)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-                businessFavViewModel.isFavourite(gsonObject)
+                businessFavViewModel.isFavourite("DLtmJhw5xVDh8qby0oj7", gsonObject)
             }
-
 
         })
         binding.recentSearchRV.adapter = adapters
