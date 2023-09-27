@@ -1,12 +1,12 @@
 package com.bitcot.chamberofcommerce.repository
 
-import com.bitcot.chamberofcommerce.models.BusinessDetailsApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
+import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
 import okhttp3.RequestBody
 import retrofit2.Response
@@ -16,6 +16,7 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
 import retrofit2.http.Query
+import retrofit2.http.PUT
 
 interface BusinessApi {
 
@@ -34,6 +35,8 @@ interface BusinessApi {
     /** For both Events & Offers */
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
+    @PUT("business/{business_id}/review")
+    suspend fun getRating() : Response<RateReviewApiResponse>
 
     @GET("business/{id}?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessDetails(@Path("id")id: String) : Response<BusinessDetailsApiResponse>
