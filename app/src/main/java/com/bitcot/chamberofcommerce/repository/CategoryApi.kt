@@ -16,5 +16,5 @@ interface CategoryApi {
     suspend fun addCategory(@Body gsonObject: JsonObject) : Response<AddCategoryApiResponse>
 
     @GET("category?limit=100")
-    suspend fun getallCategory() : Response<CategoryListApiResponse>
+    suspend fun getAllCategory() : Response<CategoryListApiResponse>
 }

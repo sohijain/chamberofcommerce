@@ -12,21 +12,21 @@ import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-class CategoryViewModel(application: Application) : MyBaseViewModel(application)  {
-    val timeLiveData : MutableLiveData<String> = MutableLiveData()
-    var addCategoryLiveData : MutableLiveData<CategoryData> = MutableLiveData()
-    val CategoryListLiveData: MutableLiveData<ArrayList<CategoryListData>> = MutableLiveData()
+class CategoryViewModel(application: Application) : MyBaseViewModel(application) {
+    val timeLiveData: MutableLiveData<String> = MutableLiveData()
+    var addCategoryLiveData: MutableLiveData<CategoryData> = MutableLiveData()
+    val categoryListLiveData: MutableLiveData<ArrayList<CategoryListData>> = MutableLiveData()
 
-    fun viewaddCategory(gsonObject: JsonObject){
+    fun viewaddCategory(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = retrofitManager.category()
             val response = request?.addCategory(gsonObject)
-            if (isResponseSuccess(response!!)){
+            if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
-                if (apiResponse!!.status == true){
+                if (apiResponse!!.status == true) {
                     addCategoryLiveData.postValue(apiResponse.addCategory)
-                }else{
+                } else {
                     errorLiveData.postValue(apiResponse.messages)
                 }
             }
@@ -34,19 +34,19 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
         }
     }
 
-    fun updateTime(){
-        timeLiveData.value =""
+    fun updateTime() {
+        timeLiveData.value = ""
     }
 
     fun getCategoryList() {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).category()
-            val response = request?.getallCategory()
+            val response = request?.getAllCategory()
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    CategoryListLiveData.postValue(apiResponse.categoryList)
+                    categoryListLiveData.postValue(apiResponse.categoryList)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)

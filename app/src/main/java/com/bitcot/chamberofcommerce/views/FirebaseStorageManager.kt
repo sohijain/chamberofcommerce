@@ -9,29 +9,24 @@ import com.google.firebase.storage.StorageReference
 import com.google.firebase.storage.UploadTask
 import java.util.Date
 
-class FirebaseStorageManager {
-    private val TAG = "FirebaseStorageManager"
+class FirebaseStorageManager(val onFireStoreImageUploadingListener: OnFireStoreImageUploadingListener) {
+    private val TAG = FirebaseStorageManager::class.java.simpleName
 
     private val mStorageRef: StorageReference = FirebaseStorage.getInstance().reference
+    private var downloadUrl: String? = ""
 
-    fun uploadImage(context: Context, imageFileUri: Uri, imageName: String) {
+    fun uploadImage(imageFileUri: Uri, imageName: String) {
         val fileReference = mStorageRef.child("business_logo/$imageName")
 
         val uploadTask: UploadTask = fileReference.putFile(imageFileUri)
 
         uploadTask.addOnSuccessListener { taskSnapshot ->
-            // Get the download URL
             fileReference.downloadUrl.addOnSuccessListener { uri ->
-                val downloadUrl = uri.toString()
-
-                // Log the URL (you can remove this if you don't need it)
-                Log.d(TAG, "Image Upload success. Download URL: $downloadUrl")
-
-
-                // You can handle the download URL as needed here
+                downloadUrl = uri.toString()
+                onFireStoreImageUploadingListener.onSuccessListener(downloadUrl)
             }
         }.addOnFailureListener { exception ->
-            Log.e(TAG, "Image Upload fail. Error: ${exception.message}")
+            onFireStoreImageUploadingListener.onFailureListener(exception.message)
         }
     }
 }
