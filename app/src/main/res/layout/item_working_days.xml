@@ -6,8 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardCornerRadius="@dimen/size_10"
-    android:layout_marginStart="@dimen/margin_40x"
-    android:layout_marginEnd="@dimen/margin_40x"
+    android:layout_marginStart="@dimen/margin_60x"
+    android:layout_marginEnd="@dimen/margin_60x"
     app:cardElevation="@dimen/margin_6x"
     app:strokeWidth="@dimen/height_2x"
     app:layout_constraintTop_toBottomOf="@+id/title"
@@ -27,6 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/size_20"
             android:text="Monday"
+            android:textSize="12sp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
 
@@ -37,6 +38,7 @@
             android:textColor="@color/black"
             android:layout_height="wrap_content"
             android:text="10:00am"
+            android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>
 

@@ -9,101 +9,122 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
+import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
+import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.CategoryListApiResponse
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
 class SearchRecentActivity : MyAppCompatActivity() {
     lateinit var listingId: String
+    var filterSortByName : String = ""
+    var filterByCategories: String = ""
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
-    val businessFavViewModel: BusinessFavViewModel by lazy {
-        ViewModelProvider(this).get(BusinessFavViewModel::class.java)
-
+    val businessListingViewModel: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
 
-    var adapter: CategoryListAdapter?= null
+    val categoryListingViewModel: CategoryViewModel by lazy {
+        ViewModelProvider(this).get(CategoryViewModel::class.java)
+    }
 
-    //    private var adapters: RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>? = null
-    var adapters: SearchResultsAdapter? = null
+    var categoryadapter: CategoryListAdapter?= null
+
+    var businessdetail: ArrayList<Listing> = ArrayList()
+    var categorylist: ArrayList<CategoryListData> = ArrayList()
+    var businessListAdapter: SearchResultsAdapter? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(businessListingViewModel)
+        setUpLoader(categoryListingViewModel)
         initViews()
+//        filterByCategories = intent.getStringExtra("category_id").toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
+
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
     }
 
     override fun initObservers() {
-      businessFavViewModel.businessFavViewModel.observe(this){
 
-      }
+        businessListingViewModel.businessListingLiveData.observe(this) {
+            if (it != null) {
+                businessListAdapter?.updateBusinessList(it)
+            }
+            businessdetail = it as ArrayList<Listing>
+        }
+
+        categoryListingViewModel.CategoryListLiveData.observe(this,{
+            categoryadapter?.updateCategoryList(it)
+
+        })
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it)
     }
-//    fun setupData(){
-//        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-//        val obj = JSONObject()
-//        obj.put("user_id", UserId)
-//        obj.put("business_type_id", listingId)
-//        val gsonParser = JsonParser()
-//        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-//        businessFavViewModel.isFavourite(gsonObject)
-//    }
+
 
     fun initViews() {
 
-        binding.header.ivFav.visibility = View.VISIBLE
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(
-            this,
-            LinearLayoutManager.VERTICAL, false
-        )
-        adapters = SearchResultsAdapter(this,object : SearchResultsAdapter.OnItemClickListener{
-            override fun itemClick(position: Int) {
-              val intent = Intent(this@SearchRecentActivity,BusinessDetailActivity::class.java)
-              startActivity(intent)
-            }
-
-            override fun fav(position: Int, isSelected : Int) {
-                val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-                val obj = JSONObject()
-                obj.put("user_id", UserId)
-                obj.put("is_favorite", isSelected)
-                val gsonParser = JsonParser()
-                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-                businessFavViewModel.isFavourite("DLtmJhw5xVDh8qby0oj7", gsonObject)
-            }
-
-        })
-        binding.recentSearchRV.adapter = adapters
-
-        adapters?.onConnected = {
-            showPopup(this)
+        categoryadapter = CategoryListAdapter(this,categorylist)
+        binding.tagRV.adapter = categoryadapter
+        binding.tagRV.apply {
+            layoutManager = GridLayoutManager(this@SearchRecentActivity, 3)
         }
-        adapters?.onImage = {
+//        categoryadapter?.onConnected = { position, id ->
+//            businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
+//            Log.d(TAG, "category_idddd: ${id}")
+//            intent.putExtra("category_id", id)
+//        }
+        categoryListingViewModel.getCategoryList()
+
+
+        binding.seeMoreTV.setOnClickListener {
+            categoryadapter!!.showAllItems()
+            binding.seeMoreTV.visibility = View.GONE
+        }
+
+
+        binding.header.ivFav.visibility = View.VISIBLE
+
+        businessListAdapter = SearchResultsAdapter(this,businessdetail)
+        binding.recentSearchRV.adapter = businessListAdapter
+        binding.recentSearchRV.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(this, BusinessDetailActivity::class.java)
+            intent.putExtra("_id", id)
+            Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
+
         if (this.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             }) {
             binding.header.ivFav.visibility = View.VISIBLE
-            binding.header.ivFav.setImageResource(R.drawable.baseline_favorite)
+            binding.header.ivFav.setImageResource(R.drawable.baseline_detail_two_favorite_24)
 
         } else {
             binding.header.ivFav.visibility = View.VISIBLE
-            binding.header.ivFav.setImageResource(R.drawable.fav_border)
+            binding.header.ivFav.setImageResource(R.drawable.baseline_detail_favorite_24)
         }
 
 
@@ -182,17 +203,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
                 binding.tagRV.visibility = View.VISIBLE
             }
-            val name : ArrayList<String> =  ArrayList()
-            name.add("Architecture")
-            name.add("Aviation")
-            name.add("Accounts")
-            name.add("Attorneys")
-            name.add("Event Management")
-            name.add("Advertising")
-            name.add("Food and Beverage")
-            adapter = CategoryListAdapter(name)
-
-            binding.tagRV.adapter = adapter
 
 
             }
@@ -200,62 +210,18 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.alphabeticalAtoZTV.setOnClickListener {
             if (binding.alphabeticalAtoZTV.isChecked) {
                 binding.alphabeticalZtoATV.isChecked = false
+                businessListingViewModel.getBusinessListing("asc",filterByCategories)
             }
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
             if (binding.alphabeticalZtoATV.isChecked) {
                 binding.alphabeticalAtoZTV.isChecked = false
+                businessListingViewModel.getBusinessListing("desc",filterByCategories)
             }
         }
 
 
-
-//        binding.distanceTitleTV.setOnClickListener {
-//            if (binding.distanceCC.isVisible) {
-//                binding.distanceCC.visibility = View.GONE
-//                binding.distanceTitleTV.setCompoundDrawablesWithIntrinsicBounds(
-//                    0,
-//                    0,
-//                    R.drawable.baseline_keyboard_arrow_down_24,
-//                    0
-//                )
-//
-//            } else {
-//                binding.distanceTitleTV
-//                    .setCompoundDrawablesWithIntrinsicBounds(
-//                        0,
-//                        0,
-//                        R.drawable.baseline_keyboard_arrow_up_24,
-//                        0
-//                    )
-//
-//                binding.distanceCC.visibility = View.VISIBLE
-//            }
-//        }
-//
-//        binding.dateTitleTV.setOnClickListener {
-//            if (binding.dateCC.isVisible) {
-//                binding.dateCC.visibility = View.GONE
-//                binding.dateTitleTV.setCompoundDrawablesWithIntrinsicBounds(
-//                    0,
-//                    0,
-//                    R.drawable.baseline_keyboard_arrow_down_24,
-//                    0
-//                )
-//
-//            } else {
-//                binding.dateTitleTV
-//                    .setCompoundDrawablesWithIntrinsicBounds(
-//                        0,
-//                        0,
-//                        R.drawable.baseline_keyboard_arrow_up_24,
-//                        0
-//                    )
-//
-//                binding.dateCC.visibility = View.VISIBLE
-//            }
-//        }
     }
 
 

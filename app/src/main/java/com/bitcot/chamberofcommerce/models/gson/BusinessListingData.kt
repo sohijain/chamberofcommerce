@@ -58,7 +58,7 @@ data class OperatingHours (
 data class Review (
     @SerializedName("_id"            ) var Id           : String? = null,
     @SerializedName("user_name"      ) var userName     : String? = null,
-    @SerializedName("rating"         ) var rating       : Int?    = null,
+    @SerializedName("rating"         ) var rating       : Float?    = null,
     @SerializedName("active"         ) var active       : Int?    = null,
     @SerializedName("review_user_id" ) var reviewUserId : String? = null,
     @SerializedName("review"         ) var review       : String? = null,

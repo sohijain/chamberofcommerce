@@ -41,23 +41,23 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
-        adapters = SearchResultsAdapter(this, object : SearchResultsAdapter.OnItemClickListener{
-            override fun itemClick(position: Int) {
-                val intent = Intent(this@FavouritesListActivity,BusinessDetailActivity::class.java)
-                startActivity(intent)
-            }
-
-            override fun fav(position: Int, isSelected: Int) {
-
-            }
-
-
-        })
-        binding.recentSearchRV.adapter = adapters
-
-        adapters?.onConnected = {
-            showPopup(this)
-        }
+//        adapters = SearchResultsAdapter(this, object : SearchResultsAdapter.OnItemClickListener{
+//            override fun itemClick(position: Int) {
+//                val intent = Intent(this@FavouritesListActivity,BusinessDetailActivity::class.java)
+//                startActivity(intent)
+//            }
+//
+//            override fun fav(position: Int, isSelected: Int) {
+//
+//            }
+//
+//
+//        })
+//        binding.recentSearchRV.adapter = adapters
+//
+//        adapters?.onConnected = {
+//            showPopup(this)
+//        }
         binding.ivFilter.setOnClickListener {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
                 binding.showfiltersCC.visibility = View.GONE
@@ -117,17 +117,17 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
                 binding.tagRV.visibility = View.VISIBLE
             }
-            var name : ArrayList<String> =  ArrayList()
-            name.add("Architecture")
-            name.add("Aviation")
-            name.add("Accounts")
-            name.add("Attorneys")
-            name.add("Event Management")
-            name.add("Advertising")
-            name.add("Food and Beverage")
-            adapter = CategoryListAdapter(name)
-
-            binding.tagRV.adapter = adapter
+//            var name : ArrayList<String> =  ArrayList()
+//            name.add("Architecture")
+//            name.add("Aviation")
+//            name.add("Accounts")
+//            name.add("Attorneys")
+//            name.add("Event Management")
+//            name.add("Advertising")
+//            name.add("Food and Beverage")
+//            adapter = CategoryListAdapter(name)
+//
+//            binding.tagRV.adapter = adapter
 
 
         }

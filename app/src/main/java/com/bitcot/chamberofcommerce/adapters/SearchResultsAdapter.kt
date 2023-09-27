@@ -1,8 +1,8 @@
 package com.bitcot.chamberofcommerce.adapters
 
-
+import android.content.ContentValues
 import android.content.Context
-import android.content.res.ColorStateList
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,108 +10,101 @@ import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
 import android.widget.ToggleButton
-import androidx.cardview.widget.CardView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.Listing
 
-class SearchResultsAdapter(
-    private val context: Context,
-    private val listener: OnItemClickListener
-) : RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
-
-    var onConnected: ((Int) -> Unit)? = null
+class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>) :
+    RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
+    var onConnected: ((Int, String) -> Unit)? = null
     var onImage: ((Int) -> Unit)? = null
     var isFav: Boolean = false
 
-    private var ratings = arrayOf(4.5f, 3.0f, 5.0f, 2.5f)
-
-//    private var title =  arrayOf("One","Two","Three","Four")
-
-//    private var details = arrayOf("open","open","open","open")
-
-    private var image = arrayOf(
-        R.drawable.business, R.drawable.comp2, R.drawable.comp,
-        R.drawable.businessdetail
-    )
-    private var title = arrayOf(
-        "Business Name 1", "Business Name 2", "Business Name 3",
-        "Business Name 4"
-    )
-
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v =
-            LayoutInflater.from(parent.context).inflate(R.layout.item_search_results, parent, false)
-        return ViewHolder(v)
+    override fun onCreateViewHolder(
+        parent: ViewGroup, viewType: Int
+    ): SearchResultsAdapter.ViewHolder {
+        return ViewHolder(
+            LayoutInflater.from(context).inflate(R.layout.item_search_results, parent, false)
+        )
     }
 
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemTitle.text = title[position]
-        holder.itemDetail.setImageResource(image[position])
-        holder.cardView.setOnClickListener { listener.itemClick(position) }
-        holder.ivFav.setOnClickListener {
-            if (holder.ivFav.isChecked) {
-                listener.fav(position, 0)
-            } else {
-                listener.fav(position, 1)
-            }
+
+
+        Log.d(ContentValues.TAG, "companyNameeeeeeeeeeeeee: ${businessList[position].name}")
+        holder.name.text = "${businessList[position].name}"
+
+        if (businessList[position].portfolio.isEmpty() == true) {
+//            holder.profileimage.load(R.drawable.avatar)
+        } else {
+            holder.profileimage.load(businessList[position].portfolio.get(0).url)
+        }
+        if (businessList[position].averageRating == null) {
+            holder.rating.rating = 0.0f
+        } else {
+            holder.rating.rating = businessList[position].averageRating ?: 0f
         }
 
-        holder.ratingBar.rating = ratings[position] // Set the rating value
-        val ratingColor = getRatingColor(ratings[position])
-        holder.ratingBar.progressTintList = ColorStateList.valueOf(ratingColor)
+        if (businessList[position].isOpen == 1) {
+            holder.open.text = "Open"
+            holder.open.setTextColor(ContextCompat.getColor(context, R.color.green))
+            holder.open.setBackgroundResource(R.drawable.boxborder) // Replace with your drawable resource
+        } else {
+            holder.open.text = "Close"
+            holder.open.setTextColor(ContextCompat.getColor(context, R.color.red))
+            holder.open.setBackgroundResource(R.drawable.boxredbored) // Replace with your drawable resource
+        }
+
+        holder.totalfav.text = "${businessList[position].totalFavorites} others liked this business";
+
+
     }
 
     override fun getItemCount(): Int {
-        return image.size
-    }
-
-    private fun getRatingColor(rating: Float): Int {
-        // Customize this function to set color based on your rating thresholds
-        return when {
-            rating >= 4.0f -> ContextCompat.getColor(context, R.color.yellow)
-            rating >= 3.0f -> ContextCompat.getColor(context, R.color.yellow)
-            else -> ContextCompat.getColor(context, R.color.yellow)
-        }
+        Log.d(ContentValues.TAG, "getItemCount: ${businessList.size}")
+        return businessList.size
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var itemImage: ImageView
-        var itemTitle: TextView
-        var itemDetail: ImageView
-        var ratingBar: RatingBar = itemView.findViewById(R.id.ratingBar)
-        var ivFav: ToggleButton
-        var cardView: CardView
-
+        val profileimage: ImageView = itemView.findViewById(R.id.imageIV)
+        val name: TextView = itemView.findViewById(R.id.bussinessNameTV)
+        val scan: ImageView = itemView.findViewById(R.id.scanIV)
+        val open: TextView = itemView.findViewById(R.id.openTV)
+        val rating: RatingBar = itemView.findViewById(R.id.ratingBar)
+        val totalfav: TextView = itemView.findViewById(R.id.tvDetail)
+        val mainLay: ConstraintLayout = itemView.findViewById(R.id.sub1Lay)
+        val ivFav: ImageView = itemView.findViewById(R.id.ivFav)
 
         init {
-            itemImage = itemView.findViewById(R.id.scanIV)
-            itemTitle = itemView.findViewById(R.id.bussinessNameTV)
-            itemDetail = itemView.findViewById(R.id.imageIV)
-            ivFav = itemView.findViewById(R.id.ivFav)
-            cardView = itemView.findViewById(R.id.searchResultCV)
-
-
-            itemImage.setOnClickListener {
-                onConnected?.invoke(absoluteAdapterPosition)
+            mainLay.setOnClickListener {
+                onConnected?.invoke(
+                    absoluteAdapterPosition,
+                    businessList[absoluteAdapterPosition]._id!!
+                )
             }
-//            itemDetail.setOnClickListener {
-//                onImage?.invoke(absoluteAdapterPosition)
-//            }
-            /* ivFav.setOnClickListener {
-                 isFav = !isFav // Toggle the favorite status
-                 updateFavImage() // Update the color based on the favorite status
-             }*/
+            scan.setOnClickListener {
+                onImage?.invoke(absoluteAdapterPosition)
+            }
+
+            ivFav.setOnClickListener {
+                val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
+                ivFav.setImageResource(favImage)
+            }
         }
 
+    }
+
+    fun updateBusinessList(list: List<Listing>) {
+        businessList.clear()
+        businessList.addAll(list)
+        businessList.sortWith(compareBy { it.name?.toLowerCase() })
+        notifyDataSetChanged()
 
     }
 
-    interface OnItemClickListener {
-        fun itemClick(position: Int)
-        fun fav(position: Int, isSelected : Int)
-
-    }
 
 }

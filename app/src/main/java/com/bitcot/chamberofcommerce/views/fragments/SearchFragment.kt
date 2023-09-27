@@ -28,6 +28,9 @@ import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
+    var filterSortByName : String = ""
+    var filterByCategories: String = ""
+
     private val binding by viewBinding(FragmentSearchBinding::bind)
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
@@ -91,21 +94,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             startActivity(intent)
         }
 
-//        businessListAdapter = RecentSearchTagAdapter(requireContext()) { item ->
-//            val intent = Intent(activity, BusinessDetailActivity::class.java)
-//            intent.putExtra("_id", item)
-//            Log.d(TAG, "businessdetailid: ${item}")
-//            startActivity(intent)
-//            // Handle item click (e.g., open details or perform an action)
-////            etABHAAddress.setText(item)
-//        }
-
         businessListAdapter = RecentSearchTagAdapter(requireContext(),businessdetail)
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
         binding.basedRecentSearchTagRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
         }
-        businessListingViewModel.getBusinessListing()
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
         businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)

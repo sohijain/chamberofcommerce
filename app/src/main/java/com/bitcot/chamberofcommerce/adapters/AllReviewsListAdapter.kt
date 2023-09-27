@@ -1,39 +1,62 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.RatingBar
 import android.widget.TextView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
+import com.bitcot.chamberofcommerce.models.gson.Review
+import java.util.ArrayList
 
-class AllReviewsListAdapter: RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>() {
+class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>() {
 
+    val reviewLists: ArrayList<Review> = ArrayList()
 
-    private var details = arrayOf("Jonathan Nolan","Jonathan Nolan","Jonathan Nolan","Jonathan Nolan")
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_reviews_list,parent,false)
-        return ViewHolder(v)
+    override fun onCreateViewHolder(
+        parent: ViewGroup, viewType: Int
+    ): AllReviewsListAdapter.ViewHolder {
+        return ViewHolder(
+            LayoutInflater.from(context).inflate(R.layout.item_reviews_list, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemDetail.text = details[position]
+        holder.name.text = reviewLists[position].userName
+
+        if (reviewLists[position].rating == null) {
+            holder.rating.rating = 0.0f
+        } else {
+            holder.rating.rating = reviewLists[position].rating ?: 0f
+        }
+
+        holder.description.text = reviewLists[position].review
 
     }
 
     override fun getItemCount(): Int {
-        return details.size
+        return reviewLists.size
     }
 
-    inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        var itemDetail: TextView
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val name: TextView = itemView.findViewById(R.id.profileNameTV)
+        val rating: RatingBar = itemView.findViewById(R.id.ratingBar)
+        val description: TextView = itemView.findViewById(R.id.descpTv)
+        val date : TextView = itemView.findViewById(R.id.dateTv)
 
+    }
 
-        init {
-            itemDetail = itemView.findViewById(R.id.profileNameTV)
+    fun updatePublic(list: List<Review>) {
+        reviewLists.clear()
+        reviewLists.addAll(list)
+        notifyDataSetChanged()
 
-        }
     }
 
 }

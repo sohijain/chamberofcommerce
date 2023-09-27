@@ -42,7 +42,6 @@ class WokringHoursAdapter(var context: Context) :
                 val endTimeWithAMPM = "$endTime PM"
                 holder.day_time.text = "$startTimeWithAMPM - $endTimeWithAMPM"
             } else {
-                // Handle the case where start_time is null if needed
                 holder.day_time.text = "N/A"
             }
         } catch (e: ParseException) {
