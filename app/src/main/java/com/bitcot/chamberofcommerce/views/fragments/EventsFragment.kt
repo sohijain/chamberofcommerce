@@ -3,7 +3,9 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -12,6 +14,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
@@ -24,7 +27,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     MyBaseFragment(R.layout.fragment_events) {
 
     private var mCtx: Context? = null
-    private var adapters: RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>? = null
+    private var adapter: EventsLIstAdapter? = null
+    var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
+
 
     private val binding by viewBinding(FragmentEventsBinding::bind)
 
@@ -51,7 +56,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
-            // handle business marketing list api response
+
+            adapter?.updatePublic(it)
+            businessMarketingList = it as ArrayList<BusinessMarketingListData>
         }
     }
 
@@ -60,8 +67,18 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         mCtx = context
     }
 
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        setUpLoader(businessMarketingListViewModel)
+        return super.onCreateView(inflater, container, savedInstanceState)
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
 //        val spinner = findViewById<Spinner>(R.id.spinner_event)
 
         val adapter =
@@ -76,7 +93,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(10)
+        businessMarketingListViewModel.getBusinessMarketingList(10,0,1)
 
         binding.headerLL.tvTitle.text = "Events"
         binding.headerLL.ivAdd.visibility = View.VISIBLE
@@ -84,14 +101,14 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.VERTICAL, false
         )
-        adapters = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
+        adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
             override fun itemClick(position: Int) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
                 startActivity(intent)
             }
 
         })
-        binding.recentSearchRV.adapter = adapters
+        binding.recentSearchRV.adapter = adapter
 
         binding.headerLL.ivAdd.setOnClickListener {
             val intent = Intent(activity, CreateEventActivity::class.java)

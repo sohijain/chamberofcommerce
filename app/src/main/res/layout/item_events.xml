@@ -17,6 +17,7 @@
         android:padding="@dimen/margin_10x"
         tools:ignore="MissingConstraints">
 
+
     <androidx.cardview.widget.CardView
         android:layout_width="@dimen/width_60x"
         android:layout_height="@dimen/height_60x"
@@ -26,6 +27,11 @@
         app:layout_constraintStart_toStartOf="parent"
         >
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/lay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
 
         <de.hdodenhof.circleimageview.CircleImageView
             android:layout_width="@dimen/width_60x"
@@ -33,71 +39,90 @@
             android:id = "@+id/profileIV"
              android:background="@color/dark_blue"/>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/dates"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginStart="@dimen/margin_20x"
-            android:layout_marginTop="@dimen/margin_10x"
-            android:fontFamily="@font/outfit">
+            <TextView
+                android:id="@+id/dateNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit"
+                android:gravity="center"
+                android:text="@string/dates"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="@+id/profileIV"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.26">
 
-        </TextView>
+            </TextView>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/month"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginStart="@dimen/margin_15x"
-            android:layout_marginTop="@dimen/margin_25x"
-            android:fontFamily="@font/outfit">
+            <TextView
+                android:id="@+id/dateMonth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit"
+                android:gravity="center"
+                android:text="@string/month"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/profileIV"
+                app:layout_constraintVertical_bias="0.68">
 
-        </TextView>
+            </TextView>
 
 
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 
     </androidx.cardview.widget.CardView>
-    <TextView
-        android:id="@+id/profileNameTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toEndOf="@id/profileCV"
-        android:gravity="center"
-        android:textSize="12sp"
-        tools:text="@string/posted"
-        android:textColor="@color/primary"
-        android:layout_marginStart="@dimen/margin_10x"
-        android:fontFamily="@font/outfit"/>
 
-    <TextView
-        android:id="@+id/immeriveTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/margin_10x"
-        android:layout_marginTop="@dimen/margin_5x"
-        android:text="@string/immersive"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        android:textSize="14sp"
-        app:layout_constraintStart_toEndOf="@id/profileCV"
-        app:layout_constraintTop_toBottomOf="@id/profileNameTV"
-        android:fontFamily="@font/outfit"/>
-    <TextView
-        android:id="@+id/dateTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/august"
-        android:textSize="12sp"
-        android:textColor="@color/primary"
-        app:layout_constraintTop_toBottomOf="@id/immeriveTV"
-        app:layout_constraintStart_toEndOf="@id/profileCV"
-        android:layout_marginTop="@dimen/margin_5x"
-        android:layout_marginStart="@dimen/margin_10x"/>
+        <TextView
+            android:id="@+id/profileNameTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center"
+            android:textColor="@color/primary"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@id/profileCV"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/posted" />
+
+        <TextView
+            android:id="@+id/immeriveTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
+            android:text="@string/immersive"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@id/profileCV"
+            app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
+
+        <TextView
+            android:id="@+id/dateTV"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:text="@string/august"
+            android:textColor="@color/primary"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toEndOf="@id/profileCV"
+            app:layout_constraintTop_toBottomOf="@id/immeriveTV" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

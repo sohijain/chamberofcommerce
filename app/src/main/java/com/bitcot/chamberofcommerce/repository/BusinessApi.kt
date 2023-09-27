@@ -26,7 +26,7 @@ interface BusinessApi {
     suspend fun getBusinessListing(): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
-    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int): Response<BusinessMarketingListApiResponse>
+    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,): Response<BusinessMarketingListApiResponse>
 
     /** For both Events & Offers */
     @POST("business-marketing")
