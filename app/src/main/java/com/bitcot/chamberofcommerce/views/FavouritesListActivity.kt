@@ -47,9 +47,10 @@ class FavouritesListActivity : MyAppCompatActivity() {
                 startActivity(intent)
             }
 
-            override fun fav(position: Int) {
+            override fun fav(position: Int, isSelected: Int) {
 
             }
+
 
         })
         binding.recentSearchRV.adapter = adapters

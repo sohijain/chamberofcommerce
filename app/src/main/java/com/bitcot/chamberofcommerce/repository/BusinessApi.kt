@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.repository
 
+import com.bitcot.chamberofcommerce.models.BusinessDetailsApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
@@ -16,7 +17,6 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
 import retrofit2.http.Query
-import retrofit2.http.PUT
 
 interface BusinessApi {
 
