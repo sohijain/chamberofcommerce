@@ -41,10 +41,14 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
-        adapters = SearchResultsAdapter(this,object : SearchResultsAdapter.OnItemClickListener{
+        adapters = SearchResultsAdapter(this, object : SearchResultsAdapter.OnItemClickListener{
             override fun itemClick(position: Int) {
                 val intent = Intent(this@FavouritesListActivity,BusinessDetailActivity::class.java)
                 startActivity(intent)
+            }
+
+            override fun fav(position: Int) {
+
             }
 
         })

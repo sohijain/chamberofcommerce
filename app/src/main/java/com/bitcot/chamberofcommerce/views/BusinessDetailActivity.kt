@@ -126,6 +126,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             emailIntent.putExtra(Intent.EXTRA_TEXT, message)
             (emailIntent.resolveActivity(packageManager) != null)
             startActivity(emailIntent)
+                startActivity(emailIntent)
 
         }
 
@@ -168,10 +169,9 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
     }
 
-    private fun updateFavImage() {
+    private  fun updateFavImage() {
         // Change the image of ivFav based on the isFav status
-        val favImage =
-            if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
+        val favImage = if (isFav) R.drawable.baseline_detail_two_favorite_24 else R.drawable.likeicon
         binding.likeIV.setImageResource(favImage)
     }
 

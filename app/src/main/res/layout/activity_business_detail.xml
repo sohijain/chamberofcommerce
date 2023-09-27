@@ -45,9 +45,9 @@
                 android:id="@+id/likeIV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_1x"
-                android:layout_marginEnd="@dimen/margin_10x"
-                android:src="@drawable/baseline_detail_favorite_24"
+                android:layout_marginTop="@dimen/margin_3x"
+                android:layout_marginEnd="@dimen/margin_15x"
+                android:src="@drawable/likeicon"
                 app:layout_constraintEnd_toStartOf="@+id/scanIV"
                 app:layout_constraintTop_toTopOf="parent">
 

@@ -59,6 +59,8 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
         }
 
         val currentBusiness = businessList[position]
+
+        // Set the data for the inner CategoryAdapter
         holder.recyclerView.adapter = categoryAdapter
         categoryAdapter.businessList =
             currentBusiness.category // Pass the entire ArrayList<Category>
