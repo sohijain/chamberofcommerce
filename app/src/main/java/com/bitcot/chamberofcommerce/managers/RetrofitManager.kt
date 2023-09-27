@@ -116,6 +116,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
                     CreateNewBusinessMarketingApiResponse::class.java,
                     CreateNewBusinessMarketingApiResponse.CreateNewBusinessMarketingDeserializer()
                 )
+                .registerTypeAdapter(
+                    BusinessDetailsApiResponse::class.java,
+                    BusinessDetailsApiResponse.getbusinessdetailDeserilaizer()
+                )
 
                 .create()
 

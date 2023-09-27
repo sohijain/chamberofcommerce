@@ -66,7 +66,7 @@ data class Review (
 
 )
 data class Listing (
-    @SerializedName("_id"                ) var Id               : String?                   = null,
+    @SerializedName("_id"                ) var _id               : String?                   = null,
     @SerializedName("country"            ) var country          : String?                   = null,
     @SerializedName("city"               ) var city             : String?                   = null,
     @SerializedName("latitude"           ) var latitude         : String?                   = null,

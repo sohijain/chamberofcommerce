@@ -4,9 +4,11 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.BusinessListingData
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
+import com.bitcot.chamberofcommerce.models.gson.GetUserData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
@@ -16,6 +18,7 @@ import kotlinx.coroutines.launch
 class BusinessListingViewModel(application: Application):MyBaseViewModel(application) {
 
     val businessListingLiveData: MutableLiveData<ArrayList<Listing>> = MutableLiveData()
+    val businessdetailLiveData: MutableLiveData<BusinessDetailData> = MutableLiveData()
 
     fun getBusinessListing() {
         CoroutineScope(exceptionHandler).launch {
@@ -27,6 +30,23 @@ class BusinessListingViewModel(application: Application):MyBaseViewModel(applica
                 if (apiResponse?.status == true) {
                     businessListingLiveData.postValue(apiResponse.businessList)
 
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun getBusinessdetail(id: String) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.business()
+            val response = request?.getBusinessDetails(id)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    businessdetailLiveData.postValue(apiResponse.getbusinessdetailLiveData)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }

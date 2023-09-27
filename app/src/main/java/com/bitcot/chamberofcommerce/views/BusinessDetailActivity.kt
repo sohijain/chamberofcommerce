@@ -1,50 +1,96 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.AllReviewsListAdapter
 import com.bitcot.chamberofcommerce.adapters.BusinessDetailAdapter
+import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.adapters.businessDetaildata
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
+import com.bitcot.chamberofcommerce.models.gson.GetUserData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
+import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 
-class BusinessDetailActivity : AppCompatActivity() {
+class BusinessDetailActivity : MyAppCompatActivity() {
+    lateinit var _id: String
     private var adapter: RecyclerView.Adapter<BusinessDetailAdapter.ViewHolder>? = null
     private var adapters: RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>? = null
     private lateinit var businessList: ArrayList<businessDetaildata>
     var isFav: Boolean = false
+    var workingdaysadapter: WokringHoursAdapter? = null
 
     val binding by viewBinding(ActivityBusinessDetailBinding::inflate)
+
+
+    val viewModel: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
+        _id = intent.getStringExtra("_id").toString()
+        Log.d(TAG, "businessdetailidddddd: ${_id}")
+        initViews()
         datainitialize()
+        initViews()
 
+
+    }
+
+    override fun initObservers() {
+        viewModel.businessdetailLiveData.observe(this, {
+            workingdaysadapter?.updatePublic(it.operatingHours)
+            setUpDetals(it)
+        })
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it)
+    }
+
+    fun initViews() {
+
+        workingdaysadapter = WokringHoursAdapter(this)
+
+        binding.workingdayslRV.adapter = workingdaysadapter
+        binding.workingdayslRV.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        viewModel.getBusinessdetail(_id)
         binding.scanIV.setOnClickListener {
             showPopup(this)
         }
-        binding.downarrowIV.setOnClickListener {
-            if (binding.llTimeScheudle.isVisible) {
-                binding.llTimeScheudle.visibility = View.GONE
-                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_down_24)
-
-            } else {
-                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_up_24)
-
-                binding.llTimeScheudle.visibility = View.VISIBLE
-            }
-        }
+//        binding.downarrowIV.setOnClickListener {
+//            if (binding.llTimeScheudle.isVisible) {
+//                binding.llTimeScheudle.visibility = View.GONE
+//                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_down_24)
+//
+//            } else {
+//                binding.downarrowIV.setImageResource(R.drawable.baseline_keyboard_arrow_up_24)
+//
+//                binding.llTimeScheudle.visibility = View.VISIBLE
+//            }
+//        }
 
         binding.businessDetailRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
@@ -56,9 +102,6 @@ class BusinessDetailActivity : AppCompatActivity() {
             updateFavImage()
         }
 
-
-//            binding.likeIV.setImageResource(R.drawable.baseline_favorite)
-//        }
 
         binding.clickHereTv.setOnClickListener {
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
@@ -82,7 +125,7 @@ class BusinessDetailActivity : AppCompatActivity() {
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, subject)
             emailIntent.putExtra(Intent.EXTRA_TEXT, message)
             (emailIntent.resolveActivity(packageManager) != null)
-                startActivity(emailIntent)
+            startActivity(emailIntent)
 
         }
 
@@ -122,44 +165,74 @@ class BusinessDetailActivity : AppCompatActivity() {
                 startActivity(chooser)
             }
         }
+
     }
 
-  private  fun updateFavImage() {
+    private fun updateFavImage() {
         // Change the image of ivFav based on the isFav status
-        val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
+        val favImage =
+            if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
         binding.likeIV.setImageResource(favImage)
     }
-        private fun datainitialize() {
-            businessList = mutableListOf<businessDetaildata>() as ArrayList<businessDetaildata>
-            businessList.add(
-                businessDetaildata(R.drawable.comp)
-            )
-            businessList.add(businessDetaildata(R.drawable.comp2))
-            businessList.add(businessDetaildata(R.drawable.comp3))
 
-            adapter = BusinessDetailAdapter(businessList)
+    private fun datainitialize() {
+        businessList = mutableListOf<businessDetaildata>() as ArrayList<businessDetaildata>
+        businessList.add(
+            businessDetaildata(R.drawable.comp)
+        )
+        businessList.add(businessDetaildata(R.drawable.comp2))
+        businessList.add(businessDetaildata(R.drawable.comp3))
+
+        adapter = BusinessDetailAdapter(businessList)
 
 
-            binding.allReviewsRV.layoutManager = LinearLayoutManager(
-                this,
-                LinearLayoutManager.VERTICAL, false
-            )
-            adapters = AllReviewsListAdapter()
-            binding.allReviewsRV.adapter = adapters
+        binding.allReviewsRV.layoutManager = LinearLayoutManager(
+            this,
+            LinearLayoutManager.VERTICAL, false
+        )
+        adapters = AllReviewsListAdapter()
+        binding.allReviewsRV.adapter = adapters
+    }
+
+    private fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+
+        // You can customize the dialog further using alertDialogBuilder methods
+
+        val alertDialog = alertDialogBuilder.create()
+        alertDialog.show()
+    }
+
+    fun setUpDetals(obj: BusinessDetailData) {
+        if (obj.name != null && obj.name != "") {
+            binding.compTV.setText(obj.name)
+        }
+        if (obj.aboutCompany != null && obj.aboutCompany != "") {
+            binding.aboutcompinfoTV.setText(obj.aboutCompany)
+        }
+        if (!obj.portfolio.isNullOrEmpty() && obj.portfolio[0].url != null && obj.portfolio[0].url!!.isNotEmpty()) {
+            binding.compIV.load(obj.portfolio[0].url)
+        } else {
+            binding.compIV.load(R.drawable.comp2)
         }
 
-       private fun showPopup(context: Context) {
-            val inflater = LayoutInflater.from(context)
-            val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
-
-            val alertDialogBuilder = AlertDialog.Builder(context)
-            alertDialogBuilder.setView(popupView)
-
-            // You can customize the dialog further using alertDialogBuilder methods
-
-            val alertDialog = alertDialogBuilder.create()
-            alertDialog.show()
+        if (obj.averageRating != null) {
+            binding.rBar.rating = obj.averageRating!!.toFloat()
+        } else {
+            binding.rBar.rating = 0.0f
         }
+//        if (obj.location != null && obj.location != "") {
+//            binding.placeTV.setText(obj.location)
+//        }
+
+
 
 
     }
+
+
+}

@@ -17,6 +17,8 @@ import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
@@ -32,6 +34,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
 
+    var businessdetail: ArrayList<Listing> = ArrayList()
     var adapter: RecentSearchAdapter? = null
     var businessListAdapter: RecentSearchTagAdapter? = null
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -47,9 +50,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
-         if (it!=null){
-             businessListAdapter?.updateBusinessList(it)
-         }
+            if (it != null) {
+                businessListAdapter?.updateBusinessList(it)
+            }
+            businessdetail = it as ArrayList<Listing>
         }
     }
 
@@ -87,18 +91,34 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             startActivity(intent)
         }
 
-        businessListAdapter = RecentSearchTagAdapter(requireContext())
+//        businessListAdapter = RecentSearchTagAdapter(requireContext()) { item ->
+//            val intent = Intent(activity, BusinessDetailActivity::class.java)
+//            intent.putExtra("_id", item)
+//            Log.d(TAG, "businessdetailid: ${item}")
+//            startActivity(intent)
+//            // Handle item click (e.g., open details or perform an action)
+////            etABHAAddress.setText(item)
+//        }
+
+        businessListAdapter = RecentSearchTagAdapter(requireContext(),businessdetail)
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
-        binding.basedRecentSearchTagRV.apply{
-            layoutManager = GridLayoutManager(activity,2)
+        binding.basedRecentSearchTagRV.apply {
+            layoutManager = GridLayoutManager(activity, 2)
         }
-        businessListAdapter?.onConnected = {
+        businessListingViewModel.getBusinessListing()
+        businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
-//            intent.putExtra("id", practitionersList.get(it).id.toString())
+            intent.putExtra("_id", id)
+            Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
 
-            businessListingViewModel.getBusinessListing()
+        businessListAdapter?.onImage = {
+            showPopup(requireContext())
+        }
+
+
+
 
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)

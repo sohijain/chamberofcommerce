@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/working_time"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/size_10"
+    android:layout_marginStart="@dimen/margin_40x"
+    android:layout_marginEnd="@dimen/margin_40x"
+    app:cardElevation="@dimen/margin_6x"
+    app:strokeWidth="@dimen/height_2x"
+    app:layout_constraintTop_toBottomOf="@+id/title"
+    android:layout_marginTop="@dimen/margin_5x">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/work_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:ignore="MissingConstraints">
+
+        <TextView
+            android:id="@+id/day"
+            android:layout_width="0dp"
+            android:fontFamily="@font/outfit"
+            android:textColor="@color/black"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/size_20"
+            android:text="Monday"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"/>
+
+        <TextView
+            android:id="@+id/day_time"
+            android:layout_width="0dp"
+            android:fontFamily="@font/outfit"
+            android:textColor="@color/black"
+            android:layout_height="wrap_content"
+            android:text="10:00am"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
