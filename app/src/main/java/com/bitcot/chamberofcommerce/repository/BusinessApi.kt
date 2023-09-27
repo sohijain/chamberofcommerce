@@ -4,12 +4,14 @@ import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
+import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
 import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 interface BusinessApi {
 
@@ -25,7 +27,7 @@ interface BusinessApi {
     @GET("business/DLtmJhw5xVDh8qby0oj7/favorite")
     suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
 
-//    @GET("business/7qD66epMyuqSXEDVePYl/favorite")
-//    suspend fun addremoveFavorite(@Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
+    @PUT("business/{business_id}/review")
+    suspend fun getRating() : Response<RateReviewApiResponse>
 
 }

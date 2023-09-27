@@ -148,6 +148,9 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
     fun addremoveFav(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
+    fun getRating():BusinessApi?{
+        return retrofit.create(BusinessApi::class.java)
+    }
 
 
 
