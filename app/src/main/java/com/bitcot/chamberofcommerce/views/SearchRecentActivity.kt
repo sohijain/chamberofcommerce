@@ -56,7 +56,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
         setUpLoader(businessListingViewModel)
         setUpLoader(categoryListingViewModel)
         initViews()
-//        filterByCategories = intent.getStringExtra("category_id").toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
 
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
@@ -89,11 +88,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.tagRV.apply {
             layoutManager = GridLayoutManager(this@SearchRecentActivity, 3)
         }
-//        categoryadapter?.onConnected = { position, id ->
-//            businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
-//            Log.d(TAG, "category_idddd: ${id}")
-//            intent.putExtra("category_id", id)
-//        }
+        categoryadapter?.onConnected = { position, id ->
+            filterByCategories = id
+            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories)
+            Log.d(TAG, "category_idddd: $id")
+            intent.putExtra("category_id", id)
+        }
         categoryListingViewModel.getCategoryList()
 
 

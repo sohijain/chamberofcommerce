@@ -1,158 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content">
 
-    <androidx.core.widget.NestedScrollView
+    <include
+        android:id="@+id/header"
+        layout="@layout/side_header"/>
+
+    <View
+        android:id="@+id/viewOne"
         android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:background="@color/grey"
+        app:layout_constraintTop_toBottomOf="@+id/tabLayout"/>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="0dp"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
         android:layout_height="wrap_content"
+        app:tabTextAppearance="@style/tab_text"
+        app:tabSelectedTextColor="@color/purple"
+        app:tabTextColor="@color/grey"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        app:layout_constraintTop_toBottomOf="@+id/header"  />
 
-            <include
-                android:id="@+id/header"
-                layout="@layout/side_header"/>
-
-            <TextView
-                android:id="@+id/reviesAndRatingsTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_10x"
-                android:layout_marginStart="@dimen/margin_20x"
-                android:text="@string/reviews_ratings"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:fontFamily="@font/outfit_medium"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/header"/>
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="@dimen/width_80x"
-                android:layout_height="@dimen/height_80x"
-                android:id="@+id/profileCV"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginStart="@dimen/margin_20x"
-                app:cardCornerRadius="@dimen/margin_60x"
-                app:layout_constraintTop_toBottomOf="@+id/reviesAndRatingsTV"
-                app:layout_constraintStart_toStartOf="parent"
-                >
-
-
-                <de.hdodenhof.circleimageview.CircleImageView
-                    android:layout_width="@dimen/width_80x"
-                    android:layout_height="@dimen/height_80x"
-                    android:id = "@+id/profileIV"
-                    android:background="@color/dark_blue"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="BN"
-                    android:textColor="@color/white"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/size_30"
-                    android:layout_marginStart="@dimen/margin_20x"
-                    android:layout_marginTop="@dimen/margin_20x"
-                    android:fontFamily="@font/outfit">
-
-                </TextView>
-
-            </androidx.cardview.widget.CardView>
-
-            <TextView
-                android:id="@+id/profileNameTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@+id/reviesAndRatingsTV"
-                app:layout_constraintStart_toEndOf="@id/profileCV"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:text="@string/business_name"
-                android:textColor="@color/black"
-                android:layout_marginStart="@dimen/margin_10x"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:fontFamily="@font/outfit_bold"/>
-
-            <TextView
-                android:id="@+id/augustTv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/august"
-                android:textColor="@color/primary"
-                android:textSize="15sp"
-                android:layout_marginStart="@dimen/margin_10x"
-                android:layout_marginTop="@dimen/margin_5x"
-                app:layout_constraintStart_toEndOf="@id/profileCV"
-                app:layout_constraintTop_toBottomOf="@id/profileNameTV"
-                android:fontFamily="@font/outfit"/>
-            <TextView
-                android:id="@+id/ratingTV"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/rating"
-                android:textSize="15sp"
-                android:textColor="@color/primary"
-                app:layout_constraintTop_toBottomOf="@id/augustTv"
-                app:layout_constraintStart_toEndOf="@id/profileCV"
-                android:layout_marginStart="@dimen/margin_10x"
-                android:layout_marginTop="@dimen/margin_8x"/>
-
-            <RatingBar
-                android:id="@+id/ratingBar"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_40x"
-                android:scaleX="0.4"
-                android:scaleY="0.4"
-                android:transformPivotX="0dp"
-                android:transformPivotY="16dp"
-                android:progressTint="@color/yellow"
-                android:layout_marginStart="@dimen/margin_5x"
-                app:layout_constraintTop_toBottomOf="@+id/augustTv"
-                app:layout_constraintLeft_toRightOf="@+id/ratingTV" />
-
-            <View
-                android:id="@+id/viewOne"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginLeft="@dimen/margin_20x"
-                android:layout_marginTop="@dimen/margin_20x"
-                android:layout_marginRight="@dimen/margin_20x"
-                android:background="@color/light_grey"
-                app:layout_constraintTop_toBottomOf="@id/ratingTV"/>
-
-            <TextView
-                android:id="@+id/allReviewsTv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_10x"
-                android:layout_marginStart="@dimen/margin_20x"
-                android:text="@string/all_review"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:fontFamily="@font/outfit_bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/viewOne"/>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/allReviewsRV"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_10x"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:listitem="@layout/item_all_reviews"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/allReviewsTv"
-                >
-
-            </androidx.recyclerview.widget.RecyclerView>
-
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
+    <androidx.viewpager.widget.ViewPager
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tabLayout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

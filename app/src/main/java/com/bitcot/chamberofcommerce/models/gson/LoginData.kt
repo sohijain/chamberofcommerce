@@ -5,7 +5,6 @@ import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
 import kotlinx.android.parcel.Parcelize
 
-@Parcelize
 data class LoginData (
     @SerializedName("_id")
     var _id: String? = null,
@@ -20,9 +19,12 @@ data class LoginData (
     @SerializedName("profile")
     var profile: String?= null,
     @SerializedName("active")
-    var active: String?= null,
+    var active: Int?= null,
     @SerializedName("status")
-    var status: String?= null,
+    var status: Int?= null,
     @SerializedName("access_token")
     var access_token: String?= null,
-        ) : Parcelable
+    @SerializedName("own_business")
+    var own_business: ArrayList<OwnBusinessData>? = ArrayList()
+
+        )
