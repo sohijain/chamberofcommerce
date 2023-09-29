@@ -142,10 +142,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnSaveSubmit.setOnClickListener {
-            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-            setupData()
-            showCreatedDialog()
-
             if (edit){
                 editBusinessData()
             }else{

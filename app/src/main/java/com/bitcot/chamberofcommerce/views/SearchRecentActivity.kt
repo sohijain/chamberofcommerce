@@ -2,11 +2,14 @@ package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -114,6 +117,33 @@ class SearchRecentActivity : MyAppCompatActivity() {
             intent.putExtra("_id", id)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
+        }
+        businessListAdapter?.onImage = {position, name ->
+            showPopup(this, name)
+        }
+        businessListAdapter?.onDirection = { position, location ->
+            val location = location
+            if (!location.isNullOrBlank()) {
+                val encodedLocation = Uri.encode(location)
+                val locationUri = Uri.parse("geo:0,0?q=$encodedLocation")
+                val mapIntent = Intent(Intent.ACTION_VIEW, locationUri)
+                mapIntent.setPackage("com.google.android.apps.maps")
+                if (mapIntent.resolveActivity(packageManager) != null) {
+                    startActivity(mapIntent)
+                } else {
+                    val mapUrl = "https://www.google.com/maps/search/?api=1&query=$encodedLocation"
+                    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(mapUrl))
+                    startActivity(webIntent)
+                }
+            }
+        }
+
+        businessListAdapter?.onCall = { position, phone ->
+            val phoneNumber = phone
+            if (!phoneNumber.isNullOrBlank()) {
+                val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phoneNumber"))
+                startActivity(intent)
+            }
         }
 
         if (this.let {
@@ -227,16 +257,18 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
 
 
-    private fun showPopup(context: Context) {
+    fun showPopup(context: Context, businessName: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
+        businessNameTextView.text = businessName
 
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
 
-        // You can customize the dialog further using alertDialogBuilder methods
-
         val alertDialog = alertDialogBuilder.create()
         alertDialog.show()
     }
+
 }
