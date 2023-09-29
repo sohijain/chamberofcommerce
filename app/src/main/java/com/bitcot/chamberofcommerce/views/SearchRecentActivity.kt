@@ -70,7 +70,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
             businessdetail = it as ArrayList<Listing>
         }
 
-        categoryListingViewModel.CategoryListLiveData.observe(this,{
+        categoryListingViewModel.categoryListLiveData.observe(this,{
             categoryadapter?.updateCategoryList(it)
 
         })
