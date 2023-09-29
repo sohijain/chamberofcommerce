@@ -23,6 +23,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
@@ -346,7 +347,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             // Handle the LiveData update here, e.g., update UI or show a dialog
             setupData()
         })
-        viewModel.CategoryListLiveData.observe(this, {
+        viewModel.categoryListLiveData.observe(this, {
             if (it != null)
                 setUpCategoryList(it)
         })
@@ -542,21 +543,26 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     val imageUri = data?.data
 
                     if (imageUri != null) {
-                        // Get the file name from the Uri
-                        val imageName = getFileNameFromUri(imageUri)
+                        val imageName = Utils.getFileNameFromUri(this@BusinessAdditionalDetailActivity, imageUri)
                         Log.d("Image Upload", "Image Name: $imageName") // Debug logging
 
-                        if (!imageName.isNullOrEmpty()) {
+                        if (imageName.isNotEmpty()) {
                             binding.imgBusinessLogo.visibility = View.GONE
                             binding.txtDragDrop3.visibility = View.GONE
                             binding.txtBrowseFilesHere.visibility = View.GONE
                             binding.fullimageIV.visibility = View.VISIBLE
                             binding.fullimageIV.setImageURI(imageUri)
+                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener{
+                                override fun onSuccessListener(downloadUrl: String?) {
+                                    Log.d(TAG, "ImageUpload:::onSuccessListener: downloadUrl:::$downloadUrl")
+                                }
 
-                            // Call the uploadImage method with the image name
-                            FirebaseStorageManager().uploadImage(this, imageUri, imageName)
+                                override fun onFailureListener(exceptionMessage: String?) {
+                                    Log.d(TAG, "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage")
+                                }
+
+                            }).uploadImage(imageUri, imageName)
                         } else {
-                            // Handle the case where imageName is empty or null
                             Log.e("Image Upload", "Invalid Image Name")
                         }
                     } else {
@@ -567,32 +573,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
     }
-
-
-    private fun getFileNameFromUri(uri: Uri): String {
-        var result: String? = null
-        if (uri.scheme == "content") {
-            val cursor = contentResolver.query(uri, null, null, null, null)
-            try {
-                if (cursor != null && cursor.moveToFirst()) {
-                    result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME))
-                    Log.d("Image Upload", "Using DISPLAY_NAME: $result")
-                }
-            } finally {
-                cursor?.close()
-            }
-        }
-        if (result == null) {
-            result = uri.path
-            val cut = result?.lastIndexOf('/')
-            if (cut != -1) {
-                result = result?.substring(cut!! + 1)
-            }
-            Log.d("Image Upload", "Using path: $result")
-        }
-        return result ?: "unknown"
-    }
-
 
     fun pickTime() {
         val dialog = BottomSheetDialog(this)

@@ -10,227 +10,250 @@
         android:orientation="vertical">
 
 
-<include
-    android:id="@+id/header"
-    layout="@layout/side_header">
+        <include
+            android:id="@+id/header"
+            layout="@layout/side_header">
 
-</include>
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="@dimen/padding_20x">
+        </include>
 
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        >
-
-
-    <EditText
-        android:id="@+id/et_event_name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:autofillHints=""
-        android:background="@drawable/edittext"
-        android:gravity="start"
-        android:padding="@dimen/margin_12x"
-        android:hint="@string/event_name"
-        android:inputType="text"
-        android:textColor="@color/black"
-        android:textSize="15sp"
-        android:fontFamily="@font/outfit"/>
-
-        <TextView
-            android:id="@+id/eventNameErrorTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/margin_30x"
-            android:text="@string/required"
-            android:textColor="@color/red"
-            android:textSize="11sp"
-            android:visibility="gone"
-            app:layout_constraintBottom_toTopOf="@+id/spinner_event"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:fontFamily="@font/outfit"/>
-
-
-        <Spinner
-            android:id="@+id/spinner_event"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edittext"
-            android:layout_marginTop="@dimen/height_15x"
-            android:padding="@dimen/padding_12x"
-            android:textColor="@color/black"
-            android:fontFamily="@font/outfit"/>
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_20x">
 
-        <TextView
-            android:id="@+id/tv_frequency"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edittext"
-            android:padding="@dimen/padding_12x"
-            android:hint="@string/from_to"
-            android:drawableEnd="@drawable/fromto"
-            android:layout_marginTop="@dimen/height_15x"
-            android:textColor="@color/black"
-            android:fontFamily="@font/outfit"/>
 
-        <TextView
-            android:id="@+id/tv_time"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edittext"
-            android:padding="@dimen/padding_12x"
-            android:hint="@string/time_"
-            android:drawableEnd="@drawable/timeimg"
-            android:layout_marginTop="@dimen/height_15x"
-            android:textColor="@color/black"
-            android:fontFamily="@font/outfit"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/tv_venue"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/edittext"
-            android:padding="@dimen/padding_12x"
-            android:hint="@string/venue"
-            android:drawableEnd="@drawable/venueimg"
-            android:layout_marginTop="@dimen/height_15x"
-            android:textColor="@color/black"
-            android:fontFamily="@font/outfit"/>
+
+                <EditText
+                    android:id="@+id/et_event_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints=""
+                    android:background="@drawable/edittext"
+                    android:fontFamily="@font/outfit"
+                    android:gravity="start"
+                    android:hint="@string/event_name"
+                    android:inputType="text"
+                    android:padding="@dimen/margin_12x"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/eventNameErrorTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_30x"
+                    android:fontFamily="@font/outfit"
+                    android:text="@string/required"
+                    android:textColor="@color/red"
+                    android:textSize="11sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toTopOf="@+id/spinner_event"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+
+                <Spinner
+                    android:id="@+id/spinner_event"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/height_15x"
+                    android:background="@drawable/edittext"
+                    android:fontFamily="@font/outfit"
+                    android:padding="@dimen/padding_12x"
+                    android:textColor="@color/black" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/height_15x"
+                    android:weightSum="2">
+
+                    <TextView
+                        android:id="@+id/tv_from_date"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext"
+                        android:layout_marginEnd="@dimen/margin_5x"
+                        android:drawableEnd="@drawable/fromto"
+                        android:fontFamily="@font/outfit"
+                        android:hint="@string/from_date"
+                        android:padding="@dimen/padding_12x"
+                        android:textColor="@color/black" />
+
+                    <TextView
+                        android:id="@+id/tv_to_date"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_5x"
+                        android:layout_weight="1"
+                        android:background="@drawable/edittext"
+                        android:drawableEnd="@drawable/fromto"
+                        android:fontFamily="@font/outfit"
+                        android:hint="@string/to_date"
+                        android:padding="@dimen/padding_12x"
+                        android:textColor="@color/black" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/height_15x"
+                    android:background="@drawable/edittext"
+                    android:drawableEnd="@drawable/timeimg"
+                    android:fontFamily="@font/outfit"
+                    android:hint="@string/time_"
+                    android:padding="@dimen/padding_12x"
+                    android:textColor="@color/black" />
+
+                <EditText
+                    android:id="@+id/tv_venue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/height_15x"
+                    android:background="@drawable/edittext"
+                    android:drawableEnd="@drawable/venueimg"
+                    android:fontFamily="@font/outfit"
+                    android:hint="@string/venue"
+                    android:padding="@dimen/padding_12x"
+                    android:textColor="@color/black" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2">
+
+                <EditText
+                    android:id="@+id/edt_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_150x"
+                    android:layout_marginTop="@dimen/margin_15x"
+                    android:background="@drawable/bgborder"
+                    android:fontFamily="@font/outfit"
+                    android:gravity="start"
+                    android:hint="@string/descriptions"
+                    android:padding="@dimen/padding_10x"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/descriptionErrorTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:fontFamily="@font/outfit"
+                android:text="@string/required"
+                android:textColor="@color/red"
+                android:textSize="11sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toTopOf="@+id/tv_addImages"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:weightSum="2">
+
+                <TextView
+                    android:id="@+id/tv_addImages"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/margin_5x"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/outfit"
+                    android:padding="@dimen/padding_5x"
+                    android:text="@string/add_images"
+                    android:textColor="@color/black" />
+
+            </LinearLayout>
+
+            <View
+                android:id="@+id/viewTwo"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="@dimen/margin_3x"
+                android:background="@color/light_grey" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/addImagesLL"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_150x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:background="@drawable/rectangleborder">
+
+                <ImageView
+                    android:id="@+id/fullimageIV"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/height_150x"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/upload"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <ImageView
+                    android:id="@+id/imageIV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_30x"
+                    android:gravity="center"
+                    android:src="@drawable/upload"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/dragTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/outfit"
+                    android:gravity="center"
+                    android:text="@string/drag_drop"
+                    android:textColor="@color/black"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imageIV" />
+
+
+                <TextView
+                    android:id="@+id/browerFileTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/outfit"
+                    android:gravity="center"
+                    android:text="@string/browse_file"
+                    android:textColor="@color/black"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/dragTV" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_saveContinue"
+                style="@style/PrimaryColoredButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_30x"
+                android:fontFamily="@font/outfit"
+                android:gravity="center"
+                android:text="@string/save_continue"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+        </LinearLayout>
+
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:weightSum="2">
-
-        <EditText
-            android:id="@+id/edt_description"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/height_150x"
-            android:layout_marginTop="@dimen/margin_15x"
-            android:background="@drawable/bgborder"
-            android:gravity="start"
-            android:hint="@string/descriptions"
-            android:padding="@dimen/padding_10x"
-            android:textColor="@color/black"
-            android:textSize="15sp"
-            android:fontFamily="@font/outfit"/>
-
-    </LinearLayout>
-    <TextView
-        android:id="@+id/descriptionErrorTV"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/margin_30x"
-        android:text="@string/required"
-        android:textColor="@color/red"
-        android:textSize="11sp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/tv_addImages"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:fontFamily="@font/outfit"/>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_5x"
-        android:weightSum="2">
-
-        <TextView
-            android:id="@+id/tv_addImages"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/margin_5x"
-            android:layout_weight="1"
-            android:padding="@dimen/padding_5x"
-            android:text="@string/add_images"
-            android:textColor="@color/black"
-            android:fontFamily="@font/outfit"/>
-
-    </LinearLayout>
-
-    <View
-        android:id="@+id/viewTwo"
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="@dimen/margin_3x"
-        android:background="@color/light_grey"/>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/addImagesLL"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/height_150x"
-        android:background="@drawable/rectangleborder"
-        android:layout_marginTop="@dimen/margin_10x">
-
-        <ImageView
-            android:id="@+id/fullimageIV"
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/height_150x"
-            android:src="@drawable/upload"
-            android:scaleType="fitXY"
-            android:visibility="gone"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-
-        <ImageView
-            android:id="@+id/imageIV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:src="@drawable/upload"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="@dimen/margin_30x"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/dragTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/drag_drop"
-            android:textColor="@color/black"
-            app:layout_constraintTop_toBottomOf="@+id/imageIV"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:fontFamily="@font/outfit"/>
-
-
-        <TextView
-            android:id="@+id/browerFileTV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="@string/browse_file"
-            android:textColor="@color/black"
-            app:layout_constraintTop_toBottomOf="@+id/dragTV"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            android:fontFamily="@font/outfit"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btn_saveContinue"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/margin_30x"
-        android:text="@string/save_continue"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:textColor="@color/white"
-        android:fontFamily="@font/outfit"
-        style="@style/PrimaryColoredButton"/>
-</LinearLayout>
-
-</LinearLayout>
 </ScrollView>

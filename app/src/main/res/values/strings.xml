@@ -339,6 +339,8 @@
     <string name="posting">Posting publicly</string>
     <string name="share_experience">Share details of your own experience at this place</string>
     <string name="map_key">AIzaSyBuC1kWM0zUMN8AXqxUE0ZoIHle7H6JnbQ</string>
+    <string name="from_date">From Date</string>
+    <string name="to_date">To Date</string>
 
 </resources>
 

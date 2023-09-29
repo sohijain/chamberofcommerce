@@ -74,7 +74,6 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
     }
 
     override fun getItemCount(): Int {
-        Log.d(ContentValues.TAG, "getItemCount: ${businessList.size}")
         return businessList.size
     }
 

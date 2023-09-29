@@ -9,9 +9,10 @@ import android.widget.ArrayAdapter
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SpinnerEventAdapter (context: Context, resource: Int, objects: Array<String>):
-    ArrayAdapter<String>(context, resource, objects) {
+class SpinnerEventAdapter(context: Context, resource: Int, objects: ArrayList<CategoryListData>) :
+    ArrayAdapter<CategoryListData>(context, resource, objects) {
     override fun isEnabled(position: Int): Boolean {
         // Disable the hint item so that it's not selectable
         return position != 0

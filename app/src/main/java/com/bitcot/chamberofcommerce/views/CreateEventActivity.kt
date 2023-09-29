@@ -15,24 +15,36 @@ import android.widget.NumberPicker
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultCallback
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerEventAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateEventBinding
+import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.github.dhaval2404.imagepicker.ImagePicker
+import com.google.android.libraries.places.api.model.Place
+import com.google.android.libraries.places.widget.Autocomplete
+import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONObject
 import java.text.SimpleDateFormat
-import java.util.ArrayList
 import java.util.Calendar
 import java.util.Locale
+import kotlin.collections.ArrayList
 
 class CreateEventActivity : MyAppCompatActivity() {
     private val calendar = Calendar.getInstance()
@@ -42,11 +54,22 @@ class CreateEventActivity : MyAppCompatActivity() {
     private val TIME_PICKER_INTERVAL = 15
     var time: String? = ""
     var railwayFormat1: String? = ""
+    private var uploadedImageUrl: String? = ""
+    private var location: String = ""
+    private var selectedLat: Double = 0.0
+    private var selectedLng: Double = 0.0
+
+    private var arrCategoryList: ArrayList<CategoryListData> = ArrayList()
+    private var categoryAdapter: SpinnerEventAdapter? = null
 
     val binding by viewBinding(ActivityCreateEventBinding::inflate)
 
     val viewModel by lazy {
         ViewModelProvider(this)[CategoryViewModel::class.java]
+    }
+
+    private val createViewModel: BusinessViewModel by lazy {
+        ViewModelProvider(this).get(BusinessViewModel::class.java)
     }
 
     private val businessMarketingViewModel: BusinessMarketingViewModel by lazy {
@@ -72,23 +95,14 @@ class CreateEventActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
 
-        updateDateInView()
-        val spinner = findViewById<Spinner>(R.id.spinner_event)
+        viewModel.getCategoryList()
 
-        val adapter = SpinnerEventAdapter(this, R.layout.spinner_event, listing)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter
-        spinner?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+        binding.spinnerEvent?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) {
             }
 
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                spinner.setSelection(position)
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                binding.spinnerEvent.setSelection(position)
             }
 
         }
@@ -98,25 +112,119 @@ class CreateEventActivity : MyAppCompatActivity() {
             if (isValidate()) {
                 val obj = JSONObject()
                 val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                val businessId = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
                 obj.put("title", binding.etEventName.text.toString().trim())
                 obj.put("description", binding.edtDescription.text.toString().trim())
                 obj.put("event_type", 1)
-                obj.put("image", "")
-                obj.put("start_date", "")
-                obj.put("end_date", binding.tvFrequency.text.toString().trim())
+                obj.put("category_id", "category_id")
+                obj.put("image", uploadedImageUrl)
+                obj.put("start_date", binding.tvFromDate.text.toString().trim())
+                obj.put("end_date", binding.tvToDate.text.toString().trim())
+                obj.put("time", "time")
+                obj.put("address", "address")
+                obj.put("latitude", selectedLat.toString())
+                obj.put("longitude", selectedLng.toString())
                 obj.put("user_id", userId)
-                obj.put("business_id", "Zveqq76BiTelSpyauOBM")
+                obj.put("business_id", businessId)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
                 businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
             }
         }
-        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
-        dateTextView.text = dateTextView.hint
-        binding.tvFrequency.setOnClickListener {
-            showDatePickerDialog()
+
+        binding.tvFromDate.setOnClickListener {
+            showDatePickerDialog(binding.tvFromDate)
         }
 
+        binding.tvToDate.setOnClickListener {
+            showDatePickerDialog(binding.tvToDate)
+        }
+
+        binding.tvVenue.setOnClickListener {
+            createViewModel.setLocation()
+            startAutocompleteIntent((getString(R.string.location)))
+        }
+
+        viewModel.categoryListLiveData.observe(this) {
+            if (it != null) {
+                arrCategoryList.clear()
+                arrCategoryList.addAll(it)
+                categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)
+                categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                binding.spinnerEvent.adapter = categoryAdapter
+            }
+        }
+    }
+
+    private fun startAutocompleteIntent(location: String) {
+        val fields = listOf(
+            Place.Field.ID,
+            Place.Field.NAME,
+            Place.Field.ADDRESS,
+            Place.Field.LAT_LNG
+        )
+        this.location = location
+        val intent =
+            Autocomplete.IntentBuilder(AutocompleteActivityMode.FULLSCREEN, fields).build(this)
+        startAutocomplete.launch(intent)
+    }
+
+    private val startAutocomplete: ActivityResultLauncher<Intent> = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+        (ActivityResultCallback<ActivityResult> { result: ActivityResult ->
+            val status = Autocomplete.getStatusFromIntent(result.data)
+            COCLog.e(TAG, status.toString())
+            if (result.resultCode === RESULT_OK) {
+                val intent: Intent? = result.data
+                if (intent != null) {
+                    val place = Autocomplete.getPlaceFromIntent(intent)
+                    setLocationName(place.address)
+                    val locationName = place.address
+                    val city = place.name
+                    val zipcode = if (place.addressComponents?.asList()
+                            ?.any { it.types.contains("postal_code") } == true
+                    ) {
+                        place.addressComponents?.asList()
+                            ?.find { it.types.contains("postal_code") }?.name ?: ""
+                    } else {
+                        ""
+                    }
+
+                    val country = if (place.addressComponents?.asList()
+                            ?.any { it.types.contains("country") } == true
+                    ) {
+                        place.addressComponents?.asList()
+                            ?.find { it.types.contains("country") }?.name ?: ""
+                    } else {
+                        ""
+                    }
+
+                    selectedLat = place.latLng?.latitude ?: 0.0
+                    selectedLng = place.latLng?.longitude ?: 0.0
+
+                    intent.putExtra("locationName", locationName)
+                    intent.putExtra("city", city)
+                    intent.putExtra("zipcode", zipcode)
+                    intent.putExtra("country", country)
+                    intent.putExtra("latitude", selectedLat)
+                    intent.putExtra("longitude", selectedLng)
+
+                    COCLog.d(TAG, "Place: " + place.address)
+                    Log.d(TAG, "Place: " + place.toString())
+                }
+            } else if (result.getResultCode() === RESULT_CANCELED) {
+                COCLog.i(TAG, "User canceled autocomplete")
+            }
+        } as ActivityResultCallback<ActivityResult>?)!!
+    )
+
+    private fun setLocationName(name: String?) {
+        createViewModel.locationName.postValue(location)
+        createViewModel.locationName.observe(this, Observer {
+            if (it == getString(R.string.location)) {
+                binding.tvVenue.setText(name)
+            }
+        })
     }
 
     fun setUpTime(data: String) {
@@ -217,7 +325,15 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        // Implement your observers if needed
+        viewModel.categoryListLiveData.observe(this, {
+            if (it != null) {
+                arrCategoryList.clear()
+                arrCategoryList.addAll(it)
+                categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)
+                categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                binding.spinnerEvent.adapter = categoryAdapter
+            }
+        })
     }
 
     override fun onErrorCalled(it: String?) {
@@ -260,13 +376,14 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     private fun openCamera() {
-        // Create an Intent to capture a photo
-        val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-        startActivityForResult(cameraIntent, CAMERA_REQUEST)
+        /*val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        startActivityForResult(cameraIntent, CAMERA_REQUEST)*/
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(CAMERA_REQUEST)
     }
 
     private fun openGallery() {
-        // Create an Intent to pick an image from the gallery
         val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)
     }
@@ -276,32 +393,64 @@ class CreateEventActivity : MyAppCompatActivity() {
 
         if (resultCode == RESULT_OK) {
             if (requestCode == CAMERA_REQUEST) {
-                // Photo was captured from the camera, and you can handle the captured image here.
                 val photo = data?.extras?.get("data") as Bitmap?
-                // Set this photo as the selected image
-                selectedImageBitmap = photo
-                // You can set this photo in your ImageView or upload it as needed.
-                binding.fullimageIV.setImageBitmap(photo)
-                binding.fullimageIV.visibility = View.VISIBLE
-                binding.imageIV.visibility = View.GONE
-                binding.dragTV.visibility = View.GONE
-                binding.browerFileTV.visibility = View.INVISIBLE
+                val imageUri = data?.data
+                if (imageUri != null) {
+                    val imageName = Utils.getFileNameFromUri(this@CreateEventActivity, imageUri)
+                    if (imageName.isNotEmpty()) {
+                        selectedImageBitmap = photo
+                        binding.fullimageIV.setImageBitmap(photo)
+                        binding.fullimageIV.visibility = View.VISIBLE
+                        binding.imageIV.visibility = View.GONE
+                        binding.dragTV.visibility = View.GONE
+                        binding.browerFileTV.visibility = View.INVISIBLE
+                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            override fun onSuccessListener(downloadUrl: String?) {
+                                uploadedImageUrl = downloadUrl
+                            }
+
+                            override fun onFailureListener(exceptionMessage: String?) {
+                                Log.d(
+                                    TAG,
+                                    "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                )
+                            }
+
+                        }).uploadImage(imageUri, imageName)
+                    }
+                }
+
             } else if (requestCode == GALLERY_REQUEST) {
-                // Photo was selected from the gallery, and you can handle the selected image here.
                 val selectedImageUri = data?.data
                 val resolver = contentResolver
                 try {
-                    // Load the selected image as a bitmap
-                    val inputStream = resolver.openInputStream(selectedImageUri!!)
-                    val selectedImage = BitmapFactory.decodeStream(inputStream)
-                    // Set this image as the selected image
-                    selectedImageBitmap = selectedImage
-                    // You can set this image in your ImageView or upload it as needed.
-                    binding.fullimageIV.setImageBitmap(selectedImage)
-                    binding.fullimageIV.visibility = View.VISIBLE
-                    binding.imageIV.visibility = View.GONE
-                    binding.dragTV.visibility = View.GONE
-                    binding.browerFileTV.visibility = View.INVISIBLE
+                    val imageName =
+                        Utils.getFileNameFromUri(this@CreateEventActivity, selectedImageUri!!)
+                    if (imageName.isNotEmpty()) {
+                        val inputStream = resolver.openInputStream(selectedImageUri!!)
+                        val selectedImage = BitmapFactory.decodeStream(inputStream)
+                        selectedImageBitmap = selectedImage
+                        binding.fullimageIV.setImageBitmap(selectedImage)
+                        binding.fullimageIV.visibility = View.VISIBLE
+                        binding.imageIV.visibility = View.GONE
+                        binding.dragTV.visibility = View.GONE
+                        binding.browerFileTV.visibility = View.INVISIBLE
+                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            override fun onSuccessListener(downloadUrl: String?) {
+                                uploadedImageUrl = downloadUrl
+                            }
+
+                            override fun onFailureListener(exceptionMessage: String?) {
+                                Log.d(
+                                    TAG,
+                                    "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                )
+                            }
+
+                        }).uploadImage(selectedImageUri, imageName)
+
+                    }
+
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
@@ -310,13 +459,13 @@ class CreateEventActivity : MyAppCompatActivity() {
 
     }
 
-    private fun showDatePickerDialog() {
+    private fun showDatePickerDialog(textview: TextView) {
         val dateSetListener =
             DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
                 calendar.set(Calendar.YEAR, year)
                 calendar.set(Calendar.MONTH, monthOfYear)
                 calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
-                updateDateInView()
+                updateDateInView(textview)
             }
 
         val datePickerDialog = DatePickerDialog(
@@ -329,9 +478,8 @@ class CreateEventActivity : MyAppCompatActivity() {
         datePickerDialog.show()
     }
 
-    private fun updateDateInView() {
-        val dateTextView = findViewById<TextView>(R.id.tv_frequency)
-        dateTextView.text = dateFormat.format(calendar.time)
+    private fun updateDateInView(textview: TextView) {
+        textview.text = dateFormat.format(calendar.time)
     }
 
     private fun isValidate(): Boolean {
