@@ -101,7 +101,6 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
     fun updateBusinessList(list: List<Listing>) {
         businessList.clear()
         businessList.addAll(list)
-        businessList.sortWith(compareBy { it.name?.toLowerCase() })
         notifyDataSetChanged()
 
     }

@@ -36,7 +36,6 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
-//    private lateinit var businessList: ArrayList<businessDetaildata>
     var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
@@ -49,6 +48,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
     val viewModel: BusinessListingViewModel by lazy {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -219,6 +219,12 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             startActivity(emailIntent)
             startActivity(emailIntent)
 
+        }
+
+        binding.compIV.setOnClickListener {
+            val intent = Intent(this,CreateBuisnessActivity::class.java)
+            intent.putExtra("edit", true)
+            startActivity(intent)
         }
 
     }

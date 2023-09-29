@@ -103,7 +103,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
     fun updateBusinessList(list: List<Listing>) {
         businessList.clear()
         businessList.addAll(list)
-        businessList.sortWith(compareBy { it.name?.toLowerCase() })
+//        businessList.sortWith(compareBy { it.name?.toLowerCase() })
         notifyDataSetChanged()
 
     }

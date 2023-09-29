@@ -16,6 +16,7 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
     val BusniessTypeListLiveData: MutableLiveData<ArrayList<BusinessTypeListData>> = MutableLiveData()
     val locationName: MutableLiveData<String> = MutableLiveData()
     val CreateNewBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
+    val EditBusinessLiveData: MutableLiveData<CreateNewBusinessData?> = MutableLiveData()
 
     fun CreateNewBusiness(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
@@ -36,7 +37,25 @@ class BusinessViewModel(application: Application) : MyBaseViewModel(application)
         }
     }
 
-    var specialityMap: Map<String?, List<BusinessTypeListData>> = mutableMapOf()
+    fun vieweditbusiness(id: String, gsonObject: JsonObject) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.business()
+            val response = request?.editbusiness(id , gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    EditBusinessLiveData.postValue(apiResponse.createNewBusinessData)
+
+                } else {
+                    if (!apiResponse!!.messages.isNullOrEmpty())
+                        errorLiveData.postValue(apiResponse.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
     fun getBusniessTypeLIst() {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)

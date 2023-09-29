@@ -73,9 +73,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
     var dialog: BottomSheetDialog? = null
-    private val portfolio = JSONObject()
-
-    //    private var isAvailable = 0
+    lateinit var _id: String
+    var edit: Boolean = false
     private lateinit var operationHours: JSONObject
     var orderCounter = 0
     private var selectedDay: String = ""
@@ -102,6 +101,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         setUpLoader(createViewModel)
         viewModel.getCategoryList()
         operationHours = JSONObject()
+        edit = intent.getBooleanExtra("edit", false)
+        _id = intent.getStringExtra("_id").toString()
         locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         city = intent.getStringExtra("city").toString()
         zipcode = intent.getStringExtra("zipcode").toString()
@@ -140,11 +141,19 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             pickTime()
         }
 
-
         binding.btnSaveSubmit.setOnClickListener {
             Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
             setupData()
             showCreatedDialog()
+
+            if (edit){
+                editBusinessData()
+            }else{
+                Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
+                setupData()
+                showCreatedDialog()
+            }
+
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -229,33 +238,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnTue.setOnClickListener {
-            /*  isAvailable[0] = if (binding.checkbox.isChecked) 1 else 0
-          // Get the selected time from the time picker
-          val startTime = binding.timePicker.text.toString()
-          val endTime = binding.timePickerTo.text.toString()
-
-          selectedTimesMap["Tuesday"] = Pair(startTime, endTime)
-          // Check if data for Tuesday already exists in the list
-          val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-
-          if (existingData != null) {
-              // Tuesday data already exists, update it
-              existingData.startTime = startTime
-              existingData.endTime = endTime
-          } else {
-              // Tuesday data doesn't exist, create a new entry and assign the order
-              val newTuesdayData = DayTimeData("Tuesday")
-              newTuesdayData.startTime = startTime
-              newTuesdayData.endTime = endTime
-              dayTimeDataList.add(newTuesdayData)
-
-              // Assign the order based on the orderCounter and increment it
-              newTuesdayData.order = ++orderCounter
-
-              // Reset the time picker values only when adding a new entry
-              binding.timePicker.text = ""
-              binding.timePickerTo.text = ""
-          }*/
             selectedDay = "Tuesday"
             updateDayButtonColors()
         }
@@ -271,13 +253,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnFri.setOnClickListener {
-
             selectedDay = "Friday"
             updateDayButtonColors()
         }
 
         binding.btnSat.setOnClickListener {
-
             selectedDay = "Saturday"
             updateDayButtonColors()
         }
@@ -316,16 +296,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
 
+        if (edit){
+            binding.btnSaveSubmit.text = "Update"
+        }
+
     }
 
     private fun updateDayButtonColors() {
-        /* binding.btnMon.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnTue.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnWed.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnThur.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnFri.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnSat.setBackgroundResource(R.drawable.btn_days_background)
-         binding.btnSun.setBackgroundResource(R.drawable.btn_days_background)*/
         binding.checkbox.isChecked = false
         when (selectedDay) {
             "Monday" -> {
@@ -350,6 +327,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         viewModel.categoryListLiveData.observe(this, {
             if (it != null)
                 setUpCategoryList(it)
+        })
+
+        createViewModel.EditBusinessLiveData.observe(this,{
+
+
         })
     }
 
@@ -742,6 +724,91 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private fun changeBackgroundColor(selectedColor: Int) {
         currentBackgroundColor = selectedColor
         //  root.setBackgroundColor(selectedColor)
+    }
+
+    fun editBusinessData() {
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val obj = JSONObject()
+        obj.put("user_id", UserId)
+        obj.put("business_type_id", listingId)
+        obj.put("name", name)
+        obj.put("email", email)
+        obj.put("phone", phone)
+        obj.put("website", website)
+        obj.put("company_name", "company_name")
+        obj.put("position", "position_name")
+        obj.put("location", locationName)
+        obj.put("city", city)
+        obj.put("zipcode", zipcode)
+        obj.put("country", country)
+        obj.put("brand_color", binding.edtBrandcolor.text.toString())
+        obj.put("latitude", latitude);
+        obj.put("longitude", longitude);
+        obj.put("announcement", "")
+        obj.put("description", description)
+        obj.put("about_company", "")
+
+        val category = JSONObject()
+        category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
+        category.put("name", "")
+
+        val portfolio = JSONObject()
+        portfolio.put("name", "")
+        portfolio.put("url", "")
+        portfolio.put("order", "")
+        portfolio.put("type", "")
+
+        val linkedIn = JSONObject()
+        linkedIn.put("name", "LinkedIn")
+        linkedIn.put("url", binding.edtLinkedin.text.toString())
+        linkedIn.put("order", "1")
+        val facebook = JSONObject()
+        facebook.put("name", "Facebook")
+        facebook.put("url", binding.edtFacebook.text.toString())
+        facebook.put("order", "2")
+
+        val twitter = JSONObject()
+        twitter.put("name", "Twitter")
+        twitter.put("url", binding.edtTwitter.text.toString())
+        twitter.put("order", "3")
+        val instagram = JSONObject()
+        instagram.put("name", "Instagram")
+        instagram.put("url", binding.edtTwitter.text.toString())
+        instagram.put("order", "4")
+
+        val operatingHoursarray = JSONArray()
+
+        for (i in 0 until 7) {
+            val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
+            val operationHours = JSONObject()
+            operationHours.put("day", getDayOfWeekName(i))
+            operationHours.put("start_time", dayTimeData?.startTime ?: "")
+            operationHours.put("end_time", dayTimeData?.endTime ?: "")
+            operationHours.put("is_available", isAvailable[i])
+            operationHours.put("order", dayTimeData?.order ?: 0)
+            operatingHoursarray.put(operationHours)
+        }
+
+        val categoryarray = JSONArray()
+        categoryarray.put(category)
+
+        val portfolioarray = JSONArray()
+        portfolioarray.put(portfolio)
+
+        val socialMediaarray = JSONArray()
+        socialMediaarray.put(linkedIn)
+        socialMediaarray.put(facebook)
+        socialMediaarray.put(twitter)
+        socialMediaarray.put(instagram)
+
+
+        obj.put("category", categoryarray)
+        obj.put("portfolio", portfolioarray)
+        obj.put("social_media_link", socialMediaarray)
+        obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        createViewModel.vieweditbusiness(_id,gsonObject)
     }
 
 

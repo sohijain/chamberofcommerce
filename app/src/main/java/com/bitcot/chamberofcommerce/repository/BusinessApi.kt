@@ -46,4 +46,7 @@ interface BusinessApi {
 
     @PUT("business/{business_id}/favorite")
     suspend fun addRemoveFavorite(@Path("business_id") businessId : String, @Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
+
+    @PUT("business/{id}")
+    suspend fun editbusiness(@Path("id") id : String, @Body gsonObject: JsonObject) : Response<CreateNewBusinessApiResponse>
 }

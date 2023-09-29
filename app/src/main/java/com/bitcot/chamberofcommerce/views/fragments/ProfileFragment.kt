@@ -8,12 +8,14 @@ import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.OfferAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.AboutUsActivity
+import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.ChangePasswordActivity
 import com.bitcot.chamberofcommerce.views.ContactUsActivity
 import com.bitcot.chamberofcommerce.views.MyBussinessActivity
@@ -68,9 +70,19 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
         binding.myBussinessTv.setOnClickListener {
-            val intent = Intent(activity, CreateBuisnessActivity::class.java)
-            startActivity(intent)
+            val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
+
+            if (ownBusinessList!!.size == 0) {
+                val intent = Intent(activity, CreateBuisnessActivity::class.java)
+                startActivity(intent)
+            } else if (ownBusinessList.size == 1) {
+                val businessId = ownBusinessList[0]._id
+                val intent = Intent(activity, BusinessDetailActivity::class.java)
+                intent.putExtra("_id", businessId)
+                startActivity(intent)
+            }
         }
+
         binding.myBusninessActivityTV.setOnClickListener {
             val intent = Intent(activity, MyBussinessActivity::class.java)
             startActivity(intent)
@@ -128,6 +140,8 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
 
         alertDialog.show()
     }
+
+
 
 
 
