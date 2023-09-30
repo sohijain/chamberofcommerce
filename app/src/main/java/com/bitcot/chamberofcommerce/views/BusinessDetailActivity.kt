@@ -120,7 +120,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
 
         binding.clickHereTv.setOnClickListener {
-//            intent.putExtra("_id",_id)
+            intent.putExtra("_id",_id)
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
             startActivity(intent)
         }

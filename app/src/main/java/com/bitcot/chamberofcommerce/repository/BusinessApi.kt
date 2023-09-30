@@ -40,7 +40,7 @@ interface BusinessApi {
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
     @PUT("business/{business_id}/review")
-    suspend fun getRating(businessId: String, gsonObject: JsonObject): Response<RateReviewApiResponse>
+    suspend fun getRating(@Path("business_id") businessId: String,@Body gsonObject: JsonObject): Response<RateReviewApiResponse>
 
     @GET("business/{id}?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessDetails(@Path("id")id: String) : Response<BusinessDetailsApiResponse>
