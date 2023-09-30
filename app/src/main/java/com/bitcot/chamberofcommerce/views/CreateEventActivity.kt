@@ -15,6 +15,7 @@ import android.widget.NumberPicker
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -58,6 +59,8 @@ class CreateEventActivity : MyAppCompatActivity() {
     private var location: String = ""
     private var selectedLat: Double = 0.0
     private var selectedLng: Double = 0.0
+    private var selectedAddress: String = ""
+    private var selectedCategoryId: String = ""
 
     private var arrCategoryList: ArrayList<CategoryListData> = ArrayList()
     private var categoryAdapter: SpinnerEventAdapter? = null
@@ -76,24 +79,14 @@ class CreateEventActivity : MyAppCompatActivity() {
         ViewModelProvider(this)[BusinessMarketingViewModel::class.java]
     }
 
-    val listing =
-        arrayOf(
-            "Cultural and Arts Events",
-            "Recreational and Sporting Events",
-            "Educational and Workshops",
-            "Community Service and Volunteering",
-            "Social and Networking Events",
-            "Health and Wellness Events",
-            "Community Planning and Engagement",
-            "Women Welfare Event"
-        )
-
-    // Variable to store the selected image
     private var selectedImageBitmap: Bitmap? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(viewModel)
+        setUpLoader(createViewModel)
+        setUpLoader(businessMarketingViewModel)
 
         viewModel.getCategoryList()
 
@@ -103,6 +96,7 @@ class CreateEventActivity : MyAppCompatActivity() {
 
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 binding.spinnerEvent.setSelection(position)
+                selectedCategoryId = arrCategoryList[position].Id.toString()
             }
 
         }
@@ -116,12 +110,12 @@ class CreateEventActivity : MyAppCompatActivity() {
                 obj.put("title", binding.etEventName.text.toString().trim())
                 obj.put("description", binding.edtDescription.text.toString().trim())
                 obj.put("event_type", 1)
-                obj.put("category_id", "category_id")
+                obj.put("category_id", selectedCategoryId)
                 obj.put("image", uploadedImageUrl)
                 obj.put("start_date", binding.tvFromDate.text.toString().trim())
                 obj.put("end_date", binding.tvToDate.text.toString().trim())
-                obj.put("time", "time")
-                obj.put("address", "address")
+                obj.put("time", binding.tvTime.text.toString())
+                obj.put("address", selectedAddress)
                 obj.put("latitude", selectedLat.toString())
                 obj.put("longitude", selectedLng.toString())
                 obj.put("user_id", userId)
@@ -152,6 +146,13 @@ class CreateEventActivity : MyAppCompatActivity() {
                 categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)
                 categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 binding.spinnerEvent.adapter = categoryAdapter
+            }
+        }
+
+        businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
+            if (it != null) {
+                Toast.makeText(this@CreateEventActivity, "Business event created successfully", Toast.LENGTH_SHORT).show()
+                finish()
             }
         }
     }
@@ -201,6 +202,7 @@ class CreateEventActivity : MyAppCompatActivity() {
 
                     selectedLat = place.latLng?.latitude ?: 0.0
                     selectedLng = place.latLng?.longitude ?: 0.0
+                    selectedAddress = place.address?.toString() ?: ""
 
                     intent.putExtra("locationName", locationName)
                     intent.putExtra("city", city)
@@ -325,7 +327,7 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        viewModel.categoryListLiveData.observe(this, {
+        viewModel.categoryListLiveData.observe(this) {
             if (it != null) {
                 arrCategoryList.clear()
                 arrCategoryList.addAll(it)
@@ -333,7 +335,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                 categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 binding.spinnerEvent.adapter = categoryAdapter
             }
-        })
+        }
     }
 
     override fun onErrorCalled(it: String?) {
@@ -384,8 +386,11 @@ class CreateEventActivity : MyAppCompatActivity() {
     }
 
     private fun openGallery() {
-        val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        startActivityForResult(galleryIntent, GALLERY_REQUEST)
+        /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(GALLERY_REQUEST)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SpinnerEventAdapter(context: Context, resource: Int, objects: ArrayList<CategoryListData>) :
+class SpinnerEventAdapter(context: Context, resource: Int, var objects: ArrayList<CategoryListData>) :
     ArrayAdapter<CategoryListData>(context, resource, objects) {
     override fun isEnabled(position: Int): Boolean {
         // Disable the hint item so that it's not selectable
@@ -24,7 +24,8 @@ class SpinnerEventAdapter(context: Context, resource: Int, objects: ArrayList<Ca
         val view = LayoutInflater.from(context).inflate(R.layout.spinner_event, parent, false)
         val textView = view.findViewById<TextView>(android.R.id.text1)
 
-        val item = getItem(position)
+//        val item = getItem(position)
+        val item = objects[position].name
 
         if (item != null) {
             textView.text = item.toString() // Set the text based on the data item

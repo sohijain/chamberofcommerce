@@ -32,14 +32,15 @@ class CreateNewBusinessMarketingApiResponse : BaseApiResponse() {
             if (jsonObject.has("message")) {
                 createNewBusinessApi.messages = jsonObject.get("message").asString
             }
-            if (jsonObject.has("error")) {
-                createNewBusinessApi.error = jsonObject.get("error").asString
+            val bodyJsonObject = jsonObject.get("body").asJsonObject
+            if (bodyJsonObject.has("error") && bodyJsonObject.get("error") != null) {
+                createNewBusinessApi.error = bodyJsonObject.get("error").asString
             }
-            if (jsonObject.has("errorMessages")) {
-                createNewBusinessApi.errorMessages = jsonObject.get("errorMessages").asString
+            if (bodyJsonObject.has("errorMessages") && bodyJsonObject.get("errorMessages") != null) {
+                createNewBusinessApi.errorMessages = bodyJsonObject.get("errorMessages").asString
             }
-            if (jsonObject.has("validationMessages")) {
-                createNewBusinessApi.messages = jsonObject.get("validationMessages").asString
+            if (bodyJsonObject.has("validationMessages") && bodyJsonObject.get("validationMessages") != null) {
+                createNewBusinessApi.messages = bodyJsonObject.get("validationMessages").asString
             }
             return createNewBusinessApi
         }
