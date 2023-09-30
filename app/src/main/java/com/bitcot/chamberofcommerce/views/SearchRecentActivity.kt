@@ -238,18 +238,21 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
 
         binding.alphabeticalAtoZTV.setOnClickListener {
-            if (binding.alphabeticalAtoZTV.isChecked) {
-                binding.alphabeticalZtoATV.isChecked = false
-                businessListingViewModel.getBusinessListing("asc",filterByCategories)
+            if (!binding.alphabeticalAtoZTV.isChecked) {
+                return@setOnClickListener
             }
+            binding.alphabeticalZtoATV.isChecked = false
+            businessListingViewModel.getBusinessListing("desc", filterByCategories)
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
-            if (binding.alphabeticalZtoATV.isChecked) {
-                binding.alphabeticalAtoZTV.isChecked = false
-                businessListingViewModel.getBusinessListing("desc",filterByCategories)
+            if (!binding.alphabeticalZtoATV.isChecked) {
+                return@setOnClickListener
             }
+            binding.alphabeticalAtoZTV.isChecked = false
+            businessListingViewModel.getBusinessListing("asc", filterByCategories)
         }
+
 
 
     }
