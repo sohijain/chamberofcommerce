@@ -1,36 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    tools:context=".views.CreateBuisnessActivity">
-<include layout="@layout/side_header"
-    android:id="@+id/headerLL"></include>
+    android:layout_height="match_parent">
 
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:context=".views.CreateBuisnessActivity">
 
+        <include
+            android:id="@+id/headerLL"
+            layout="@layout/side_header"></include>
 
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="@dimen/margin_20x"
-            app:layout_constraintTop_toBottomOf="@id/headerLL"
-            >
+            app:layout_constraintTop_toBottomOf="@id/headerLL">
+
             <TextView
                 android:id="@+id/txt_basicdetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                android:text="@string/basic_detail"
-                android:textSize="20sp"
-                android:textColor="@color/primary"
                 android:fontFamily="@font/outfit"
+                android:text="@string/basic_detail"
+                android:textColor="@color/primary"
+                android:textSize="20sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
 
                 >
 
@@ -41,26 +41,43 @@
                 android:id="@+id/spinner_typeListing"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                app:layout_constraintTop_toBottomOf="@id/txt_basicdetail"
+                android:layout_marginTop="@dimen/height_25x"
                 android:background="@drawable/edittext"
-                android:layout_marginTop="@dimen/height_25x">
+                app:layout_constraintTop_toBottomOf="@id/txt_basicdetail">
 
             </Spinner>
 
+            <TextView
+                android:id="@+id/tv_business_type_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/spinner_typeListing" />
+
             <EditText
                 android:id="@+id/edt_businessName"
-                android:hint="@string/business_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/spinner_typeListing"
-                android:padding="@dimen/margin_12x"
-                android:background="@drawable/edittext"
                 android:layout_marginTop="@dimen/height_20x"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/outfit"
+                android:hint="@string/business_name"
+                android:padding="@dimen/margin_12x"
                 android:textSize="16sp"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/tv_business_type_required"/>
 
-            </EditText>
-
+            <TextView
+                android:id="@+id/tv_business_name_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_businessName" />
 
             <EditText
                 android:id="@+id/edt_business_description"
@@ -70,90 +87,142 @@
                 android:layout_weight="1"
                 android:autofillHints=""
                 android:background="@drawable/edittext"
+                android:fontFamily="@font/outfit"
                 android:gravity="start"
                 android:hint="@string/business_description"
                 android:inputType="text"
-                app:layout_constraintTop_toBottomOf="@id/edt_businessName"
                 android:padding="@dimen/padding_10x"
                 android:textColor="@color/black"
                 android:textSize="16sp"
-                android:fontFamily="@font/outfit"/>
+                app:layout_constraintTop_toBottomOf="@id/tv_business_name_required" />
+
+            <TextView
+                android:id="@+id/tv_business_description_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_business_description" />
+
             <EditText
                 android:id="@+id/edt_businessEmail"
-                android:hint="@string/business_email"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/margin_12x"
-                android:textSize="16sp"
-                android:background="@drawable/edittext"
-                app:layout_constraintTop_toBottomOf="@id/edt_business_description"
                 android:layout_marginTop="@dimen/height_20x"
+                android:background="@drawable/edittext"
                 android:fontFamily="@font/outfit"
-                >
+                android:hint="@string/business_email"
+                android:padding="@dimen/margin_12x"
+                android:inputType="textEmailAddress"
+                android:textSize="16sp"
+                app:layout_constraintTop_toBottomOf="@id/tv_business_description_required"/>
 
-            </EditText>
+            <TextView
+                android:id="@+id/tv_business_email_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_businessEmail" />
 
             <EditText
                 android:id="@+id/edt_businessPhone"
-                android:hint="@string/business_phoneno"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="@dimen/margin_12x"
-                android:background="@drawable/edittext"
-                android:textSize="16sp"
-                android:inputType="number"
-                app:layout_constraintTop_toBottomOf="@id/edt_businessEmail"
                 android:layout_marginTop="@dimen/height_20x"
-                android:fontFamily="@font/outfit">
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/outfit"
+                android:hint="@string/business_phoneno"
+                android:inputType="number"
+                android:digits="0123456789"
+                android:padding="@dimen/margin_12x"
+                android:textSize="16sp"
+                android:maxLength="10"
+                app:layout_constraintTop_toBottomOf="@id/tv_business_email_required">
 
             </EditText>
+
+            <TextView
+                android:id="@+id/tv_business_phone_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_businessPhone" />
 
             <EditText
                 android:id="@+id/edt_locations"
-                android:hint="@string/location"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_20x"
+                android:background="@drawable/edittext"
+                android:clickable="true"
                 android:drawableEnd="@drawable/map"
+                android:focusable="false"
+                android:fontFamily="@font/outfit"
+                android:hint="@string/location"
                 android:padding="@dimen/margin_12x"
                 android:textSize="16sp"
-                android:clickable="true"
-                android:focusable="false"
-                android:background="@drawable/edittext"
-                app:layout_constraintTop_toBottomOf="@id/edt_businessPhone"
-                android:layout_marginTop="@dimen/height_20x"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/tv_business_phone_required">
 
             </EditText>
+
+            <TextView
+                android:id="@+id/tv_business_location_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_locations" />
 
             <EditText
                 android:id="@+id/edt_businessWebsite"
-                android:hint="@string/business_website"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/height_20x"
+                android:background="@drawable/edittext"
+                android:fontFamily="@font/outfit"
+                android:hint="@string/business_website"
                 android:padding="@dimen/margin_12x"
                 android:textSize="16sp"
-                android:background="@drawable/edittext"
-                app:layout_constraintTop_toBottomOf="@id/edt_locations"
-                android:layout_marginTop="@dimen/height_20x"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/tv_business_location_required">
 
             </EditText>
 
+            <TextView
+                android:id="@+id/tv_business_website_required"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/required"
+                android:visibility="gone"
+                android:textColor="@color/red"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/edt_businessWebsite" />
+
+
             <Button
                 android:id="@+id/btn_submit"
+                style="@style/PrimaryColoredButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/save_submit"
-                android:layout_marginBottom="@dimen/margin_20x"
-                app:layout_constraintTop_toBottomOf="@id/edt_businessWebsite"
-                app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginTop="@dimen/height_30x"
+                android:layout_marginBottom="@dimen/margin_20x"
                 android:fontFamily="@font/outfit"
-                style="@style/PrimaryColoredButton">
+                android:text="@string/save_submit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_business_website_required">
 
             </Button>
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

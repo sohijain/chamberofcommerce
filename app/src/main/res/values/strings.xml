@@ -182,7 +182,7 @@
     <string name="offer_images">Offer Images </string>
     <string name="images_size">(1200*500)</string>
     <string name="save_continue">Save &amp; Continue</string>
-    <string name="required">required</string>
+    <string name="required">Required</string>
 
     <!--     Offers     -->
     <string name="offer">Offers</string>

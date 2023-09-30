@@ -33,11 +33,16 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
     private var location: String = ""
     private lateinit var autocompleteSessionToken: AutocompleteSessionToken
+    private var selectedLat : Double ?= 0.0
+    private var selectedLng : Double ?= 0.0
+    private var selectedCity : String ?= ""
+    private var selectedZipCOde : String ?= ""
+    private var selectedCountry : String ?= ""
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
 
-    val createViewModel: BusinessViewModel by lazy {
-        ViewModelProvider(this).get(BusinessViewModel::class.java)
+    private val createViewModel: BusinessViewModel by lazy {
+        ViewModelProvider(this)[BusinessViewModel::class.java]
     }
 
 
@@ -55,7 +60,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
     var selectedItemId: String = "";
     override fun initObservers() {
-        createViewModel.BusniessTypeListLiveData.observe(this, {
+        createViewModel.BusniessTypeListLiveData.observe(this) {
             val businessType = BusinessTypeListData()
             businessType.name = "Type of listing"
             it.add(0, businessType)
@@ -90,7 +95,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                 }
 
 
-        })
+        }
     }
 
     override fun onErrorCalled(it: String?) {
@@ -109,25 +114,22 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
 
         binding.btnSubmit.setOnClickListener {
-            intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
-            intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
-            intent.putExtra(
-                KBConstants.BUSINESS_DESCRIPTION,
-                binding.edtBusinessDescription.text.toString()
-            )
-            intent.putExtra(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
-            intent.putExtra(
-                KBConstants.BUSINESS_PHONENUMBER,
-                binding.edtBusinessPhone.text.toString()
-            )
-            intent.putExtra(
-                KBConstants.BUSINESS_WEBSITE,
-                binding.edtBusinessWebsite.text.toString()
-            )
-            intent.putExtra(KBConstants.BUSINESS_TYPE_LISTING, selectedItemId)
-            intent.putExtra(KBConstants.BUSINESS_LOCATION, binding.edtLocations.text.toString())
-            startActivity(intent)
-
+            if (isValidate()) {
+                intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
+                intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
+                intent.putExtra(KBConstants.BUSINESS_DESCRIPTION, binding.edtBusinessDescription.text.toString())
+                intent.putExtra(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
+                intent.putExtra(KBConstants.BUSINESS_PHONENUMBER, binding.edtBusinessPhone.text.toString())
+                intent.putExtra(KBConstants.BUSINESS_WEBSITE, binding.edtBusinessWebsite.text.toString())
+                intent.putExtra(KBConstants.BUSINESS_TYPE_LISTING, selectedItemId)
+                intent.putExtra(KBConstants.BUSINESS_LOCATION, binding.edtLocations.text.toString())
+                intent.putExtra("latitude", selectedLat)
+                intent.putExtra("longitude", selectedLng)
+                intent.putExtra("city", selectedCity)
+                intent.putExtra("zipcode", selectedZipCOde)
+                intent.putExtra("country", selectedCountry)
+                startActivity(intent)
+            }
         }
 
         binding.headerLL.ivBack.setOnClickListener { finish() }
@@ -139,15 +141,73 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         }
     }
 
-    private fun startAutocompleteIntent(location: String) {
+    private fun isValidate() : Boolean{
 
-        // Set the fields to specify which types of place data to
-        // return after the user has made a selection.
-        val fields = listOf(Place.Field.ID, Place.Field.ADDRESS)
+        if (selectedItemId == "") {
+            binding.tvBusinessTypeRequired.visibility = View.VISIBLE
+            return false
+        }
+        else if (binding.edtBusinessName.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.VISIBLE
+            return false
+        }
+
+        else if (binding.edtBusinessDescription.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.GONE
+            binding.tvBusinessDescriptionRequired.visibility = View.VISIBLE
+            return false
+        }
+        else if (binding.edtBusinessEmail.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.GONE
+            binding.tvBusinessDescriptionRequired.visibility = View.GONE
+            binding.tvBusinessEmailRequired.visibility = View.VISIBLE
+            return false
+        }
+
+        else if (binding.edtBusinessPhone.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.GONE
+            binding.tvBusinessDescriptionRequired.visibility = View.GONE
+            binding.tvBusinessEmailRequired.visibility = View.GONE
+            binding.tvBusinessPhoneRequired.visibility = View.VISIBLE
+            return false
+        }
+
+
+        else if (binding.edtLocations.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.GONE
+            binding.tvBusinessDescriptionRequired.visibility = View.GONE
+            binding.tvBusinessEmailRequired.visibility = View.GONE
+            binding.tvBusinessPhoneRequired.visibility = View.GONE
+            binding.tvBusinessLocationRequired.visibility = View.VISIBLE
+            return false
+        }
+
+        else if (binding.edtBusinessWebsite.text.toString().isEmpty()) {
+            binding.tvBusinessTypeRequired.visibility = View.GONE
+            binding.tvBusinessNameRequired.visibility = View.GONE
+            binding.tvBusinessDescriptionRequired.visibility = View.GONE
+            binding.tvBusinessEmailRequired.visibility = View.GONE
+            binding.tvBusinessPhoneRequired.visibility = View.GONE
+            binding.tvBusinessLocationRequired.visibility = View.GONE
+            binding.tvBusinessWebsiteRequired.visibility = View.VISIBLE
+            return false
+        }
+
+        return true
+    }
+
+    private fun startAutocompleteIntent(location: String) {
+        val fields = listOf(Place.Field.ID,
+            Place.Field.NAME,
+            Place.Field.ADDRESS,
+            Place.Field.LAT_LNG)
         this.location = location
 
-
-        // Build the autocomplete intent with field, country, and type filters applied
         val intent =
             Autocomplete.IntentBuilder(AutocompleteActivityMode.FULLSCREEN, fields).build(this)
         startAutocomplete.launch(intent)
@@ -182,6 +242,11 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                     val latitude = place.latLng?.latitude ?: 0.0
                     val longitude = place.latLng?.longitude ?: 0.0
 
+                    selectedLat = latitude
+                    selectedLng = longitude
+                    selectedCity = city
+                    selectedZipCOde = zipcode
+                    selectedCountry = country
 
                     intent.putExtra("locationName", locationName)
                     intent.putExtra("city", city)
