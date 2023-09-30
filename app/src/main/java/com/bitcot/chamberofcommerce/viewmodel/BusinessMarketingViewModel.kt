@@ -16,7 +16,7 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
     val businessMarketingLiveData: MutableLiveData<ArrayList<BusinessMarketingListData>> = MutableLiveData()
     val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> = MutableLiveData()
 
-    fun getBusinessMarketingList(gsonObject: Int,isFeatured:Int,eventType:Int) {
+    fun getBusinessMarketingList(gsonObject: Int,isFeatured:Int,eventType:Int,) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()

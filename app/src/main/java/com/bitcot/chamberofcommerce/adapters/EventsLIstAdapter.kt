@@ -75,6 +75,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
 
     interface OnItemClickListener {
         fun itemClick(position: Int)
+
     }
 
     fun updatePublic(list: List<BusinessMarketingListData>) {
