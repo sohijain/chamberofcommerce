@@ -124,8 +124,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
 
         binding.clickHereTv.setOnClickListener {
-            intent.putExtra("_id",_id)
+            Log.d(TAG, "rateraviewwbusinessiddd: $_id")
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
+            intent.putExtra("_id",_id)
+//            intent.putExtra("businessname",businessList.get(it).)
+
             startActivity(intent)
         }
 
