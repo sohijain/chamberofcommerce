@@ -20,8 +20,8 @@ class BusinessMarketingListApiResponse : BaseApiResponse() {
         ): BusinessMarketingListApiResponse? {
 
             val businessListApi = BusinessMarketingListApiResponse()
-            val jsonObject = json!!.asJsonObject
-            if (jsonObject.has("status")) {
+            val jsonObject = json?.asJsonObject
+            if (jsonObject?.has("status") == true) {
                 businessListApi.status = jsonObject.get("status").asBoolean
                 if (businessListApi.status == true) {
                     if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
@@ -53,15 +53,13 @@ class BusinessMarketingListApiResponse : BaseApiResponse() {
                 }
             }
 
-            if (jsonObject.has("code")) {
+            if (jsonObject?.has("code") == true) {
                 businessListApi.code = jsonObject.get("code").asString
             }
-            if (jsonObject.has("messages")) {
+
+            if (jsonObject?.has("messages") == true) {
                 businessListApi.messages = jsonObject.get("messages").asString
             }
-
-
-
             return businessListApi
         }
 

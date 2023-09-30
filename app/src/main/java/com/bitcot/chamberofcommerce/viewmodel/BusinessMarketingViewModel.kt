@@ -13,10 +13,12 @@ import kotlinx.coroutines.launch
 
 class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(application) {
 
-    val businessMarketingLiveData: MutableLiveData<ArrayList<BusinessMarketingListData>> = MutableLiveData()
-    val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> = MutableLiveData()
+    val businessMarketingLiveData: MutableLiveData<ArrayList<BusinessMarketingListData>> =
+        MutableLiveData()
+    val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> =
+        MutableLiveData()
 
-    fun getBusinessMarketingList(gsonObject: Int,isFeatured:Int,eventType:Int) {
+    fun getBusinessMarketingList(gsonObject: Int, isFeatured: Int, eventType: Int) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
@@ -36,16 +38,14 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
     fun createNewBusinessMarketing(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
-            val request = retrofitManager.business()
+            val request = RetrofitManager.getInstance(getApplication()).business()
             val response = request?.createBusinessMarketingApi(gsonObject)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
                     createNewBusinessMarketingLiveData.postValue(apiResponse.createNewBusinessMarketingData)
-
                 } else {
-                    if (!apiResponse!!.messages.isNullOrEmpty())
-                        errorLiveData.postValue(apiResponse.messages)
+                    errorLiveData.postValue(apiResponse?.messages)
                 }
             }
             isLoading.postValue(LoaderStatus.success)
