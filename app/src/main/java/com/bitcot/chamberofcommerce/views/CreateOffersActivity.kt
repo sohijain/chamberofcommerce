@@ -1,28 +1,30 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.app.DatePickerDialog
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.provider.MediaStore
+import android.util.Log
 import android.view.View
 import android.widget.DatePicker
-import androidx.appcompat.app.AlertDialog
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.KBConstants
-import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateOffersBinding
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.gson.JsonParser
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 class CreateOffersActivity : MyAppCompatActivity() {
@@ -32,6 +34,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
     private val GALLERY_REQUEST = 2
     private var selectedImageBitmap: Bitmap? = null
     val binding by viewBinding(ActivityCreateOffersBinding::inflate)
+    private var uploadedImageUrl: String? = ""
 
     private val businessMarketingViewModel: BusinessMarketingViewModel by lazy {
         ViewModelProvider(this)[BusinessMarketingViewModel::class.java]
@@ -40,6 +43,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+        setUpLoader(businessMarketingViewModel)
         initViews()
 
         binding.txtExpirydate.setOnClickListener {
@@ -48,18 +52,33 @@ class CreateOffersActivity : MyAppCompatActivity() {
         binding.btnSaveContinue.setOnClickListener {
             if (isValidate()) {
                 val obj = JSONObject()
+
+                val c: Date = Calendar.getInstance().time
+                val df = SimpleDateFormat("dd/MM/YYYY", Locale.getDefault())
+                val startDate = df.format(c)
+
+                val businessId = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
                 val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
                 obj.put("title", binding.edtOffertitle.text.toString().trim())
                 obj.put("description", binding.edtDescription.text.toString().trim())
                 obj.put("event_type", 0)
-                obj.put("image", "")
-                obj.put("start_date", "")
+                obj.put("image", uploadedImageUrl)
+                obj.put("start_date", startDate)
                 obj.put("end_date", binding.txtExpirydate.text.toString().trim())
+                obj.put("terms_and_conditions", binding.edtTermsconditions.text.toString())
+                obj.put("promocode", binding.edtPromocode.text.toString())
                 obj.put("user_id", userId)
-                obj.put("business_id", "oTxdilF4RXtQZvXdzVA7")
+                obj.put("business_id", businessId)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
                 businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
+            }
+        }
+
+        businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
+            if (it != null) {
+                Toast.makeText(this@CreateOffersActivity, "Business offer created successfully", Toast.LENGTH_SHORT).show()
+                finish()
             }
         }
 
@@ -104,14 +123,21 @@ class CreateOffersActivity : MyAppCompatActivity() {
 
     private fun openCamera() {
         // Create an Intent to capture a photo
-        val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-        startActivityForResult(cameraIntent, CAMERA_REQUEST)
+        /*val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        startActivityForResult(cameraIntent, CAMERA_REQUEST)*/
+
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(CAMERA_REQUEST)
     }
 
     private fun openGallery() {
         // Create an Intent to pick an image from the gallery
-        val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-        startActivityForResult(galleryIntent, GALLERY_REQUEST)
+        /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(GALLERY_REQUEST)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -119,16 +145,34 @@ class CreateOffersActivity : MyAppCompatActivity() {
 
         if (resultCode == RESULT_OK) {
             if (requestCode == CAMERA_REQUEST) {
-                // Photo was captured from the camera, and you can handle the captured image here.
                 val photo = data?.extras?.get("data") as Bitmap?
-                // Set this photo as the selected image
-                selectedImageBitmap = photo
-                // You can set this photo in your ImageView or upload it as needed.
-                binding.fullimageIV.setImageBitmap(photo)
-                binding.fullimageIV.visibility = View.VISIBLE
-                binding.imgPortfolio.visibility = View.GONE
-                binding.txtDragDrop.visibility = View.GONE
-                binding.txtBrowseFile.visibility = View.INVISIBLE
+                val imageUri = data?.data
+                if (imageUri != null) {
+                    val imageName = Utils.getFileNameFromUri(this@CreateOffersActivity, imageUri)
+                    if (imageName.isNotEmpty()) {
+                        selectedImageBitmap = photo
+                        // You can set this photo in your ImageView or upload it as needed.
+                        binding.fullimageIV.setImageBitmap(photo)
+                        binding.fullimageIV.visibility = View.VISIBLE
+                        binding.imgPortfolio.visibility = View.GONE
+                        binding.txtDragDrop.visibility = View.GONE
+                        binding.txtBrowseFile.visibility = View.INVISIBLE
+                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            override fun onSuccessListener(downloadUrl: String?) {
+                                uploadedImageUrl = downloadUrl
+                                Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
+                            }
+
+                            override fun onFailureListener(exceptionMessage: String?) {
+                                Log.d(
+                                    TAG,
+                                    "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                )
+                            }
+
+                        }).uploadImage(imageUri, imageName)
+                    }
+                }
             } else if (requestCode == GALLERY_REQUEST) {
                 // Photo was selected from the gallery, and you can handle the selected image here.
                 val selectedImageUri = data?.data
@@ -137,14 +181,33 @@ class CreateOffersActivity : MyAppCompatActivity() {
                     // Load the selected image as a bitmap
                     val inputStream = resolver.openInputStream(selectedImageUri!!)
                     val selectedImage = BitmapFactory.decodeStream(inputStream)
-                    // Set this image as the selected image
-                    selectedImageBitmap = selectedImage
-                    // You can set this image in your ImageView or upload it as needed.
-                    binding.fullimageIV.setImageBitmap(selectedImage)
-                    binding.fullimageIV.visibility = View.VISIBLE
-                    binding.imgPortfolio.visibility = View.GONE
-                    binding.txtDragDrop.visibility = View.GONE
-                    binding.txtBrowseFile.visibility = View.INVISIBLE
+                    val imageUri = data?.data
+                    if (imageUri != null) {
+                        val imageName = Utils.getFileNameFromUri(this@CreateOffersActivity, imageUri)
+                        if (imageName.isNotEmpty()) {
+                            selectedImageBitmap = selectedImage
+                            // You can set this image in your ImageView or upload it as needed.
+                            binding.fullimageIV.setImageBitmap(selectedImage)
+                            binding.fullimageIV.visibility = View.VISIBLE
+                            binding.imgPortfolio.visibility = View.GONE
+                            binding.txtDragDrop.visibility = View.GONE
+                            binding.txtBrowseFile.visibility = View.INVISIBLE
+                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                                override fun onSuccessListener(downloadUrl: String?) {
+                                    uploadedImageUrl = downloadUrl
+                                    Log.d(TAG, "onSuccessListener: gallery::::$uploadedImageUrl")
+                                }
+
+                                override fun onFailureListener(exceptionMessage: String?) {
+                                    Log.d(
+                                        TAG,
+                                        "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                    )
+                                }
+
+                            }).uploadImage(imageUri, imageName)
+                        }
+                    }
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }

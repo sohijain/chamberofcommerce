@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -86,9 +87,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             })
         binding.recentSearchRV.adapter = adapter
 
-        adapter?.onConnected = {
-            showPopup(requireContext())
-        }
+//        adapter?.onConnected = {
+//            showPopup(requireContext())
+//        }
         adapter?.onImage = {
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             startActivity(intent)
@@ -107,8 +108,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             startActivity(intent)
         }
 
-        businessListAdapter?.onImage = {
-            showPopup(requireContext())
+        businessListAdapter?.onImage = { position, name ->
+            showPopup(requireContext(), name)
         }
 
 
@@ -140,14 +141,15 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     }
 
-    fun showPopup(context: Context) {
+    fun showPopup(context: Context, businessName: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
 
+        val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
+        businessNameTextView.text = businessName
+
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
-
-        // You can customize the dialog further using alertDialogBuilder methods
 
         val alertDialog = alertDialogBuilder.create()
         alertDialog.show()

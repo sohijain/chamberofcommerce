@@ -20,7 +20,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
     RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
     private val categoryAdapter = TagsListAdapter(context)
     var onConnected: ((Int, String) -> Unit)? = null
-    var onImage: ((Int) -> Unit)? = null
+    var onImage: ((Int, String) -> Unit)? = null
 
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -38,7 +38,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
         holder.name.text = "${businessList[position].name}"
 
         if (businessList[position].portfolio.isEmpty() == true) {
-//            holder.profileimage.load(R.drawable.avatar)
+            holder.profileimage.load(R.drawable.comp)
         } else {
             holder.profileimage.load(businessList[position].portfolio.get(0).url)
         }
@@ -94,7 +94,9 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
                 )
             }
             scan.setOnClickListener {
-                onImage?.invoke(absoluteAdapterPosition)
+                onImage?.invoke(absoluteAdapterPosition,
+                businessList[absoluteAdapterPosition].name!!
+                )
             }
         }
 

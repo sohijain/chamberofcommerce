@@ -9,7 +9,6 @@ import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
 import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
-import okhttp3.RequestBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -29,7 +28,9 @@ interface BusinessApi {
     @GET("business?limit=100&offset=1&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(
         @Query("filter_sort_by_name")filter_sort_by_name : String,
-        @Query("filter_by_categories")filter_by_categories : String
+        @Query("filter_by_categories")filter_by_categories : String,
+
+
     ): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
@@ -38,8 +39,8 @@ interface BusinessApi {
     /** For both Events & Offers */
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
-    @PUT("business/{business_id}/review")
-    suspend fun getRating() : Response<RateReviewApiResponse>
+    @PUT("business/{id}/review")
+    suspend fun getRating(@Path("id") id: String,@Body gsonObject: JsonObject): Response<RateReviewApiResponse>
 
     @GET("business/{id}?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessDetails(@Path("id")id: String) : Response<BusinessDetailsApiResponse>

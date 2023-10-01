@@ -110,24 +110,27 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/sortbyTV">
 
-            <CheckBox
+            <RadioButton
                 android:id="@+id/alphabeticalAtoZTV"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/height_30x"
-                android:text="@string/alphabetical_a_z"
-                android:layout_marginStart="@dimen/margin_15x"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                />
-            <CheckBox
-                android:id="@+id/alphabeticalZtoATV"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/height_30x"
                 android:text="@string/alphabetical_z_a"
                 android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/alphabeticalAtoZTV"/>
+                />
+
+            <RadioButton
+                android:id="@+id/alphabeticalZtoATV"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/height_30x"
+                android:text="@string/alphabetical_a_z"
+                android:layout_marginStart="@dimen/margin_15x"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/alphabeticalAtoZTV"
+                />
         </androidx.constraintlayout.widget.ConstraintLayout>
+
 
         <View
             android:id="@+id/viewTwo"
@@ -249,6 +252,7 @@
             android:layout_marginStart="@dimen/margin_20x"
             android:layout_marginEnd="@dimen/margin_20x"
             android:layout_marginTop="@dimen/margin_10x"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/recentSearchTV"/>

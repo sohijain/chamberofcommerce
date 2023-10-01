@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isEmpty
 import androidx.core.view.isVisible
@@ -32,15 +33,17 @@ import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.api.LogDescriptor
 
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
-    var businessList: ArrayList<Portfolio> = ArrayList()
+    var businessList: ArrayList<Listing> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
     var imageslistadapter: ImagesAdapter? = null
     var reviewsadapter: AllReviewsListAdapter? = null
+    var edit: Boolean = false
 
     val binding by viewBinding(ActivityBusinessDetailBinding::inflate)
 
@@ -54,6 +57,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(viewModel)
+        edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         Log.d(TAG, "businessdetailidddddd: ${_id}")
         initViews()
@@ -120,7 +124,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
 
         binding.clickHereTv.setOnClickListener {
+            Log.d(TAG, "rateraviewwbusinessiddd: $_id")
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
+            intent.putExtra("_id",_id)
+//            intent.putExtra("businessname",businessList.get(it).)
+
             startActivity(intent)
         }
 
@@ -145,7 +153,6 @@ class BusinessDetailActivity : MyAppCompatActivity() {
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
-
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
         val alertDialog = alertDialogBuilder.create()
@@ -156,8 +163,8 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         if (obj.name != null && obj.name != "") {
             binding.compTV.setText(obj.name)
         }
-        if (obj.aboutCompany != null && obj.aboutCompany != "") {
-            binding.aboutcompinfoTV.setText(obj.aboutCompany)
+        if (obj.description != null && obj.description != "") {
+            binding.aboutcompinfoTV.setText(obj.description)
         }
         if (!obj.portfolio.isNullOrEmpty() && obj.portfolio[0].url != null && obj.portfolio[0].url!!.isNotEmpty()) {
             binding.compIV.load(obj.portfolio[0].url)
@@ -221,11 +228,17 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
         }
 
-        binding.compIV.setOnClickListener {
-            val intent = Intent(this,CreateBuisnessActivity::class.java)
-            intent.putExtra("edit", true)
-            startActivity(intent)
+        if (edit){
+            binding.editBusinessIV.visibility = View.VISIBLE
+            binding.editBusinessIV.setOnClickListener {
+                val intent = Intent(this,CreateBuisnessActivity::class.java)
+                intent.putExtra("edit", true)
+                Log.d(TAG, "editBusinessidd: $_id")
+                intent.putExtra("_id",_id)
+                startActivity(intent)
+            }
         }
+
 
     }
 

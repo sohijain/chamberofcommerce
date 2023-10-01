@@ -72,16 +72,18 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         binding.myBussinessTv.setOnClickListener {
             val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
 
-            if (ownBusinessList!!.size == 0) {
+            if (ownBusinessList.isNullOrEmpty()) {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
-            } else if (ownBusinessList.size == 1) {
-                val businessId = ownBusinessList[0]._id
+            } else {
+                val firstBusinessId = ownBusinessList[0]._id
                 val intent = Intent(activity, BusinessDetailActivity::class.java)
-                intent.putExtra("_id", businessId)
+                intent.putExtra("edit", true)
+                intent.putExtra("_id", firstBusinessId)
                 startActivity(intent)
             }
         }
+
 
         binding.myBusninessActivityTV.setOnClickListener {
             val intent = Intent(activity, MyBussinessActivity::class.java)

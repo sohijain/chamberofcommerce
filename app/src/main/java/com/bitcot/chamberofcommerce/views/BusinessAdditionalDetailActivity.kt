@@ -18,15 +18,19 @@ import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -53,8 +57,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private lateinit var imagesAdapter: UploadImageAdapter
     private val REQUEST_CAMERA = 1001
     private val REQUEST_GALLERY = 1002
-    private val SELECT_VIDEO_REQUEST = 100
-    private var selectedImageBitmap: Bitmap? = null
     private val TIME_PICKER_INTERVAL = 15
     var time: String? = ""
     var railwayFormat1: String? = ""
@@ -76,9 +78,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var _id: String
     var edit: Boolean = false
     private lateinit var operationHours: JSONObject
-    var orderCounter = 0
     private var selectedDay: String = ""
-    private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -91,6 +91,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         ViewModelProvider(this).get(BusinessViewModel::class.java)
     }
 
+    val businessdetail: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
+    }
+
     private var categoryListData = ArrayList<CategoryListData>()
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
@@ -99,9 +103,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
+        setUpLoader(businessdetail)
         viewModel.getCategoryList()
         operationHours = JSONObject()
-        edit = intent.getBooleanExtra("edit", false)
+        edit = intent.getBooleanExtra("edit", true)
         _id = intent.getStringExtra("_id").toString()
         locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         city = intent.getStringExtra("city").toString()
@@ -124,7 +129,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showPopup(this)
         }
         binding.tvCategory.setOnClickListener {
-            // showCustomDialog()
             val dialog = MultipleSelectionBottomSheet(categoryListData)
             dialog.show(supportFragmentManager, "multipleSelectionDialog")
 
@@ -142,18 +146,22 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnSaveSubmit.setOnClickListener {
-            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-            setupData()
-            showCreatedDialog()
-
+            Log.d(TAG, "Edit mode: $edit")
             if (edit){
-                editBusinessData()
+               setupData()
+                showCreatedDialog()
             }else{
                 Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
                 setupData()
                 showCreatedDialog()
             }
 
+        }
+
+        businessdetail.getBusinessdetail(_id)
+
+        if (edit){
+            binding.btnSaveSubmit.text = "Update"
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -222,12 +230,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             dayTimeDataList.add(data)
                     }
                 }
-
-                // Checkbox is checked
-                // Perform your actions when the checkbox is checked
             } else {
-                // Checkbox is not checked
-                // Perform your actions when the checkbox is unchecked
             }
             COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
         }
@@ -296,9 +299,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
 
-        if (edit){
-            binding.btnSaveSubmit.text = "Update"
-        }
+
 
     }
 
@@ -308,7 +309,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Monday" -> {
                 binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
             }
-
             "Tuesday" -> binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
             "Wednesday" -> binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
             "Thursday" -> binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
@@ -320,9 +320,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     override fun initObservers() {
         createViewModel.CreateNewBusinessLiveData.observe(this, { createNewBusinessData ->
-            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-            // Handle the LiveData update here, e.g., update UI or show a dialog
-            setupData()
+
         })
         viewModel.categoryListLiveData.observe(this, {
             if (it != null)
@@ -331,16 +329,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         createViewModel.EditBusinessLiveData.observe(this,{
 
+        })
 
+        businessdetail.businessdetailLiveData.observe(this,{
+            setUpBusiness(it)
         })
     }
+
 
     private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
         categoryListData.clear()
         categoryListData.addAll(categoryListData1)
-        /* val dialog = MultipleSelectionBottomSheet(categoryListData)
-         dialog.show(supportFragmentManager, "multipleSelectionDialog")
- */
     }
 
     override fun onErrorCalled(it: String?) {
@@ -429,6 +428,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        Log.d(TAG, "geteditBusinessidd: $_id")
+        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
         createViewModel.CreateNewBusiness(gsonObject)
     }
 
@@ -471,12 +472,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_addcategory, null)
-
         val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
-
-        // You can customize the dialog further using alertDialogBuilder methods
-
         val alertDialog = alertDialogBuilder.create()
         alertDialog.show()
     }
@@ -486,6 +483,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             .create()
         val view = layoutInflater.inflate(R.layout.dialog_businesscreated, null)
         val button = view.findViewById<Button>(R.id.btn_ok)
+        val businesscreated = view.findViewById<TextView>(R.id.txt_businessCreated)
+
+        if (edit){
+            businesscreated.text = "Business Updated Successfully"
+        }
         builder.setView(view)
         button.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
@@ -569,25 +571,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         dialog.show()
         dialog.onBackPressed()
         timePicker.setOnTimeChangedListener { _, hour, minute ->
-//           minute * TIME_PICKER_INTERVAL
 
             var hour = hour
             var am_pm = ""
-            // AM_PM decider logic
-//            when {
-//                hour == 0 -> {
-//                    hour += 12
-//                    am_pm = "AM"
-//                }
-//
-//                hour == 12 -> am_pm = "PM"
-//                hour > 12 -> {
-//                    hour -= 12
-//                    am_pm = "PM"
-//                }
-//
-//                else -> am_pm = "AM"
-//            }
 
             val hours = if (hour < 10) "0" + hour else hour
             val min = if (minute < 1) "0" + minute * 15 else minute * 15
@@ -670,14 +656,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 Log.d("ColorPicker", "onColorChanged: 0x" + Integer.toHexString(selectedColor))
             })
             .setOnColorSelectedListener(OnColorSelectedListener { selectedColor ->
-
-/*
-                toast(
-                    "onColorSelected: 0x" + Integer.toHexString(
-                        selectedColor
-                    )
-                )
-*/
             })
             .setPositiveButton("ok",
                 ColorPickerClickListener { dialog, selectedColor, allColors ->
@@ -696,13 +674,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             binding.edtBrandcolor.setText("#" + Integer.toHexString(color))
 
                         }
-
-                        // if (sb != null)
-                        /* Toast.makeText(
-                            applicationContext,
-                            sb.toString(),
-                            Toast.LENGTH_SHORT
-                        ).show()*/
                     }
                 })
             .setNegativeButton("cancel", DialogInterface.OnClickListener { dialog, which -> })
@@ -718,97 +689,31 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun onColorSelected(selectedColor: Int) {
-        //  colorPickerButton.setBackgroundColor(selectedColor)
+
     }
 
     private fun changeBackgroundColor(selectedColor: Int) {
         currentBackgroundColor = selectedColor
-        //  root.setBackgroundColor(selectedColor)
+
     }
 
-    fun editBusinessData() {
-        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-        val obj = JSONObject()
-        obj.put("user_id", UserId)
-        obj.put("business_type_id", listingId)
-        obj.put("name", name)
-        obj.put("email", email)
-        obj.put("phone", phone)
-        obj.put("website", website)
-        obj.put("company_name", "company_name")
-        obj.put("position", "position_name")
-        obj.put("location", locationName)
-        obj.put("city", city)
-        obj.put("zipcode", zipcode)
-        obj.put("country", country)
-        obj.put("brand_color", binding.edtBrandcolor.text.toString())
-        obj.put("latitude", latitude);
-        obj.put("longitude", longitude);
-        obj.put("announcement", "")
-        obj.put("description", description)
-        obj.put("about_company", "")
 
-        val category = JSONObject()
-        category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
-        category.put("name", "")
+    fun setUpBusiness(obj: BusinessDetailData) {
 
-        val portfolio = JSONObject()
-        portfolio.put("name", "")
-        portfolio.put("url", "")
-        portfolio.put("order", "")
-        portfolio.put("type", "")
-
-        val linkedIn = JSONObject()
-        linkedIn.put("name", "LinkedIn")
-        linkedIn.put("url", binding.edtLinkedin.text.toString())
-        linkedIn.put("order", "1")
-        val facebook = JSONObject()
-        facebook.put("name", "Facebook")
-        facebook.put("url", binding.edtFacebook.text.toString())
-        facebook.put("order", "2")
-
-        val twitter = JSONObject()
-        twitter.put("name", "Twitter")
-        twitter.put("url", binding.edtTwitter.text.toString())
-        twitter.put("order", "3")
-        val instagram = JSONObject()
-        instagram.put("name", "Instagram")
-        instagram.put("url", binding.edtTwitter.text.toString())
-        instagram.put("order", "4")
-
-        val operatingHoursarray = JSONArray()
-
-        for (i in 0 until 7) {
-            val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
-            val operationHours = JSONObject()
-            operationHours.put("day", getDayOfWeekName(i))
-            operationHours.put("start_time", dayTimeData?.startTime ?: "")
-            operationHours.put("end_time", dayTimeData?.endTime ?: "")
-            operationHours.put("is_available", isAvailable[i])
-            operationHours.put("order", dayTimeData?.order ?: 0)
-            operatingHoursarray.put(operationHours)
+        if (obj.social.get(0).url != null && obj.social.get(0).url != "") {
+            binding.edtLinkedin.setText(obj.social.get(0).url)
         }
-
-        val categoryarray = JSONArray()
-        categoryarray.put(category)
-
-        val portfolioarray = JSONArray()
-        portfolioarray.put(portfolio)
-
-        val socialMediaarray = JSONArray()
-        socialMediaarray.put(linkedIn)
-        socialMediaarray.put(facebook)
-        socialMediaarray.put(twitter)
-        socialMediaarray.put(instagram)
-
-
-        obj.put("category", categoryarray)
-        obj.put("portfolio", portfolioarray)
-        obj.put("social_media_link", socialMediaarray)
-        obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
-        val gsonParser = JsonParser()
-        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        createViewModel.vieweditbusiness(_id,gsonObject)
+        if (obj.brandColor != null && obj.brandColor != "") {
+            binding.edtBrandcolor.setText(obj.brandColor)
+        }
+        if (obj.portfolio != null) {
+            obj.portfolio.let {
+                it.forEach {
+                    binding.fullimageIV.visibility = View.VISIBLE
+                    binding.fullimageIV.load(it.url)
+                }
+            }
+        }
     }
 
 

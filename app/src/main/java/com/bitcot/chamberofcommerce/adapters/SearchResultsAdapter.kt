@@ -20,7 +20,9 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
     var onConnected: ((Int, String) -> Unit)? = null
-    var onImage: ((Int) -> Unit)? = null
+    var onDirection: ((Int, String) -> Unit)? = null
+    var onCall: ((Int, String) -> Unit)? = null
+    var onImage: ((Int, String) -> Unit)? = null
     var isFav: Boolean = false
 
     override fun onCreateViewHolder(
@@ -39,8 +41,8 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         holder.name.text = "${businessList[position].name}"
 
         if (businessList[position].portfolio.isEmpty() == true) {
-//            holder.profileimage.load(R.drawable.avatar)
-        } else {
+            holder.profileimage.load(R.drawable.comp)
+        }else {
             holder.profileimage.load(businessList[position].portfolio.get(0).url)
         }
         if (businessList[position].averageRating == null) {
@@ -78,6 +80,8 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         val totalfav: TextView = itemView.findViewById(R.id.tvDetail)
         val mainLay: ConstraintLayout = itemView.findViewById(R.id.sub1Lay)
         val ivFav: ImageView = itemView.findViewById(R.id.ivFav)
+        val direction: TextView = itemView.findViewById(R.id.directionTV)
+        val call: TextView = itemView.findViewById(R.id.callTV)
 
         init {
             mainLay.setOnClickListener {
@@ -86,8 +90,25 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
                     businessList[absoluteAdapterPosition]._id!!
                 )
             }
+
+            direction.setOnClickListener {
+                onDirection?.invoke(
+                    absoluteAdapterPosition,
+                    businessList[absoluteAdapterPosition].location!!
+                )
+            }
+
+            call.setOnClickListener {
+                onCall?.invoke(
+                    absoluteAdapterPosition,
+                    businessList[absoluteAdapterPosition].phone!!
+                )
+            }
+
             scan.setOnClickListener {
-                onImage?.invoke(absoluteAdapterPosition)
+                onImage?.invoke(absoluteAdapterPosition,
+                    businessList[absoluteAdapterPosition].name!!
+                )
             }
 
             ivFav.setOnClickListener {
