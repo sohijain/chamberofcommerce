@@ -19,7 +19,9 @@ import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.android.libraries.places.api.Places
@@ -32,6 +34,7 @@ import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
 class CreateBuisnessActivity : MyAppCompatActivity() {
 
     private var location: String = ""
+    lateinit var _id: String
     private lateinit var autocompleteSessionToken: AutocompleteSessionToken
     private var selectedLat : Double ?= 0.0
     private var selectedLng : Double ?= 0.0
@@ -45,6 +48,10 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         ViewModelProvider(this)[BusinessViewModel::class.java]
     }
 
+    val businessdetail: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
+    }
+
 
     val businessTYpeList: ArrayList<BusinessTypeListData> = ArrayList()
 
@@ -53,6 +60,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(createViewModel)
+        setUpLoader(businessdetail)
+        _id = intent.getStringExtra("_id").toString()
+
         autocompleteSessionToken = AutocompleteSessionToken.newInstance()
         initViews()
 
@@ -96,10 +106,14 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
 
         }
+
+        businessdetail.businessdetailLiveData.observe(this, {
+            setUpBusiness(it)
+        })
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+
     }
 
     fun initViews() {
@@ -115,6 +129,8 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             if (isValidate()) {
+                Log.d(TAG, "editBusinessidd: $_id")
+                intent.putExtra("_id",_id)
                 intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
                 intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
                 intent.putExtra(KBConstants.BUSINESS_DESCRIPTION, binding.edtBusinessDescription.text.toString())
@@ -139,6 +155,8 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             createViewModel.setLocation()
             startAutocompleteIntent((getString(R.string.location)))
         }
+
+        businessdetail.getBusinessdetail(_id)
     }
 
     private fun isValidate() : Boolean{
@@ -205,6 +223,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         val fields = listOf(Place.Field.ID,
             Place.Field.NAME,
             Place.Field.ADDRESS,
+            Place.Field.ADDRESS_COMPONENTS,
             Place.Field.LAT_LNG)
         this.location = location
 
@@ -226,14 +245,20 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                     setLocationName(place.address)
                     val locationName = place.address
                     val city = place.name
-                    val zipcode = if (place.addressComponents?.asList()?.any { it.types.contains("postal_code") } == true) {
-                        place.addressComponents?.asList()?.find { it.types.contains("postal_code") }?.name ?: ""
+                    val zipcode = if (place.addressComponents?.asList()
+                            ?.any { it.types.contains("postal_code") } == true
+                    ) {
+                        place.addressComponents?.asList()
+                            ?.find { it.types.contains("postal_code") }?.name ?: ""
                     } else {
                         ""
                     }
 
-                    val country = if (place.addressComponents?.asList()?.any { it.types.contains("country") } == true) {
-                        place.addressComponents?.asList()?.find { it.types.contains("country") }?.name ?: ""
+                    val country = if (place.addressComponents?.asList()
+                            ?.any { it.types.contains("country") } == true
+                    ) {
+                        place.addressComponents?.asList()
+                            ?.find { it.types.contains("country") }?.name ?: ""
                     } else {
                         ""
 
@@ -282,5 +307,28 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         })
     }
 
+
+    fun setUpBusiness(obj: BusinessDetailData) {
+
+        if (obj.name != null && obj.name != "") {
+            binding.edtBusinessName.setText(obj.name)
+        }
+        if (obj.description != null && obj.description != "") {
+            binding.edtBusinessDescription.setText(obj.description)
+        }
+        if (obj.email != null && obj.email != "") {
+            binding.edtBusinessEmail.setText(obj.email)
+        }
+        if (obj.phone != null && obj.phone != "") {
+            binding.edtBusinessPhone.setText(obj.phone)
+        }
+        if (obj.location != null && obj.location != "") {
+            binding.edtLocations.setText(obj.location)
+        }
+        if (obj.website != null && obj.website != "") {
+            binding.edtBusinessWebsite.setText(obj.website)
+        }
+
+    }
 
 }

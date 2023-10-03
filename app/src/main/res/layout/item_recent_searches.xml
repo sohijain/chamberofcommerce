@@ -2,7 +2,7 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="@dimen/width_160x"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardCornerRadius="@dimen/size_8"
     app:cardElevation="@dimen/size_2"
@@ -28,22 +28,30 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
 
             <TextView
                 android:id="@+id/bussinessNameTV"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_10x"
                 android:layout_marginBottom="@dimen/margin_10x"
                 android:layout_marginStart="@dimen/margin_5x"
                 android:textStyle="bold"
-                android:gravity="left"
-                android:text=""
+                android:text="Name"
                 android:textColor="@color/black"
                 android:textSize="10sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/imageIV"
-                android:fontFamily="@font/outfit"/>
+                android:fontFamily="@font/outfit"
+                app:layout_constraintEnd_toStartOf="@id/guideline"
+                android:singleLine="true"
+                />
 
 
             <ImageView
