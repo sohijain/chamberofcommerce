@@ -40,6 +40,7 @@ class SignInActivity : MyAppCompatActivity() {
 
     override fun initObservers() {
         viewModel.loginLiveData.observe(this, {
+            Toast.makeText(this,"SignIn Successfully",Toast.LENGTH_SHORT).show()
             val UserId = ChamberCommerceApp.getUser(this)?._id
             val role = ChamberCommerceApp.getUser(this)?.role
             if (role == "user") {
@@ -72,7 +73,7 @@ class SignInActivity : MyAppCompatActivity() {
                 
             } else {
                 setupData()
-                Toast.makeText(this,"signed successfully",Toast.LENGTH_SHORT).show()
+              //  Toast.makeText(this,"signed successfully",Toast.LENGTH_SHORT).show()
 
             }
         }
