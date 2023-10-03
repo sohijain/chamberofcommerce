@@ -14,13 +14,16 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.google.android.exoplayer2.util.Util
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
@@ -114,8 +117,14 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         binding.recentSearchRV.adapter = adapter
 
         binding.headerLL.ivAdd.setOnClickListener {
-            val intent = Intent(activity, CreateEventActivity::class.java)
-            startActivity(intent)
+            if(SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)){
+                val intent = Intent(activity, CreateEventActivity::class.java)
+                startActivity(intent)
+            }
+            else{
+                showSnackbar("Please Add Business First")
+            }
+
         }
 
         binding.headerLL.ivBack.setOnClickListener {

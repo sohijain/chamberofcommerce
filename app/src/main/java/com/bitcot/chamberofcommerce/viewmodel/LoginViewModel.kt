@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -29,8 +30,11 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                     val user = gson.toJson(loginData)
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.USER, user)
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.USER_ID, loginData._id?:"")
-                    if(loginData.ownBusiness!!.size>0)
-                    SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.BUSINESS_ID, loginData.ownBusiness?.get(0)?._id?:"")
+                    if(loginData.ownBusiness!!.size>0){
+                        SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.BUSINESS_ID, loginData.ownBusiness?.get(0)?._id?:"")
+                        SharedPrefManager.getInstance(getApplication())
+                            .setPreference(Constants.HAS_OWN_BUSINESS, true)
+                    }
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.AUTH_TOKEN, apiResponse.token)
                     loginLiveData.postValue(true)
                 }catch (e: Exception) {

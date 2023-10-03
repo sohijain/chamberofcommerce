@@ -30,7 +30,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position].title
         holder.itemEvent.setOnClickListener { listener.itemClick(position) }
-        holder.itemDetail.text = title[position].description
+        holder.itemDetail.text = title[position].description!!.trim()
         holder.itemDateNumber.text = title[position].startDate
         val dateNumber = DateHelper.getDateFromString(title[position].startDate?:"")
 
