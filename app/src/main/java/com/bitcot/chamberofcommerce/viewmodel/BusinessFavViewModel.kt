@@ -12,9 +12,8 @@ import kotlinx.coroutines.launch
 import okhttp3.RequestBody
 
 class BusinessFavViewModel(application: Application) : MyBaseViewModel(application) {
-    val businessFavViewModel: MutableLiveData<Favorite> = MutableLiveData()
+    val businessFavLiveData: MutableLiveData<Favorite> = MutableLiveData()
 
-    //    private var isFavorited: Boolean = false
     fun isFavourite(businessId: String, gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
@@ -23,9 +22,7 @@ class BusinessFavViewModel(application: Application) : MyBaseViewModel(applicati
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-//                    isFavorited = !isFavorited
-                    businessFavViewModel.postValue(apiResponse.isfav)
-
+                    businessFavLiveData.postValue(apiResponse.isfav)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
@@ -33,8 +30,5 @@ class BusinessFavViewModel(application: Application) : MyBaseViewModel(applicati
             isLoading.postValue(LoaderStatus.success)
         }
     }
-//    fun isFavorite(): Boolean {
-//        return isFavorited
-//    }
 
 }

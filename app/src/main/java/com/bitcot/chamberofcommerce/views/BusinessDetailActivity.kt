@@ -114,19 +114,14 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             showPopup(this)
         }
 
-
-
-
-        binding.likeIV.setOnClickListener {
-            isFav = !isFav // Toggle the favorite status
-            updateFavImage()
-        }
-
-
+//        binding.likeIV.setOnClickListener {
+//            isFav = !isFav // Toggle the favorite status
+//
+//        }
         binding.clickHereTv.setOnClickListener {
             Log.d(TAG, "rateraviewwbusinessiddd: $_id")
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
-            intent.putExtra("_id",_id)
+            intent.putExtra("_id", _id)
 //            intent.putExtra("businessname",businessList.get(it).)
 
             startActivity(intent)
@@ -145,10 +140,10 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
     }
 
-    private  fun updateFavImage() {
-        val favImage = if (isFav) R.drawable.baseline_detail_two_favorite_24 else R.drawable.likeicon
-        binding.likeIV.setImageResource(favImage)
-    }
+//    private  fun updateFavImage() {
+//        val favImage = if (isFav) R.drawable.baseline_detail_two_favorite_24 else R.drawable.likeicon
+//        binding.likeIV.setImageResource(favImage)
+//    }
 
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
@@ -178,9 +173,16 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             binding.rBar.rating = 0.0f
         }
         if (obj.location != null && obj.location != "") {
-            binding.placeTV.setText(obj.location)
+            binding.placeTV.text = obj.location
         }
 
+        if (obj.isFavorite != null) {
+            binding.likeIV.isChecked = obj.isFavorite != 0
+        }
+
+        binding.likeIV.setOnClickListener {
+            binding.likeIV.isChecked = !binding.likeIV.isChecked
+        }
         binding.phoneIV.setOnClickListener {
             val phoneNumber = obj.phone
             if (!phoneNumber.isNullOrBlank()) {
@@ -228,13 +230,13 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
         }
 
-        if (edit){
+        if (edit) {
             binding.editBusinessIV.visibility = View.VISIBLE
             binding.editBusinessIV.setOnClickListener {
-                val intent = Intent(this,CreateBuisnessActivity::class.java)
+                val intent = Intent(this, CreateBuisnessActivity::class.java)
                 intent.putExtra("edit", true)
                 Log.d(TAG, "editBusinessidd: $_id")
-                intent.putExtra("_id",_id)
+                intent.putExtra("_id", _id)
                 startActivity(intent)
             }
         }

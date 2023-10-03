@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView.OnItemClickListener
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
@@ -17,7 +18,7 @@ import coil.load
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.Listing
 
-class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>) :
+class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>, private val listener: OnItemClickListener) :
     RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
     var onConnected: ((Int, String) -> Unit)? = null
     var onDirection: ((Int, String) -> Unit)? = null
@@ -63,9 +64,16 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
 
         holder.totalfav.text = "${businessList[position].totalFavorites} others liked this business";
 
+        holder.ivFav.setOnClickListener {
+            Log.d("S_TAG", "onBindViewHolder: ${holder.ivFav.isChecked}")
+            if (holder.ivFav.isChecked) {
+                listener.fav(position, 1)
+            } else {
+                listener.fav(position, 0)
+            }
+        }
 
     }
-
     override fun getItemCount(): Int {
         Log.d(ContentValues.TAG, "getItemCount: ${businessList.size}")
         return businessList.size
@@ -79,7 +87,7 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         val rating: RatingBar = itemView.findViewById(R.id.ratingBar)
         val totalfav: TextView = itemView.findViewById(R.id.tvDetail)
         val mainLay: ConstraintLayout = itemView.findViewById(R.id.sub1Lay)
-        val ivFav: ImageView = itemView.findViewById(R.id.ivFav)
+        val ivFav: ToggleButton = itemView.findViewById(R.id.ivFav)
         val direction: TextView = itemView.findViewById(R.id.directionTV)
         val call: TextView = itemView.findViewById(R.id.callTV)
 
@@ -111,10 +119,10 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
                 )
             }
 
-            ivFav.setOnClickListener {
-                val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
-                ivFav.setImageResource(favImage)
-            }
+//            ivFav.setOnClickListener {
+//                val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
+//                ivFav.setImageResource(favImage)
+//            }
         }
 
     }
@@ -125,6 +133,9 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         notifyDataSetChanged()
 
     }
-
+    interface OnItemClickListener{
+        fun fav(position: Int, isSelected : Int)
+    }
 
 }
+

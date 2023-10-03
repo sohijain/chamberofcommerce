@@ -16,6 +16,7 @@ import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
@@ -29,8 +30,8 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
     private var mCtx: Context? = null
     private var adapter: EventsLIstAdapter? = null
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
-    lateinit var category : String
-    lateinit var description : String
+    private var list: String? = null
+
 
 
     private val binding by viewBinding(FragmentEventsBinding::bind)
@@ -105,8 +106,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
             override fun itemClick(position: Int) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
-                intent.putExtra("category_name", category)
-                intent.putExtra("description",description)
+                intent.putExtra("listing", list?.get(position))
                 startActivity(intent)
             }
 

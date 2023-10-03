@@ -26,6 +26,8 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
             )
             INSTANCE = SharedPrefManager(context)
         }
+
+
     }
 
 
