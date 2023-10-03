@@ -114,7 +114,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         setUpLoader(businessdetail)
         viewModel.getCategoryList()
         operationHours = JSONObject()
-        edit = intent.getBooleanExtra("edit", true)
+        edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         city = intent.getStringExtra("city").toString()
@@ -156,7 +156,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.btnSaveSubmit.setOnClickListener {
             Log.d(TAG, "Edit mode: $edit")
             if (edit){
-               setupData()
+                editBusinessData()
                 showCreatedDialog()
             }else{
                 Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
@@ -166,10 +166,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         }
 
-        businessdetail.getBusinessdetail(_id)
+
 
         if (edit){
+            businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
+            binding.headerLL.tvTitle.text = "Edit Business"
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -469,7 +471,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         Log.d(TAG, "geteditBusinessidd: $_id")
-        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
+//        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
         createViewModel.CreateNewBusiness(gsonObject)
     }
 
