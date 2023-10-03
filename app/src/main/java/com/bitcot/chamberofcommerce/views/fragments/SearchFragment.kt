@@ -100,7 +100,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         binding.basedRecentSearchTagRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
         }
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
         businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)

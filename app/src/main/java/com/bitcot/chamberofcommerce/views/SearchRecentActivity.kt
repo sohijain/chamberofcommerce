@@ -38,6 +38,8 @@ class SearchRecentActivity : MyAppCompatActivity() {
     lateinit var listingId: String
     var filterSortByName : String = ""
     var filterByCategories: String = ""
+    var isFavorite: String = ""
+
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
@@ -61,7 +63,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
 
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite)
     }
 
     override fun initObservers() {
@@ -93,7 +95,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
         categoryadapter?.onConnected = { position, id ->
             filterByCategories = id
-            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories)
+            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories,isFavorite)
             Log.d(TAG, "category_idddd: $id")
             intent.putExtra("category_id", id)
         }
@@ -242,7 +244,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 return@setOnClickListener
             }
             binding.alphabeticalZtoATV.isChecked = false
-            businessListingViewModel.getBusinessListing("desc", filterByCategories)
+            businessListingViewModel.getBusinessListing("desc", filterByCategories,isFavorite)
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
@@ -250,7 +252,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 return@setOnClickListener
             }
             binding.alphabeticalAtoZTV.isChecked = false
-            businessListingViewModel.getBusinessListing("asc", filterByCategories)
+            businessListingViewModel.getBusinessListing("asc", filterByCategories,isFavorite)
         }
 
 

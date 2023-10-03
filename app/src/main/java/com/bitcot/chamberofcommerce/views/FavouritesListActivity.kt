@@ -55,27 +55,14 @@ class FavouritesListActivity : MyAppCompatActivity() {
     }
 
     fun initView(){
+
+        adapters = SearchResultsAdapter(this,businessdetail)
+        binding.recentSearchRV.adapter = adapters
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"1")
         binding.header.tvTitle.text = "Favourites"
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
-//        adapters = SearchResultsAdapter(this, object : SearchResultsAdapter.OnItemClickListener{
-//            override fun itemClick(position: Int) {
-//                val intent = Intent(this@FavouritesListActivity,BusinessDetailActivity::class.java)
-//                startActivity(intent)
-//            }
-//
-//            override fun fav(position: Int, isSelected: Int) {
-//
-//            }
-//
-//
-//        })
-//        binding.recentSearchRV.adapter = adapters
-//
-//        adapters?.onConnected = {
-//            showPopup(this)
-//        }
+
         binding.ivFilter.setOnClickListener {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
                 binding.showfiltersCC.visibility = View.GONE
