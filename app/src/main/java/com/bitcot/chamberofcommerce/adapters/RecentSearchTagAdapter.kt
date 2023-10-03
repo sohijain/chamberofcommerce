@@ -32,7 +32,6 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
         holder.name.text = "${businessList[position].name}"
 
         if (businessList[position].portfolio.isEmpty() == true) {

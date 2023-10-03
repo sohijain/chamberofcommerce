@@ -234,6 +234,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         val fields = listOf(Place.Field.ID,
             Place.Field.NAME,
             Place.Field.ADDRESS,
+            Place.Field.ADDRESS_COMPONENTS,
             Place.Field.LAT_LNG)
         this.location = location
 

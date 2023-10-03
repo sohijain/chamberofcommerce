@@ -42,7 +42,7 @@ import java.text.ParseException
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
-    var businessList: ArrayList<Listing> = ArrayList()
+    var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
     var imageslistadapter: ImagesAdapter? = null

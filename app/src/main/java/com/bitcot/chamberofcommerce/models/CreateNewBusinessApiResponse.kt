@@ -16,27 +16,27 @@ class CreateNewBusinessApiResponse : BaseApiResponse(){
             context: JsonDeserializationContext?
         ): CreateNewBusinessApiResponse {
             val createNewBusinessApi = CreateNewBusinessApiResponse()
-            val jsonObject = json!!.asJsonObject
-            if (jsonObject.has("status")){
+            val jsonObject = json?.asJsonObject
+            if (jsonObject?.has("status") == true){
                 createNewBusinessApi.status = jsonObject.get("status").asBoolean
             }
-            if (jsonObject.has("body")){
+            if (jsonObject?.has("body") == true){
                 val obj = jsonObject.get("body").asJsonObject
                 createNewBusinessApi.createNewBusinessData = Gson().fromJson(obj,CreateNewBusinessData::class.java)
             }
-            if (jsonObject.has("code")){
+            if (jsonObject?.has("code") == true){
                 createNewBusinessApi.code = jsonObject.get("code").asString
             }
-            if (jsonObject.has("message")){
+            if (jsonObject?.has("message") == true){
                 createNewBusinessApi.messages = jsonObject.get("message").asString
             }
-            if (jsonObject.has("error")){
+            if (jsonObject?.has("error") == true && jsonObject.get("error") != null){
                 createNewBusinessApi.error = jsonObject.get("error").asString
             }
-            if (jsonObject.has("errorMessages")){
+            if (jsonObject?.has("errorMessages") == true && jsonObject.get("errorMessages") != null){
                 createNewBusinessApi.errorMessages = jsonObject.get("errorMessages").asString
             }
-            if (jsonObject.has("validationMessages")){
+            if (jsonObject?.has("validationMessages") == true && jsonObject.get("validationMessages") != null){
                 createNewBusinessApi.messages = jsonObject.get("validationMessages").asString
             }
             return createNewBusinessApi

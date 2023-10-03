@@ -609,11 +609,10 @@
                     app:layout_constraintTop_toBottomOf="@id/view6">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/cl_add_video"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/rectangleborder"
-
-                        >
+                        android:background="@drawable/rectangleborder">
 
                         <VideoView
                             android:id="@+id/fullvideoIV"

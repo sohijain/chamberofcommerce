@@ -3,7 +3,6 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,7 +17,6 @@ import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
-import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
@@ -28,12 +26,12 @@ import com.google.gson.JsonParser
 import org.json.JSONObject
 
 
-class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragment(R.layout.fragment_events) {
+class EventsFragment(private val onItemClick: onItemClickListener) :
+    MyBaseFragment(R.layout.fragment_events) {
+
     private var mCtx: Context? = null
     private var adapter: EventsLIstAdapter? = null
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
-    lateinit var category : String
-    lateinit var description : String
 
 
     private val binding by viewBinding(FragmentEventsBinding::bind)
@@ -56,11 +54,12 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         )
 
     override fun onErrorCalled(it: String?) {
-        showSnackbar(it!!)
+        TODO("Not yet implemented")
     }
 
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
+
             adapter?.updatePublic(it)
             businessMarketingList = it as ArrayList<BusinessMarketingListData>
         }
@@ -97,7 +96,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(10,0,1,)
+        businessMarketingListViewModel.getBusinessMarketingList(10,0,1)
 
         binding.headerLL.tvTitle.text = "Events"
         binding.headerLL.ivAdd.visibility = View.VISIBLE
@@ -108,8 +107,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
             override fun itemClick(position: Int) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
-                intent.putExtra("category_name", category)
-                intent.putExtra("description",description)
                 startActivity(intent)
             }
 
@@ -133,7 +130,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
         binding.headerLL.ivBack.visibility = View.GONE
 
     }
-
 
     public interface onItemClickListener {
         fun onBackClick()
