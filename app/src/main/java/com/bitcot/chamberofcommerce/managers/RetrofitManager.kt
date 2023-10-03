@@ -29,7 +29,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.create
 import java.util.concurrent.TimeUnit
 
-class RetrofitManager(context: Context) : ContextWrapper(context){
+class RetrofitManager(context: Context) : ContextWrapper(context) {
 
     companion object {
         private var INSTANCE: RetrofitManager? = null
@@ -42,13 +42,17 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
             }
             return INSTANCE!!;
         }
+
         private fun initManager(context: Context) {
             INSTANCE = RetrofitManager(context)
 
             val interceptor = Interceptor { chain ->
                 val request = chain.request().newBuilder()
-                        .addHeader("content-type", "application/json")
-                        .build()
+                    .addHeader("content-type", "application/json")
+                    .header("Content-Type", "application/json")
+                    .header("Authorization", "Bearer " + ChamberCommerceApp.getAuthToken(context))
+
+                    .build()
 
                 chain.proceed(request)
             }
@@ -142,6 +146,7 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
         }
 
     }
+
     fun getAuthApi(): AuthApi {
         return retrofit.create(AuthApi::class.java)
     }
@@ -157,16 +162,18 @@ class RetrofitManager(context: Context) : ContextWrapper(context){
     fun userData(): ProfileApi? {
         return retrofit.create(ProfileApi::class.java)
     }
+
     fun getBusinessList(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
+
     fun addremoveFav(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
-    fun getRating():BusinessApi?{
+
+    fun getRating(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
-
 
 
 }

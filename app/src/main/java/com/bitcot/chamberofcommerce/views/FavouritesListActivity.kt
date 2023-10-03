@@ -7,38 +7,56 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityFavouritesListBinding
+import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class FavouritesListActivity : MyAppCompatActivity() {
 
     val binding by viewBinding(ActivityFavouritesListBinding::inflate)
-
+    var filterSortByName : String = ""
+    var filterByCategories: String = ""
     var adapters: SearchResultsAdapter? = null
     var adapter: CategoryListAdapter?= null
+    var businessdetail: ArrayList<Listing> = ArrayList()
+
+    val businessListingViewModel: BusinessListingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessListingViewModel::class.java)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         initView()
+        setUpLoader(businessListingViewModel)
+
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+
+        businessListingViewModel.businessListingLiveData.observe(this) {
+            if (it != null) {
+                adapters?.updateBusinessList(it)
+            }
+            businessdetail = it as ArrayList<Listing>
+        }
+
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it)
     }
 
     fun initView(){
-
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"1")
         binding.header.tvTitle.text = "Favourites"
-
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
 //        adapters = SearchResultsAdapter(this, object : SearchResultsAdapter.OnItemClickListener{

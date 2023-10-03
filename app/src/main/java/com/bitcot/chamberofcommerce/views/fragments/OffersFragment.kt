@@ -20,7 +20,9 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.OfferAdapter
 import com.bitcot.chamberofcommerce.adapters.OffersListAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentOffersBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
@@ -67,13 +69,13 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                 val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
                 val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
                 txtShow.setOnClickListener {
-                    if (!isShow){
-                        txtCode.inputType =  InputType.TYPE_CLASS_TEXT
+                    if (!isShow) {
+                        txtCode.inputType = InputType.TYPE_CLASS_TEXT
                         txtShow.text = "Hide"
                         isShow = true
-                    }
-                    else{
-                        txtCode.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    } else {
+                        txtCode.inputType =
+                            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                         txtShow.text = "Show"
                         isShow = false
                     }
@@ -92,8 +94,14 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         binding.header.ivAdd.visibility = View.VISIBLE
 
         binding.header.ivAdd.setOnClickListener {
-            val intent = Intent(activity, CreateOffersActivity::class.java)
-            startActivity(intent)
+            if (SharedPrefManager.getInstance(requireActivity())
+                    .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+            ) {
+                val intent = Intent(activity, CreateOffersActivity::class.java)
+                startActivity(intent)
+            } else {
+                showSnackbar("Please Add Business First")
+            }
         }
         binding.offersListRV.setOnClickListener {
 
@@ -101,10 +109,11 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
         binding.offersListRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
-            offerListAdapter = OffersListAdapter(object :OffersListAdapter.onItemClickListener{
+            offerListAdapter = OffersListAdapter(object : OffersListAdapter.onItemClickListener {
                 override fun itemClick(position: Int) {
                     val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
-                    val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
+                    val dialogView =
+                        LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
                     builder.setView(dialogView)
                     val alertDialog = builder.create()
                     alertDialog.setCancelable(true)
@@ -112,13 +121,13 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                     val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
                     txtShow.setOnClickListener {
                         Log.d(TAG, "itemClick:::isShow::: $isShow")
-                        if (!isShow){
-                            txtCode.inputType =  InputType.TYPE_CLASS_TEXT
+                        if (!isShow) {
+                            txtCode.inputType = InputType.TYPE_CLASS_TEXT
                             txtShow.text = "Hide"
                             isShow = true
-                        }
-                        else{
-                            txtCode.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                        } else {
+                            txtCode.inputType =
+                                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                             txtShow.text = "Show"
                             isShow = false
                         }
@@ -146,7 +155,6 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     public interface onItemClickListener {
         fun onBackClick()
     }
-
 
 
 }
