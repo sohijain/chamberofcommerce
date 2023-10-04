@@ -20,6 +20,7 @@ import com.bitcot.chamberofcommerce.viewmodel.EventDetailViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 
 class EventDetailActivity : MyAppCompatActivity() {
+    lateinit var _id: String
     lateinit var listing: String
     val binding by viewBinding(ActivityEventDetailBinding::inflate)
 
@@ -39,6 +40,10 @@ class EventDetailActivity : MyAppCompatActivity() {
         eventDetailViewModel.eventDetailLiveData.observe(this, {
             setUpDetals(it)
         })
+    }
+
+    fun initViews(){
+        eventDetailViewModel.getEventdetail(_id)
     }
 
     override fun onErrorCalled(it: String?) {
