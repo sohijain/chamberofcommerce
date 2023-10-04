@@ -27,6 +27,11 @@ class EventDetailActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(businessMarketingListViewModel)
+        val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
+
+        if (data != null) {
+            Log.i(TAG,"description..."+data.description)
+        }
 
         category = intent.getStringExtra("category_name").toString()
         description = intent.getStringExtra("description").toString()

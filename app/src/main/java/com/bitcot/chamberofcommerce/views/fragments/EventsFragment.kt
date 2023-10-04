@@ -32,8 +32,8 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
     private var mCtx: Context? = null
     private var adapter: EventsLIstAdapter? = null
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
-    lateinit var category : String
-    lateinit var description : String
+    var category : String?=null
+    var description : String ?=null
 
 
     private val binding by viewBinding(FragmentEventsBinding::bind)
@@ -106,10 +106,12 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
             LinearLayoutManager.VERTICAL, false
         )
         adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
-            override fun itemClick(position: Int) {
+
+            override fun itemClick(position: Int, data: BusinessMarketingListData) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
                 intent.putExtra("category_name", category)
                 intent.putExtra("description",description)
+                intent.putExtra("businessData",data)
                 startActivity(intent)
             }
 
