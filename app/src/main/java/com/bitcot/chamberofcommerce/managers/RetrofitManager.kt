@@ -174,6 +174,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
     fun getRating(): BusinessApi? {
         return retrofit.create(BusinessApi::class.java)
     }
+    fun getEvents():BusinessApi?{
+        return retrofit.create(BusinessApi::class.java)
+    }
+
 
 
 }

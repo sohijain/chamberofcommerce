@@ -138,15 +138,16 @@
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <ImageView
+        <ToggleButton
             android:id="@+id/ivFav"
             android:layout_width="@dimen/width_20x"
             android:layout_height="@dimen/height_20x"
             android:layout_marginStart="@dimen/size_12"
-            android:background="@drawable/baseline_detail_favorite_24"
+            android:background="@drawable/background_toggle_button"
             android:textOff=""
             android:textOn=""
             android:visibility="visible"
+
             app:layout_constraintStart_toEndOf="@id/imageIV"
             app:layout_constraintTop_toBottomOf="@id/ratingBar" />
 

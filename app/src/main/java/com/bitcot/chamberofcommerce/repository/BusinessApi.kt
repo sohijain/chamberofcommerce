@@ -7,6 +7,7 @@ import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
+import com.bitcot.chamberofcommerce.models.EventDetailApiResponse
 import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
 import retrofit2.Response
@@ -49,4 +50,7 @@ interface BusinessApi {
 
     @PUT("business/{id}")
     suspend fun editbusiness(@Path("id") id : String, @Body gsonObject: JsonObject) : Response<CreateNewBusinessApiResponse>
+
+    @GET("business-marketing/{id}")
+    suspend fun getEventDetails(@Path("id")id: String) : Response<EventDetailApiResponse>
 }

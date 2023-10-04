@@ -9,7 +9,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -17,14 +16,11 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
-import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
-import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivitySearchRecentBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
-import com.bitcot.chamberofcommerce.models.CategoryListApiResponse
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
@@ -49,6 +45,11 @@ class SearchRecentActivity : MyAppCompatActivity() {
     val categoryListingViewModel: CategoryViewModel by lazy {
         ViewModelProvider(this).get(CategoryViewModel::class.java)
     }
+
+    val businessFavViewModel: BusinessFavViewModel by lazy {
+        ViewModelProvider(this).get(BusinessFavViewModel::class.java)
+    }
+
 
     var categoryadapter: CategoryListAdapter?= null
 
@@ -110,7 +111,22 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
         binding.header.ivFav.visibility = View.VISIBLE
 
-        businessListAdapter = SearchResultsAdapter(this,businessdetail)
+        businessListAdapter = SearchResultsAdapter(this,businessdetail,object : SearchResultsAdapter.OnItemClickListener{
+            override fun fav(position: Int, isSelected: Int) {
+                val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                val businessId : String? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
+                val obj = JSONObject()
+                Log.d("S_TAG", "businessListAdapter: $isSelected :::::: $businessId")
+                obj.put("user_id", UserId)
+                obj.put("is_favorite", isSelected)
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                if (businessId != null) {
+                    businessFavViewModel.isFavourite(businessId,gsonObject)
+                }
+
+            }
+        } )
         binding.recentSearchRV.adapter = businessListAdapter
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -254,14 +270,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
             binding.alphabeticalAtoZTV.isChecked = false
             businessListingViewModel.getBusinessListing("asc", filterByCategories,isFavorite)
         }
-
-
-
     }
-
-
-
-
     fun showPopup(context: Context, businessName: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
