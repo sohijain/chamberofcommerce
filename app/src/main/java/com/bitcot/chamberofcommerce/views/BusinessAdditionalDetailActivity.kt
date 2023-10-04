@@ -2,7 +2,6 @@ package com.bitcot.chamberofcommerce.views
 
 
 import android.app.AlertDialog
-import android.app.TimePickerDialog
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -10,7 +9,7 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
-import android.provider.OpenableColumns
+import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -23,13 +22,13 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
-import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.models.gson.PortfolioData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
@@ -45,7 +44,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.File
 import java.util.*
 import kotlin.collections.ArrayList
 
@@ -57,6 +55,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private lateinit var imagesAdapter: UploadImageAdapter
     private val REQUEST_CAMERA = 1001
     private val REQUEST_GALLERY = 1002
+    private val REQUEST_VIDEO = 1003
     private val SELECT_VIDEO_REQUEST = 100
     private var selectedImageBitmap: Bitmap? = null
     private val TIME_PICKER_INTERVAL = 15
@@ -86,7 +85,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedPhotoUrl = ""
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
-    private val selectedTimesMap = mutableMapOf<String, Pair<String, String>>()
+    private var arrPortfolio : ArrayList<PortfolioData> = ArrayList()
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -112,9 +111,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         setContentView(binding.root)
         setUpLoader(createViewModel)
         setUpLoader(businessdetail)
+        setUpLoader(viewModel)
         viewModel.getCategoryList()
         operationHours = JSONObject()
-        edit = intent.getBooleanExtra("edit", true)
+        edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         locationName = intent.getStringExtra(KBConstants.BUSINESS_LOCATION).toString()
         city = intent.getStringExtra("city").toString()
@@ -132,9 +132,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
-        binding.headerLL.tvTitle.setText("Create a Business")
+        binding.headerLL.tvTitle.text = "Create a Business"
         binding.txtAddMore.setOnClickListener {
-            showPopup(this)
+            showAddCategoryDialog   (this)
         }
         binding.tvCategory.setOnClickListener {
             val dialog = MultipleSelectionBottomSheet(categoryListData)
@@ -156,7 +156,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.btnSaveSubmit.setOnClickListener {
             Log.d(TAG, "Edit mode: $edit")
             if (edit){
-               setupData()
+                editBusinessData()
                 showCreatedDialog()
             }else{
                 Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
@@ -166,10 +166,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         }
 
-        businessdetail.getBusinessdetail(_id)
+
 
         if (edit){
+            businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
+            binding.headerLL.tvTitle.text = "Edit Business"
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -238,6 +240,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             dayTimeDataList.add(data)
                     }
                 }
+
             } else {
             }
             COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
@@ -279,67 +282,114 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.businessLogoCC.setOnClickListener {
-            selectedImage = 3
-            dialog = BottomSheetDialog(this)
-            val view = layoutInflater.inflate(R.layout.item_media, null)
-            val camera = view.findViewById<TextView>(R.id.mediaTV)
-            val photo = view.findViewById<TextView>(R.id.noTv)
-            val cancel = view.findViewById<TextView>(R.id.cancelTv)
-            dialog?.setCancelable(true)
-            dialog?.setContentView(view)
+            if (binding.fullimageIV.visibility == View.GONE) {
+                selectedImage = 3
+                dialog = BottomSheetDialog(this)
+                val view = layoutInflater.inflate(R.layout.item_media, null)
+                val camera = view.findViewById<TextView>(R.id.mediaTV)
+                val photo = view.findViewById<TextView>(R.id.noTv)
+                val cancel = view.findViewById<TextView>(R.id.cancelTv)
+                dialog?.setCancelable(true)
+                dialog?.setContentView(view)
 
-            if (!isFinishing) {
-                dialog?.show()
-            }
+                if (!isFinishing) {
+                    dialog?.show()
+                }
 
-            photo.setOnClickListener {
-                pickImageFromGallery()
-                dialog?.dismiss()
-            }
+                photo.setOnClickListener {
+                    pickImageFromGallery()
+                    dialog?.dismiss()
+                }
 
-            camera.setOnClickListener {
-                captureImageFromCamera()
-                dialog?.dismiss()
-            }
+                camera.setOnClickListener {
+                    captureImageFromCamera()
+                    dialog?.dismiss()
+                }
 
-            cancel.setOnClickListener {
-                dialog?.dismiss()
-                dialog?.dismiss()
+                cancel.setOnClickListener {
+                    dialog?.dismiss()
+                    dialog?.dismiss()
+                }
             }
         }
 
         binding.addImagesLL.setOnClickListener {
-            selectedImage = 1
-            dialog = BottomSheetDialog(this)
-            val view = layoutInflater.inflate(R.layout.item_media, null)
-            val camera = view.findViewById<TextView>(R.id.mediaTV)
-            val photo = view.findViewById<TextView>(R.id.noTv)
-            val cancel = view.findViewById<TextView>(R.id.cancelTv)
-            dialog?.setCancelable(true)
-            dialog?.setContentView(view)
+            if (binding.ivFullImagePortfolio.visibility == View.GONE){
+                selectedImage = 1
+                dialog = BottomSheetDialog(this)
+                val view = layoutInflater.inflate(R.layout.item_media, null)
+                val camera = view.findViewById<TextView>(R.id.mediaTV)
+                val photo = view.findViewById<TextView>(R.id.noTv)
+                val cancel = view.findViewById<TextView>(R.id.cancelTv)
+                dialog?.setCancelable(true)
+                dialog?.setContentView(view)
 
-            if (!isFinishing) {
-                dialog?.show()
-            }
+                if (!isFinishing) {
+                    dialog?.show()
+                }
 
-            photo.setOnClickListener {
-                pickImageFromGallery()
-                dialog?.dismiss()
-            }
+                photo.setOnClickListener {
+                    pickImageFromGallery()
+                    dialog?.dismiss()
+                }
 
-            camera.setOnClickListener {
-                captureImageFromCamera()
-                dialog?.dismiss()
-            }
+                camera.setOnClickListener {
+                    captureImageFromCamera()
+                    dialog?.dismiss()
+                }
 
-            cancel.setOnClickListener {
-                dialog?.dismiss()
-                dialog?.dismiss()
+                cancel.setOnClickListener {
+                    dialog?.dismiss()
+                    dialog?.dismiss()
+                }
             }
         }
 
+        binding.clAddVideo.setOnClickListener {
+            if (binding.fullvideoIV.visibility == View.GONE) {
+                selectedImage = 2
+                dialog = BottomSheetDialog(this)
+                val view = layoutInflater.inflate(R.layout.item_media, null)
+                val camera = view.findViewById<TextView>(R.id.mediaTV)
+                val photo = view.findViewById<TextView>(R.id.noTv)
+                val cancel = view.findViewById<TextView>(R.id.cancelTv)
+                photo.text = getString(R.string.title_gallery)
+                dialog?.setCancelable(true)
+                dialog?.setContentView(view)
 
+                if (!isFinishing) {
+                    dialog?.show()
+                }
 
+                photo.setOnClickListener {
+                    takeVideoFromGallery()
+                    dialog?.dismiss()
+                }
+
+                camera.setOnClickListener {
+                    takeVideoFromCamera()
+                    dialog?.dismiss()
+                }
+
+                cancel.setOnClickListener {
+                    dialog?.dismiss()
+                    dialog?.dismiss()
+                }
+            }
+        }
+    }
+
+    private fun takeVideoFromCamera() {
+        val intent = Intent(MediaStore.ACTION_VIDEO_CAPTURE)
+        intent.putExtra(MediaStore.EXTRA_VIDEO_QUALITY, 1)
+        startActivityForResult(intent, REQUEST_VIDEO)
+    }
+
+    private fun takeVideoFromGallery() {
+        val intent = Intent()
+        intent.type = "video/*"
+        intent.action = Intent.ACTION_GET_CONTENT
+        startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO)
     }
 
     private fun updateDayButtonColors() {
@@ -359,24 +409,26 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     override fun initObservers() {
         createViewModel.CreateNewBusinessLiveData.observe(this) { createNewBusinessData ->
-            Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
-            // Handle the LiveData update here, e.g., update UI or show a dialog
-            setupData()
+            showCreatedDialog()
         }
+
         viewModel.categoryListLiveData.observe(this) {
             if (it != null)
                 setUpCategoryList(it)
         }
 
-        createViewModel.EditBusinessLiveData.observe(this) {
+        viewModel.addCategoryLiveData.observe(this) {
+            viewModel.getCategoryList()
         }
 
+        createViewModel.EditBusinessLiveData.observe(this) {
+            showCreatedDialog()
+        }
 
-        businessdetail.businessdetailLiveData.observe(this,{
+        businessdetail.businessdetailLiveData.observe(this) {
             setUpBusiness(it)
-        })
+        }
     }
-
 
     private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
         categoryListData.clear()
@@ -417,11 +469,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             categoryArray.put(category)
         }
 
-        val portfolio = JSONObject()
-        portfolio.put("name", "")
-        portfolio.put("url", "")
-        portfolio.put("order", "")
-        portfolio.put("type", "")
+        val portfolioArray = JSONArray()
+        for (i in 0 until arrPortfolio.size) {
+            val portfolio = JSONObject()
+            portfolio.put("name", arrPortfolio[i].name)
+            portfolio.put("url", arrPortfolio[i].url)
+            portfolio.put("order", arrPortfolio[i].order)
+            portfolio.put("type", arrPortfolio[i].type)
+            portfolioArray.put(portfolio)
+        }
 
         val linkedIn = JSONObject()
         linkedIn.put("name", "LinkedIn")
@@ -453,9 +509,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             operatingHoursarray.put(operationHours)
         }
 
-        val portfolioarray = JSONArray()
-        portfolioarray.put(portfolio)
-
         val socialMediaarray = JSONArray()
         socialMediaarray.put(linkedIn)
         socialMediaarray.put(facebook)
@@ -463,13 +516,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         socialMediaarray.put(instagram)
 
         obj.put("category", categoryArray)
-        obj.put("portfolio", portfolioarray)
+        obj.put("portfolio", portfolioArray)
         obj.put("social_media_link", socialMediaarray)
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         Log.d(TAG, "geteditBusinessidd: $_id")
-        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
+//        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
         createViewModel.CreateNewBusiness(gsonObject)
     }
 
@@ -509,15 +562,33 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     val dayTimeDataList = mutableListOf<DayTimeData>()
 
-    fun showPopup(context: Context) {
+    fun showAddCategoryDialog(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_addcategory, null)
+        val btnSaveUpdate = popupView.findViewById<Button>(R.id.btn_saveUpdate)
         val tvCancel = popupView.findViewById<TextView>(R.id.tvCancel)
+        val tvCategory = popupView.findViewById<EditText>(R.id.edt_Category)
 
         val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
+        alertDialogBuilder.setCancelable(false)
         alertDialogBuilder.setView(popupView)
 
         val alertDialog = alertDialogBuilder.create()
+
+        btnSaveUpdate.setOnClickListener {
+            if (tvCategory.text.toString().isEmpty()) {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Enter Category Name", Toast.LENGTH_SHORT).show()
+            } else {
+                val obj = JSONObject()
+                obj.put("name", tvCategory.text.toString().trim())
+                obj.put("category_id","")
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                viewModel.viewaddCategory(gsonObject)
+                alertDialog.dismiss()
+            }
+        }
+
         tvCancel.setOnClickListener { alertDialog.dismiss() }
         alertDialog.show()
     }
@@ -536,6 +607,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         button.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             startActivity(intent)
+            finishAffinity()
             builder.dismiss()
         }
         builder.setCanceledOnTouchOutside(false)
@@ -576,8 +648,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             this@BusinessAdditionalDetailActivity,
                             imageUri
                         )
-                        Log.d("Image Upload", "Image Name: $imageName") // Debug logging
-
                         if (imageName.isNotEmpty()) {
                             when (selectedImage) {
                                 1 -> {
@@ -588,9 +658,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                                     binding.ivFullImagePortfolio.setImageURI(imageUri)
                                 }
-                                2 -> {
 
-                                }
                                 3 -> {
                                     binding.imgBusinessLogo.visibility = View.GONE
                                     binding.txtDragDrop3.visibility = View.GONE
@@ -605,12 +673,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     when (selectedImage) {
                                         1 -> {
                                             selectedPhotoUrl = downloadUrl ?:""
+                                            arrPortfolio.add(PortfolioData(imageName, selectedPhotoUrl, "1", "1"))
                                         }
                                         2 -> {
                                             selectedVideoUrl = downloadUrl ?:""
                                         }
                                         3 -> {
                                             selectedLogoUrl = downloadUrl ?:""
+                                            arrPortfolio.add(PortfolioData(imageName, selectedPhotoUrl, "3", "3"))
                                         }
                                     }
                                     Log.d(TAG, "ImageUpload:::onSuccessListener: downloadUrl:::$downloadUrl")
@@ -627,6 +697,34 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     } else {
                         // Handle the case where data.data is null
                         Log.e("Image Upload", "Image Uri is null")
+                    }
+                }
+
+                REQUEST_VIDEO -> {
+                    if (data != null) {
+                        val videoUri: Uri = data.data!!
+                        if (videoUri != null) {
+                            val videoName = Utils.getFileNameFromUri(this@BusinessAdditionalDetailActivity, videoUri)
+                            binding.imgAddVideo.visibility = View.GONE
+                            binding.txtDragDrop2.visibility = View.GONE
+                            binding.txtBrowseFiles.visibility = View.GONE
+                            binding.fullvideoIV.visibility = View.VISIBLE
+
+                            binding.fullvideoIV.setVideoURI(videoUri)
+                            binding.fullvideoIV.start()
+
+                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                                override fun onSuccessListener(downloadUrl: String?) {
+                                    selectedVideoUrl = downloadUrl ?:""
+                                    arrPortfolio.add(PortfolioData(videoName, selectedVideoUrl, "2", "2"))
+                                }
+
+                                override fun onFailureListener(exceptionMessage: String?) {
+                                    Log.d(TAG, "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage")
+                                }
+
+                            }).uploadImage(videoUri, videoName)
+                        }
                     }
                 }
             }

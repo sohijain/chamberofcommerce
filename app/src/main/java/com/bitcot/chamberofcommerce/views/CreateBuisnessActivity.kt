@@ -16,6 +16,7 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
@@ -41,6 +42,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     private var selectedCity : String ?= ""
     private var selectedZipCOde : String ?= ""
     private var selectedCountry : String ?= ""
+    var edit: Boolean = false
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
 
@@ -61,7 +63,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(createViewModel)
         setUpLoader(businessdetail)
+
         _id = intent.getStringExtra("_id").toString()
+        edit = intent.getBooleanExtra("edit", false)
 
         autocompleteSessionToken = AutocompleteSessionToken.newInstance()
         initViews()
@@ -110,7 +114,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         businessdetail.businessdetailLiveData.observe(this, {
             setUpBusiness(it)
         })
+
     }
+
 
     override fun onErrorCalled(it: String?) {
 
@@ -129,9 +135,11 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         binding.btnSubmit.setOnClickListener {
             if (isValidate()) {
+
+                intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
                 Log.d(TAG, "editBusinessidd: $_id")
                 intent.putExtra("_id",_id)
-                intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
+                intent.putExtra("edit",edit)
                 intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
                 intent.putExtra(KBConstants.BUSINESS_DESCRIPTION, binding.edtBusinessDescription.text.toString())
                 intent.putExtra(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
@@ -156,7 +164,10 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             startAutocompleteIntent((getString(R.string.location)))
         }
 
-        businessdetail.getBusinessdetail(_id)
+        if (edit){
+            businessdetail.getBusinessdetail(_id)
+            binding.headerLL.tvTitle.text = "Edit Business"
+        }
     }
 
     private fun isValidate() : Boolean{
@@ -223,6 +234,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         val fields = listOf(Place.Field.ID,
             Place.Field.NAME,
             Place.Field.ADDRESS,
+            Place.Field.ADDRESS_COMPONENTS,
             Place.Field.LAT_LNG)
         this.location = location
 

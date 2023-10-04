@@ -71,7 +71,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         }
         binding.myBussinessTv.setOnClickListener {
             val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
-
             if (ownBusinessList.isNullOrEmpty()) {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
@@ -83,7 +82,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
                 startActivity(intent)
             }
         }
-
 
         binding.myBusninessActivityTV.setOnClickListener {
             val intent = Intent(activity, MyBussinessActivity::class.java)

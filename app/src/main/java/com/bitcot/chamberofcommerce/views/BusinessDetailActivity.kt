@@ -10,6 +10,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isEmpty
 import androidx.core.view.isVisible
@@ -24,6 +26,7 @@ import com.bitcot.chamberofcommerce.adapters.BusinessDetailAdapter
 import com.bitcot.chamberofcommerce.adapters.ImagesAdapter
 import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.adapters.businessDetaildata
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
@@ -39,7 +42,7 @@ import java.text.ParseException
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
-    var businessList: ArrayList<Listing> = ArrayList()
+    var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
     var imageslistadapter: ImagesAdapter? = null
@@ -76,6 +79,15 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
+    }
+
+    val startEditBusinessForResult = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result: ActivityResult ->
+        if (result.resultCode == Constants.RESULT_CODE_SUCCESSFULL_REFRESH) {
+            //  you will get result here in result.data
+            initViews()
+        }
     }
 
     fun initViews() {
@@ -250,10 +262,10 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             binding.editBusinessIV.visibility = View.VISIBLE
             binding.editBusinessIV.setOnClickListener {
                 val intent = Intent(this,CreateBuisnessActivity::class.java)
-                intent.putExtra("edit", true)
+                intent.putExtra("edit", edit)
                 Log.d(TAG, "editBusinessidd: $_id")
                 intent.putExtra("_id",_id)
-                startActivity(intent)
+                startEditBusinessForResult.launch(intent)
             }
         }
 

@@ -13,11 +13,11 @@ import kotlinx.coroutines.launch
 class RateReviewViewModel(application: Application): MyBaseViewModel(application) {
     val rateReviewViewModel: MutableLiveData<RateReview> = MutableLiveData()
 
-    fun rating(id: String,gsonObject: JsonObject) {
+    fun rating(businessId: String,gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getRating()
-            val response = request?.getRating(id,gsonObject)
+            val response = request?.getRating(businessId,gsonObject)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
