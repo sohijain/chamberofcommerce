@@ -37,7 +37,6 @@
             android:fontFamily="@font/outfit"
             android:textColor="@color/black"
             android:layout_height="wrap_content"
-            android:text="10:00am"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"/>

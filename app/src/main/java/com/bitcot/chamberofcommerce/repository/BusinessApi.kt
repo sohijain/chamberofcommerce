@@ -30,7 +30,7 @@ interface BusinessApi {
     suspend fun getBusinessListing(
         @Query("filter_sort_by_name")filter_sort_by_name : String,
         @Query("filter_by_categories")filter_by_categories : String,
-
+        @Query("is_favorite")is_fev : String?=null,
 
     ): Response<BusinessListApiResponse>
 

@@ -37,8 +37,6 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
 
-
-        Log.d(ContentValues.TAG, "companyNameeeeeeeeeeeeee: ${businessList[position].name}")
         holder.name.text = "${businessList[position].name}"
 
         if (businessList[position].portfolio.isEmpty() == true) {
@@ -75,7 +73,6 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
 
     }
     override fun getItemCount(): Int {
-        Log.d(ContentValues.TAG, "getItemCount: ${businessList.size}")
         return businessList.size
     }
 

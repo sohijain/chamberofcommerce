@@ -223,7 +223,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         }
     }
 
-
+    //Call this method while setting up Viewmodel to init progress
     //Call this method while setting up Viewmodel to init progress
     protected fun setUpLoader(viewModel: MyBaseViewModel) {
         viewModel.isLoading.observe(this, Observer {
@@ -242,7 +242,6 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
                 } else {
                     updatedErrorMessage = it
                 }
-
 
                 onErrorCalled(updatedErrorMessage.toLowerCase())
 

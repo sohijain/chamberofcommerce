@@ -36,27 +36,38 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
     }
 
     //Call this function to set up loaders
-    protected fun setUpLoader(viewModel: MyBaseViewModel) {
-        viewModel.isLoading.observe(this, Observer {
+    protected fun setUpLoader(
+        viewModel: MyBaseViewModel,
+        button: CircularProgressButton? = null,
+    ) {
+
+        this.button = button
+
+        val color = ContextCompat.getColor(requireActivity(), R.color.secondary)
+        val doneBitmap = BitmapFactory.decodeResource(resources, R.drawable.checkmark_white)
+
+        viewModel.isLoading.observe(viewLifecycleOwner, Observer {
             if (it.equals(LoaderStatus.loading))
                 showProgress()
             else
                 hideProgress()
+
         })
 
-        viewModel.errorMediatorLiveData.observe(this, Observer {
+        viewModel.errorMediatorLiveData.observe(this, Observer
+        {
             it?.let {
                 var updatedErrorMessage: String? = null
-                if (it.contains("_")) {
+                if (it.contains("_")){
                     updatedErrorMessage = it.replace("_", " ")
                     showSnackbar(updatedErrorMessage.toLowerCase())
-                } else {
+                }else{
                     updatedErrorMessage = it
+                    showSnackbar(updatedErrorMessage.toLowerCase())
                 }
 
 
                 onErrorCalled(updatedErrorMessage.toLowerCase())
-
             }
         })
 
@@ -160,21 +171,27 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
 
     }
 
-    open fun showProgress() {
+    fun showProgress() {
         hideKeyboard()
-        if (!progressShown) {
+        if (mBaseView == null) {
+            futureShowProgress = true
+        } else if (!progressShown) {
             mBaseView!!.addView(mLoaderView)
             progressShown = true
+            futureShowProgress = false
+        } else {
+            futureShowProgress = false
         }
     }
 
-    //To hide loader progress
-    open fun hideProgress() {
+    fun hideProgress() {
+        futureShowProgress = false
         if (progressShown) {
-            mBaseView!!.removeView(mLoaderView)
+            mBaseView?.removeView(mLoaderView)
             progressShown = false
         }
     }
+
 
     protected fun showToast(s: String) {
         activity?.let {

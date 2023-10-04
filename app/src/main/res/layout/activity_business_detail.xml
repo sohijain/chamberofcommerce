@@ -53,7 +53,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/outfit"
-                android:text="@string/comp_name"
                 android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -121,7 +120,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_5x"
                 android:fontFamily="@font/outfit"
-                android:text="@string/about_comp_info"
                 android:textColor="@color/black"
                 android:textSize="12sp"
                 android:textStyle="normal"
@@ -273,6 +271,12 @@
                 app:layout_constraintTop_toBottomOf="@id/detaildFl">
 
             </View>
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.7" />
 
             <ImageView
                 android:id="@+id/locationIV"
@@ -288,16 +292,16 @@
 
             <TextView
                 android:id="@+id/placeTV"
-                android:layout_width="@dimen/width_150x"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/height_100x"
-                android:layout_marginStart="@dimen/margin_30x"
-                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginStart="@dimen/margin_10x"
                 android:fontFamily="@font/outfit"
-                android:gravity="center"
-                android:text="@string/place"
-                app:layout_constraintEnd_toStartOf="@+id/mapIV"
+                android:gravity="start|center"
                 app:layout_constraintStart_toEndOf="@id/locationIV"
-                app:layout_constraintTop_toBottomOf="@id/view2">
+                app:layout_constraintTop_toBottomOf="@id/view2"
+                app:layout_constraintEnd_toStartOf="@id/guideline"
+
+                >
 
             </TextView>
 
@@ -305,7 +309,6 @@
                 android:id="@+id/mapIV"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/height_80x"
-                android:layout_marginTop="@dimen/margin_10x"
                 android:layout_marginEnd="@dimen/margin_10x"
                 android:src="@drawable/maps"
                 app:layout_constraintBottom_toBottomOf="@+id/placeTV"
@@ -357,7 +360,6 @@
                 android:layout_marginStart="@dimen/margin_20x"
                 android:layout_marginTop="@dimen/margin_8x"
                 android:fontFamily="@font/outfit"
-                android:text="@string/time"
                 android:textColor="@color/black"
                 android:textSize="12sp"
                 app:layout_constraintStart_toEndOf="@id/openTV"

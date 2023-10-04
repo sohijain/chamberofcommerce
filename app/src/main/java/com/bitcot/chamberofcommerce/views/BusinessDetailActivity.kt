@@ -34,6 +34,7 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.api.LogDescriptor
+import java.text.ParseException
 
 
 class BusinessDetailActivity : MyAppCompatActivity() {
@@ -179,6 +180,23 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         if (obj.isFavorite != null) {
             binding.likeIV.isChecked = obj.isFavorite != 0
         }
+        try {
+            if (obj.operatingHours[0].start_time != null) {
+                val startTime = obj.operatingHours[0].start_time
+                val endTime =obj.operatingHours[0].end_time
+                val startTimeWithAMPM = "$startTime AM"
+                val endTimeWithAMPM = "$endTime PM"
+                binding.timeTV.text = "$startTimeWithAMPM - $endTimeWithAMPM"
+            } else {
+                binding.timeTV.text = "N/A"
+            }
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+
+
+       // holder.day.setText(workinghoursLists[position].day.toString().capitalize())
+
 
         binding.likeIV.setOnClickListener {
             binding.likeIV.isChecked = !binding.likeIV.isChecked
