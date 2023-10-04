@@ -34,7 +34,6 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
     companion object {
         private var INSTANCE: RetrofitManager? = null
         private lateinit var retrofit: Retrofit
-        private var bussinessRetrofit: Retrofit? = null
 
         fun getInstance(context: Context): RetrofitManager {
             if (INSTANCE == null) {
@@ -50,7 +49,7 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                 val request = chain.request().newBuilder()
                     .addHeader("content-type", "application/json")
                     .header("Content-Type", "application/json")
-                    .header("Authorization", "Bearer " + ChamberCommerceApp.getAuthToken(context))
+                    .header("Authentication", "Bearer " + ChamberCommerceApp.getAuthToken(context))
 
                     .build()
 
@@ -96,10 +95,6 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     BusinessTypeListApiResponse::class.java,
                     BusinessTypeListApiResponse.BusinessTypeListDeserializer()
                 )
-//                .registerTypeAdapter(
-//                    BusinessListApiResponse::class.java,
-//                    BusinessListApiResponse.BusinessListApiResponseDeserializer()
-//                )
                 .registerTypeAdapter(
                     BusinessTypeListApiResponse::class.java,
                     BusinessTypeListApiResponse.BusinessTypeListDeserializer()

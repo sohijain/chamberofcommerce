@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.SearchView
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
@@ -36,6 +37,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
     var filterByCategories: String = ""
     var isFavorite: String = ""
 
+
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
@@ -46,7 +48,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         ViewModelProvider(this).get(CategoryViewModel::class.java)
     }
 
-    val businessFavViewModel: BusinessFavViewModel by lazy {
+    val viewmodel: BusinessFavViewModel by lazy {
         ViewModelProvider(this).get(BusinessFavViewModel::class.java)
     }
 
@@ -61,6 +63,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(businessListingViewModel)
         setUpLoader(categoryListingViewModel)
+        setUpLoader(viewmodel)
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
 
@@ -80,14 +83,36 @@ class SearchRecentActivity : MyAppCompatActivity() {
             categoryadapter?.updateCategoryList(it)
 
         })
+
+        viewmodel.businessFavLiveData.observe(this,{
+
+        })
     }
 
     override fun onErrorCalled(it: String?) {
-        showSnackbar(it)
+//        showSnackbar(it)
     }
 
 
     fun initViews() {
+
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                businessListingViewModel.viewsearch(query!!)
+                setUpLoader(businessListingViewModel)
+                businessListAdapter?.getFilter()?.filter(query)
+                return false
+            }
+
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                Log.d(TAG, "onQueryTextChange: $newText")
+                businessListAdapter?.getFilter()?.filter(newText)
+                businessListAdapter?.notifyDataSetChanged()
+                return true
+            }
+
+        })
 
         categoryadapter = CategoryListAdapter(this,categorylist)
         binding.tagRV.adapter = categoryadapter
@@ -111,22 +136,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
         binding.header.ivFav.visibility = View.VISIBLE
 
-        businessListAdapter = SearchResultsAdapter(this,businessdetail,object : SearchResultsAdapter.OnItemClickListener{
-            override fun fav(position: Int, isSelected: Int) {
-                val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-                val businessId : String? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
-                val obj = JSONObject()
-                Log.d("S_TAG", "businessListAdapter: $isSelected :::::: $businessId")
-                obj.put("user_id", UserId)
-                obj.put("is_favorite", isSelected)
-                val gsonParser = JsonParser()
-                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-                if (businessId != null) {
-                    businessFavViewModel.isFavourite(businessId,gsonObject)
-                }
-
-            }
-        } )
+        businessListAdapter = SearchResultsAdapter(this,businessdetail)
         binding.recentSearchRV.adapter = businessListAdapter
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -135,6 +145,15 @@ class SearchRecentActivity : MyAppCompatActivity() {
             intent.putExtra("_id", id)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
+        }
+        businessListAdapter?.onFav = { position , id ->
+            val obj = JSONObject()
+            val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+            obj.put("is_favorite", 1)
+            obj.put("user_id",userId)
+            val gsonParser = JsonParser()
+            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+            viewmodel.isFavourite(id,gsonObject)
         }
         businessListAdapter?.onImage = {position, name ->
             showPopup(this, name)

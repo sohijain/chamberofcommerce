@@ -33,10 +33,13 @@ import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.GetUserData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.Portfolio
+import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.api.LogDescriptor
+import com.google.gson.JsonParser
+import org.json.JSONObject
 import java.text.ParseException
 
 
@@ -57,10 +60,16 @@ class BusinessDetailActivity : MyAppCompatActivity() {
     }
 
 
+    val viewmodel: BusinessFavViewModel by lazy {
+        ViewModelProvider(this).get(BusinessFavViewModel::class.java)
+    }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(viewModel)
+        setUpLoader(viewmodel)
         edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         Log.d(TAG, "businessdetailidddddd: ${_id}")
@@ -75,6 +84,9 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             reviewsadapter?.updatePublic(it.review)
             setUpDetals(it)
         })
+        viewmodel.businessFavLiveData.observe(this,{
+
+        })
     }
 
     override fun onErrorCalled(it: String?) {
@@ -85,7 +97,6 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
         if (result.resultCode == Constants.RESULT_CODE_SUCCESSFULL_REFRESH) {
-            //  you will get result here in result.data
             initViews()
         }
     }
@@ -127,36 +138,33 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             showPopup(this)
         }
 
-//        binding.likeIV.setOnClickListener {
-//            isFav = !isFav // Toggle the favorite status
-//
-//        }
         binding.clickHereTv.setOnClickListener {
             Log.d(TAG, "rateraviewwbusinessiddd: $_id")
             val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
-            intent.putExtra("_id", _id)
-//            intent.putExtra("businessname",businessList.get(it).)
-
+            intent.putExtra("_id",_id)
             startActivity(intent)
         }
 
         binding.shareIV.setOnClickListener {
             val shareIntent = Intent(Intent.ACTION_SEND)
             shareIntent.type = "text/plain"
-//            shareIntent.putExtra(Intent.EXTRA_TEXT, shareText)
-
             val chooser = Intent.createChooser(shareIntent, "Share via")
             if (shareIntent.resolveActivity(packageManager) != null) {
                 startActivity(chooser)
             }
         }
 
-    }
+        binding.likeIV.setOnClickListener {
+            val obj = JSONObject()
+            val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+            obj.put("is_favorite", 1)
+            obj.put("user_id",userId)
+            val gsonParser = JsonParser()
+            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+            viewmodel.isFavourite(_id,gsonObject)
+        }
 
-//    private  fun updateFavImage() {
-//        val favImage = if (isFav) R.drawable.baseline_detail_two_favorite_24 else R.drawable.likeicon
-//        binding.likeIV.setImageResource(favImage)
-//    }
+    }
 
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
@@ -179,7 +187,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         } else {
             binding.compIV.load(R.drawable.comp2)
         }
-
+        if (obj.isFavorite == 1) {
+            binding.likeIV.setBackgroundResource(R.drawable.baseline_detail_two_favorite_24)
+        } else {
+            binding.likeIV.setBackgroundResource(R.drawable.baseline_detail_favorite_24)
+        }
         if (obj.averageRating != null) {
             binding.rBar.rating = obj.averageRating!!.toFloat()
         } else {
@@ -187,10 +199,6 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         }
         if (obj.location != null && obj.location != "") {
             binding.placeTV.text = obj.location
-        }
-
-        if (obj.isFavorite != null) {
-            binding.likeIV.isChecked = obj.isFavorite != 0
         }
         try {
             if (obj.operatingHours[0].start_time != null) {
@@ -206,13 +214,6 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             e.printStackTrace()
         }
 
-
-       // holder.day.setText(workinghoursLists[position].day.toString().capitalize())
-
-
-        binding.likeIV.setOnClickListener {
-            binding.likeIV.isChecked = !binding.likeIV.isChecked
-        }
         binding.phoneIV.setOnClickListener {
             val phoneNumber = obj.phone
             if (!phoneNumber.isNullOrBlank()) {
@@ -257,7 +258,6 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             (emailIntent.resolveActivity(packageManager) != null)
             startActivity(emailIntent)
             startActivity(emailIntent)
-
         }
 
         if (edit){
@@ -270,9 +270,5 @@ class BusinessDetailActivity : MyAppCompatActivity() {
                 startEditBusinessForResult.launch(intent)
             }
         }
-
-
     }
-
-
 }

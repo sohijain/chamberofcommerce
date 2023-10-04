@@ -33,6 +33,11 @@ interface BusinessApi {
         @Query("is_favorite")is_fav : String
     ): Response<BusinessListApiResponse>
 
+    @GET("business?limit=1000&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    suspend fun searchbusiness(
+        @Query("filter_by_search_text")filter_by_search_text : String,
+    ): Response<BusinessListApiResponse>
+
     @GET("business-marketing")
     suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,): Response<BusinessMarketingListApiResponse>
 

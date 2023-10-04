@@ -14,11 +14,11 @@ import okhttp3.RequestBody
 class BusinessFavViewModel(application: Application) : MyBaseViewModel(application) {
     val businessFavLiveData: MutableLiveData<Favorite> = MutableLiveData()
 
-    fun isFavourite(businessId: String, gsonObject: JsonObject) {
+    fun isFavourite(id: String, gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).addremoveFav()
-            val response = request?.addRemoveFavorite(businessId, gsonObject)
+            val response = request?.addRemoveFavorite(id, gsonObject)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {

@@ -103,21 +103,20 @@
        android:text="@string/posting">
 
    </TextView>
+
    <RatingBar
        android:id="@+id/ratingBar"
        android:layout_width="0dp"
        android:layout_height="@dimen/height_40x"
-       android:scaleX="0.8"
-       android:scaleY="0.8"
-       android:transformPivotX="8dp"
-       android:transformPivotY="10dp"
+       android:layout_marginStart="@dimen/margin_20x"
        android:progressTint="@color/yellow"
-       android:layout_marginStart="@dimen/margin_30x"
-       app:layout_constraintStart_toStartOf="@id/profileCV"
-       app:layout_constraintTop_toBottomOf="@+id/postTV"
+       android:scaleX="0.9"
+       android:scaleY="0.9"
+       android:transformPivotX="0dp"
+       android:transformPivotY="30dp"
        android:layout_marginTop="@dimen/margin_20x"
-       />
-
+       app:layout_constraintStart_toStartOf="@id/profileCV"
+       app:layout_constraintTop_toBottomOf="@+id/postTV" />
 
    <LinearLayout
        android:layout_width="match_parent"

@@ -38,6 +38,24 @@ class BusinessListingViewModel(application: Application):MyBaseViewModel(applica
         }
     }
 
+    fun viewsearch(filter_by_search_text : String) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
+            val response = request?.searchbusiness(filter_by_search_text)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    businessListingLiveData.postValue(apiResponse.businessList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
     fun getBusinessdetail(id: String) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)

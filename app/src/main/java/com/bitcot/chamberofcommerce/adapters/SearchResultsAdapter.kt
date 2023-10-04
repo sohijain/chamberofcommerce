@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView.OnItemClickListener
+import android.widget.Filter
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
@@ -18,13 +19,14 @@ import coil.load
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.Listing
 
-class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>, private val listener: OnItemClickListener) :
+class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
     var onConnected: ((Int, String) -> Unit)? = null
     var onDirection: ((Int, String) -> Unit)? = null
     var onCall: ((Int, String) -> Unit)? = null
     var onImage: ((Int, String) -> Unit)? = null
-    var isFav: Boolean = false
+    var onFav: ((Int, String) -> Unit)? = null
+    val Listing: List<Listing> = arrayListOf()
 
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -62,18 +64,50 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
 
         holder.totalfav.text = "${businessList[position].totalFavorites} others liked this business";
 
-        holder.ivFav.setOnClickListener {
-            Log.d("S_TAG", "onBindViewHolder: ${holder.ivFav.isChecked}")
-            if (holder.ivFav.isChecked) {
-                listener.fav(position, 1)
-            } else {
-                listener.fav(position, 0)
-            }
-        }
 
     }
     override fun getItemCount(): Int {
         return businessList.size
+    }
+
+    var searchFilterList: List<Listing> = Listing
+
+    fun getFilter(): Filter {
+        return object : Filter() {
+            override fun performFiltering(constraint: CharSequence?): FilterResults {
+                val charSearch = constraint.toString()
+                if (charSearch.isEmpty()) {
+                    searchFilterList = Listing as ArrayList<Listing>
+                } else {
+                    val resultList = ArrayList<Listing>()
+                    for (row in Listing) {
+                        val condition1 = row.name?.toLowerCase()
+                            ?.contains(
+                                constraint.toString()
+                                    .toLowerCase()
+                            )
+                        val condition2 = row.name?.toLowerCase()
+                            ?.contains(constraint.toString().toLowerCase())
+
+
+                        if (condition1!! || condition2!!) {
+                            resultList.add(row)
+                        }
+                    }
+                    searchFilterList = resultList
+                }
+                val filterResults = FilterResults()
+                filterResults.values = searchFilterList
+                return filterResults
+
+            }
+
+            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
+                searchFilterList = results?.values as ArrayList<Listing>
+                notifyDataSetChanged()
+
+            }
+        }
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -91,6 +125,13 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         init {
             mainLay.setOnClickListener {
                 onConnected?.invoke(
+                    absoluteAdapterPosition,
+                    businessList[absoluteAdapterPosition]._id!!
+                )
+            }
+
+            ivFav.setOnClickListener {
+                onFav?.invoke(
                     absoluteAdapterPosition,
                     businessList[absoluteAdapterPosition]._id!!
                 )
@@ -116,10 +157,6 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
                 )
             }
 
-//            ivFav.setOnClickListener {
-//                val favImage = if (isFav) R.drawable.baseline_detail_favorite_24 else R.drawable.baseline_detail_two_favorite_24
-//                ivFav.setImageResource(favImage)
-//            }
         }
 
     }
@@ -129,9 +166,6 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
         businessList.addAll(list)
         notifyDataSetChanged()
 
-    }
-    interface OnItemClickListener{
-        fun fav(position: Int, isSelected : Int)
     }
 
 }

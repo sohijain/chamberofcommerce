@@ -5,56 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" >
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
 
             <include
                 android:id="@+id/header"
                 layout="@layout/side_header"/>
-
-<!--            <RelativeLayout-->
-<!--                android:id="@+id/searchViewRV"-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                app:layout_constraintTop_toBottomOf="@+id/header">-->
-
-<!--                <androidx.appcompat.widget.SearchView-->
-<!--                    android:id="@+id/searchView"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="@dimen/height_45x"-->
-<!--                    android:layout_marginStart="@dimen/margin_30x"-->
-<!--                    android:layout_marginTop="@dimen/margin_20x"-->
-<!--                    android:layout_marginEnd="@dimen/margin_80x"-->
-<!--                    android:layout_marginBottom="@dimen/margin_20x"-->
-<!--                    android:background="@drawable/bgborder"-->
-<!--                    app:iconifiedByDefault="false"-->
-<!--                    app:queryHint="@string/search" />-->
-
-<!--                <ImageView-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_alignEnd="@+id/searchView"-->
-<!--                    android:layout_alignBottom="@+id/searchView"-->
-<!--                    android:src="@drawable/searchright"-->
-<!--                    app:layout_constraintEnd_toEndOf="@id/searchView">-->
-
-<!--                </ImageView>-->
-
-<!--                <ImageView-->
-<!--                    android:id="@+id/ivFilter"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="match_parent"-->
-<!--                    android:layout_alignParentRight="true"-->
-<!--                    android:layout_marginRight="@dimen/height_30x"-->
-<!--                    android:layout_marginTop="@dimen/margin_35x"-->
-<!--                    android:src="@drawable/filters" />-->
-<!--            </RelativeLayout>-->
 
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/searchView"
@@ -93,7 +47,22 @@
 
             </ImageView>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+            <TextView
+                android:id="@+id/noDataFoundTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/outfit"
+                android:text="No Data Found "
+                android:textColor="@color/grey"
+                android:textSize="22sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/searchView" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/showfiltersCC"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -263,6 +232,7 @@
 
 
 
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recentSearchRV"
                 android:layout_width="match_parent"
@@ -271,14 +241,10 @@
                 android:layout_marginEnd="@dimen/margin_20x"
                 android:layout_marginTop="@dimen/margin_20x"
                 app:layout_constraintStart_toStartOf="parent"
-                tools:listitem="@layout/item_search_results"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/showfiltersCC"
                 >
 
             </androidx.recyclerview.widget.RecyclerView>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

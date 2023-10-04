@@ -119,11 +119,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {
             binding.companyIV.ivFav.visibility = View.VISIBLE
-            binding.companyIV.ivFav.setImageResource(R.drawable.baseline_favorite)
+            binding.companyIV.ivFav.setImageResource(R.drawable.baseline_detail_two_favorite_24)
 
         } else {
             binding.companyIV.ivFav.visibility = View.VISIBLE
-            binding.companyIV.ivFav.setImageResource(R.drawable.fav_border)
+            binding.companyIV.ivFav.setImageResource(R.drawable.baseline_detail_favorite_24)
 
         }
         binding.companyIV.ivFav.setOnClickListener {
