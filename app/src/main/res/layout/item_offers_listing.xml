@@ -34,7 +34,7 @@
 
         <TextView
             android:id="@+id/nameTV"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_5x"
             android:layout_marginTop="@dimen/margin_10x"
@@ -43,12 +43,13 @@
             android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold"
+            android:singleLine="true"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/profileIV" />
 
         <TextView
             android:id="@+id/offerAddressTv"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_5x"
             android:layout_marginTop="@dimen/margin_5x"
@@ -56,9 +57,9 @@
             android:text="@string/address_offer"
             android:textColor="@color/grey"
             android:textSize="12sp"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/nameTV" />
+            app:layout_constraintTop_toBottomOf="@+id/nameTV"
+            android:maxLines="3"/>
 
         <TextView
             android:id="@+id/eventsAndOffersTv"
@@ -72,7 +73,8 @@
             android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv" />
+            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv"
+            android:visibility="gone"/>
 
         <View
             android:id="@+id/viewOne"
@@ -84,7 +86,8 @@
             android:background="@color/grey"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/eventsAndOffersTv" />
+            app:layout_constraintTop_toBottomOf="@+id/eventsAndOffersTv"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/dollarTV"
@@ -98,7 +101,8 @@
             android:textSize="12sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewOne" />
+            app:layout_constraintTop_toBottomOf="@+id/viewOne"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/dollarsTV"
@@ -112,7 +116,8 @@
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/dollarTV" />
+            app:layout_constraintTop_toBottomOf="@+id/dollarTV"
+            android:visibility="gone"/>
 
         <TextView
             android:id="@+id/offerTv"
@@ -127,7 +132,8 @@
             android:textColor="@color/red"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/viewOne" />
+            app:layout_constraintTop_toBottomOf="@+id/viewOne"
+            android:visibility="gone"/>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

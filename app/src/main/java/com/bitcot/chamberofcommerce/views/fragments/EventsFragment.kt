@@ -124,7 +124,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) : MyBaseFragm
                 startActivity(intent)
             }
             else{
-                showSnackbar("Please Add Business First")
+                showSnackbar("Add a Business to create an Offer")
             }
 
         }

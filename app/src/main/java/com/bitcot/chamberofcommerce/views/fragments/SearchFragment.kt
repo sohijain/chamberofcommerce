@@ -23,11 +23,9 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
-import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
-import com.bitcot.chamberofcommerce.views.FavouritesListActivity
-import com.bitcot.chamberofcommerce.views.SearchRecentActivity
-import com.bitcot.chamberofcommerce.views.SignInActivity
+import com.bitcot.chamberofcommerce.views.*
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.bitcot.chamberofcommerce.views.base.launch.SplashActivity
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
@@ -52,7 +50,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
-        setUpLoader(viewModel)
+      //  setUpLoader(viewModel)
         val authToken = SharedPrefManager.getInstance(requireActivity())
             .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
         Log.i(TAG,"Old token..."+authToken)
@@ -66,6 +64,15 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
+/*
+        if(it.equals("unauthorized access")){
+            SharedPrefManager.getInstance(requireActivity()).clearPreference()
+            requireActivity().finishAffinity()
+            val intent = Intent(activity, SignInActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        }
+*/
     }
 
     override fun initObservers() {
