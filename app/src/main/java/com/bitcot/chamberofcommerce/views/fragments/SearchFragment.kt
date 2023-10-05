@@ -21,14 +21,14 @@ import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
+import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
+import com.bitcot.chamberofcommerce.views.*
 import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
-import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
-import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
-import com.bitcot.chamberofcommerce.views.*
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.bitcot.chamberofcommerce.views.base.launch.SplashActivity
 import com.google.gson.JsonParser
@@ -59,7 +59,6 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
-        setUpLoader(feauturedListingViewModel)
       //  setUpLoader(viewModel)
         val authToken = SharedPrefManager.getInstance(requireActivity())
             .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
@@ -69,6 +68,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.generateToken(gsonObject)
+        //setUpLoader(feauturedListingViewModel)
     }
 
 
@@ -140,6 +140,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
 
         businessListAdapter?.onConnected = { position, id ->
+            val intent = Intent(activity, BusinessDetailActivity::class.java)
+            intent.putExtra("_id", id)
+            Log.d(TAG, "businessdetailid: ${id}")
+            startActivity(intent)
+        }
+        adapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             Log.d(TAG, "businessdetailid: ${id}")
