@@ -30,6 +30,7 @@ import org.json.JSONObject
 
 
 class SignUpActivity : MyAppCompatActivity() {
+
     private val binding by viewBinding(ActivitySignUpBinding::inflate)
 
     val viewModel: LoginViewModel by lazy {
@@ -41,17 +42,19 @@ class SignUpActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(viewModel)
         intViews()
+
+
     }
 
     override fun initObservers() {
-        viewModel.signUPLiveData.observe(this, { isSuccess ->
-            if (isSuccess) {
-                runOnUiThread {
-                    SharedPrefManager.getInstance(getApplication())
-                        .setPreference(Constants.IS_LOGIN, true)
-                    showSuccessAlert()
-                }
+        viewModel.signUPLiveData.observe(this, {
+            Log.d(TAG, "signupsucess: ${showSuccessAlert()}")
+            if (it) {
+                SharedPrefManager.getInstance(getApplication())
+                    .setPreference(Constants.IS_LOGIN, true)
+                showSuccessAlert()
             }
+
         })
 
 
@@ -101,8 +104,6 @@ class SignUpActivity : MyAppCompatActivity() {
         binding.btnSignup.setOnClickListener {
             if (isValidate()) {
                 setupData()
-            } else {
-
             }
         }
 
@@ -238,5 +239,19 @@ class SignUpActivity : MyAppCompatActivity() {
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.viewregister(gsonObject)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.signUPLiveData.observe(this, {
+            Log.d(TAG, "signupsucess: ${showSuccessAlert()}")
+            if (it) {
+                SharedPrefManager.getInstance(getApplication())
+                    .setPreference(Constants.IS_LOGIN, true)
+                showSuccessAlert()
+            }
+
+        })
+
     }
 }
