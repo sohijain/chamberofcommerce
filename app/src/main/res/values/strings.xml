@@ -323,7 +323,9 @@
 
     <!--                 event detail-->
     <string name="events_name">Immersive “brand experiences”</string>
-    <string name="calendar">August08 - September08,2023</string>
+    <string name="startdate">August08</string>
+    <string name="tos"> -</string>
+    <string name="enddate">September08,2023</string>
     <string name="timing">10:00 AM</string>
     <string name="venue_loc">Venue</string>
     <string name="invite_your_friends">Invite your friends </string>

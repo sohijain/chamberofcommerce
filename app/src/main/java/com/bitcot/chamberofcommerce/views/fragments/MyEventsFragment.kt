@@ -47,10 +47,10 @@ class MyEventsFragment() : MyBaseFragment(R.layout.fragment_my_events) {
             LinearLayoutManager.VERTICAL, false
         )
         adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
-
             override fun itemClick(position: Int, data: BusinessMarketingListData) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
-                startActivity(intent)            }
+                startActivity(intent)
+            }
 
         })
         binding.recentSearchRV.adapter = adapter

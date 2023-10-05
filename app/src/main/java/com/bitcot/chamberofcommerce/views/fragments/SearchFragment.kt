@@ -112,9 +112,6 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             showPopup(requireContext(), name)
         }
 
-
-
-
         if (activity?.let {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
             } == true) {

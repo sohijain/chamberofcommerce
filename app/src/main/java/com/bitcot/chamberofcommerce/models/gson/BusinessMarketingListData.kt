@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.models.gson
 
 import com.google.gson.annotations.SerializedName
+import java.io.Serializable
 
 class BusinessMarketingListData(
     @SerializedName("_id")
@@ -22,5 +23,13 @@ class BusinessMarketingListData(
     @SerializedName("terms_and_conditions")
     var termsAndConditions: String? = null,
     @SerializedName("business_id")
-    var businessId: String? = null
-):java.io.Serializable
+    var businessId: String? = null,
+    @SerializedName("address")
+    var address: String? = null,
+    @SerializedName("category_name")
+    var category : String? = null,
+    @SerializedName("time")
+    var time : String? = null,
+    @SerializedName("image")
+    var image : String? = null,
+    ) : Serializable

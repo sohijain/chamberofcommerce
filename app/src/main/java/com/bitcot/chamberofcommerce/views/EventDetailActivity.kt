@@ -13,52 +13,82 @@ import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetail
 import com.bitcot.chamberofcommerce.databinding.ActivityEventDetailBinding
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
-import com.bitcot.chamberofcommerce.models.gson.EventDetailBody
-import com.bitcot.chamberofcommerce.models.gson.EventDetailData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
-import com.bitcot.chamberofcommerce.viewmodel.EventDetailViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import java.util.ArrayList
 
 class EventDetailActivity : MyAppCompatActivity() {
-    lateinit var _id: String
-    lateinit var listing: String
+    lateinit var category: String
+    lateinit var description : String
+    var eventsLIstAdapter : EventsLIstAdapter? = null
     val binding by viewBinding(ActivityEventDetailBinding::inflate)
 
-    val eventDetailViewModel: EventDetailViewModel by lazy {
-        ViewModelProvider(this).get(EventDetailViewModel::class.java)
+    val businessMarketingListViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessMarketingViewModel::class.java)
     }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        setUpLoader(eventDetailViewModel)
+        setUpLoader(businessMarketingListViewModel)
+        val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
 
-        listing = intent.getSerializableExtra("listing").toString()
+        if (data != null) {
+            Log.i(TAG,"description..."+data.description)
+        }
+        if (data != null) {
+            setupdetails(data)
+        }
+
+        category = intent.getStringExtra("category_name").toString()
+        description = intent.getStringExtra("description").toString()
+
     }
 
     override fun initObservers() {
-        eventDetailViewModel.eventDetailLiveData.observe(this, {
-            setUpDetals(it)
+        businessMarketingListViewModel.businessMarketingLiveData.observe(this, {
+
         })
     }
 
-    fun initViews(){
-        eventDetailViewModel.getEventdetail(_id)
-    }
-
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it)
     }
 
-    fun setUpDetals(obj: EventDetailBody) {
-        if (obj.image != null && obj.image != "") {
-            binding.companyIV.load(obj.image)
-        } else {
-            binding.companyIV.load(R.drawable.eventdetail)
-        }
-        if (obj.companyName != null && obj.companyName != "") {
-            binding.companyNameTv.setText(obj.companyName)
-        }
-    }
+ fun setupdetails(data: BusinessMarketingListData ){
+     if (data.title != null && data.title != "") {
+         binding.companyNameTv.setText(data.title)
+     }
+     if (data.description != null && data.description != "") {
+         binding.aboutEventDetailTv.setText(data.description)
+     }
+     if (data.startDate != null && data.startDate != "") {
+         binding.startDateTv.setText(data.startDate)
+     }
+     if (data.endDate != null && data.endDate != "") {
+         binding.endDateTV.setText(data.endDate)
+     }
+     if (data.time != null && data.time != "") {
+         binding.timeTv.setText(data.time)
+     }
+     if (data.address != null && data.address != "") {
+         binding.venueTv.setText(data.address)
+     }
+     if (data.category != null && data.category != "") {
+         binding.categoryTv.setText(data.category)
+     }
+     if (data.image != null && data.image!!.isNotEmpty()) {
+        binding.companyIV.load(data.image)
+     } else {
+        binding.companyIV.load(R.drawable.eventdetail)
+     }
+
+
+
+
+
+
+
+ }
+
+
 }
-

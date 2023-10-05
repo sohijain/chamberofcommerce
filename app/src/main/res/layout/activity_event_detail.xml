@@ -11,8 +11,6 @@
         android:layout_height="match_parent"
         tools:context=".views.AboutUsActivity">
 
-
-
     <ImageView
         android:id="@+id/companyIV"
         android:layout_width="match_parent"
@@ -125,12 +123,44 @@
               </ImageView>
 
               <TextView
-                  android:id="@+id/calendarTv"
+                  android:id="@+id/startDateTv"
                   android:layout_width="wrap_content"
                   android:layout_height="wrap_content"
                   app:layout_constraintTop_toBottomOf="@id/view"
                   app:layout_constraintStart_toStartOf="parent"
-                  android:text="@string/calendar"
+                  android:text="@string/startdate"
+                  android:textColor="@color/black"
+                  android:gravity="center"
+                  android:layout_marginStart="@dimen/margin_12x"
+                  android:layout_marginTop="@dimen/margin_15x"
+                  android:textSize="14sp"
+                  android:fontFamily="@font/outfit">
+
+              </TextView>
+
+              <TextView
+                  android:id="@+id/toTv"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  app:layout_constraintTop_toBottomOf="@id/view"
+                  app:layout_constraintStart_toStartOf="parent"
+                  android:text="@string/tos"
+                  android:textColor="@color/black"
+                  android:gravity="center"
+                  android:layout_marginStart="@dimen/margin_12x"
+                  android:layout_marginTop="@dimen/margin_15x"
+                  android:textSize="14sp"
+                  android:fontFamily="@font/outfit">
+
+              </TextView>
+
+              <TextView
+                  android:id="@+id/endDateTV"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  app:layout_constraintTop_toBottomOf="@id/view"
+                  app:layout_constraintStart_toEndOf="parent"
+                  android:text="@string/enddate"
                   android:textColor="@color/black"
                   android:gravity="center"
                   android:layout_marginStart="@dimen/margin_12x"
