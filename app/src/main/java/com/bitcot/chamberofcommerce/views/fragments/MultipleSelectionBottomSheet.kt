@@ -14,7 +14,8 @@ import com.bitcot.chamberofcommerce.adapters.CustomAdapter
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListData>) : BottomSheetDialogFragment() {
+class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListData>) :
+    BottomSheetDialogFragment() {
 
     private lateinit var listView: ListView
     private lateinit var confirmButton: TextView
@@ -68,9 +69,10 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
     )
 
     private val selectedItems = mutableSetOf<CategoryListData>()
+    private var arrSelectedItems = ArrayList<CategoryListData>()
 
     interface MultipleSelectionListener {
-        fun onItemsSelected(selectedItems: MutableSet<CategoryListData>)
+        fun onItemsSelected(selectedItems: ArrayList<CategoryListData>)
     }
 
     override fun onCreateView(
@@ -81,29 +83,31 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
         val view = inflater.inflate(R.layout.bottom_sheet_layout, container, false)
         listView = view.findViewById(R.id.listView)
         confirmButton = view.findViewById(R.id.confirmButton)
-// Set button color programmatically
-        /*   val colorAccent = requireContext().getColor(R.color.primary)
-           confirmButton.setBackgroundColor(colorAccent)
-   */
-        val customAdapter = CustomAdapter(requireContext(), categoryListData)
+
+        val customAdapter = CustomAdapter(
+            requireContext(),
+            categoryListData,
+            object : CustomAdapter.OnItemSelected {
+                override fun onItemClick(arrCategorySelected: ArrayList<CategoryListData>) {
+                    arrSelectedItems.addAll(arrCategorySelected)
+                }
+            })
+
         listView.adapter = customAdapter
-     /*   listView.adapter =
-            ArrayAdapter(requireContext(), android.R.layout.simple_list_item_multiple_choice, categoryListData)*/
         listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
 
-        listView.setOnItemClickListener { _, _, position, _ ->
+        /*listView.setOnItemClickListener { _, _, position, _ ->
             val selectedItem = categoryListData[position]
             if (selectedItems.contains(selectedItem)) {
                 selectedItems.remove(selectedItem)
             } else {
                 selectedItems.add(selectedItem)
             }
-        }
+        }*/
 
         confirmButton.setOnClickListener {
-            // Handle the selected items in the selectedItems set
-            if (selectedItems.size > 0) {
-                listener.onItemsSelected(selectedItems)
+            if (arrSelectedItems.size > 0) {
+                listener.onItemsSelected(arrSelectedItems)
                 dismiss()
             } else {
                 Toast.makeText(activity, "Please select category", Toast.LENGTH_SHORT).show()

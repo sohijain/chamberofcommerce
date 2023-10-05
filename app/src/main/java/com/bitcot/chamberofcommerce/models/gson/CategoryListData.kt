@@ -11,5 +11,6 @@ data class CategoryListData(
     @SerializedName("created_at") var createdAt: CreatedAt? = CreatedAt(),
     @SerializedName("deleted_at") var deletedAt: String? = null,
     @SerializedName("status") var status: Int? = null,
-    @SerializedName("type") var type: Int? = null
+    @SerializedName("type") var type: Int? = null,
+    @SerializedName("isSelected") var isSelected: Boolean? = false
 )
