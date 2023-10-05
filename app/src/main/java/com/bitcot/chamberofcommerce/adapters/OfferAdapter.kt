@@ -10,6 +10,7 @@ import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 
 class OfferAdapter(private val listener: OnItemClickListener): RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
 
@@ -17,6 +18,7 @@ class OfferAdapter(private val listener: OnItemClickListener): RecyclerView.Adap
         R.drawable.offer2
     )
 
+    private var offerList = (arrayListOf<BusinessMarketingListData>())
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

@@ -27,30 +27,17 @@ class MainActivity : MyAppCompatActivity() {
         ActivityMainBinding::inflate
     )
 
-    val viewModel: GetUserViewModel by lazy {
-        ViewModelProvider(this).get(GetUserViewModel::class.java)
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        setUpLoader(viewModel)
         //loadFragment(SearchFragment())
         initViews()
-        val authToken = SharedPrefManager.getInstance(this)
-            .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
-//        viewModel.generateToken(authToken!!)
+
 
     }
 
     override fun initObservers() {
-        viewModel.getUserLiveData.observe(this, {
-            if (it != null) {
-                Log.i(TAG, "token.." + it.access_token)
-                SharedPrefManager.getInstance(this)
-                    .setPreference(KBConstants.AUTH_TOKEN, it.access_token)
-            }
-        })
 
     }
 

@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.repository
 
 import com.bitcot.chamberofcommerce.models.ChangePasswordApiResponse
 import com.bitcot.chamberofcommerce.models.ForgotApiResponse
+import com.bitcot.chamberofcommerce.models.GetUserApiResponse
 import com.bitcot.chamberofcommerce.models.LoginApiResponse
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Deferred
@@ -22,5 +23,8 @@ interface AuthApi {
 
     @POST("auth/user/change-password")
     suspend fun changepassword(@Body gsonObject: JsonObject): Response<ChangePasswordApiResponse>
+
+    @POST("auth/user/generate-access-token")
+    suspend fun generateToken(@Body gsonObject: JsonObject): Response<GetUserApiResponse>
 
 }

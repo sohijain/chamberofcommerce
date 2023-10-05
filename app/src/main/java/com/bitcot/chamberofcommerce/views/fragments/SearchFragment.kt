@@ -16,9 +16,9 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
 import com.bitcot.chamberofcommerce.adapters.RecentSearchTagAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
-import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
@@ -26,7 +26,13 @@ import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
+import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
+import com.bitcot.chamberofcommerce.views.*
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.bitcot.chamberofcommerce.views.base.launch.SplashActivity
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
@@ -34,6 +40,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     var filterByCategories: String = ""
 
     private val binding by viewBinding(FragmentSearchBinding::bind)
+    val viewModel: LoginViewModel by lazy {
+        ViewModelProvider(this).get(LoginViewModel::class.java)
+    }
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
@@ -51,11 +60,29 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         iniViews()
         setUpLoader(businessListingViewModel)
         setUpLoader(feauturedListingViewModel)
+      //  setUpLoader(viewModel)
+        val authToken = SharedPrefManager.getInstance(requireActivity())
+            .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
+        Log.i(TAG,"Old token..."+authToken)
+        val obj = JSONObject()
+        obj.put("token",authToken)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        viewModel.generateToken(gsonObject)
     }
 
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
+/*
+        if(it.equals("unauthorized access")){
+            SharedPrefManager.getInstance(requireActivity()).clearPreference()
+            requireActivity().finishAffinity()
+            val intent = Intent(activity, SignInActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        }
+*/
     }
 
     override fun initObservers() {
@@ -71,6 +98,14 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 adapter!!.updateBusinessList(businessdetail)
             }
         }
+        viewModel.getUserLiveData.observe(this, {
+            if (it != null) {
+                Log.i(TAG, "token.." + it.access_token)
+                SharedPrefManager.getInstance(requireActivity())
+                    .setPreference(KBConstants.AUTH_TOKEN, it.access_token)
+            }
+        })
+
     }
 
 
