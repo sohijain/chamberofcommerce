@@ -8,14 +8,17 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.views.fragments.OffersFragment
 
-class OffersListAdapter(private val listener: onItemClickListener): RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
+class OffersListAdapter(private val listener: onItemClickListener):
+    RecyclerView.Adapter<OffersListAdapter.ViewHolder>() {
 
     private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
     private var image = arrayOf(R.drawable.offerslist, R.drawable.image_a, R.drawable.image_c,
         R.drawable.image_b
     )
+    private var offerList = (arrayListOf<BusinessMarketingListData>())
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -24,14 +27,14 @@ class OffersListAdapter(private val listener: onItemClickListener): RecyclerView
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemName.text = name[position]
-        holder.profileIV.setImageResource(image[position])
+        holder.itemName.text = offerList[position].title
+      //  holder.profileIV.setImageResource(image[position])
         holder.cardView.setOnClickListener { listener.itemClick(position) }
 
     }
 
     override fun getItemCount(): Int {
-        return name.size
+        return offerList.size
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
@@ -50,5 +53,10 @@ class OffersListAdapter(private val listener: onItemClickListener): RecyclerView
         fun itemClick(position: Int)
     }
 
+    fun updatePublic(list: List<BusinessMarketingListData>) {
+        offerList.clear()
+        offerList.addAll(list)
+        notifyDataSetChanged()
+    }
 
 }

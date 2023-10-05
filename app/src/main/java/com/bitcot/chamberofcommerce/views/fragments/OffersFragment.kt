@@ -13,6 +13,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -23,6 +24,8 @@ import com.bitcot.chamberofcommerce.adapters.OffersListAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentOffersBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
@@ -32,22 +35,32 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
 
     private val binding by viewBinding(FragmentOffersBinding::bind)
+    var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
 
     private var adapter: RecyclerView.Adapter<OfferAdapter.ViewHolder>? = null
-    private var offerListAdapter: RecyclerView.Adapter<OffersListAdapter.ViewHolder>? = null
+    private var offerListAdapter: OffersListAdapter? = null
     var isShow = false
+
+    val businessMarketingListViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessMarketingViewModel::class.java)
+    }
 
     override fun onErrorCalled(it: String?) {
         TODO("Not yet implemented")
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+        businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
+            offerListAdapter?.updatePublic(it)
+            businessMarketingList = it as ArrayList<BusinessMarketingListData>
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
+        setUpLoader(businessMarketingListViewModel)
+        businessMarketingListViewModel.getBusinessMarketingList(10,0,0,)
 
     }
 
