@@ -153,29 +153,50 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
     }
 
     fun category(): CategoryApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(CategoryApi::class.java)
     }
 
     fun business(): BusinessApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun userData(): ProfileApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(ProfileApi::class.java)
     }
 
     fun getBusinessList(): BusinessApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun addremoveFav(): BusinessApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun getRating(): BusinessApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(BusinessApi::class.java)
     }
     fun getEvents():BusinessApi?{
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
         return retrofit!!.create(BusinessApi::class.java)
     }
 

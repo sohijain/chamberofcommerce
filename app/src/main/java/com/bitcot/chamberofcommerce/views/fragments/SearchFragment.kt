@@ -68,7 +68,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.generateToken(gsonObject)
-        setUpLoader(feauturedListingViewModel)
+        //setUpLoader(feauturedListingViewModel)
     }
 
 
@@ -140,6 +140,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
 
         businessListAdapter?.onConnected = { position, id ->
+            val intent = Intent(activity, BusinessDetailActivity::class.java)
+            intent.putExtra("_id", id)
+            Log.d(TAG, "businessdetailid: ${id}")
+            startActivity(intent)
+        }
+        adapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             Log.d(TAG, "businessdetailid: ${id}")
