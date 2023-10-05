@@ -37,9 +37,10 @@ class MainActivity : MyAppCompatActivity() {
         setUpLoader(viewModel)
         //loadFragment(SearchFragment())
         initViews()
-        val authToken = SharedPrefManager.getInstance(this)
-            .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
-        viewModel.generateToken(authToken!!)
+        val authToken : String ?= SharedPrefManager.getInstance(this).getPreferenceDefNull(KBConstants.AUTH_TOKEN)
+        if (authToken == null) {
+            viewModel.generateToken(authToken?:"")
+        }
 
     }
 

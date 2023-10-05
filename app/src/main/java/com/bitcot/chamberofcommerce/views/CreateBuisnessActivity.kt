@@ -137,7 +137,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             if (isValidate()) {
 
                 intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
-                Log.d(TAG, "editBusinessidd: $_id")
                 intent.putExtra("_id",_id)
                 intent.putExtra("edit",edit)
                 intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())

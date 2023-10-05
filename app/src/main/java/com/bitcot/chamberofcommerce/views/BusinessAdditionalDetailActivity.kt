@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views
 
 
+import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.content.DialogInterface
@@ -139,7 +140,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.tvCategory.setOnClickListener {
             val dialog = MultipleSelectionBottomSheet(categoryListData)
             dialog.show(supportFragmentManager, "multipleSelectionDialog")
-
         }
 
         binding.timePicker.setOnClickListener {
@@ -179,7 +179,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         binding.recyclerview.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList)
+        selectedItemsAdapter = SelectedItemsAdapter(categoryListData)
         binding.recyclerview.adapter = selectedItemsAdapter
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
@@ -615,12 +615,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     }
 
-    override fun onItemsSelected(selectedItems: MutableSet<CategoryListData>) {
-        selectedItemsList.clear()
-        selectedItemsList.addAll(selectedItems)
+    @SuppressLint("NotifyDataSetChanged")
+    override fun onItemsSelected(selectedItems: ArrayList<CategoryListData>) {
+        /*selectedItemsList.clear()
+        selectedItemsList.addAll(selectedItems)*/
+
+        categoryListData.clear()
+        categoryListData.addAll(selectedItems)
         selectedItemsAdapter.notifyDataSetChanged()
         Log.i(application.javaClass.name, "selectedItems..." + selectedItems.toString())
-        Log.d("PK_Tag", "selectedItems...${selectedItemsList.toString()}")
     }
 
     private fun captureImageFromCamera() {
