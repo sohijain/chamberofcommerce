@@ -66,14 +66,17 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                     SharedPrefManager.getInstance(getApplication())
                         .setPreference(KBConstants.USER, user)
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.USER_ID, loginData._id?:"")
-                    if(loginData.ownBusiness!!.size>0){
-                        SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.BUSINESS_ID, loginData.ownBusiness?.get(0)?._id?:"")
-                        SharedPrefManager.getInstance(getApplication())
-                            .setPreference(Constants.HAS_OWN_BUSINESS, true)
+                    if (loginData.ownBusiness!=null){
+                        if(loginData.ownBusiness!!.size>0){
+                            SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.BUSINESS_ID, loginData.ownBusiness?.get(0)?._id?:"")
+                            SharedPrefManager.getInstance(getApplication())
+                                .setPreference(Constants.HAS_OWN_BUSINESS, true)
+                        }
                     }
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.AUTH_TOKEN, loginData.access_token)
                     signUPLiveData.postValue(true)
                 }catch (e: Exception) {
+                    e.printStackTrace()
                     isLoading.postValue(LoaderStatus.success)
                 }
             }else{
