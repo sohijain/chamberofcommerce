@@ -44,14 +44,17 @@ class SignUpActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        viewModel.signUPLiveData.observe(this, {
-            if (it) {
+        viewModel.signUPLiveData.observe(this, { isSuccess ->
+            if (isSuccess) {
+                runOnUiThread {
                     SharedPrefManager.getInstance(getApplication())
                         .setPreference(Constants.IS_LOGIN, true)
                     showSuccessAlert()
+                }
             }
-
         })
+
+
 
         viewModel.errorMediatorLiveData.observe(this, {
             showSnackbar(it)

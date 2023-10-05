@@ -39,7 +39,7 @@ class MainActivity : MyAppCompatActivity() {
         initViews()
         val authToken = SharedPrefManager.getInstance(this)
             .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
-        viewModel.generateToken(authToken!!)
+//        viewModel.generateToken(authToken!!)
 
     }
 

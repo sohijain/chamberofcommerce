@@ -21,6 +21,7 @@ import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
@@ -38,6 +39,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
 
+    val feauturedListingViewModel: FeauturedBusinessViewModel by lazy {
+        ViewModelProvider(this).get(FeauturedBusinessViewModel::class.java)
+    }
+
     var businessdetail: ArrayList<Listing> = ArrayList()
     var adapter: RecentSearchAdapter? = null
     var businessListAdapter: RecentSearchTagAdapter? = null
@@ -45,6 +50,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
+        setUpLoader(feauturedListingViewModel)
     }
 
 
@@ -55,11 +61,18 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
-                businessListAdapter?.updateBusinessList(it)
+                businessListAdapter!!.updateBusinessList(it)
             }
-            businessdetail = it as ArrayList<Listing>
+        }
+
+        feauturedListingViewModel.featuredListingLiveData.observe(this){
+            if (it != null) {
+                businessdetail = it
+                adapter!!.updateBusinessList(businessdetail)
+            }
         }
     }
+
 
 
     fun iniViews() {
@@ -70,37 +83,27 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         }
 
         binding.searchView.setOnClickListener {
-
             val intent = Intent(activity, SearchRecentActivity::class.java)
             startActivity(intent)
         }
 
+
+        adapter = RecentSearchAdapter(requireContext(),businessdetail)
+        businessListAdapter = RecentSearchTagAdapter(requireContext(),businessdetail)
+
+
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-        adapter =
-            RecentSearchAdapter(requireContext(), object : RecentSearchAdapter.OnItemClickListener {
-                override fun itemClick(position: Int) {
-                    val intent = Intent(activity, BusinessDetailActivity::class.java)
-                    startActivity(intent)
-                }
-
-            })
         binding.recentSearchRV.adapter = adapter
 
-//        adapter?.onConnected = {
-//            showPopup(requireContext())
-//        }
-        adapter?.onImage = {
-            val intent = Intent(activity, BusinessDetailActivity::class.java)
-            startActivity(intent)
-        }
-
-        businessListAdapter = RecentSearchTagAdapter(requireContext(),businessdetail)
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
-        binding.basedRecentSearchTagRV.apply {
-            layoutManager = GridLayoutManager(activity, 2)
-        }
+        val layoutManager = GridLayoutManager(activity, 2, GridLayoutManager.VERTICAL, false)
+        binding.basedRecentSearchTagRV.layoutManager = layoutManager
+        binding.basedRecentSearchTagRV.adapter = businessListAdapter
+        feauturedListingViewModel.viewfeautured("1")
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
+
+
         businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
@@ -152,5 +155,15 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         alertDialog.show()
     }
 
+    override fun onResume() {
+        feauturedListingViewModel.viewfeautured("1")
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
+        super.onResume()
+    }
+
+    override fun onStart() {
+        Log.d(TAG, "onStart: ")
+        super.onStart()
+    }
 
 }
