@@ -14,6 +14,7 @@ import com.bitcot.chamberofcommerce.adapters.AllReviewsAdapter
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentMyEventsBinding
 import com.bitcot.chamberofcommerce.databinding.FragmentReviewsRatingsBinding
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
@@ -46,7 +47,7 @@ class MyEventsFragment() : MyBaseFragment(R.layout.fragment_my_events) {
             LinearLayoutManager.VERTICAL, false
         )
         adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
-            override fun itemClick(position: Int) {
+            override fun itemClick(position: Int, data: BusinessMarketingListData) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
                 startActivity(intent)
             }

@@ -31,6 +31,7 @@ import com.google.gson.JsonParser
 import org.json.JSONObject
 
 class SearchRecentActivity : MyAppCompatActivity() {
+    lateinit var _id : String
     lateinit var listingId: String
     var filterSortByName : String = ""
     var filterByCategories: String = ""
@@ -61,7 +62,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         setUpLoader(categoryListingViewModel)
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
-
+        _id = intent.getStringExtra("_id").toString()
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories)
     }
 
@@ -100,7 +101,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
         categoryListingViewModel.getCategoryList()
 
-
         binding.seeMoreTV.setOnClickListener {
             categoryadapter!!.showAllItems()
             binding.seeMoreTV.visibility = View.GONE
@@ -112,16 +112,16 @@ class SearchRecentActivity : MyAppCompatActivity() {
         businessListAdapter = SearchResultsAdapter(this,businessdetail,object : SearchResultsAdapter.OnItemClickListener{
             override fun fav(position: Int, isSelected: Int) {
                 val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-                val businessId : String? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
-                val obj = JSONObject()
-                Log.d("S_TAG", "businessListAdapter: $isSelected :::::: $businessId")
+                    val obj = JSONObject()
+//                Log.d("S_TAG", "businessListAdapter: $isSelected :::::: $businessId")
                 obj.put("user_id", UserId)
                 obj.put("is_favorite", isSelected)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-                if (businessId != null) {
-                    businessFavViewModel.isFavourite(businessId,gsonObject)
-                }
+                businessFavViewModel.isFavourite(_id,gsonObject)
+
+
+//                }
 
             }
         } )
@@ -131,9 +131,10 @@ class SearchRecentActivity : MyAppCompatActivity() {
         businessListAdapter?.onConnected = { position, id ->
             val intent = Intent(this, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
-            Log.d(TAG, "businessdetailid: ${id}")
+//            Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
+
         businessListAdapter?.onImage = {position, name ->
             showPopup(this, name)
         }

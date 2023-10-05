@@ -27,6 +27,7 @@ class EventDetailApiResponse :BaseApiResponse() {
                 getResponse.geteventdetailLiveData =
                     Gson().fromJson(obj, EventDetailBody::class.java)
             } else {
+
                 if (jsonObject.has("error")) {
                     getResponse.error = jsonObject.get("error").asString
                 }
