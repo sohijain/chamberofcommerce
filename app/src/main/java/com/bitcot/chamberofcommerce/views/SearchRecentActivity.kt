@@ -38,6 +38,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
     var isFavorite: String = ""
 
 
+
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
@@ -70,6 +71,11 @@ class SearchRecentActivity : MyAppCompatActivity() {
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite)
     }
 
+    override fun onResume() {
+        super.onResume()
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite)
+    }
+
     override fun initObservers() {
 
         businessListingViewModel.businessListingLiveData.observe(this) {
@@ -92,6 +98,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
     override fun onErrorCalled(it: String?) {
 //        showSnackbar(it)
     }
+
 
 
     fun initViews() {
@@ -149,11 +156,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
         businessListAdapter?.onFav = { position , id ->
             val obj = JSONObject()
             val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-            obj.put("is_favorite", 1)
+            val businessId : String ? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
+            obj.put("is_favorite", position)
             obj.put("user_id",userId)
             val gsonParser = JsonParser()
             val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewmodel.isFavourite(id,gsonObject)
+            viewmodel.isFavourite(businessId?:"",gsonObject)
         }
         businessListAdapter?.onImage = {position, name ->
             showPopup(this, name)

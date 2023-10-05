@@ -78,12 +78,12 @@ class BusinessDetailActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        viewModel.businessdetailLiveData.observe(this, {
+        viewModel.businessdetailLiveData.observe(this) {
             workingdaysadapter?.updatePublic(it.operatingHours)
             imageslistadapter?.updatePublic(it.portfolio)
             reviewsadapter?.updatePublic(it.review)
             setUpDetals(it)
-        })
+        }
         viewmodel.businessFavLiveData.observe(this,{
 
         })
@@ -157,7 +157,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         binding.likeIV.setOnClickListener {
             val obj = JSONObject()
             val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-            obj.put("is_favorite", 1)
+            if (binding.likeIV.isChecked) {
+                obj.put("is_favorite", 1)
+            } else {
+                obj.put("is_favorite", 0)
+            }
             obj.put("user_id",userId)
             val gsonParser = JsonParser()
             val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
@@ -187,11 +191,12 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         } else {
             binding.compIV.load(R.drawable.comp2)
         }
-        if (obj.isFavorite == 1) {
-            binding.likeIV.setBackgroundResource(R.drawable.baseline_detail_two_favorite_24)
-        } else {
-            binding.likeIV.setBackgroundResource(R.drawable.baseline_detail_favorite_24)
-        }
+
+        Log.d(TAG, "setUpDetals isFavorite: ${obj.isFavorite}")
+
+
+        binding.likeIV.isChecked = obj.isFavorite == 1
+
         if (obj.averageRating != null) {
             binding.rBar.rating = obj.averageRating!!.toFloat()
         } else {
