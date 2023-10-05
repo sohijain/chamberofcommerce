@@ -62,7 +62,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(businessListingViewModel)
-        setUpLoader(categoryListingViewModel)
+       // setUpLoader(categoryListingViewModel)
         setUpLoader(viewmodel)
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
