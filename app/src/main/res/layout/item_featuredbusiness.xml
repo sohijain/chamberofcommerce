@@ -43,7 +43,7 @@
             android:fontFamily="@font/outfit"
             android:text="@string/business_name"
             android:textColor="@color/black"
-            android:textSize="@dimen/size_15"
+            android:textSize="10sp"
             android:textStyle="bold"
             android:singleLine="true"
             android:layout_marginStart="@dimen/size_4"
