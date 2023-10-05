@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
+class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>) :
     RecyclerView.Adapter<SelectedItemsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -19,7 +20,9 @@ class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        items[position].name?.let { holder.bind(it) }
+        if (items[position].isSelected == true) {
+            items[position].name?.let { holder.bind(it) }
+        }
     }
 
     override fun getItemCount(): Int {
