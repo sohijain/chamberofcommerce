@@ -157,11 +157,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             Log.d(TAG, "Edit mode: $edit")
             if (edit){
                 editBusinessData()
-                showCreatedDialog()
+               // showCreatedDialog()
             }else{
                 Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
                 setupData()
-                showCreatedDialog()
+               // showCreatedDialog()
             }
 
         }

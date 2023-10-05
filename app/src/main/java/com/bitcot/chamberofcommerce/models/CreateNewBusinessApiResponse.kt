@@ -19,26 +19,30 @@ class CreateNewBusinessApiResponse : BaseApiResponse(){
             val jsonObject = json?.asJsonObject
             if (jsonObject?.has("status") == true){
                 createNewBusinessApi.status = jsonObject.get("status").asBoolean
+                if (jsonObject!!.has("body")){
+                    val obj = jsonObject.get("body").asJsonObject
+                    createNewBusinessApi.createNewBusinessData = Gson().fromJson(obj,CreateNewBusinessData::class.java)
+                }
+
             }
-            if (jsonObject?.has("body") == true){
-                val obj = jsonObject.get("body").asJsonObject
-                createNewBusinessApi.createNewBusinessData = Gson().fromJson(obj,CreateNewBusinessData::class.java)
+            else{
+                if (jsonObject?.has("error") == true && jsonObject.get("error") != null){
+                    createNewBusinessApi.error = jsonObject.get("error").asString
+                }
+                if (jsonObject?.has("errorMessages") == true && jsonObject.get("errorMessages") != null){
+                    createNewBusinessApi.errorMessages = jsonObject.get("errorMessages").asString
+                }
+                if (jsonObject?.has("validationMessages") == true && jsonObject.get("validationMessages") != null){
+                    createNewBusinessApi.messages = jsonObject.get("validationMessages").asString
+                }
             }
-            if (jsonObject?.has("code") == true){
+            if (jsonObject!!.has("code") == true){
                 createNewBusinessApi.code = jsonObject.get("code").asString
             }
             if (jsonObject?.has("message") == true){
                 createNewBusinessApi.messages = jsonObject.get("message").asString
             }
-            if (jsonObject?.has("error") == true && jsonObject.get("error") != null){
-                createNewBusinessApi.error = jsonObject.get("error").asString
-            }
-            if (jsonObject?.has("errorMessages") == true && jsonObject.get("errorMessages") != null){
-                createNewBusinessApi.errorMessages = jsonObject.get("errorMessages").asString
-            }
-            if (jsonObject?.has("validationMessages") == true && jsonObject.get("validationMessages") != null){
-                createNewBusinessApi.messages = jsonObject.get("validationMessages").asString
-            }
+
             return createNewBusinessApi
         }
     }
