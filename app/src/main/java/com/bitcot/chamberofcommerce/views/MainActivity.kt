@@ -1,13 +1,19 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.viewModels
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import com.bitcot.chamberofcommerce.databinding.ActivityMainBinding
 import com.bitcot.chamberofcommerce.viewmodel.MainViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.fragments.EventsFragment
 import com.bitcot.chamberofcommerce.views.fragments.OffersFragment
 import com.bitcot.chamberofcommerce.views.fragments.ProfileFragment
@@ -21,19 +27,31 @@ class MainActivity : MyAppCompatActivity() {
         ActivityMainBinding::inflate
     )
 
-    val viewModel: MainViewModel by viewModels()
+    val viewModel: GetUserViewModel by lazy {
+        ViewModelProvider(this).get(GetUserViewModel::class.java)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-//        setUpLoader(viewModel)
+        setUpLoader(viewModel)
         //loadFragment(SearchFragment())
         initViews()
-
+        val authToken = SharedPrefManager.getInstance(this)
+            .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
+        viewModel.generateToken(authToken!!)
 
     }
 
     override fun initObservers() {
+        viewModel.getUserLiveData.observe(this, {
+            if (it != null) {
+                Log.i(TAG, "token.." + it.access_token)
+                SharedPrefManager.getInstance(this)
+                    .setPreference(KBConstants.AUTH_TOKEN, it.access_token)
+            }
+        })
+
     }
 
     override fun onErrorCalled(it: String?) {
@@ -47,7 +65,8 @@ class MainActivity : MyAppCompatActivity() {
 
     fun initViews() {
         val searchFragment = SearchFragment()
-        supportFragmentManager.beginTransaction().replace(R.id.main_fragment, searchFragment).commit()
+        supportFragmentManager.beginTransaction().replace(R.id.main_fragment, searchFragment)
+            .commit()
 
 
         binding.bottomNavigationView.setOnItemSelectedListener { item ->
@@ -57,7 +76,7 @@ class MainActivity : MyAppCompatActivity() {
                     true
                 }
                 R.id.navigation_offers -> {
-                    loadFragment(OffersFragment(object : OffersFragment.onItemClickListener{
+                    loadFragment(OffersFragment(object : OffersFragment.onItemClickListener {
                         override fun onBackClick() {
                             loadFragment(SearchFragment())
                         }
@@ -65,7 +84,7 @@ class MainActivity : MyAppCompatActivity() {
                     true
                 }
                 R.id.navigation_events -> {
-                    loadFragment(EventsFragment(object : EventsFragment.onItemClickListener{
+                    loadFragment(EventsFragment(object : EventsFragment.onItemClickListener {
                         override fun onBackClick() {
                             loadFragment(SearchFragment())
                         }
@@ -95,7 +114,7 @@ class MainActivity : MyAppCompatActivity() {
     }
 
 
-     fun loadFragment(fragment: Fragment) {
+    fun loadFragment(fragment: Fragment) {
         val transaction = supportFragmentManager.beginTransaction()
         transaction.replace(R.id.main_fragment, fragment)
         transaction.addToBackStack(null)

@@ -47,4 +47,21 @@ class GetUserViewModel(application: Application) : MyBaseViewModel(application) 
             isLoading.postValue(LoaderStatus.success)
         }
     }
+    fun generateToken(token: String) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = retrofitManager.userData()
+            val response = request?.generateToken(token)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    getUserLiveData.postValue(apiResponse.getUserLiveData)
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
 }

@@ -58,6 +58,9 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
 
             val httpClient: OkHttpClient.Builder =
                 OkHttpClient.Builder().addInterceptor(interceptor)
+                    .connectTimeout(30, TimeUnit.SECONDS) // Increase the connection timeout
+                    .readTimeout(30, TimeUnit.SECONDS)    // Increase the read timeout
+                    .writeTimeout(30, TimeUnit.SECONDS)
                     .addInterceptor(ConnectivityInterceptor(context))
 
             if (!COCEnv.PROD_MODE.equals(context.getString(R.string.environment))) {

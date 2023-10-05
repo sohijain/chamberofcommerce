@@ -23,4 +23,4 @@ class BusinessMarketingListData(
     var termsAndConditions: String? = null,
     @SerializedName("business_id")
     var businessId: String? = null
-)
+):java.io.Serializable
