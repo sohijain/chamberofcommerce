@@ -67,7 +67,7 @@
                 android:layout_width="25dp"
                 android:layout_height="25dp"
                 android:layout_marginEnd="@dimen/margin_15x"
-                android:background="@drawable/baseline_detail_favorite_24"
+                android:background="@drawable/background_toggle_button"
                 android:textOff=""
                 android:textOn=""
                 android:visibility="visible"

@@ -147,7 +147,6 @@
             android:textOff=""
             android:textOn=""
             android:visibility="visible"
-
             app:layout_constraintStart_toEndOf="@id/imageIV"
             app:layout_constraintTop_toBottomOf="@id/ratingBar" />
 

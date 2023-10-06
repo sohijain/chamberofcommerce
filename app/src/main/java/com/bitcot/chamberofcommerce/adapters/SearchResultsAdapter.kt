@@ -62,6 +62,17 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
             holder.open.setBackgroundResource(R.drawable.boxredbored) // Replace with your drawable resource
         }
 
+        holder.ivFav.isChecked = businessList[position].isFavorite == 1
+
+        holder.ivFav.setOnClickListener {
+            if (holder.ivFav.isChecked){
+                onFav?.let { it1 -> it1(1, 1.toString()) }
+            }
+            else{
+                onFav?.let { it1 -> it1(0, 0.toString()) }
+            }
+        }
+
         holder.totalfav.text = "${businessList[position].totalFavorites} others liked this business";
 
 
