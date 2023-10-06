@@ -9,6 +9,7 @@ import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 interface CategoryApi {
 
@@ -16,5 +17,6 @@ interface CategoryApi {
     suspend fun addCategory(@Body gsonObject: JsonObject) : Response<AddCategoryApiResponse>
 
     @GET("category?limit=100")
-    suspend fun getAllCategory() : Response<CategoryListApiResponse>
+    suspend fun getAllCategory(@Query("type")type : String?=null,
+    ) : Response<CategoryListApiResponse>
 }

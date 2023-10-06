@@ -38,11 +38,11 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
         timeLiveData.value = ""
     }
 
-    fun getCategoryList() {
+    fun getCategoryList( type:String?=null) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).category()
-            val response = request?.getAllCategory()
+            val response = request?.getAllCategory(type)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
