@@ -89,7 +89,12 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
             categoryListData,
             object : CustomAdapter.OnItemSelected {
                 override fun onItemClick(arrCategorySelected: ArrayList<CategoryListData>) {
-                    arrSelectedItems.addAll(arrCategorySelected)
+                    for (i in 0 until categoryListData.size) {
+                        if (categoryListData[i].Id == arrCategorySelected[arrCategorySelected.size-1].Id){
+                            arrSelectedItems.clear()
+                            arrSelectedItems.addAll(arrCategorySelected)
+                        }
+                    }
                 }
             })
 

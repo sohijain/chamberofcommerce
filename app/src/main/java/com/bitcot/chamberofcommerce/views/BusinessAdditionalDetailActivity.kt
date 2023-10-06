@@ -177,8 +177,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showColorPickerDialog()
         }
 
-        binding.recyclerview.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        //binding.recyclerview.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         selectedItemsAdapter = SelectedItemsAdapter(categoryListData)
         binding.recyclerview.adapter = selectedItemsAdapter
 
@@ -620,10 +619,20 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         /*selectedItemsList.clear()
         selectedItemsList.addAll(selectedItems)*/
 
-        categoryListData.clear()
-        categoryListData.addAll(selectedItems)
+       /* categoryListData.clear()
+        categoryListData.addAll(selectedItems)*/
+
+        Log.d(TAG, "onItemsSelected: ${selectedItems.toString()}")
+        for (i in 0 until categoryListData.size){
+            for (j in 0 until selectedItems.size) {
+                if (selectedItems[j].Id == categoryListData[i].Id){
+                    categoryListData.removeAt(i)
+                    categoryListData.add(i, selectedItems[j])
+                }
+            }
+        }
+
         selectedItemsAdapter.notifyDataSetChanged()
-        Log.i(application.javaClass.name, "selectedItems..." + selectedItems.toString())
     }
 
     private fun captureImageFromCamera() {
