@@ -36,24 +36,25 @@ class BusinessFavouriteApiResponse : BaseApiResponse() {
                         }
                     }
                 }
+                else {
+                    if (jsonObject.has("error")) {
+                        businessfavApi.error = jsonObject.get("error").asString
+                    }
+                    if (jsonObject.has("errorMessages")) {
+                        businessfavApi.errorMessages = jsonObject.get("errorMessages").asString
+                    }
+                    if (jsonObject.has("validationMessages")) {
+                        businessfavApi.validationMessages =
+                            jsonObject.get("validationMessages").asString
+                    }
+                }
             }
 
             if (jsonObject.has("total_favorites")) {
                 businessfavApi.totalFavorite = jsonObject.get("total_favorites").asInt
             }
 
-            else {
-                if (jsonObject.has("error")) {
-                    businessfavApi.error = jsonObject.get("error").asString
-                }
-                if (jsonObject.has("errorMessages")) {
-                    businessfavApi.errorMessages = jsonObject.get("errorMessages").asString
-                }
-                if (jsonObject.has("validationMessages")) {
-                    businessfavApi.validationMessages =
-                        jsonObject.get("validationMessages").asString
-                }
-            }
+
             return businessfavApi
         }
     }
