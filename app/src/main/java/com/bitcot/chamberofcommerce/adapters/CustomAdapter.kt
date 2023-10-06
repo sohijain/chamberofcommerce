@@ -46,15 +46,20 @@ class CustomAdapter(context: Context, private val categoryListData: ArrayList<Ca
         viewHolder.checkBox.setOnCheckedChangeListener { p0, p1 ->
             if (p1) {
                 categoryListData[position].isSelected = true
-                //arrCategoryListData.add(categoryListData[position])
+                arrCategoryListData.add(categoryListData[position])
+            } else{
+                categoryListData[position].isSelected = false
+                arrCategoryListData.remove(categoryListData[position])
             }
-            onItemSelected.onItemClick(categoryListData)
+            onItemSelected.onItemClick(arrCategoryListData)
         }
 
         viewHolder.nameTextView.text = categoryListData[position].name
         if (categoryListData.size > 0) {
             if (categoryListData[position].isSelected == true){
                 viewHolder.checkBox.isChecked = true
+            } else {
+                viewHolder.checkBox.isChecked = false
             }
         }
 
