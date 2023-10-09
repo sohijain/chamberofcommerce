@@ -22,6 +22,7 @@ import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
+import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
@@ -85,9 +86,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         category.name = "Show All Categories"
         it.add(0, category)
         val customDropDownAdapter = CategoryDropDownAdapter(requireActivity(), it)
-
-        /*  val adapter = SpinnerListAdapter(this,android.R.layout.simple_spinner_item, it)
-          adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) */// Set the dropdown item layout
         binding.spinnerAllCategories.adapter = customDropDownAdapter
         binding.spinnerAllCategories.onItemSelectedListener =
             object : AdapterView.OnItemSelectedListener {
@@ -106,7 +104,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         adapter?.updatePublic(businessMarketingList)
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100,
-                            0,
                             1,
                             selectedItemId
                         )
@@ -117,8 +114,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         adapter?.updatePublic(businessMarketingList)
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100,
-                            0,
-                            1
+                            1,
                         )
 
                     }
@@ -150,13 +146,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-//        val spinner = findViewById<Spinner>(R.id.spinner_event)
-
-        /* val adapter =
-             mCtx?.let { SpinnerAllCategories(it, R.layout.spinner_allcategories, listing) }
-         adapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-         binding.spinnerAllCategories.adapter = adapter*/
         iniViews()
         viewModel.getCategoryList("1")
 
@@ -167,10 +156,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(100, 0, 1)
+        businessMarketingListViewModel.getBusinessMarketingList(100, 1)
 
         binding.headerLL.tvTitle.text = "Events"
-        binding.headerLL.ivAdd.visibility = View.VISIBLE
         binding.recentSearchRV.layoutManager = LinearLayoutManager(
             requireContext(),
             LinearLayoutManager.VERTICAL, false
@@ -182,24 +170,23 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 intent.putExtra("category_name", category)
                 intent.putExtra("description", description)
                 intent.putExtra("businessData", data)
+                intent.putExtra("eventId",data.id)
                 startActivity(intent)
             }
 
         })
         binding.recentSearchRV.adapter = adapter
 
-        binding.headerLL.ivAdd.setOnClickListener {
-            if (SharedPrefManager.getInstance(requireActivity())
-                    .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
-            ) {
+        if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
+            binding.headerLL.ivAdd.visibility = View.VISIBLE
+            binding.headerLL.ivAdd.setOnClickListener {
                 val intent = Intent(activity, CreateEventActivity::class.java)
                 startActivity(intent)
-            } else {
-                showSnackbar("Add a Business to create an Offer")
             }
 
+        }else{
+            binding.headerLL.ivAdd.visibility = View.GONE
         }
-
         binding.headerLL.ivBack.setOnClickListener {
             onItemClick.onBackClick()
         }

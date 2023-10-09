@@ -1,20 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/card_view"
-    android:layout_width="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/featuredBusinessCV"
+    android:layout_width="@dimen/width_160x"
     android:layout_height="wrap_content"
-    app:contentPadding="4dp">
+    app:cardCornerRadius="@dimen/size_8"
+    app:cardElevation="@dimen/size_2"
+    android:layout_margin="@dimen/size_4"
+    >
 
 
-        <ImageView
-            android:id="@+id/offerimageIV"
-            android:layout_width="@dimen/width_200x"
-            android:layout_height="@dimen/height_250x"
-            android:scaleType="fitXY"
-            android:src="@drawable/offer"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sub1Lay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
 
+
+                <ImageView
+                    android:id="@+id/imageIV"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/margin_150x"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/splashimg"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/bussinessNameTV"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:layout_marginBottom="@dimen/margin_10x"
+                    android:fontFamily="@font/outfit"
+                    android:singleLine="true"
+                    android:text="@string/business_name"
+                    android:textColor="@color/black"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imageIV" />
+
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.cardview.widget.CardView>

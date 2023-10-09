@@ -232,7 +232,6 @@
                   app:layout_constraintStart_toStartOf="parent"
                   android:text="@string/venue_loc"
                   android:textColor="@color/black"
-                  android:gravity="center"
                   android:layout_marginStart="@dimen/margin_15x"
                   android:layout_marginTop="@dimen/margin_15x"
                   android:textSize="14sp"
@@ -240,7 +239,25 @@
 
               </TextView>
 
+
           </LinearLayout>
+
+          <TextView
+              android:id="@+id/interestedTv"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              app:layout_constraintTop_toBottomOf="@id/view"
+              app:layout_constraintStart_toStartOf="parent"
+              android:text="Interested Attendee Total : "
+              android:textColor="@color/black"
+              android:gravity="center"
+              android:textStyle="bold"
+              android:layout_marginStart="@dimen/margin_10x"
+              android:layout_marginTop="@dimen/margin_15x"
+              android:textSize="16sp"
+              android:fontFamily="@font/outfit">
+
+          </TextView>
 
           <View
               android:id="@+id/viewTwo"
@@ -346,7 +363,7 @@
 
 
           <Button
-              android:id="@+id/btn_signin"
+              android:id="@+id/btn_interested"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:layout_marginTop="@dimen/margin_30x"

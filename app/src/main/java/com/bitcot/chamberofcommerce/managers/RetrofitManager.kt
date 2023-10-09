@@ -130,6 +130,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     RateReviewApiResponse::class.java,
                     RateReviewApiResponse.RateReviewApiDeserializer()
                 )
+                .registerTypeAdapter(
+                    BusinessInterestedApiResponse::class.java,
+                    BusinessInterestedApiResponse.BusinessInterestedApiResponseDeserializer()
+                )
 
 
                 .create()
