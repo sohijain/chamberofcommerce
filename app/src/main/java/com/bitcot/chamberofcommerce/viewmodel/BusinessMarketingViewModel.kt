@@ -6,6 +6,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.CreateNewBusinessMarketingData
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
@@ -18,11 +19,11 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
     val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> =
         MutableLiveData()
 
-    fun getBusinessMarketingList(gsonObject: Int, isFeatured: Int, eventType: Int) {
+    fun getBusinessMarketingList(gsonObject: Int, eventType: Int,filter_by_category:String?=null) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
-            val response = request?.getBusinessMarketingListApi(gsonObject, isFeatured, eventType)
+            val response = request?.getBusinessMarketingListApi(gsonObject, eventType, filter_by_category)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
@@ -35,6 +36,7 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
         }
     }
 
+
     fun createNewBusinessMarketing(gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
@@ -44,6 +46,24 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
                     createNewBusinessMarketingLiveData.postValue(apiResponse.createNewBusinessMarketingData)
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun viewsearch( eventType: Int,seachText : String) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
+            val response = request?.searchoffer(eventType,seachText)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    businessMarketingLiveData.postValue(apiResponse.businessList)
+
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }

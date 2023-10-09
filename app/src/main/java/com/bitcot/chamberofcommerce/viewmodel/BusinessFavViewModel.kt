@@ -13,6 +13,8 @@ import okhttp3.RequestBody
 
 class BusinessFavViewModel(application: Application) : MyBaseViewModel(application) {
     val businessFavLiveData: MutableLiveData<Favorite> = MutableLiveData()
+    val businessinterestedLiveData: MutableLiveData<Favorite> = MutableLiveData()
+
 
     fun isFavourite(id: String, gsonObject: JsonObject) {
         CoroutineScope(exceptionHandler).launch {
@@ -23,6 +25,23 @@ class BusinessFavViewModel(application: Application) : MyBaseViewModel(applicati
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
                     businessFavLiveData.postValue(apiResponse.isfav)
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun addinterested(id: String, gsonObject: JsonObject) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).addremoveFav()
+            val response = request?.addinterested(id, gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    businessinterestedLiveData.postValue(apiResponse.isfav)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }

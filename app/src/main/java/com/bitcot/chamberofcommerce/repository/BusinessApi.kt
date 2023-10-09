@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.repository
 
 import com.bitcot.chamberofcommerce.models.BusinessDetailsApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
+import com.bitcot.chamberofcommerce.models.BusinessInterestedApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
@@ -38,8 +39,19 @@ interface BusinessApi {
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>
 
+    @GET("business?limit=1000&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    suspend fun featuredbusiness(
+        @Query("is_featured")is_featured : String,
+    ): Response<BusinessListApiResponse>
+
     @GET("business-marketing")
-    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,): Response<BusinessMarketingListApiResponse>
+    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+
+    @GET("business-marketing")
+    suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+
+    @GET("business-marketing?limit=1000")
+    suspend fun searchoffer(@Query("event_type") eventType : Int,@Query("filter_by_search_text") seachText : String): Response<BusinessMarketingListApiResponse>
 
     /** For both Events & Offers */
     @POST("business-marketing")
@@ -58,4 +70,7 @@ interface BusinessApi {
 
     @GET("business-marketing/{id}")
     suspend fun getEventDetails(@Path("id")id: String) : Response<EventDetailApiResponse>
+
+    @PUT("business-marketing/{id}/interested")
+    suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
 }

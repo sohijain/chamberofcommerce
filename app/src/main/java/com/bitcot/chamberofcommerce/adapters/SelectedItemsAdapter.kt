@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
+class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>) :
     RecyclerView.Adapter<SelectedItemsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -19,7 +20,23 @@ class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        items[position].name?.let { holder.bind(it) }
+        if (items[position].isSelected == true) {
+            //items[position].name?.let { holder.bind(it) }
+            holder.selectedItemTextView.text = items[position].name
+
+            holder.selectedItemTextView.visibility = View.VISIBLE
+            holder.ivClose.visibility = View.VISIBLE
+        } else {
+            holder.selectedItemTextView.visibility = View.GONE
+            holder.ivClose.visibility = View.GONE
+        }
+
+        holder.ivClose.setOnClickListener {
+            if (position != RecyclerView.NO_POSITION) {
+                items.removeAt(position)
+                notifyItemRemoved(position)
+            }
+        }
     }
 
     override fun getItemCount(): Int {
@@ -27,9 +44,8 @@ class SelectedItemsAdapter(private val items: MutableList<CategoryListData>) :
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val selectedItemTextView: TextView =
-            itemView.findViewById(R.id.selectedItemTextView)
-        private val ivClose: ImageView = itemView.findViewById(R.id.ivClose)
+        val selectedItemTextView: TextView = itemView.findViewById(R.id.selectedItemTextView)
+        val ivClose: ImageView = itemView.findViewById(R.id.ivClose)
 
         fun bind(item: String) {
             selectedItemTextView.text = item

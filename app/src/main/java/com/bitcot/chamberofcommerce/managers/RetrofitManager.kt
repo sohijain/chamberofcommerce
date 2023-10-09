@@ -33,7 +33,7 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
 
     companion object {
         private var INSTANCE: RetrofitManager? = null
-        private lateinit var retrofit: Retrofit
+        private var retrofit: Retrofit?=null
 
         fun getInstance(context: Context): RetrofitManager {
             if (INSTANCE == null) {
@@ -130,6 +130,10 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     RateReviewApiResponse::class.java,
                     RateReviewApiResponse.RateReviewApiDeserializer()
                 )
+                .registerTypeAdapter(
+                    BusinessInterestedApiResponse::class.java,
+                    BusinessInterestedApiResponse.BusinessInterestedApiResponseDeserializer()
+                )
 
 
                 .create()
@@ -146,34 +150,58 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
     }
 
     fun getAuthApi(): AuthApi {
-        return retrofit.create(AuthApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(AuthApi::class.java)
     }
 
     fun category(): CategoryApi? {
-        return retrofit.create(CategoryApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(CategoryApi::class.java)
     }
 
     fun business(): BusinessApi? {
-        return retrofit.create(BusinessApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun userData(): ProfileApi? {
-        return retrofit.create(ProfileApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(ProfileApi::class.java)
     }
 
     fun getBusinessList(): BusinessApi? {
-        return retrofit.create(BusinessApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun addremoveFav(): BusinessApi? {
-        return retrofit.create(BusinessApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(BusinessApi::class.java)
     }
 
     fun getRating(): BusinessApi? {
-        return retrofit.create(BusinessApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(BusinessApi::class.java)
     }
     fun getEvents():BusinessApi?{
-        return retrofit.create(BusinessApi::class.java)
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(BusinessApi::class.java)
     }
 
 

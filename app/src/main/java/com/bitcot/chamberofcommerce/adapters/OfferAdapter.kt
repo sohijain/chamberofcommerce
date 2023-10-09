@@ -9,14 +9,14 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 
-class OfferAdapter(private val listener: OnItemClickListener): RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
+class OfferAdapter(private val listener: OnItemClickListener):
+    RecyclerView.Adapter<OfferAdapter.ViewHolder>() {
 
-    private var image = arrayOf(R.drawable.offer, R.drawable.img, R.drawable.offer3,
-        R.drawable.offer2
-    )
-
+    private var offerList = (arrayListOf<BusinessMarketingListData>())
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -25,28 +25,42 @@ class OfferAdapter(private val listener: OnItemClickListener): RecyclerView.Adap
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemImage.setImageResource(image[position])
-        holder.cardView.setOnClickListener { listener.itemClick(position) }
+        holder.itemName.text = offerList[position].business_name
+        if (offerList[position].image!!.isEmpty() == true) {
+            holder.itemImage.load(R.drawable.comp)
+        }else {
+            holder.itemImage.load(offerList[position].image)
+        }
+
+        holder.cardView.setOnClickListener { listener.itemClick(position,offerList[position]) }
     }
 
     override fun getItemCount(): Int {
-        return image.size
+        return offerList.size
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemImage: ImageView
-        var cardView = itemView.findViewById<CardView>(R.id.card_view)
+        var itemName : TextView
+        var cardView = itemView.findViewById<CardView>(R.id.featuredBusinessCV)
 
 
         init {
-            itemImage = itemView.findViewById(R.id.offerimageIV)
+            itemImage = itemView.findViewById(R.id.imageIV)
+            itemName = itemView.findViewById(R.id.bussinessNameTV)
 
         }
 
 
     }
     interface OnItemClickListener{
-        fun itemClick(position: Int)
+        fun itemClick(position: Int, data: BusinessMarketingListData)
+    }
+
+    fun updatePublic(list: List<BusinessMarketingListData>) {
+        offerList.clear()
+        offerList.addAll(list)
+        notifyDataSetChanged()
     }
 
 }
