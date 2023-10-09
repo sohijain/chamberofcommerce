@@ -36,6 +36,7 @@ class CustomDropDownAdapter(val context: Context, var dataSource: ArrayList<Busi
             vh.img.visibility = View.GONE
 
         }
+
         // val id = context.resources.getIdentifier(dataSource.get(position).url, "drawable", context.packageName)
         //   vh.img.setBackgroundResource(id)
 
