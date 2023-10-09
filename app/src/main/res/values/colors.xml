@@ -30,9 +30,11 @@
 
     <color name="gray">#14363839</color>
     <color name="darkgray">#C0C0C0</color>
-    <color name="green">#B51FCE3B</color>
+    <color name="green_text">#B51FCE3B</color>
     <color name="red">#EA2525</color>
     <color name="dareblue">#673AB7</color>
     <color name="titanium_white">#E4E4E4</color>
     <color name="yellow">#FFC700</color>
+    <color name="green">#4BBC6B</color>
+
 </resources>

@@ -9,18 +9,21 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:layout_marginTop="@dimen/margin_10x"
         app:layout_constraintStart_toStartOf="parent"
-        app:cardCornerRadius="@dimen/margin_20x"
+        app:cardCornerRadius="@dimen/margin_10x"
+        app:cardElevation="2dp"
+        android:layout_margin="10dp"
         >
 
         <ImageView
             android:id="@+id/companyIV"
             android:layout_width="@dimen/width_150x"
             android:layout_height="@dimen/height_120x"
-            android:scaleType="center"
+            android:scaleType="centerCrop"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:padding="@dimen/margin_20x"
             android:src="@drawable/comp"/>
 
     </androidx.cardview.widget.CardView>

@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.helpers.DateHelper
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
@@ -32,6 +33,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         holder.itemEvent.setOnClickListener { listener.itemClick(position,title[position]) }
         holder.itemDetail.text = title[position].description!!.trim()
         holder.itemDateNumber.text = title[position].startDate
+
         val dateNumber = DateHelper.getDateFromString(title[position].startDate?:"")
 
         holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber)
@@ -42,7 +44,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         val fullDate = DateHelper.getDateFromString(title[position].startDate?:"" )
         val fullDate1 = DateHelper.getDateFromString(title[position].endDate?:"")
         holder.itemDate.text = DateHelper.formatDate(title[position].startDate?:"")+ " "+"-"+" "+DateHelper.formatDate1(title[position].endDate?:"")
-        //        holder.itemImage.setImageResource(title[position].)
+        
 
     }
 
@@ -58,6 +60,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         var itemDateNumber: TextView
         var itemDateMonth: TextView
         var itemDate: TextView
+        var status : ImageView
 
 
         init {
@@ -68,6 +71,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
             itemDateNumber = itemView.findViewById(R.id.dateNumber)
             itemDateMonth = itemView.findViewById(R.id.dateMonth)
             itemDate = itemView.findViewById(R.id.dateTV)
+            status = itemView.findViewById(R.id.statusIV)
 
 
         }
@@ -86,3 +90,4 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
 
 
 }
+

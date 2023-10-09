@@ -140,10 +140,7 @@ class SignUpActivity : MyAppCompatActivity() {
             binding.edtVerifypassword.setSelection(binding.edtVerifypassword.text.length);
 
         }
-
     }
-
-
     private fun isValidate(): Boolean {
         if (binding.edtName.text.toString().isEmpty()) {
             binding.firstNameErrorTV.text = "Field is required"

@@ -1,7 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
-import android.content.ContentValues.TAG
-import androidx.appcompat.app.AppCompatActivity
+
 import android.os.Bundle
 import android.util.Log
 import androidx.lifecycle.ViewModelProvider
@@ -9,13 +8,10 @@ import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
-import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityEventDetailBinding
-import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
-import java.util.ArrayList
 
 class EventDetailActivity : MyAppCompatActivity() {
     lateinit var category: String
@@ -76,8 +72,11 @@ class EventDetailActivity : MyAppCompatActivity() {
      if (data.category != null && data.category != "") {
          binding.categoryTv.setText(data.category)
      }
+
      if (data.image != null && data.image!!.isNotEmpty()) {
-        binding.companyIV.load(data.image)
+        binding.companyIV.load(data.image){
+            placeholder(R.drawable.eventdetail)
+        }
      } else {
         binding.companyIV.load(R.drawable.eventdetail)
      }
