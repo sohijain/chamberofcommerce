@@ -235,7 +235,12 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     }
 
     public interface onItemClickListener {
-        fun onBackClick()
+        fun onBackClick()    }
+
+    override fun onResume() {
+        super.onResume()
+        businessMarketingListViewModel.getBusinessMarketingList(100, 0)
+        // Other logic to refresh data
     }
 
 

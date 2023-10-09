@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
@@ -12,6 +13,7 @@ import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.OfferAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.views.AboutUsActivity
@@ -71,6 +73,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         }
         binding.myBussinessTv.setOnClickListener {
             val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
+            Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
             if (ownBusinessList.isNullOrEmpty()) {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
@@ -124,7 +127,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         val btncancel = popupView.findViewById<Button>(R.id.btn_cancel)
         val alertDialog = alertDialogBuilder.create()
         btnlogout.setOnClickListener {
-            SharedPrefManager.getInstance(context).clearPreference()
+            SharedPrefManager.getInstance(context).clearPreference(KBConstants.USER)
             requireActivity().finishAffinity()
             val intent = Intent(requireContext(), MainActivity::class.java)
             startActivity(intent)

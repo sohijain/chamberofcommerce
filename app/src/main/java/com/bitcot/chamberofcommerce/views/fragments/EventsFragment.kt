@@ -200,5 +200,11 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     }
 
+    override fun onResume() {
+        super.onResume()
+        businessMarketingListViewModel.getBusinessMarketingList(100, 1)
+        // Other logic to refresh data
+    }
+
 
 }

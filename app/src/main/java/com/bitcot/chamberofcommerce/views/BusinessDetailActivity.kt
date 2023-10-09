@@ -206,18 +206,19 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             binding.placeTV.text = obj.location
         }
         try {
-            if (obj.operatingHours[0].start_time != null) {
+            if (obj.operatingHours.isNotEmpty() && obj.operatingHours[0].start_time != null) {
                 val startTime = obj.operatingHours[0].start_time
-                val endTime =obj.operatingHours[0].end_time
+                val endTime = obj.operatingHours[0].end_time
                 val startTimeWithAMPM = "$startTime AM"
                 val endTimeWithAMPM = "$endTime PM"
                 binding.timeTV.text = "$startTimeWithAMPM - $endTimeWithAMPM"
             } else {
-                binding.timeTV.text = "N/A"
+                binding.timeTV.text = "Data not Available"
             }
         } catch (e: ParseException) {
             e.printStackTrace()
         }
+
 
         binding.phoneIV.setOnClickListener {
             val phoneNumber = obj.phone

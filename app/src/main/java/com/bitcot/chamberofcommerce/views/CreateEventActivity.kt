@@ -35,6 +35,7 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.bitcot.chamberofcommerce.views.fragments.EventsFragment
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.widget.Autocomplete

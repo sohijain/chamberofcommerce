@@ -73,7 +73,7 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
         editor.apply()
     }
 
-    fun clearPreference() {
+    fun clearPreference(user: String) {
         val editor = sharedPreferences.edit()
         editor.clear()
         editor.apply()

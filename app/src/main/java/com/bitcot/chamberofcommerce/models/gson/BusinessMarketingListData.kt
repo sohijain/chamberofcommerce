@@ -35,5 +35,7 @@ class BusinessMarketingListData(
      @SerializedName("business_name")
     var business_name : String? = null,
     @SerializedName("total_interested")
-    var total_interested : String? = null
+    var total_interested : String? = null,
+    @SerializedName("created_at")
+    var created_at : CreatedAt? = null
     ) : Serializable
