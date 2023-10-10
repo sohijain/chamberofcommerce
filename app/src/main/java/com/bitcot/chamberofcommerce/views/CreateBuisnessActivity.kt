@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.AdapterView
-import android.widget.Spinner
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.ActivityResultLauncher
@@ -13,10 +12,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
-import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.SpinnerListAdapter
-import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityCreateBuisnessBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
@@ -25,7 +21,6 @@ import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
-import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.model.AutocompleteSessionToken
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.widget.Autocomplete
@@ -34,14 +29,15 @@ import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
 
 class CreateBuisnessActivity : MyAppCompatActivity() {
 
+    private var selectedIndex: Int? = 0
     private var location: String = ""
     lateinit var _id: String
     private lateinit var autocompleteSessionToken: AutocompleteSessionToken
-    private var selectedLat : Double ?= 0.0
-    private var selectedLng : Double ?= 0.0
-    private var selectedCity : String ?= ""
-    private var selectedZipCOde : String ?= ""
-    private var selectedCountry : String ?= ""
+    private var selectedLat: Double? = 0.0
+    private var selectedLng: Double? = 0.0
+    private var selectedCity: String? = ""
+    private var selectedZipCOde: String? = ""
+    private var selectedCountry: String? = ""
     var edit: Boolean = false
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
@@ -73,18 +69,16 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     }
 
     var selectedItemId: String = "";
+    var listingArrayList: ArrayList<BusinessTypeListData>? = null
     override fun initObservers() {
         createViewModel.BusniessTypeListLiveData.observe(this) {
-            val businessType = BusinessTypeListData()
-            businessType.name = "Type of listing"
-            it.add(0, businessType)
-            val customDropDownAdapter = CustomDropDownAdapter(this, it)
-           //
+            listingArrayList = it
+            val customDropDownAdapter = CustomDropDownAdapter(this, listingArrayList!!)
+            //
 
             /*  val adapter = SpinnerListAdapter(this,android.R.layout.simple_spinner_item, it)
               adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) */// Set the dropdown item layout
             binding.spinnerTypeListing.adapter = customDropDownAdapter
-            it.remove(businessType)
             binding.spinnerTypeListing.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(
@@ -109,7 +103,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                         // This method is called when nothing is selected. You can handle this case as needed.
                     }
                 }
-
+            if (selectedItemId != "") {
+                showSelectedList()
+            }
 
         }
 
@@ -139,13 +135,25 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             if (isValidate()) {
 
                 intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
-                intent.putExtra("_id",_id)
-                intent.putExtra("edit",edit)
+                intent.putExtra("_id", _id)
+                intent.putExtra("edit", edit)
                 intent.putExtra(KBConstants.BUSINESS_NAME, binding.edtBusinessName.text.toString())
-                intent.putExtra(KBConstants.BUSINESS_DESCRIPTION, binding.edtBusinessDescription.text.toString())
-                intent.putExtra(KBConstants.BUSINESS_EMAIL, binding.edtBusinessEmail.text.toString())
-                intent.putExtra(KBConstants.BUSINESS_PHONENUMBER, binding.edtBusinessPhone.text.toString())
-                intent.putExtra(KBConstants.BUSINESS_WEBSITE, binding.edtBusinessWebsite.text.toString())
+                intent.putExtra(
+                    KBConstants.BUSINESS_DESCRIPTION,
+                    binding.edtBusinessDescription.text.toString()
+                )
+                intent.putExtra(
+                    KBConstants.BUSINESS_EMAIL,
+                    binding.edtBusinessEmail.text.toString()
+                )
+                intent.putExtra(
+                    KBConstants.BUSINESS_PHONENUMBER,
+                    binding.edtBusinessPhone.text.toString()
+                )
+                intent.putExtra(
+                    KBConstants.BUSINESS_WEBSITE,
+                    binding.edtBusinessWebsite.text.toString()
+                )
                 intent.putExtra(KBConstants.BUSINESS_TYPE_LISTING, selectedItemId)
                 intent.putExtra(KBConstants.BUSINESS_LOCATION, binding.edtLocations.text.toString())
                 intent.putExtra("latitude", selectedLat)
@@ -165,49 +173,40 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             startAutocompleteIntent((getString(R.string.location)))
         }
 
-        if (edit){
+        if (edit) {
             businessdetail.getBusinessdetail(_id)
             binding.headerLL.tvTitle.text = "Edit Business"
         }
     }
 
-    private fun isValidate() : Boolean{
+    private fun isValidate(): Boolean {
 
         if (selectedItemId == "") {
             binding.tvBusinessTypeRequired.visibility = View.VISIBLE
             return false
-        }
-        else if (binding.edtBusinessName.text.toString().isEmpty()) {
+        } else if (binding.edtBusinessName.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.VISIBLE
             return false
-        }
-
-        else if (binding.edtBusinessDescription.text.toString().isEmpty()) {
+        } else if (binding.edtBusinessDescription.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.GONE
             binding.tvBusinessDescriptionRequired.visibility = View.VISIBLE
             return false
-        }
-        else if (binding.edtBusinessEmail.text.toString().isEmpty()) {
+        } else if (binding.edtBusinessEmail.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.GONE
             binding.tvBusinessDescriptionRequired.visibility = View.GONE
             binding.tvBusinessEmailRequired.visibility = View.VISIBLE
             return false
-        }
-
-        else if (binding.edtBusinessPhone.text.toString().isEmpty()) {
+        } else if (binding.edtBusinessPhone.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.GONE
             binding.tvBusinessDescriptionRequired.visibility = View.GONE
             binding.tvBusinessEmailRequired.visibility = View.GONE
             binding.tvBusinessPhoneRequired.visibility = View.VISIBLE
             return false
-        }
-
-
-        else if (binding.edtLocations.text.toString().isEmpty()) {
+        } else if (binding.edtLocations.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.GONE
             binding.tvBusinessDescriptionRequired.visibility = View.GONE
@@ -215,9 +214,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             binding.tvBusinessPhoneRequired.visibility = View.GONE
             binding.tvBusinessLocationRequired.visibility = View.VISIBLE
             return false
-        }
-
-        else if (binding.edtBusinessWebsite.text.toString().isEmpty()) {
+        } else if (binding.edtBusinessWebsite.text.toString().isEmpty()) {
             binding.tvBusinessTypeRequired.visibility = View.GONE
             binding.tvBusinessNameRequired.visibility = View.GONE
             binding.tvBusinessDescriptionRequired.visibility = View.GONE
@@ -232,11 +229,13 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     }
 
     private fun startAutocompleteIntent(location: String) {
-        val fields = listOf(Place.Field.ID,
+        val fields = listOf(
+            Place.Field.ID,
             Place.Field.NAME,
             Place.Field.ADDRESS,
             Place.Field.ADDRESS_COMPONENTS,
-            Place.Field.LAT_LNG)
+            Place.Field.LAT_LNG
+        )
         this.location = location
 
         val intent =
@@ -340,7 +339,24 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         if (obj.website != null && obj.website != "") {
             binding.edtBusinessWebsite.setText(obj.website)
         }
+        if (obj.businessTypeName != null && obj.businessTypeName != "") {
+            selectedItemId = obj.businessTypeId.toString()
+            //   binding.edtBusinessWebsite.setText(obj.website)
+        }
 
+    }
+
+    private fun showSelectedList() {
+        for (i in 0 until listingArrayList!!.size) {
+            if (listingArrayList!!.get(i)._id.equals(selectedItemId)) {
+                selectedIndex = i
+                break
+            }
+        }
+
+        if (selectedIndex !== -1) {
+            binding.spinnerTypeListing.setSelection(selectedIndex!!)
+        }
     }
 
 }
