@@ -28,7 +28,7 @@ class MyBusinessOffersAdapter(myOffersFragment: MyOffersFragment) : RecyclerView
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemName.text = title[position].title
-        holder.offersName.text = title[position].businessName
+        holder.offersName.text = title[position].business_name
         holder.profileIV.load(title[position].image)
 //        holder.offerCV.setOnClickListener { listener.itemClick(position) }
         holder.address.text = title[position].description

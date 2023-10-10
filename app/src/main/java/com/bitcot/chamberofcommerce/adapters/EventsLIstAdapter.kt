@@ -44,7 +44,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         val fullDate = DateHelper.getDateFromString(title[position].startDate?:"" )
         val fullDate1 = DateHelper.getDateFromString(title[position].endDate?:"")
         holder.itemDate.text = DateHelper.formatDate(title[position].startDate?:"")+ " "+"-"+" "+DateHelper.formatDate1(title[position].endDate?:"")
-        
+
 
     }
 
@@ -60,7 +60,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         var itemDateNumber: TextView
         var itemDateMonth: TextView
         var itemDate: TextView
-        var status : ImageView
+
 
 
         init {
@@ -71,8 +71,6 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
             itemDateNumber = itemView.findViewById(R.id.dateNumber)
             itemDateMonth = itemView.findViewById(R.id.dateMonth)
             itemDate = itemView.findViewById(R.id.dateTV)
-            status = itemView.findViewById(R.id.statusIV)
-
 
         }
     }

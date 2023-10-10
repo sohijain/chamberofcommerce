@@ -34,10 +34,11 @@ class BusinessMarketingListData(
     var image : String? = null,
     @SerializedName("status")
     var status : String? = null,
-    @SerializedName("business_name")
-    var businessName : String?= null,
+//    @SerializedName("business_name")
+//    var businessName : String?= null,
      @SerializedName("business_name")
     var business_name : String? = null,
     @SerializedName("total_interested")
-    var total_interested : String? = null
+    var total_interested : String? = null,
+    var showImage : Boolean
     ) : Serializable

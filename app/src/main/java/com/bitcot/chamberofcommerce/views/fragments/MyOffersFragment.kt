@@ -59,7 +59,7 @@ class MyOffersFragment : MyBaseFragment(R.layout.fragment_my_offers) {
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(10,0,0,)
+        businessMarketingListViewModel.getBusinessMarketingList(10,0)
 
         adapter = MyBusinessOffersAdapter(this)
 

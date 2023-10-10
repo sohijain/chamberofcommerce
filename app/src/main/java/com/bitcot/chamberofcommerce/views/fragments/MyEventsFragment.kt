@@ -14,6 +14,7 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.AllReviewsAdapter
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
+import com.bitcot.chamberofcommerce.adapters.MyBusinessEventsAdapter
 import com.bitcot.chamberofcommerce.adapters.MyBusinessOffersAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.databinding.FragmentMyEventsBinding
@@ -26,7 +27,7 @@ import com.google.gson.JsonParser
 import org.json.JSONObject
 
 class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
-    private var adapter: EventsLIstAdapter? = null
+    private var adapter: MyBusinessEventsAdapter? = null
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
 
     private val binding by viewBinding(FragmentMyEventsBinding::bind)
@@ -45,8 +46,6 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
             adapter?.updatePublic(it)
             businessMarketingList = it as ArrayList<BusinessMarketingListData>
         }
-
-
     }
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -60,17 +59,15 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         initViews()
-
     }
-
     private fun initViews() {
         val obj = JSONObject()
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(10,0,1,)
+        businessMarketingListViewModel.getBusinessMarketingList(10,1)
 
-        adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener{
+        adapter = MyBusinessEventsAdapter(object : MyBusinessEventsAdapter.OnItemClickListener{
             override fun itemClick(position: Int, data: BusinessMarketingListData) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
                 intent.putExtra("businessData",data)
@@ -85,6 +82,7 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
         )
 
         binding.recentSearchRV.adapter = adapter
+
     }
 
 
