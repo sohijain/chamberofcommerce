@@ -52,6 +52,7 @@ import kotlin.collections.ArrayList
 class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     MultipleSelectionBottomSheet.MultipleSelectionListener, OnColorSelectedListener {
 
+    private lateinit var dialogCat: MultipleSelectionBottomSheet
     private lateinit var selectedImages: MutableList<Bitmap>
     private lateinit var imagesAdapter: UploadImageAdapter
     private val REQUEST_CAMERA = 1001
@@ -138,8 +139,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showAddCategoryDialog   (this)
         }
         binding.tvCategory.setOnClickListener {
-            val dialog = MultipleSelectionBottomSheet(categoryListData)
-            dialog.show(supportFragmentManager, "multipleSelectionDialog")
+            if(dialogCat!=null)
+            dialogCat.show(supportFragmentManager, "multipleSelectionDialog")
         }
 
         binding.timePicker.setOnClickListener {
@@ -432,6 +433,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
         categoryListData.clear()
         categoryListData.addAll(categoryListData1)
+        dialogCat = MultipleSelectionBottomSheet(categoryListData)
+        dialogCat.updateList(categoryListData1)
     }
 
     override fun onErrorCalled(it: String?) {
