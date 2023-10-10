@@ -42,6 +42,7 @@ class EventDetailActivity : MyAppCompatActivity() {
         setUpLoader(viewModel)
         val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
         val eventid = intent.getStringExtra("eventId").toString()
+        val eventUserId = intent.getStringExtra("eventUserId").toString()
 
         if (data != null) {
             Log.i(TAG, "description..." + data.description)
@@ -60,13 +61,15 @@ class EventDetailActivity : MyAppCompatActivity() {
             viewModel.addinterested(eventid, gsonObject)
         }
 
+
         val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-        if (userId==eventid){
+        Log.d(TAG, "event_UserId: ${userId==eventUserId}")
+        if (userId==eventUserId){
             binding.btnInterested.visibility = View.GONE
         } else{
             binding.btnInterested.visibility = View.VISIBLE
+            binding.interestedTv.visibility = View.GONE
         }
-
 
     }
     override fun initObservers() {
@@ -110,9 +113,6 @@ class EventDetailActivity : MyAppCompatActivity() {
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
-//            binding.btnInterested.visibility = View.GONE
-//        } else{
-//            binding.btnInterested.visibility = View.VISIBLE
         }
 
 
