@@ -91,6 +91,7 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
             throw ClassCastException("$context must implement MultipleSelectionListener")
         }
     }
+
     fun updateList(categoryListData1: ArrayList<CategoryListData>){
         categoryListData.clear()
         categoryListData.addAll(categoryListData1)
