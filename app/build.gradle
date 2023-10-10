@@ -24,7 +24,7 @@ android {
         targetSdkVersion 33
         versionCode 1
         versionName "1.6"
-
+        archivesBaseName = "$applicationId-v($versionName)"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 

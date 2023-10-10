@@ -891,7 +891,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("email", email)
         obj.put("phone", phone)
         obj.put("website", website)
-        obj.put("company_name", "company_name")
+        obj.put("company_name", name)
         obj.put("position", "position_name")
         obj.put("location", locationName)
         obj.put("city", city)
@@ -904,15 +904,23 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("description", description)
         obj.put("about_company", "")
 
-        val category = JSONObject()
-        category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
-        category.put("name", "")
+        val categoryArray = JSONArray()
+        for (i in 0 until selectedItemsList.size) {
+            val category = JSONObject()
+            category.put("id", selectedItemsList[i].Id)
+            category.put("name", selectedItemsList[i].name)
+            categoryArray.put(category)
+        }
 
-        val portfolio = JSONObject()
-        portfolio.put("name", "")
-        portfolio.put("url", "")
-        portfolio.put("order", "")
-        portfolio.put("type", "")
+        val portfolioArray = JSONArray()
+        for (i in 0 until arrPortfolio.size) {
+            val portfolio = JSONObject()
+            portfolio.put("name", arrPortfolio[i].name)
+            portfolio.put("url", arrPortfolio[i].url)
+            portfolio.put("order", arrPortfolio[i].order)
+            portfolio.put("type", arrPortfolio[i].type)
+            portfolioArray.put(portfolio)
+        }
 
         val linkedIn = JSONObject()
         linkedIn.put("name", "LinkedIn")
@@ -922,7 +930,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         facebook.put("name", "Facebook")
         facebook.put("url", binding.edtFacebook.text.toString())
         facebook.put("order", "2")
-
         val twitter = JSONObject()
         twitter.put("name", "Twitter")
         twitter.put("url", binding.edtTwitter.text.toString())
@@ -945,25 +952,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             operatingHoursarray.put(operationHours)
         }
 
-        val categoryarray = JSONArray()
-        categoryarray.put(category)
-
-        val portfolioarray = JSONArray()
-        portfolioarray.put(portfolio)
-
         val socialMediaarray = JSONArray()
         socialMediaarray.put(linkedIn)
         socialMediaarray.put(facebook)
         socialMediaarray.put(twitter)
         socialMediaarray.put(instagram)
-
-
-        obj.put("category", categoryarray)
-        obj.put("portfolio", portfolioarray)
+        obj.put("category", categoryArray)
+        obj.put("portfolio", portfolioArray)
         obj.put("social_media_link", socialMediaarray)
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        Log.d(TAG, "geteditBusinessidd: $_id")
         createViewModel.vieweditbusiness(_id, gsonObject)
     }
     fun setUpBusiness(obj: BusinessDetailData) {

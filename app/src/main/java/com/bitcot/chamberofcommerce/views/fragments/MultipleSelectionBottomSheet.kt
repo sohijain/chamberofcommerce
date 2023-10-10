@@ -20,54 +20,6 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
     private lateinit var listView: ListView
     private lateinit var confirmButton: TextView
     private lateinit var listener: MultipleSelectionListener
-    private val items = arrayOf(
-        "Accountants",
-        "Accounting Consultants",
-        "Advertising",
-        "Advertising Specialties",
-        "Architects",
-        "Associations",
-        "Attorneys",
-        "Attorneys-Business Litigation",
-        "Attorneys-Labor Law",
-        "Attorneys-Securities",
-        "Aviation",
-        "Bank",
-        "Business Consultant",
-        "Business Service",
-        "Career Coaching",
-        "Construction Management",
-        "Consultants",
-        "Distributors",
-        "Event Management",
-        "Financial Consultants",
-        "Financial Services",
-        "Food and Beverage",
-        "Food Distributing & Manufacturing",
-        "Government Agencies",
-        "Hospitals",
-        "Insurance",
-        "Legal Services",
-        "Manufacturers & Distributors",
-        "Marketing",
-        "Medical Services",
-        "Museums",
-        "Non-profit Organizations",
-        "Organizations",
-        "Publishers",
-        "Real Estate-Residential",
-        "Real Estate Brokers",
-        "Resorts",
-        "Restaurants",
-        "Retail Stores",
-        "Schools",
-        "Spa",
-        "Sports Facilities",
-        "Storage",
-        "Theme Parks",
-        "Transportation"
-    )
-
     private val selectedItems = mutableSetOf<CategoryListData>()
     private var arrSelectedItems = ArrayList<CategoryListData>()
 
