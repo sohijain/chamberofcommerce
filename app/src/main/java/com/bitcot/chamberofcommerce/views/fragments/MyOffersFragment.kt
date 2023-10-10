@@ -1,60 +1,79 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.MyBusinessOffersAdapter
+import com.bitcot.chamberofcommerce.databinding.FragmentMyOffersBinding
+import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
+import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.google.gson.JsonParser
+import org.json.JSONObject
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
-/**
- * A simple [Fragment] subclass.
- * Use the [MyOffersFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class MyOffersFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+class MyOffersFragment : MyBaseFragment(R.layout.fragment_my_offers) {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    private var adapter: MyBusinessOffersAdapter? = null
+    var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
+
+    private val binding by viewBinding(FragmentMyOffersBinding::bind)
+
+    val businessMarketingListViewModel: BusinessMarketingViewModel by lazy {
+        ViewModelProvider(this).get(BusinessMarketingViewModel::class.java)
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it!!)
+    }
+
+    override fun initObservers() {
+        businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
+            adapter?.updatePublic(it)
+            businessMarketingList = it as ArrayList<BusinessMarketingListData>
         }
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_my_offers, container, false)
+        setUpLoader(businessMarketingListViewModel)
+        return super.onCreateView(inflater, container, savedInstanceState)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment MyOffersFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            MyOffersFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        initViews()
+
     }
+
+    private fun initViews() {
+        val obj = JSONObject()
+        obj.put("limit", 10)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        businessMarketingListViewModel.getBusinessMarketingList(10,0)
+
+        adapter = MyBusinessOffersAdapter(this)
+
+        binding.myOfferRV.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.VERTICAL, false
+        )
+
+        binding.myOfferRV.adapter = adapter
+
+
+    }
+
+
+
+
 }

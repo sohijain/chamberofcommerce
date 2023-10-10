@@ -31,7 +31,6 @@ import org.json.JSONObject
 
 
 class SignUpActivity : MyAppCompatActivity() {
-
     private val binding by viewBinding(ActivitySignUpBinding::inflate)
 
     val viewModel: LoginViewModel by lazy {
@@ -43,8 +42,6 @@ class SignUpActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(viewModel)
         intViews()
-
-
     }
 
     override fun initObservers() {
@@ -57,8 +54,6 @@ class SignUpActivity : MyAppCompatActivity() {
             }
 
         })
-
-
 
         viewModel.errorMediatorLiveData.observe(this, {
             showSnackbar(it)

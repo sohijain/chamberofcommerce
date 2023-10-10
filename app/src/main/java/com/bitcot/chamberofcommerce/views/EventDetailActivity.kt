@@ -1,18 +1,19 @@
 package com.bitcot.chamberofcommerce.views
 
-import android.content.ContentValues.TAG
-import androidx.appcompat.app.AppCompatActivity
+
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityEventDetailBinding
-import com.bitcot.chamberofcommerce.models.BusinessDetailData
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
@@ -49,9 +50,6 @@ class EventDetailActivity : MyAppCompatActivity() {
             setupdetails(data)
         }
 
-        category = intent.getStringExtra("category_name").toString()
-        description = intent.getStringExtra("description").toString()
-
         binding.btnInterested.setOnClickListener {
             val obj = JSONObject()
             val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
@@ -62,14 +60,20 @@ class EventDetailActivity : MyAppCompatActivity() {
             viewModel.addinterested(eventid, gsonObject)
         }
 
-    }
+        val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        if (userId==eventid){
+            binding.btnInterested.visibility = View.GONE
+        } else{
+            binding.btnInterested.visibility = View.VISIBLE
+        }
 
+
+    }
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this, {
 
         })
     }
-
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
     }
@@ -97,17 +101,23 @@ class EventDetailActivity : MyAppCompatActivity() {
             binding.categoryTv.setText(data.category)
         }
         if (data.image != null && data.image!!.isNotEmpty()) {
-            binding.companyIV.load(data.image)
+            binding.companyIV.load(data.image){
+                placeholder(R.drawable.eventdetail)
+            }
         } else {
             binding.companyIV.load(R.drawable.eventdetail)
         }
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
+//            binding.btnInterested.visibility = View.GONE
+//        } else{
+//            binding.btnInterested.visibility = View.VISIBLE
         }
 
 
-    }
+ }
+
 
 
 }

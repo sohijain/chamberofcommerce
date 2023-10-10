@@ -94,19 +94,20 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="@string/posted" />
 
+
         <TextView
             android:id="@+id/immeriveTV"
-            android:layout_width="wrap_content"
+            android:layout_width="250dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_10x"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="@dimen/margin_5x"
             android:fontFamily="@font/outfit"
+            android:maxLines="2"
             android:text="@string/immersive"
             android:textColor="@color/black"
             android:textSize="14sp"
             android:textStyle="bold"
-            android:singleLine="true"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/statusIV"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@id/profileCV"
             app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
@@ -124,6 +125,13 @@
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toEndOf="@id/profileCV"
             app:layout_constraintTop_toBottomOf="@id/immeriveTV" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="60dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:backgroundTint="#4BBC6B"/>
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

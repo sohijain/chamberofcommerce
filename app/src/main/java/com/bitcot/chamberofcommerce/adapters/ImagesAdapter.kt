@@ -11,6 +11,7 @@ import coil.load
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
+import com.bumptech.glide.Glide
 import java.util.ArrayList
 
 class ImagesAdapter(var context: Context): RecyclerView.Adapter<ImagesAdapter.ViewHolder>() {
@@ -23,8 +24,10 @@ class ImagesAdapter(var context: Context): RecyclerView.Adapter<ImagesAdapter.Vi
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-
-        holder.itemImage.load(imageLists[position].url!!)
+        Glide.with(context)
+            .load(imageLists[position].url!!)
+            .placeholder(R.drawable.comp) // Add your placeholder image resource here
+            .into(holder.itemImage)
 
     }
 
@@ -37,6 +40,7 @@ class ImagesAdapter(var context: Context): RecyclerView.Adapter<ImagesAdapter.Vi
 
 
         init {
+
             itemImage = itemView.findViewById(R.id.companyIV)
 
 

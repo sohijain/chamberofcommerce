@@ -58,10 +58,10 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         {
             it?.let {
                 var updatedErrorMessage: String? = null
-                if (it.contains("_")){
+                if (it.contains("_")) {
                     updatedErrorMessage = it.replace("_", " ")
                     showSnackbar(updatedErrorMessage.toLowerCase())
-                }else{
+                } else {
                     updatedErrorMessage = it
                     showSnackbar(updatedErrorMessage.toLowerCase())
                 }
@@ -257,5 +257,5 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         super.onDestroy()
         button?.dispose()
     }
-
 }
+

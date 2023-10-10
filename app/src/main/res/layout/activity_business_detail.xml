@@ -65,12 +65,13 @@
             <ToggleButton
                 android:id="@+id/likeIV"
                 android:layout_width="25dp"
-                android:layout_height="25dp"
+                android:layout_height="20dp"
                 android:layout_marginEnd="@dimen/margin_15x"
                 android:background="@drawable/background_toggle_button"
                 android:textOff=""
                 android:textOn=""
                 android:visibility="visible"
+                android:layout_marginTop="@dimen/margin_2x"
                 app:layout_constraintEnd_toStartOf="@+id/scanIV"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -289,7 +290,7 @@
                 android:id="@+id/placeTV"
                 android:layout_width="@dimen/width_150x"
                 android:layout_height="@dimen/height_100x"
-                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginStart="@dimen/margin_10x"
                 android:layout_marginTop="@dimen/margin_10x"
                 android:fontFamily="@font/outfit"
                 android:gravity="center"
