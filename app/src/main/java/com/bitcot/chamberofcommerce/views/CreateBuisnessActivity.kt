@@ -79,10 +79,12 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             businessType.name = "Type of listing"
             it.add(0, businessType)
             val customDropDownAdapter = CustomDropDownAdapter(this, it)
+           //
 
             /*  val adapter = SpinnerListAdapter(this,android.R.layout.simple_spinner_item, it)
               adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) */// Set the dropdown item layout
             binding.spinnerTypeListing.adapter = customDropDownAdapter
+            it.remove(businessType)
             binding.spinnerTypeListing.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(

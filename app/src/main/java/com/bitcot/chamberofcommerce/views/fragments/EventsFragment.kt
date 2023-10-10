@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,6 +28,9 @@ import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
 import org.json.JSONObject
+import java.util.*
+import kotlin.collections.ArrayList
+import com.whiteelephant.monthpicker.MonthPickerDialog
 
 
 class EventsFragment(private val onItemClick: onItemClickListener) :
@@ -187,11 +191,37 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         }else{
             binding.headerLL.ivAdd.visibility = View.GONE
         }
+
+/*
         binding.headerLL.ivBack.setOnClickListener {
             onItemClick.onBackClick()
         }
-        binding.headerLL.ivBack.visibility = View.GONE
+*/
+        binding.headerLL.ivBack.visibility = View.VISIBLE
+        binding.headerLL.ivBack.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val currentYear = calendar.get(Calendar.YEAR)
+            val currentMonth = calendar.get(Calendar.MONTH)
+            val builder = MonthPickerDialog.Builder(
+                requireActivity(),
+                MonthPickerDialog.OnDateSetListener { selectedMonth, selectedYear ->
+                    Log.i(TAG,"selectedYear..."+selectedYear+"...selectedMonth..."+selectedMonth)
 
+                    // Handle the selected year and month
+                    // Do something with selectedYear and selectedMonth
+                },
+                currentYear,
+                currentMonth
+            )
+
+            builder.setActivatedMonth(currentMonth)
+                .setMinYear(1900)
+                .setMaxYear(2100)
+                .setMonthRange(Calendar.JANUARY, Calendar.DECEMBER)
+               // .showMonthOnly()
+                .build()
+                .show()
+        }
     }
 
 
