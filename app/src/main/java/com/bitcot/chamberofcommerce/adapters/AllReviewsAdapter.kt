@@ -4,14 +4,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RatingBar
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.models.gson.BusinessListing
+import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 
 class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
 
-
-    private var details = arrayOf("Jonathan Nolan","Jonathan Nolan","Jonathan Nolan","Jonathan Nolan")
+    var reviewsList: ArrayList<ReviewsList> = ArrayList()
+//    private var details = arrayOf("Jonathan Nolan","Jonathan Nolan","Jonathan Nolan","Jonathan Nolan")
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v= LayoutInflater.from(parent.context).inflate(R.layout.item_all_reviews,parent,false)
@@ -19,22 +22,39 @@ class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemDetail.text = details[position]
-
+        holder.itemName.text = reviewsList[position].userName
+        holder.itemReview.text = reviewsList[position].review
+        if (reviewsList[position].rating == null) {
+            holder.itemRating.rating = 0.0f
+        } else {
+            holder.itemRating.rating = (reviewsList[position].rating ?: 0f).toFloat()
+        }
     }
 
     override fun getItemCount(): Int {
-        return details.size
+        return reviewsList.size
     }
 
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        var itemDetail: TextView
+        var itemName: TextView
+        var itemReview : TextView
+        var itemRating : RatingBar
 
 
         init {
-            itemDetail = itemView.findViewById(R.id.profileNameTV)
+            itemName = itemView.findViewById(R.id.profileNameTV)
+            itemReview = itemView.findViewById(R.id.descpTv)
+            itemRating = itemView.findViewById(R.id.ratingBar)
+
+
 
         }
+    }
+
+    fun updateReviewList(list: List<ReviewsList>) {
+        reviewsList.clear()
+        reviewsList.addAll(list)
+        notifyDataSetChanged()
     }
 
 }
