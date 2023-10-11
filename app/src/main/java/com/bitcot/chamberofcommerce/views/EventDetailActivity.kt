@@ -40,8 +40,9 @@ class EventDetailActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(viewModel)
-        val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
+        val data = intent.getParcelableExtra("businessData") as? BusinessMarketingListData
         val eventid = intent.getStringExtra("eventId").toString()
+        val userid = intent.getStringExtra("user_id").toString()
 
         if (data != null) {
             Log.i(TAG, "description..." + data.description)
@@ -61,19 +62,21 @@ class EventDetailActivity : MyAppCompatActivity() {
         }
 
         val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-        if (userId==eventid){
+        if (userId == userid) {
             binding.btnInterested.visibility = View.GONE
-        } else{
+        } else {
             binding.btnInterested.visibility = View.VISIBLE
         }
 
 
     }
+
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this, {
 
         })
     }
+
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
     }
@@ -101,7 +104,7 @@ class EventDetailActivity : MyAppCompatActivity() {
             binding.categoryTv.setText(data.category)
         }
         if (data.image != null && data.image!!.isNotEmpty()) {
-            binding.companyIV.load(data.image){
+            binding.companyIV.load(data.image) {
                 placeholder(R.drawable.eventdetail)
             }
         } else {
@@ -110,14 +113,8 @@ class EventDetailActivity : MyAppCompatActivity() {
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
-//            binding.btnInterested.visibility = View.GONE
-//        } else{
-//            binding.btnInterested.visibility = View.VISIBLE
+
         }
 
-
- }
-
-
-
+    }
 }

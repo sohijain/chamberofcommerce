@@ -175,6 +175,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 intent.putExtra("description", description)
                 intent.putExtra("businessData", data)
                 intent.putExtra("eventId",data.id)
+                intent.putExtra("user_id",data.id)
                 startActivity(intent)
 
             }

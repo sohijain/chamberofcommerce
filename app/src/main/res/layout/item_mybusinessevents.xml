@@ -10,14 +10,13 @@
     android:layout_marginEnd="@dimen/margin_20x"
     android:layout_marginTop="@dimen/margin_10x">
 
-
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:padding="@dimen/padding_10x"
         android:background="@drawable/edittext"
-        android:padding="@dimen/margin_10x"
         tools:ignore="MissingConstraints">
+
 
 
         <androidx.cardview.widget.CardView
@@ -33,7 +32,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/lay"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                >
 
 
                 <de.hdodenhof.circleimageview.CircleImageView
@@ -141,13 +141,21 @@
             app:layout_constraintStart_toEndOf="@id/profileCV"
             app:layout_constraintTop_toBottomOf="@id/immeriveTV" />
 
-        <View
-            android:layout_width="1dp"
-            android:layout_height="60dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:backgroundTint="#4BBC6B"/>
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+<!--    <ImageView-->
+<!--        android:id="@+id/view"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginStart="365dp"-->
+<!--        android:layout_gravity="fill_vertical"-->
+<!--        android:src="@drawable/eventrect"-->
+<!--        >-->
+
+<!--    </ImageView>-->
+
+
 
 </androidx.cardview.widget.CardView>
