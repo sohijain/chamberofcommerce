@@ -73,4 +73,6 @@ interface BusinessApi {
 
     @PUT("business-marketing/{id}/interested")
     suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
+
+
 }

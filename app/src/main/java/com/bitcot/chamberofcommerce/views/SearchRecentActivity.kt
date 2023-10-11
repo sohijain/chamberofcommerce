@@ -99,8 +99,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
 //        showSnackbar(it)
     }
 
-
-
     fun initViews() {
 
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {

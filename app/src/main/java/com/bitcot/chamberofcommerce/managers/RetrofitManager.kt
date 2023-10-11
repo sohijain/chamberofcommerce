@@ -19,6 +19,7 @@ import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.bitcot.chamberofcommerce.repository.BusinessApi
 import com.bitcot.chamberofcommerce.repository.CategoryApi
 import com.bitcot.chamberofcommerce.repository.ProfileApi
+import com.bitcot.chamberofcommerce.repository.UserApi
 import com.google.gson.GsonBuilder
 //import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import okhttp3.Interceptor
@@ -134,6 +135,11 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     BusinessInterestedApiResponse::class.java,
                     BusinessInterestedApiResponse.BusinessInterestedApiResponseDeserializer()
                 )
+                .registerTypeAdapter(
+                    MyBusinessApiResponse::class.java,
+                    MyBusinessApiResponse.MyBusinessApiResponseDeserializer()
+                )
+
 
 
                 .create()
@@ -203,6 +209,13 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
         }
         return retrofit!!.create(BusinessApi::class.java)
     }
+    fun getMyBusiness(): UserApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(UserApi::class.java)
+    }
+
 
 
 

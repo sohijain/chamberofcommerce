@@ -1,0 +1,35 @@
+package com.bitcot.chamberofcommerce.viewmodel
+
+import android.app.Application
+import androidx.lifecycle.MutableLiveData
+import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.models.gson.BusinessListing
+import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bitcot.chamberofcommerce.models.gson.ReviewsList
+import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
+import com.google.gson.JsonObject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+class MyBusinessViewModel(application: Application):MyBaseViewModel(application) {
+    val myBusinessLiveData: MutableLiveData<ArrayList<ReviewsList>> = MutableLiveData()
+
+    fun getReviewList() {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getMyBusiness()
+            val response = request?.getMyBusiness()
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    myBusinessLiveData.postValue(apiResponse.myBusinessList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+}
