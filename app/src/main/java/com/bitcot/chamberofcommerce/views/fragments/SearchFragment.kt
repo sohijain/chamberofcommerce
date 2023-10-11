@@ -6,11 +6,13 @@ import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
@@ -151,9 +153,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
+        adapter?.onImage = { position, name, qr ->
+            showPopup(requireContext(), name, qr)
+        }
 
-        businessListAdapter?.onImage = { position, name ->
-            showPopup(requireContext(), name)
+        businessListAdapter?.onImage = { position, name, qr ->
+            showPopup(requireContext(), name, qr)
         }
 
         if (activity?.let {
@@ -182,12 +187,17 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     }
 
-    fun showPopup(context: Context, businessName: String) {
+    fun showPopup(context: Context, businessName: String, qrImageUrl: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
 
         val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
+        val imageView_qrcode: ImageView = popupView.findViewById(R.id.imageView_qrcode)
+
         businessNameTextView.text = businessName
+
+        // Load QR image using Coil library
+        imageView_qrcode.load(qrImageUrl)
 
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)

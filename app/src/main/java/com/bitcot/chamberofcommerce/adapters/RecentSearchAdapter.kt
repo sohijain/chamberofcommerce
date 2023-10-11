@@ -21,7 +21,7 @@ class RecentSearchAdapter(var context: Context, var businessList: ArrayList<List
     RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
     private val categoryAdapter = TagsListAdapter(context)
     var onConnected: ((Int, String) -> Unit)? = null
-    var onImage: ((Int, String) -> Unit)? = null
+    var onImage: ((Int, String,String) -> Unit)? = null
 
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -93,7 +93,7 @@ class RecentSearchAdapter(var context: Context, var businessList: ArrayList<List
             }
             scan.setOnClickListener {
                 onImage?.invoke(absoluteAdapterPosition,
-                    businessList[absoluteAdapterPosition].name!!
+                    businessList[absoluteAdapterPosition].name!!, businessList[absoluteAdapterPosition].qr_url!!
                 )
             }
         }

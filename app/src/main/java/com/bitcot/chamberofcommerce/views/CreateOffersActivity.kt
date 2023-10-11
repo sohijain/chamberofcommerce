@@ -240,31 +240,16 @@ class CreateOffersActivity : MyAppCompatActivity() {
 
     private fun isValidate(): Boolean {
         if (binding.edtOffertitle.text.toString().isEmpty()) {
-            binding.offerTitleErrorTV.text = "required"
+            binding.offerTitleErrorTV.text = "Required"
             binding.offerTitleErrorTV.visibility = View.VISIBLE
             return false
-        } else if (!isValidName(binding.edtOffertitle.text.toString())) {
-            binding.offerTitleErrorTV.text = "invalidate"
-            binding.offerTitleErrorTV.visibility = View.VISIBLE
-            return false
-        } else if (binding.edtDescription.text.toString().isEmpty()) {
-            binding.descriptionErrorTV.text = "required"
-            binding.descriptionErrorTV.visibility = View.VISIBLE
-            binding.offerTitleErrorTV.visibility = View.GONE
-            return false
-        } else if (!isValidName(binding.edtDescription.text.toString())) {
-            binding.descriptionErrorTV.text = "Invalidate"
+        }else if (binding.edtDescription.text.toString().isEmpty()) {
+            binding.descriptionErrorTV.text = "Required"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.offerTitleErrorTV.visibility = View.GONE
             return false
         } else if (binding.edtTermsconditions.text.toString().isEmpty()) {
-            binding.termsConditionErrorTV.text = "required"
-            binding.termsConditionErrorTV.visibility = View.VISIBLE
-            binding.descriptionErrorTV.visibility = View.GONE
-            binding.offerTitleErrorTV.visibility = View.GONE
-            return false
-        } else if (!isValidName(binding.edtTermsconditions.text.toString())) {
-            binding.termsConditionErrorTV.text = "Invalidate"
+            binding.termsConditionErrorTV.text = "Required"
             binding.termsConditionErrorTV.visibility = View.VISIBLE
             binding.descriptionErrorTV.visibility = View.GONE
             binding.offerTitleErrorTV.visibility = View.GONE
@@ -272,11 +257,5 @@ class CreateOffersActivity : MyAppCompatActivity() {
         }
         return true
     }
-
-    private fun isValidName(name: String): Boolean {
-        val regex = "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}\$"
-        return name.matches(Regex(regex))
-    }
-
 
 }

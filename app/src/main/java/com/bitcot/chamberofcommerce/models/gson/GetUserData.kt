@@ -11,6 +11,8 @@ class GetUserData (
     var active: String? = null,
     @SerializedName("created_at")
     var created_at: UpdatedAt? = null,
+    @SerializedName("profile")
+    var profile: String? = null,
     @SerializedName("last_name")
     var last_name: String? = null,
     @SerializedName("deleted_at")

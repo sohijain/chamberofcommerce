@@ -339,9 +339,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         if (obj.website != null && obj.website != "") {
             binding.edtBusinessWebsite.setText(obj.website)
         }
+        Log.d(TAG,"businessTypeNameeee : ${obj.businessTypeName}")
         if (obj.businessTypeName != null && obj.businessTypeName != "") {
-            selectedItemId = obj.businessTypeId.toString()
-            //   binding.edtBusinessWebsite.setText(obj.website)
+            selectedItemId = obj.businessTypeName.toString()
         }
 
     }
@@ -354,8 +354,12 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             }
         }
 
-        if (selectedIndex !== -1) {
+        if (selectedIndex != -1) {
             binding.spinnerTypeListing.setSelection(selectedIndex!!)
+        }else {
+            // Handle the case when the selected item is not found in the list.
+            // You might want to log an error or take appropriate action.
+            Log.e(TAG, "Selected item with ID $selectedItemId not found in the list.")
         }
     }
 
