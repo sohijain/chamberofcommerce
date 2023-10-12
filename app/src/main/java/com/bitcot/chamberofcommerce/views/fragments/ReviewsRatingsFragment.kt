@@ -28,7 +28,7 @@ class ReviewsRatingsFragment() : MyBaseFragment(R.layout.fragment_reviews_rating
     private val binding by viewBinding(FragmentReviewsRatingsBinding::bind)
 
     val myBusinessViewModel: MyBusinessViewModel by lazy {
-        ViewModelProvider(this).get(myBusinessViewModel::class.java)
+        ViewModelProvider(this).get(MyBusinessViewModel::class.java)
     }
 
     override fun onErrorCalled(it: String?) {
