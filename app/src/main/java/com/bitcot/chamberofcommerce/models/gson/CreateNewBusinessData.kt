@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.models.gson
 import com.google.gson.annotations.SerializedName
 
 data class CreateNewBusinessData (
+    @SerializedName("_id")
+    var _id : String?=null,
     @SerializedName("user_id")
     var user_id : String?=null,
     @SerializedName("business_type_id")

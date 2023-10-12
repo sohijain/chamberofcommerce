@@ -23,10 +23,12 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
@@ -408,7 +410,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun initObservers() {
-        createViewModel.CreateNewBusinessLiveData.observe(this) { createNewBusinessData ->
+        createViewModel.CreateNewBusinessLiveData.observe(this) {
+            SharedPrefManager.getInstance(this).setPreference(KBConstants.BUSINESS_ID,it!!._id)
+            SharedPrefManager.getInstance(getApplication())
+                .setPreference(Constants.HAS_OWN_BUSINESS, true)
+
             showCreatedDialog()
         }
 
@@ -596,6 +602,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private fun showCreatedDialog() {
+
         val builder = AlertDialog.Builder(this, R.style.CustomAlertDialog)
             .create()
         val view = layoutInflater.inflate(R.layout.dialog_businesscreated, null)

@@ -1,8 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-
-class GetUserData (
+import kotlinx.android.parcel.Parcelize
+@Parcelize
+class GetUserData(
     @SerializedName("_id")
     var _id: String? = null,
     @SerializedName("role")
@@ -22,11 +24,13 @@ class GetUserData (
     @SerializedName("email")
     var email: String? = null,
     @SerializedName("status")
-    var status: String?= null,
+    var status: String? = null,
     @SerializedName("access_token")
-    var access_token: String?= null,
+    var access_token: String? = null,
     @SerializedName("refresh_token")
-    var refresh_token: String?= null,
+    var refresh_token: String? = null,
     @SerializedName("updated_at")
-    var updated_at: UpdatedAt? = null
-    )
+    var updated_at: UpdatedAt? = null,
+    @SerializedName("own_business")
+    var ownBusiness: ArrayList<OwnBusiness>? = null,
+) : Parcelable
