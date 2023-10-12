@@ -29,6 +29,8 @@ data class MyActivityListData(
     var active: Int? = null,
     @SerializedName("promocode")
     var promocode: String? = null,
+    @SerializedName("average_rating")
+    var average_rating: Float? = null,
     @SerializedName("terms_and_conditions")
     var terms_and_conditions: String? = null,
     @SerializedName("is_expired")
@@ -44,5 +46,5 @@ data class MyActivityListData(
     @SerializedName("_status")
     var _status: String? = null,
     @SerializedName("review")
-    var review: ArrayList<Review> = arrayListOf()
+    var review: ArrayList<Review>,
 )
