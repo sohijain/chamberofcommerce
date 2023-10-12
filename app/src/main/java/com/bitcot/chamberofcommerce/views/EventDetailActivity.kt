@@ -108,7 +108,7 @@ class EventDetailActivity : MyAppCompatActivity() {
                 placeholder(R.drawable.eventdetail)
             }
         } else {
-            binding.companyIV.load(R.drawable.eventdetail)
+            binding.companyIV.load(R.drawable.comp)
         }
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"

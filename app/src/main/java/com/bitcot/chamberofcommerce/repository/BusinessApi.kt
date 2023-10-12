@@ -9,6 +9,8 @@ import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
 import com.bitcot.chamberofcommerce.models.EventDetailApiResponse
+import com.bitcot.chamberofcommerce.models.MyBusinessApiResponse
+import com.bitcot.chamberofcommerce.models.MyEventApiResponse
 import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
 import retrofit2.Response
@@ -73,6 +75,5 @@ interface BusinessApi {
 
     @PUT("business-marketing/{id}/interested")
     suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
-
 
 }

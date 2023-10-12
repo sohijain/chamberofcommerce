@@ -6,6 +6,7 @@ import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessListing
 import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
@@ -13,7 +14,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class MyBusinessViewModel(application: Application):MyBaseViewModel(application) {
-    val myBusinessLiveData: MutableLiveData<ArrayList<ReviewsList>> = MutableLiveData()
+    val myBusinessLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
+    val myeventLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
+    val myofferLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
 
     fun getReviewList() {
         CoroutineScope(exceptionHandler).launch {
@@ -24,6 +27,42 @@ class MyBusinessViewModel(application: Application):MyBaseViewModel(application)
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
                     myBusinessLiveData.postValue(apiResponse.myBusinessList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun geteventList() {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getMyBusiness()
+            val response = request?.getMyevent()
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    myeventLiveData.postValue(apiResponse.myeventList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun getofferList() {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getMyBusiness()
+            val response = request?.getMyoffer()
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    myofferLiveData.postValue(apiResponse.myOffersList)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
