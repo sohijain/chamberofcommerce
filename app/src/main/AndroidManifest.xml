@@ -10,13 +10,16 @@
     <application
         android:name=".ChamberCommerceApp"
         android:allowBackup="true"
+        android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:hardwareAccelerated="true"
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
+        <activity
+            android:name=".views.FullScreenVideoActivity"
+            android:exported="false" />
         <activity
             android:name=".views.RateReviewActivity"
             android:exported="false" />
@@ -100,19 +103,22 @@
 
         <meta-data
             android:name="com.google.android.geo.APT_KEY"
-            android:value="@string/map_key"/>
+            android:value="@string/map_key" />
+
         <activity
             android:name=".views.SearchRecentActivity"
             android:exported="false" />
         <activity
             android:name=".views.MainActivity"
             android:exported="true"
-            android:label="@string/title_activity_bottom_navigation" >
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.MAIN" />-->
+            android:label="@string/title_activity_bottom_navigation">
 
-<!--                <category android:name="android.intent.category.LAUNCHER" />-->
-<!--            </intent-filter>-->
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
         </activity>
         <activity
             android:name=".views.SignUpActivity"

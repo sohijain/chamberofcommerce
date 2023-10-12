@@ -158,16 +158,14 @@ object DateHelper {
         return outputDateFormat.format(date)
     }
 
-    fun getDateFromString(date: String) : Date {
-
-        val cal = Calendar.getInstance()
-        val dateFormat = SimpleDateFormat(
-            DOB_FORMAT, Locale.US
-        )
-
-
-        return dateFormat.parse(date)
-
+    fun getDateFromString(date: String): Date? {
+        try {
+            val dateFormat = SimpleDateFormat(DOB_FORMAT, Locale.US)
+            return dateFormat.parse(date)
+        } catch (e: ParseException) {
+            e.printStackTrace()
+            return null
+        }
     }
 
     fun getMonthDayString(date: String) : String{

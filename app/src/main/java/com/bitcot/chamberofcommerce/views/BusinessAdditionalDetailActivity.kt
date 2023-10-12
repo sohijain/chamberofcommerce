@@ -8,6 +8,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -23,6 +24,7 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
+import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
@@ -46,12 +48,12 @@ import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.*
-import kotlin.collections.ArrayList
 
 
 class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     MultipleSelectionBottomSheet.MultipleSelectionListener, OnColorSelectedListener {
 
+    private lateinit var dialogCat: MultipleSelectionBottomSheet
     private lateinit var selectedImages: MutableList<Bitmap>
     private lateinit var imagesAdapter: UploadImageAdapter
     private val REQUEST_CAMERA = 1001
@@ -86,6 +88,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedPhotoUrl = ""
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
+    var categoryadapter: SelectedItemsAdapter? = null
     private var arrPortfolio : ArrayList<PortfolioData> = ArrayList()
 
 
@@ -138,8 +141,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             showAddCategoryDialog   (this)
         }
         binding.tvCategory.setOnClickListener {
-            val dialog = MultipleSelectionBottomSheet(categoryListData)
-            dialog.show(supportFragmentManager, "multipleSelectionDialog")
+            if(dialogCat!=null)
+            dialogCat.show(supportFragmentManager, "multipleSelectionDialog")
         }
 
         binding.timePicker.setOnClickListener {
@@ -168,10 +171,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
 
 
+
         if (edit){
             businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
             binding.headerLL.tvTitle.text = "Edit Business"
+
+            categoryadapter = SelectedItemsAdapter(categoryListData)
+
+            binding.recyclerview.adapter = categoryadapter
+            binding.recyclerview.layoutManager =
+                LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -432,6 +443,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private fun setUpCategoryList(categoryListData1: ArrayList<CategoryListData>) {
         categoryListData.clear()
         categoryListData.addAll(categoryListData1)
+        dialogCat = MultipleSelectionBottomSheet(categoryListData)
+        dialogCat.updateList(categoryListData1)
     }
 
     override fun onErrorCalled(it: String?) {
@@ -717,13 +730,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         val videoUri: Uri = data.data!!
                         if (videoUri != null) {
                             val videoName = Utils.getFileNameFromUri(this@BusinessAdditionalDetailActivity, videoUri)
-                            binding.imgAddVideo.visibility = View.GONE
-                            binding.txtDragDrop2.visibility = View.GONE
-                            binding.txtBrowseFiles.visibility = View.GONE
                             binding.fullvideoIV.visibility = View.VISIBLE
-
+                            binding.closeIV.visibility = View.VISIBLE
                             binding.fullvideoIV.setVideoURI(videoUri)
-                            binding.fullvideoIV.start()
+                            binding.fullvideoIV.pause()
 
                             FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
@@ -736,6 +746,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 }
 
                             }).uploadImage(videoUri, videoName)
+
+                            binding.fullvideoIV.setOnClickListener {
+                                // Start the full-screen video playback
+                                startFullScreenVideo(videoUri)
+                            }
                         }
                     }
                 }
@@ -743,6 +758,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
+    private fun startFullScreenVideo(videoUri: Uri) {
+        val intent = Intent(this@BusinessAdditionalDetailActivity, FullScreenVideoActivity::class.java)
+        intent.putExtra("videoUri", videoUri.toString())
+        startActivity(intent)
+    }
     fun pickTime() {
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
@@ -891,7 +911,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("email", email)
         obj.put("phone", phone)
         obj.put("website", website)
-        obj.put("company_name", "company_name")
+        obj.put("company_name", name)
         obj.put("position", "position_name")
         obj.put("location", locationName)
         obj.put("city", city)
@@ -904,15 +924,23 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("description", description)
         obj.put("about_company", "")
 
-        val category = JSONObject()
-        category.put("id", "3Ire9Ssl6EZ5zZ4wFkQW")
-        category.put("name", "")
+        val categoryArray = JSONArray()
+        for (i in 0 until selectedItemsList.size) {
+            val category = JSONObject()
+            category.put("id", selectedItemsList[i].Id)
+            category.put("name", selectedItemsList[i].name)
+            categoryArray.put(category)
+        }
 
-        val portfolio = JSONObject()
-        portfolio.put("name", "")
-        portfolio.put("url", "")
-        portfolio.put("order", "")
-        portfolio.put("type", "")
+        val portfolioArray = JSONArray()
+        for (i in 0 until arrPortfolio.size) {
+            val portfolio = JSONObject()
+            portfolio.put("name", arrPortfolio[i].name)
+            portfolio.put("url", arrPortfolio[i].url)
+            portfolio.put("order", arrPortfolio[i].order)
+            portfolio.put("type", arrPortfolio[i].type)
+            portfolioArray.put(portfolio)
+        }
 
         val linkedIn = JSONObject()
         linkedIn.put("name", "LinkedIn")
@@ -922,7 +950,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         facebook.put("name", "Facebook")
         facebook.put("url", binding.edtFacebook.text.toString())
         facebook.put("order", "2")
-
         val twitter = JSONObject()
         twitter.put("name", "Twitter")
         twitter.put("url", binding.edtTwitter.text.toString())
@@ -945,32 +972,34 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             operatingHoursarray.put(operationHours)
         }
 
-        val categoryarray = JSONArray()
-        categoryarray.put(category)
-
-        val portfolioarray = JSONArray()
-        portfolioarray.put(portfolio)
-
         val socialMediaarray = JSONArray()
         socialMediaarray.put(linkedIn)
         socialMediaarray.put(facebook)
         socialMediaarray.put(twitter)
         socialMediaarray.put(instagram)
-
-
-        obj.put("category", categoryarray)
-        obj.put("portfolio", portfolioarray)
+        obj.put("category", categoryArray)
+        obj.put("portfolio", portfolioArray)
         obj.put("social_media_link", socialMediaarray)
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        Log.d(TAG, "geteditBusinessidd: $_id")
         createViewModel.vieweditbusiness(_id, gsonObject)
     }
     fun setUpBusiness(obj: BusinessDetailData) {
 
-        if (obj.social.get(0).url != null && obj.social.get(0).url != "") {
-            binding.edtLinkedin.setText(obj.social.get(0).url)
+        for ((name1, url) in obj.social) {
+            if (name1.equals("LinkedIn")) {
+                binding.edtLinkedin.setText(url)
+            } else if (name1.equals("Facebook")) {
+                binding.edtFacebook.setText(url)
+            }else if (name1.equals("Twitter")) {
+                binding.edtTwitter.setText(url)
+            }else if (name1.equals("Instagram")) {
+                binding.edtInstagram.setText(url)
+            }
         }
+
         if (obj.brandColor != null && obj.brandColor != "") {
             binding.edtBrandcolor.setText(obj.brandColor)
         }
@@ -982,6 +1011,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
+
     }
 
 

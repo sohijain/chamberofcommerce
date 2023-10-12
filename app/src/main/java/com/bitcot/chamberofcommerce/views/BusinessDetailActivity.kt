@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.content.ActivityNotFoundException
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -10,6 +11,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -253,10 +255,23 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         binding.webIV.setOnClickListener {
             val websiteUrl = obj.website
             if (!websiteUrl.isNullOrBlank()) {
-                val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
-                startActivity(browserIntent)
+                try {
+                    val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
+                    startActivity(browserIntent)
+                } catch (e: ActivityNotFoundException) {
+                    // Handle the case where there is no browser installed on the device
+                    Toast.makeText(this, "No browser found", Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    // Handle other exceptions
+                    Toast.makeText(this, "An error occurred", Toast.LENGTH_SHORT).show()
+                    e.printStackTrace()
+                }
+            } else {
+                // Handle the case where the website URL is blank or null
+                Toast.makeText(this, "Website URL is not available", Toast.LENGTH_SHORT).show()
             }
         }
+
 
         binding.emailIV.setOnClickListener {
             val recipientEmail = obj.email

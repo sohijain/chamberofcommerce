@@ -13,60 +13,15 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CustomAdapter
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import okhttp3.internal.notify
 
 class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListData>) :
     BottomSheetDialogFragment() {
 
+    private lateinit var customAdapter: CustomAdapter
     private lateinit var listView: ListView
     private lateinit var confirmButton: TextView
     private lateinit var listener: MultipleSelectionListener
-    private val items = arrayOf(
-        "Accountants",
-        "Accounting Consultants",
-        "Advertising",
-        "Advertising Specialties",
-        "Architects",
-        "Associations",
-        "Attorneys",
-        "Attorneys-Business Litigation",
-        "Attorneys-Labor Law",
-        "Attorneys-Securities",
-        "Aviation",
-        "Bank",
-        "Business Consultant",
-        "Business Service",
-        "Career Coaching",
-        "Construction Management",
-        "Consultants",
-        "Distributors",
-        "Event Management",
-        "Financial Consultants",
-        "Financial Services",
-        "Food and Beverage",
-        "Food Distributing & Manufacturing",
-        "Government Agencies",
-        "Hospitals",
-        "Insurance",
-        "Legal Services",
-        "Manufacturers & Distributors",
-        "Marketing",
-        "Medical Services",
-        "Museums",
-        "Non-profit Organizations",
-        "Organizations",
-        "Publishers",
-        "Real Estate-Residential",
-        "Real Estate Brokers",
-        "Resorts",
-        "Restaurants",
-        "Retail Stores",
-        "Schools",
-        "Spa",
-        "Sports Facilities",
-        "Storage",
-        "Theme Parks",
-        "Transportation"
-    )
 
     private val selectedItems = mutableSetOf<CategoryListData>()
     private var arrSelectedItems = ArrayList<CategoryListData>()
@@ -84,7 +39,7 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
         listView = view.findViewById(R.id.listView)
         confirmButton = view.findViewById(R.id.confirmButton)
 
-        val customAdapter = CustomAdapter(
+        customAdapter = CustomAdapter(
             requireContext(),
             categoryListData,
             object : CustomAdapter.OnItemSelected {
@@ -135,5 +90,11 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
         } catch (e: ClassCastException) {
             throw ClassCastException("$context must implement MultipleSelectionListener")
         }
+    }
+
+    fun updateList(categoryListData1: ArrayList<CategoryListData>){
+        categoryListData.clear()
+        categoryListData.addAll(categoryListData1)
+       // customAdapter.notifyDataSetChanged()
     }
 }

@@ -615,16 +615,6 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/rectangleborder">
 
-                        <VideoView
-                            android:id="@+id/fullvideoIV"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/height_150x"
-                            android:scaleType="fitXY"
-                            android:visibility="gone"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
 
                         <ImageView
                             android:id="@+id/img_addVideo"
@@ -675,6 +665,29 @@
 
                 </androidx.cardview.widget.CardView>
 
+                <VideoView
+                    android:id="@+id/fullvideoIV"
+                    android:layout_width="@dimen/width_100x"
+                    android:layout_height="@dimen/height_100x"
+                    android:layout_marginTop="@dimen/margin_20x"
+                    android:scaleType="fitXY"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_AddVideo" />
+
+                <ImageView
+                    android:id="@+id/closeIV"
+                    android:layout_width="@dimen/width_30x"
+                    android:layout_height="@dimen/height_30x"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:src="@drawable/cancelicon"
+                    android:visibility="gone"
+                    android:layout_marginStart="@dimen/margin_80x"
+                    app:layout_constraintStart_toStartOf="@+id/fullvideoIV"
+                    app:layout_constraintTop_toBottomOf="@id/card_AddVideo">
+
+                </ImageView>
+
                 <TextView
                     android:id="@+id/txt_BusinessLogo"
                     android:layout_width="wrap_content"
@@ -686,7 +699,7 @@
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/card_AddVideo">
+                    app:layout_constraintTop_toBottomOf="@id/fullvideoIV">
 
                 </TextView>
 

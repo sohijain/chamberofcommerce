@@ -84,6 +84,7 @@ data class Listing (
     @SerializedName("phone"              ) var phone            : String?                   = null,
     @SerializedName("company_name"       ) var companyName      : String?                   = null,
     @SerializedName("name"               ) var name             : String?                   = null,
+    @SerializedName("qr_url"               ) var qr_url             : String?                   = null,
     @SerializedName("location"           ) var location         : String?                   = null,
     @SerializedName("position"           ) var position         : String?                   = null,
     @SerializedName("business_type_id"   ) var businessTypeId   : String?                   = null,

@@ -40,9 +40,9 @@ class EventDetailActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(viewModel)
-        val data = intent.getParcelableExtra("businessData") as? BusinessMarketingListData
+        val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
         val eventid = intent.getStringExtra("eventId").toString()
-        val userid = intent.getStringExtra("user_id").toString()
+        val eventUserId = intent.getStringExtra("eventUserId").toString()
 
         if (data != null) {
             Log.i(TAG, "description..." + data.description)
@@ -61,22 +61,22 @@ class EventDetailActivity : MyAppCompatActivity() {
             viewModel.addinterested(eventid, gsonObject)
         }
 
+
         val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-        if (userId == userid) {
+        Log.d(TAG, "event_UserId: ${userId==eventUserId}")
+        if (userId==eventUserId){
             binding.btnInterested.visibility = View.GONE
-        } else {
+        } else{
             binding.btnInterested.visibility = View.VISIBLE
+            binding.interestedTv.visibility = View.GONE
         }
 
-
     }
-
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this, {
 
         })
     }
-
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
     }
@@ -104,17 +104,20 @@ class EventDetailActivity : MyAppCompatActivity() {
             binding.categoryTv.setText(data.category)
         }
         if (data.image != null && data.image!!.isNotEmpty()) {
-            binding.companyIV.load(data.image) {
+            binding.companyIV.load(data.image){
                 placeholder(R.drawable.eventdetail)
             }
         } else {
-            binding.companyIV.load(R.drawable.eventdetail)
+            binding.companyIV.load(R.drawable.comp)
         }
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
-
         }
 
-    }
+
+ }
+
+
+
 }

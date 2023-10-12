@@ -36,10 +36,10 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
 
         val dateNumber = DateHelper.getDateFromString(title[position].startDate?:"")
 
-        holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber)
+        holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber!!)
         holder.itemDateMonth.text = title[position].startDate
         val dateMonth = DateHelper.getDateFromString(title[position].startDate?:"")
-        holder.itemDateMonth.text = DateHelper.formatMonthToString(dateMonth)
+        holder.itemDateMonth.text = DateHelper.formatMonthToString(dateMonth!!)
         holder.itemDate.text = title[position].startDate +"-"+ title[position].endDate
         val fullDate = DateHelper.getDateFromString(title[position].startDate?:"" )
         val fullDate1 = DateHelper.getDateFromString(title[position].endDate?:"")

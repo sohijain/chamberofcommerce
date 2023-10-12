@@ -4,6 +4,7 @@ import com.bitcot.chamberofcommerce.helpers.JsonUtils
 import com.bitcot.chamberofcommerce.models.gson.BusinessListing
 import com.bitcot.chamberofcommerce.models.gson.EventsListing
 import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.models.gson.MyBusiness
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 import com.google.gson.JsonDeserializationContext
@@ -12,7 +13,7 @@ import com.google.gson.JsonElement
 import java.lang.reflect.Type
 
 class MyBusinessApiResponse : BaseApiResponse() {
-    var myBusinessList: ArrayList<ReviewsList> = ArrayList()
+    var myBusinessList: ArrayList<MyActivityListData> = ArrayList()
     class MyBusinessApiResponseDeserializer : JsonDeserializer<MyBusinessApiResponse> {
         override fun deserialize(
             json: JsonElement?,
@@ -30,8 +31,8 @@ class MyBusinessApiResponse : BaseApiResponse() {
                         if (bodyObject.has("BusinessListing") && bodyObject.get("BusinessListing").isJsonArray) {
                             val obj = bodyObject.get("BusinessListing").asJsonArray
                             for (i in obj) {
-                                val myBusinessList: ReviewsList =
-                                    JsonUtils.parseJson<ReviewsList>(i.toString())
+                                val myBusinessList: MyActivityListData =
+                                    JsonUtils.parseJson<MyActivityListData>(i.toString())
                                 myBusinessApi.myBusinessList.add(myBusinessList)
                             }
                         }

@@ -9,12 +9,13 @@ import com.bitcot.chamberofcommerce.adapters.MyBusinessActivityViewPagerAdapter
 import com.bitcot.chamberofcommerce.adapters.ViewPagerAdapter
 import com.bitcot.chamberofcommerce.databinding.ActivityEditProfileBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityMemberBenefitsBinding
+import com.bitcot.chamberofcommerce.databinding.MyActivityBussinessBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.android.material.tabs.TabLayout
 
 class MyBussinessActivity : MyAppCompatActivity() {
 
-    val binding by viewBinding(ActivityMemberBenefitsBinding::inflate)
+    val binding by viewBinding(MyActivityBussinessBinding::inflate)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

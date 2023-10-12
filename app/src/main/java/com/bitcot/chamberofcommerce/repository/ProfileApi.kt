@@ -10,7 +10,7 @@ interface ProfileApi {
     @GET("user/{id}")
     suspend fun getUser(@Path("id") id: String): Response<GetUserApiResponse>
 
-    @PUT("user/{id}")
+    @PUT("auth/user/update-profile/{id}")
     suspend fun updateUser(
         @Path("id") id: String,
         @Body gsonObject: JsonObject

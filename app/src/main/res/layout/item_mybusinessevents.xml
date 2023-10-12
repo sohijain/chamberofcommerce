@@ -101,7 +101,7 @@
             android:id="@+id/statusIV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@drawable/eventcrt"
+            android:src="@drawable/baseline_error_24"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginEnd="@dimen/margin_10x"
@@ -112,8 +112,8 @@
 
         <TextView
             android:id="@+id/immeriveTV"
-            android:layout_width="250dp"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
             android:layout_marginStart="10dp"
             android:layout_marginTop="@dimen/margin_5x"
             android:fontFamily="@font/outfit"
@@ -144,18 +144,6 @@
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-<!--    <ImageView-->
-<!--        android:id="@+id/view"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginStart="365dp"-->
-<!--        android:layout_gravity="fill_vertical"-->
-<!--        android:src="@drawable/eventrect"-->
-<!--        >-->
-
-<!--    </ImageView>-->
-
 
 
 </androidx.cardview.widget.CardView>

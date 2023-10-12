@@ -2,14 +2,20 @@ package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
+import android.view.View
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityEditProfileBinding
 import com.bitcot.chamberofcommerce.models.gson.GetUserData
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
@@ -30,13 +36,10 @@ class EditProfileActivity : MyAppCompatActivity() {
 
 
     var dialog: BottomSheetDialog? = null
-    private val REQUEST_CAMERA = 1001
-    private val REQUEST_GALLERY = 1002
-
-    private lateinit var auth : FirebaseAuth
-    private lateinit var databaseReference : FirebaseDatabase
-    private lateinit var storageReference : FirebaseStorage
-    private lateinit var imageUri : Uri
+    private val CAMERA_REQUEST = 1
+    private val GALLERY_REQUEST = 2
+    private var selectedImageBitmap: Bitmap? = null
+    private var uploadedImageUrl: String? = ""
 
 
     val binding by viewBinding(ActivityEditProfileBinding::inflate)
@@ -74,6 +77,18 @@ class EditProfileActivity : MyAppCompatActivity() {
 
     fun initViews() {
 
+        binding.cameraIV.setOnClickListener {
+            val builder = AlertDialog.Builder(this)
+            builder.setTitle("Choose an option!")
+            builder.setItems(arrayOf("Camera", "Photos")) { dialog, which ->
+                when (which) {
+                    0 -> openCamera()
+                    1 -> openGallery()
+                }
+            }
+            builder.show()
+        }
+
 
         binding.header.tvTitle.text = "Edit Profile"
 
@@ -88,42 +103,34 @@ class EditProfileActivity : MyAppCompatActivity() {
         }
         binding.edtEmail.isEnabled = false
 
-        databaseReference = FirebaseDatabase.getInstance()
-        storageReference = FirebaseStorage.getInstance()
-        binding.cameraIV.setOnClickListener {
-            dialog = BottomSheetDialog(this)
-            val view = layoutInflater.inflate(R.layout.item_media, null)
-            val camera = view.findViewById<TextView>(R.id.mediaTV)
-            val photo = view.findViewById<TextView>(R.id.noTv)
-            val cancel = view.findViewById<TextView>(R.id.cancelTv)
-            dialog?.setCancelable(true)
-            dialog?.setContentView(view)
+    }
 
-            if (!isFinishing) {
-                dialog?.show()
-            }
+    private fun openCamera() {
+        // Create an Intent to capture a photo
+        /*val cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        startActivityForResult(cameraIntent, CAMERA_REQUEST)*/
 
-            photo.setOnClickListener {
-                pickImageFromGallery()
-                dialog?.dismiss()
-            }
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(CAMERA_REQUEST)
+    }
 
-            camera.setOnClickListener {
-                captureImageFromCamera()
-                dialog?.dismiss()
-            }
-
-            cancel.setOnClickListener {
-                dialog?.dismiss()
-            }
-        }
+    private fun openGallery() {
+        // Create an Intent to pick an image from the gallery
+        /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+        startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
+        ImagePicker.with(this).cameraOnly()
+            .crop()
+            .start(GALLERY_REQUEST)
     }
 
     fun setupData() {
         val obj = JSONObject()
         obj.put("first_name", binding.edtFirstname.text.toString())
         obj.put("last_name", binding.edtLastname.text.toString())
-        obj.put("email", binding.edtEmail.text.toString())
+        obj.put("profile", uploadedImageUrl)
+        obj.put("latitude", "")
+        obj.put("longitude", "binding.edtEmail.text.toString()")
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
@@ -144,56 +151,72 @@ class EditProfileActivity : MyAppCompatActivity() {
         }
     }
 
-    private fun captureImageFromCamera() {
-        ImagePicker.with(this).cameraOnly()
-            .crop()
-            .start(REQUEST_CAMERA)
-    }
-
-    private fun pickImageFromGallery() {
-        ImagePicker.with(this).galleryOnly()
-            .crop()
-            .start(REQUEST_GALLERY)
-    }
-
-    private fun uploadData(){
-        val reference = storageReference.reference.child("Profile").child(Date().time.toString())
-        reference.putFile(imageUri).addOnCompleteListener {
-            if (it.isSuccessful){
-                reference.downloadUrl.addOnSuccessListener { task ->
-                    uploadInfo(task.toString())
-                }
-            }
-        }
-    }
-
-    private fun uploadInfo(imgUrl: String) {
-//        val user = ProfileImageUriViewModel
-
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (resultCode == RESULT_OK) {
-            when (requestCode) {
-                REQUEST_CAMERA -> {
-                    binding.profileIV.setImageURI(data!!.data)
-                    val f = File(data.data.toString())
-                    val imageName: String = f.name
-                    FirebaseStorageManagerProfile().profileImage(this, data.data!!, imageName)
+            if (requestCode == CAMERA_REQUEST) {
+                val photo = data?.extras?.get("data") as Bitmap?
+                val imageUri = data?.data
+                if (imageUri != null) {
+                    val imageName = Utils.getFileNameFromUri(this@EditProfileActivity, imageUri)
+                    if (imageName.isNotEmpty()) {
+                        selectedImageBitmap = photo
+                        // You can set this photo in your ImageView or upload it as needed.
+                        binding.profileIV.setImageBitmap(photo)
+                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            override fun onSuccessListener(downloadUrl: String?) {
+                                uploadedImageUrl = downloadUrl
+                                Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
+                            }
+
+                            override fun onFailureListener(exceptionMessage: String?) {
+                                Log.d(
+                                    TAG,
+                                    "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                )
+                            }
+
+                        }).uploadImage(imageUri, imageName)
+                    }
                 }
+            } else if (requestCode == GALLERY_REQUEST) {
+                // Photo was selected from the gallery, and you can handle the selected image here.
+                val selectedImageUri = data?.data
+                val resolver = contentResolver
+                try {
+                    // Load the selected image as a bitmap
+                    val inputStream = resolver.openInputStream(selectedImageUri!!)
+                    val selectedImage = BitmapFactory.decodeStream(inputStream)
+                    val imageUri = data?.data
+                    if (imageUri != null) {
+                        val imageName = Utils.getFileNameFromUri(this@EditProfileActivity, imageUri)
+                        if (imageName.isNotEmpty()) {
+                            selectedImageBitmap = selectedImage
+                            // You can set this image in your ImageView or upload it as needed.
+                            binding.profileIV.setImageBitmap(selectedImage)
+                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                                override fun onSuccessListener(downloadUrl: String?) {
+                                    uploadedImageUrl = downloadUrl
+                                    Log.d(TAG, "onSuccessListener: gallery::::$uploadedImageUrl")
+                                }
 
-                REQUEST_GALLERY -> {
-                    binding.profileIV.setImageURI(data!!.data)
-                    val f = File(data.data.toString())
-                    val imageName: String = f.name
-                    FirebaseStorageManagerProfile().profileImage(this, data.data!!, imageName)
+                                override fun onFailureListener(exceptionMessage: String?) {
+                                    Log.d(
+                                        TAG,
+                                        "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                    )
+                                }
 
+                            }).uploadImage(imageUri, imageName)
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
                 }
             }
         }
     }
-
 
 }

@@ -1,5 +1,7 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.content.ContentValues
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,11 +11,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.BusinessListing
+import com.bitcot.chamberofcommerce.models.gson.Review
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 
 class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
 
-    var reviewsList: ArrayList<ReviewsList> = ArrayList()
+    var reviewsList: ArrayList<Review> = ArrayList()
 //    private var details = arrayOf("Jonathan Nolan","Jonathan Nolan","Jonathan Nolan","Jonathan Nolan")
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -32,6 +35,7 @@ class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
     }
 
     override fun getItemCount(): Int {
+        Log.d(ContentValues.TAG, "Myrateand reviewListingSize: ${reviewsList.size}")
         return reviewsList.size
     }
 
@@ -49,7 +53,7 @@ class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
         }
     }
 
-    fun updateReviewList(list: List<ReviewsList>) {
+    fun updateReviewList(list: List<Review>) {
         reviewsList.clear()
         reviewsList.addAll(list)
         notifyDataSetChanged()

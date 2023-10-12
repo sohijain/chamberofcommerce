@@ -1,5 +1,8 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.content.ContentValues.TAG
+import android.nfc.Tag
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,39 +13,51 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.helpers.DateHelper
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessEventsAdapter(private val listener: OnItemClickListener): RecyclerView.Adapter<MyBusinessEventsAdapter.ViewHolder>() {
+class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
+    RecyclerView.Adapter<MyBusinessEventsAdapter.ViewHolder>() {
 
-    private var title = (arrayListOf<BusinessMarketingListData>())
+    private var title = (arrayListOf<MyActivityListData>())
 
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.item_mybusinessevents, parent, false)
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_mybusinessevents, parent, false)
         return ViewHolder(v)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text = title[position].title
-        holder.itemEvent.setOnClickListener { listener.itemClick(position,title[position]) }
+        holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
         holder.itemDetail.text = title[position].description!!.trim()
-        holder.itemDateNumber.text = title[position].startDate
+        holder.itemDateNumber.text = title[position].start_date
 
-        val dateNumber = DateHelper.getDateFromString(title[position].startDate?:"")
+        val dateNumber = DateHelper.getDateFromString(title[position].start_date ?: "")
 
-        holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber)
-        holder.itemDateMonth.text = title[position].startDate
-        val dateMonth = DateHelper.getDateFromString(title[position].startDate?:"")
-        holder.itemDateMonth.text = DateHelper.formatMonthToString(dateMonth)
-        holder.itemDate.text = title[position].startDate +"-"+ title[position].endDate
-        val fullDate = DateHelper.getDateFromString(title[position].startDate?:"" )
-        val fullDate1 = DateHelper.getDateFromString(title[position].endDate?:"")
-        holder.itemDate.text = DateHelper.formatDate(title[position].startDate?:"")+ " "+"-"+" "+ DateHelper.formatDate1(title[position].endDate?:"")
+        holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber!!)
+        holder.itemDateMonth.text = title[position].start_date
+        val dateMonth = DateHelper.getDateFromString(title[position].start_date ?: "")
+        holder.itemDateMonth.text = DateHelper.formatMonthToString(dateMonth!!)
+        holder.itemDate.text = title[position].start_date + "-" + title[position].end_date
+        val fullDate = DateHelper.getDateFromString(title[position].start_date ?: "")
+        val fullDate1 = DateHelper.getDateFromString(title[position].end_date ?: "")
+        holder.itemDate.text = DateHelper.formatDate(
+            title[position].start_date ?: ""
+        ) + " " + "-" + " " + DateHelper.formatDate1(title[position].end_date ?: "")
 
-
+       if (title[position]._status == "approved"){
+           holder.status.setImageResource(R.drawable.approved)
+       } else if (title[position]._status == "decline") {
+           holder.status.setImageResource(R.drawable.decline)
+       } else if (title[position]._status == "panding") {
+           holder.status.setImageResource(R.drawable.pending)
+       }
     }
 
     override fun getItemCount(): Int {
+        Log.d(TAG, "MyEventListingSize: ${title.size}")
         return title.size
     }
 
@@ -54,7 +69,7 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener): Recycl
         var itemDateNumber: TextView
         var itemDateMonth: TextView
         var itemDate: TextView
-        var status : ImageView
+        var status: ImageView
 
 
         init {
@@ -72,11 +87,11 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener): Recycl
     }
 
     interface OnItemClickListener {
-        fun itemClick(position: Int, data: BusinessMarketingListData)
+        fun itemClick(position: Int, data: MyActivityListData)
 
     }
 
-    fun updatePublic(list: List<BusinessMarketingListData>) {
+    fun updatePublic(list: List<MyActivityListData>) {
         title.clear()
         title.addAll(list)
         notifyDataSetChanged()

@@ -13,9 +13,10 @@
 
     <ImageView
         android:id="@+id/companyIV"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="@dimen/width_350x"
+        android:layout_height="@dimen/height_350x"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         android:scaleType="fitXY"
         android:src="@drawable/eventdetail">
 
