@@ -46,8 +46,6 @@ class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
             itemReview = itemView.findViewById(R.id.descpTv)
             itemRating = itemView.findViewById(R.id.ratingBar)
 
-
-
         }
     }
 

@@ -93,6 +93,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         showSnackbar(it)
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getBusinessdetail(_id)
+    }
+
     val startEditBusinessForResult = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
@@ -276,5 +281,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
                 startEditBusinessForResult.launch(intent)
             }
         }
+
+
     }
 }

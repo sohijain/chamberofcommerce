@@ -10,6 +10,7 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.AllReviewsAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentReviewsRatingsBinding
+import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.BusinessListing
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
@@ -56,7 +57,10 @@ class ReviewsRatingsFragment() : MyBaseFragment(R.layout.fragment_reviews_rating
         binding.allReviewsRV.adapter = allReviewsAdapter
     }
 
-
-
+//    fun setUpDetails(obj: BusinessDetailData) {
+//        if (obj.name != null && obj.name != "") {
+//            binding.profileNameTV.setText(obj.name)
+//        }
+//
 
 }

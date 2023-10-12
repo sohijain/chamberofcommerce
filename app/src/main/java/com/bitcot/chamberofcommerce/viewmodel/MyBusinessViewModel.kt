@@ -4,11 +4,8 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
-import com.bitcot.chamberofcommerce.models.gson.BusinessListing
-import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
-import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
