@@ -8,7 +8,6 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
-import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -24,11 +23,12 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
-import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
@@ -48,6 +48,7 @@ import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.*
+import kotlin.collections.ArrayList
 
 
 class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
@@ -88,7 +89,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedPhotoUrl = ""
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
-    var categoryadapter: SelectedItemsAdapter? = null
     private var arrPortfolio : ArrayList<PortfolioData> = ArrayList()
 
 
@@ -171,18 +171,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
 
 
-
         if (edit){
             businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
             binding.headerLL.tvTitle.text = "Edit Business"
-
-            categoryadapter = SelectedItemsAdapter(categoryListData)
-
-            binding.recyclerview.adapter = categoryadapter
-            binding.recyclerview.layoutManager =
-                LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -418,7 +410,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     override fun initObservers() {
-        createViewModel.CreateNewBusinessLiveData.observe(this) { createNewBusinessData ->
+        createViewModel.CreateNewBusinessLiveData.observe(this) {
+            SharedPrefManager.getInstance(this).setPreference(KBConstants.BUSINESS_ID,it!!._id)
+            SharedPrefManager.getInstance(getApplication())
+                .setPreference(Constants.HAS_OWN_BUSINESS, true)
+
             showCreatedDialog()
         }
 
@@ -606,6 +602,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private fun showCreatedDialog() {
+
         val builder = AlertDialog.Builder(this, R.style.CustomAlertDialog)
             .create()
         val view = layoutInflater.inflate(R.layout.dialog_businesscreated, null)

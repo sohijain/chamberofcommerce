@@ -89,7 +89,7 @@ class CreateEventActivity : MyAppCompatActivity() {
         setUpLoader(createViewModel)
         setUpLoader(businessMarketingViewModel)
 
-        viewModel.getCategoryList()
+        viewModel.getCategoryList("1")
 
         binding.spinnerEvent?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) {
