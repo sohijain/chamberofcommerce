@@ -17,7 +17,6 @@ import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 class AllReviewsAdapter: RecyclerView.Adapter<AllReviewsAdapter.ViewHolder>() {
 
     var reviewsList: ArrayList<Review> = ArrayList()
-//    private var details = arrayOf("Jonathan Nolan","Jonathan Nolan","Jonathan Nolan","Jonathan Nolan")
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v= LayoutInflater.from(parent.context).inflate(R.layout.item_all_reviews,parent,false)

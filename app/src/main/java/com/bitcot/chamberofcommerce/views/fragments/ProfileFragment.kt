@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
@@ -16,6 +17,8 @@ import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
+import com.bitcot.chamberofcommerce.models.gson.LoginData
+import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.AboutUsActivity
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.ChangePasswordActivity
@@ -27,17 +30,25 @@ import com.bitcot.chamberofcommerce.views.MemberBenefitsActivity
 import com.bitcot.chamberofcommerce.views.MyProfileActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.google.gson.Gson
 
 class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
 
     private val binding by viewBinding(FragmentProfileBinding::bind)
+    val viewModel: GetUserViewModel by lazy {
+        ViewModelProvider(this).get(GetUserViewModel::class.java)
+    }
 
     override fun onErrorCalled(it: String?) {
         TODO("Not yet implemented")
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+        viewModel.getUserLiveData.observe(this, {
+            val gson = Gson()
+            val user = gson.toJson(it)
+            SharedPrefManager.getInstance(requireActivity()).setPreference(KBConstants.USER, user)
+        })
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -47,6 +58,10 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
     }
 
     fun iniViews() {
+        val UserId = SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.USER_ID)
+        if (UserId != null) {
+            viewModel.getUser(UserId)
+        }
         binding.headerLL.tvTitle.setText("Account")
         binding.headerLL.ivBack.visibility = View.GONE
         binding.headerLL.ivAdd.visibility = View.GONE
@@ -72,18 +87,24 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
         binding.myBussinessTv.setOnClickListener {
-            val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
-            Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
-            if (ownBusinessList.isNullOrEmpty()) {
-                val intent = Intent(activity, CreateBuisnessActivity::class.java)
-                startActivity(intent)
-            } else {
-                val firstBusinessId = ownBusinessList[0]._id
+            if(SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)){
                 val intent = Intent(activity, BusinessDetailActivity::class.java)
                 intent.putExtra("edit", true)
-                intent.putExtra("_id", firstBusinessId)
+                intent.putExtra("_id", SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.BUSINESS_ID))
                 startActivity(intent)
             }
+            else{
+                val intent = Intent(activity, CreateBuisnessActivity::class.java)
+                startActivity(intent)
+            }
+           /* val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
+            Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
+            if (ownBusinessList.isNullOrEmpty()) {
+
+            } else {
+                val firstBusinessId = ownBusinessList[0]._id
+
+            }*/
         }
 
         binding.myBusninessActivityTV.setOnClickListener {
@@ -116,6 +137,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             val intent = Intent(activity, ChangePasswordActivity::class.java)
             startActivity(intent)
         }
+
     }
 
     fun showPopup(context: Context) {
