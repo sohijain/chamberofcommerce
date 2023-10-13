@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 
 class MyBusinessViewModel(application: Application):MyBaseViewModel(application) {
     val myBusinessLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
+    val myBusinessLiveDataObject: MutableLiveData<JsonObject> = MutableLiveData()
     val myeventLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
     val myofferLiveData: MutableLiveData<ArrayList<MyActivityListData>> = MutableLiveData()
 
@@ -26,7 +27,8 @@ class MyBusinessViewModel(application: Application):MyBaseViewModel(application)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    myBusinessLiveData.postValue(apiResponse.myBusinessList)
+                  //  myBusinessLiveData.postValue(apiResponse.bodyObject1)
+                    myBusinessLiveDataObject.postValue(apiResponse.bodyObject1)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
@@ -72,3 +74,4 @@ class MyBusinessViewModel(application: Application):MyBaseViewModel(application)
         }
     }
 }
+
