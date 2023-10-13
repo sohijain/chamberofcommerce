@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.adapters
 
 import android.content.ContentValues.TAG
+import android.content.Context
 import android.nfc.Tag
 import android.util.Log
 import android.view.LayoutInflater
@@ -11,12 +12,13 @@ import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.helpers.DateHelper
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
+class MyBusinessEventsAdapter(private val context: Context, private val listener: OnItemClickListener) :
     RecyclerView.Adapter<MyBusinessEventsAdapter.ViewHolder>() {
 
     private var title = (arrayListOf<MyActivityListData>())
@@ -29,9 +31,11 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemTitle.text = title[position].title
+        holder.itemTitle.text =
+            title[position].created_at?._seconds?.times(1000L)?.let { Utils.getTimeAgo(it, context) }
         holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
-        holder.itemDetail.text = title[position].description!!.trim()
+//        holder.itemDetail.text = title[position].description!!.trim()
+        holder.itemDetail.text = title[position].company_name?.trim()
         holder.itemDateNumber.text = title[position].start_date
 
         val dateNumber = DateHelper.getDateFromString(title[position].start_date ?: "")
@@ -47,13 +51,20 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
             title[position].start_date ?: ""
         ) + " " + "-" + " " + DateHelper.formatDate1(title[position].end_date ?: "")
 
-       if (title[position]._status == "approved"){
-           holder.status.setImageResource(R.drawable.approved)
-       } else if (title[position]._status == "decline") {
-           holder.status.setImageResource(R.drawable.decline)
-       } else if (title[position]._status == "panding") {
-           holder.status.setImageResource(R.drawable.pending)
-       }
+        when (title[position]._status) {
+            "approved" -> {
+                holder.status.setImageResource(R.drawable.approved)
+                holder.view.setBackgroundColor(context.resources.getColor(R.color.green_status))
+            }
+            "decline" -> {
+                holder.status.setImageResource(R.drawable.decline)
+                holder.view.setBackgroundColor(context.resources.getColor(R.color.red))
+            }
+            "panding" -> {
+                holder.status.setImageResource(R.drawable.pending)
+                holder.view.setBackgroundColor(context.resources.getColor(R.color.yellow_status))
+            }
+        }
     }
 
     override fun getItemCount(): Int {
@@ -70,6 +81,7 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
         var itemDateMonth: TextView
         var itemDate: TextView
         var status: ImageView
+        var view: View
 
 
         init {
@@ -81,6 +93,7 @@ class MyBusinessEventsAdapter(private val listener: OnItemClickListener) :
             itemDateMonth = itemView.findViewById(R.id.dateMonth)
             itemDate = itemView.findViewById(R.id.dateTV)
             status = itemView.findViewById(R.id.statusIV)
+            view = itemView.findViewById(R.id.view_events)
 
 
         }

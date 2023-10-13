@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.adapters
 
 import android.content.ContentValues
+import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -11,13 +12,10 @@ import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.helpers.DateHelper
-import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
-import com.bitcot.chamberofcommerce.views.fragments.MyOffersFragment
 import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
+class MyBusinessOffersAdapter(private val mCtx: Context, private val listener: OnItemClickListener) :
     RecyclerView.Adapter<MyBusinessOffersAdapter.ViewHolder>() {
 
     private var title = (arrayListOf<MyActivityListData>())
@@ -30,31 +28,37 @@ class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        if (title[position] != null) {
-            holder.businessname.text = title[position].business_name
+        if (title != null && title.size > 0) {
+            holder.businessname.text = title[position].title
             holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
-            holder.title.text = title[position].title
-            holder.addressTV.text = title[position].description!!.trim()
+            holder.title.text = title[position].company_name
+            holder.addressTV.text = title[position].description?.trim()
             try {
-                if (title[position].image!!.isEmpty() == true) {
+                if (title[position].image?.isEmpty() == true) {
                     holder.itemImage.load(R.drawable.comp)
                 } else {
                     holder.itemImage.load(title[position].image)
                 }
 
-            } catch (e: java.lang.Exception) {
-
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
 
-            if (title[position]._status == "approved") {
-                holder.status.setImageResource(R.drawable.approved)
-            } else if (title[position]._status == "decline") {
-                holder.status.setImageResource(R.drawable.decline)
-            } else if (title[position]._status == "panding") {
-                holder.status.setImageResource(R.drawable.pending)
+            when (title[position]._status) {
+                "approved" -> {
+                    holder.status.setImageResource(R.drawable.approved)
+                    holder.view.setBackgroundColor(mCtx.resources.getColor(R.color.green_status))
+                }
+                "decline" -> {
+                    holder.status.setImageResource(R.drawable.decline)
+                    holder.view.setBackgroundColor(mCtx.resources.getColor(R.color.red_status))
+                }
+                "panding" -> {
+                    holder.status.setImageResource(R.drawable.pending)
+                    holder.view.setBackgroundColor(mCtx.resources.getColor(R.color.yellow_status))
+                }
             }
         }
-
 
     }
 
@@ -70,6 +74,7 @@ class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
         var itemOffers: CardView
         var addressTV: TextView
         var status: ImageView
+        var view: View
 
 
         init {
@@ -79,6 +84,7 @@ class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
             itemOffers = itemView.findViewById(R.id.offersCV)
             addressTV = itemView.findViewById(R.id.addressTV)
             status = itemView.findViewById(R.id.statusIV)
+            view = itemView.findViewById(R.id.view_offers)
 
 
         }

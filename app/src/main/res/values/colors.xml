@@ -36,5 +36,8 @@
     <color name="titanium_white">#E4E4E4</color>
     <color name="yellow">#FFC700</color>
     <color name="green">#4BBC6B</color>
+    <color name="yellow_status">#E0C512</color>
+    <color name="green_status">#4BBC6B</color>
+    <color name="red_status">#D60505</color>
 
 </resources>
