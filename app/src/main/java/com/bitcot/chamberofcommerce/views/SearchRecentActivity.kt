@@ -145,9 +145,10 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.recentSearchRV.adapter = businessListAdapter
         binding.recentSearchRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        businessListAdapter?.onConnected = { position, id ->
+        businessListAdapter?.onConnected = { position, id , userId->
             val intent = Intent(this, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
+            intent.putExtra("userid", userId)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }

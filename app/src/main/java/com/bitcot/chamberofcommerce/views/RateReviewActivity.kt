@@ -58,6 +58,8 @@ class RateReviewActivity : MyAppCompatActivity() {
         binding.ivBack.setOnClickListener { finish() }
         binding.tvPost.setOnClickListener {
             val intent = Intent(this@RateReviewActivity,BusinessDetailActivity::class.java)
+            Log.d("RatingDebug", "ratereviewid: $_id")
+            intent.putExtra("_id" , _id)
             setupData()
             startActivity(intent)
         }

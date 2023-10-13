@@ -24,7 +24,7 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
     var onConnected: ((Int, String) -> Unit)? = null
     var onDirection: ((Int, String) -> Unit)? = null
     var onCall: ((Int, String) -> Unit)? = null
-    var onImage: ((Int, String) -> Unit)? = null
+    var onImage: ((Int, String, String) -> Unit)? = null
     var onFav: ((Int, String) -> Unit)? = null
 
     override fun onCreateViewHolder(
@@ -113,7 +113,9 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
 
             scan.setOnClickListener {
                 onImage?.invoke(absoluteAdapterPosition,
-                    businessList[absoluteAdapterPosition].name!!
+                    businessList[absoluteAdapterPosition].name!!,
+                    businessList[absoluteAdapterPosition].qr_url!!
+
                 )
             }
         }

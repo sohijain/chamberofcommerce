@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.models.gson
 import com.google.gson.annotations.SerializedName
 
 data class SocialMediaLinkData (
+    @SerializedName("_id")
+    var _id: String? = null,
     @SerializedName("name")
     var name: String? = null,
     @SerializedName("url")

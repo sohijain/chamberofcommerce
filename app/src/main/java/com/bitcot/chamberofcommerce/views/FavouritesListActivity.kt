@@ -1,17 +1,26 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryListAdapter
@@ -24,7 +33,13 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.gson.JsonParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
 
 class FavouritesListActivity : MyAppCompatActivity() {
 
@@ -86,8 +101,8 @@ class FavouritesListActivity : MyAppCompatActivity() {
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
-        adapters?.onImage = {position, name ->
-            showPopup(this, name)
+        adapters?.onImage = {position, name, qr ->
+            showPopup(this, name , qr)
         }
 
         adapters?.onDirection = { position, location ->
@@ -204,18 +219,55 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
     }
 
-    fun showPopup(context: Context, businessName: String) {
+    fun showPopup(context: Context, businessName: String, qrImageUrl: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
 
         val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
+        val imageView_qrcode: ImageView = popupView.findViewById(R.id.imageView_qrcode)
+        val btnDownload: Button = popupView.findViewById(R.id.tv_referral)
         businessNameTextView.text = businessName
+        // Load QR image using Coil library
+        imageView_qrcode.load(qrImageUrl)
 
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
 
         val alertDialog = alertDialogBuilder.create()
+
+        btnDownload.setOnClickListener {
+            // Download and save the image to the gallery
+            saveImageToGallery(context, imageView_qrcode.drawable.toBitmap(), "qr_image")
+            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT).show()
+            alertDialog.dismiss()
+        }
         alertDialog.show()
+    }
+
+    private fun saveImageToGallery(context: Context, bitmap: Bitmap, title: String) {
+        GlobalScope.launch(Dispatchers.IO) {
+            // Save image to external storage
+            val wrapper = ContextWrapper(context)
+            val directory = wrapper.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+            val file = File(directory, "$title.jpg")
+
+            try {
+                val stream: OutputStream = FileOutputStream(file)
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream)
+                stream.flush()
+                stream.close()
+
+                // Trigger MediaScanner to add the file to the media database
+                MediaStore.Images.Media.insertImage(
+                    context.contentResolver,
+                    file.absolutePath,
+                    title,
+                    "Image saved from ImageView"
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
 }

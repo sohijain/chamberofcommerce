@@ -21,7 +21,7 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 
 class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<SearchResultsAdapter.ViewHolder>() {
-    var onConnected: ((Int, String) -> Unit)? = null
+    var onConnected: ((Int, String,String) -> Unit)? = null
     var onDirection: ((Int, String) -> Unit)? = null
     var onCall: ((Int, String) -> Unit)? = null
     var onImage: ((Int, String) -> Unit)? = null
@@ -137,7 +137,8 @@ class SearchResultsAdapter(var context: Context, var businessList: ArrayList<Lis
             mainLay.setOnClickListener {
                 onConnected?.invoke(
                     absoluteAdapterPosition,
-                    businessList[absoluteAdapterPosition]._id!!
+                    businessList[absoluteAdapterPosition]._id!!,
+                    businessList[absoluteAdapterPosition].userId!!
                 )
             }
 

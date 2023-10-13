@@ -1,14 +1,21 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -34,7 +41,13 @@ import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.bitcot.chamberofcommerce.views.base.launch.SplashActivity
 import com.google.gson.JsonParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
@@ -141,15 +154,17 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
 
 
-        businessListAdapter?.onConnected = { position, id ->
+        businessListAdapter?.onConnected = { position, id , userId->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
+            intent.putExtra("userid", userId)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
-        adapter?.onConnected = { position, id ->
+        adapter?.onConnected = { position, id , userId->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
+            intent.putExtra("userid", userId)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
@@ -193,6 +208,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
         val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
         val imageView_qrcode: ImageView = popupView.findViewById(R.id.imageView_qrcode)
+        val btnDownload: Button = popupView.findViewById(R.id.tv_referral)
 
         businessNameTextView.text = businessName
 
@@ -203,9 +219,41 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         alertDialogBuilder.setView(popupView)
 
         val alertDialog = alertDialogBuilder.create()
+
+        btnDownload.setOnClickListener {
+            // Download and save the image to the gallery
+            saveImageToGallery(context, imageView_qrcode.drawable.toBitmap(), "qr_image")
+            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT).show()
+            alertDialog.dismiss()
+        }
         alertDialog.show()
     }
 
+    private fun saveImageToGallery(context: Context, bitmap: Bitmap, title: String) {
+        GlobalScope.launch(Dispatchers.IO) {
+            // Save image to external storage
+            val wrapper = ContextWrapper(context)
+            val directory = wrapper.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+            val file = File(directory, "$title.jpg")
+
+            try {
+                val stream: OutputStream = FileOutputStream(file)
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream)
+                stream.flush()
+                stream.close()
+
+                // Trigger MediaScanner to add the file to the media database
+                MediaStore.Images.Media.insertImage(
+                    context.contentResolver,
+                    file.absolutePath,
+                    title,
+                    "Image saved from ImageView"
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
     override fun onResume() {
         feauturedListingViewModel.viewfeautured("1")
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")

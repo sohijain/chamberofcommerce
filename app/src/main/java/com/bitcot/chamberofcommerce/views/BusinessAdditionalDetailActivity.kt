@@ -79,6 +79,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var zipcode: String
     lateinit var country: String
     lateinit var website: String
+    lateinit var LinkedInid: String
+    lateinit var Facebookid: String
+    lateinit var Twitterid: String
+    lateinit var Instagramid: String
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
     var dialog: BottomSheetDialog? = null
@@ -435,14 +439,26 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         viewModel.addCategoryLiveData.observe(this) {
+
             viewModel.getCategoryList()
         }
 
         createViewModel.EditBusinessLiveData.observe(this) {
+
+            SharedPrefManager.getInstance(this).setPreference(KBConstants.BUSINESS_ID,it!!._id)
+            SharedPrefManager.getInstance(getApplication())
+                .setPreference(Constants.HAS_OWN_BUSINESS, true)
             showCreatedDialog()
         }
 
         businessdetail.businessdetailLiveData.observe(this) {
+
+            if (it.social.isNotEmpty()){
+                LinkedInid = it.social[0]._id!!
+                Facebookid = it.social[1]._id!!
+                Twitterid = it.social[2]._id!!
+                Instagramid = it.social[3]._id!!
+            }
             setUpBusiness(it)
         }
     }
@@ -943,6 +959,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val portfolioArray = JSONArray()
         for (i in 0 until arrPortfolio.size) {
             val portfolio = JSONObject()
+            portfolio.put("_id", "")
             portfolio.put("name", arrPortfolio[i].name)
             portfolio.put("url", arrPortfolio[i].url)
             portfolio.put("order", arrPortfolio[i].order)
@@ -951,18 +968,22 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         val linkedIn = JSONObject()
+        linkedIn.put("_id", LinkedInid)
         linkedIn.put("name", "LinkedIn")
         linkedIn.put("url", binding.edtLinkedin.text.toString())
         linkedIn.put("order", "1")
         val facebook = JSONObject()
+        facebook.put("_id", Facebookid)
         facebook.put("name", "Facebook")
         facebook.put("url", binding.edtFacebook.text.toString())
         facebook.put("order", "2")
         val twitter = JSONObject()
+        twitter.put("_id", Twitterid)
         twitter.put("name", "Twitter")
         twitter.put("url", binding.edtTwitter.text.toString())
         twitter.put("order", "3")
         val instagram = JSONObject()
+        instagram.put("_id", Instagramid)
         instagram.put("name", "Instagram")
         instagram.put("url", binding.edtTwitter.text.toString())
         instagram.put("order", "4")
@@ -972,6 +993,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (i in 0 until 7) {
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
+            operationHours.put("_id", "")
             operationHours.put("day", getDayOfWeekName(i))
             operationHours.put("start_time", dayTimeData?.startTime ?: "")
             operationHours.put("end_time", dayTimeData?.endTime ?: "")

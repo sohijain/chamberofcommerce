@@ -20,7 +20,7 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 class RecentSearchAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
     private val categoryAdapter = TagsListAdapter(context)
-    var onConnected: ((Int, String) -> Unit)? = null
+    var onConnected: ((Int, String, String) -> Unit)? = null
     var onImage: ((Int, String,String) -> Unit)? = null
 
     override fun onCreateViewHolder(
@@ -88,7 +88,8 @@ class RecentSearchAdapter(var context: Context, var businessList: ArrayList<List
             mainLay.setOnClickListener {
                 onConnected?.invoke(
                     absoluteAdapterPosition,
-                    businessList[absoluteAdapterPosition]._id!!
+                    businessList[absoluteAdapterPosition]._id!!,
+                    businessList[absoluteAdapterPosition].userId!!
                 )
             }
             scan.setOnClickListener {

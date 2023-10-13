@@ -47,6 +47,7 @@ import java.text.ParseException
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
+    lateinit var userid : String
     var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
@@ -74,6 +75,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         setUpLoader(viewmodel)
         edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
+        userid = intent.getStringExtra("userid").toString()
         Log.d(TAG, "businessdetailidddddd: ${_id}")
         initViews()
 
@@ -86,7 +88,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             reviewsadapter?.updatePublic(it.review)
             setUpDetals(it)
         }
-        viewmodel.businessFavLiveData.observe(this,{
+        viewmodel.businessFavLiveData.observe(this, {
 
         })
     }
@@ -140,11 +142,18 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             showPopup(this)
         }
 
-        binding.clickHereTv.setOnClickListener {
-            Log.d(TAG, "rateraviewwbusinessiddd: $_id")
-            val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
-            intent.putExtra("_id",_id)
-            startActivity(intent)
+        val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        Log.d(TAG, "business_Idddddd: ${userid}")
+        if (userId == userid) {
+            binding.view5.visibility = View.GONE
+            binding.profile.visibility = View.GONE
+        } else {
+            binding.clickHereTv.setOnClickListener {
+                Log.d(TAG, "rateraviewwbusinessiddd: $_id")
+                val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
+                intent.putExtra("_id", _id)
+                startActivity(intent)
+            }
         }
 
         binding.shareIV.setOnClickListener {
@@ -164,10 +173,10 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             } else {
                 obj.put("is_favorite", 0)
             }
-            obj.put("user_id",userId)
+            obj.put("user_id", userId)
             val gsonParser = JsonParser()
             val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewmodel.isFavourite(_id,gsonObject)
+            viewmodel.isFavourite(_id, gsonObject)
         }
 
     }
@@ -281,13 +290,13 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             startActivity(emailIntent)
         }
 
-        if (edit){
+        if (edit) {
             binding.editBusinessIV.visibility = View.VISIBLE
             binding.editBusinessIV.setOnClickListener {
-                val intent = Intent(this,CreateBuisnessActivity::class.java)
+                val intent = Intent(this, CreateBuisnessActivity::class.java)
                 intent.putExtra("edit", edit)
                 Log.d(TAG, "editBusinessidd: $_id")
-                intent.putExtra("_id",_id)
+                intent.putExtra("_id", _id)
                 startEditBusinessForResult.launch(intent)
             }
         }
