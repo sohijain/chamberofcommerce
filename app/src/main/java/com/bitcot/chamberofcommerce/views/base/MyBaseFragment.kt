@@ -257,5 +257,7 @@ abstract class MyBaseFragment(id:Int): Fragment(id) {
         super.onDestroy()
         button?.dispose()
     }
+
+
 }
 

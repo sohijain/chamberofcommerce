@@ -58,6 +58,18 @@ class ChangePasswordActivity : MyAppCompatActivity() {
     fun validate(): Boolean {
         var formOk = true
 
+        if (!FormValidator.requiredField(binding.currentpasswordET.text.toString(), 6)) {
+            formOk = false
+            binding.text1.visibility = View.VISIBLE
+            binding.text2.visibility = View.VISIBLE
+        }
+
+        if (FormValidator.requiredField(binding.currentpasswordET.text.toString(), 6)) {
+            binding.text1.visibility = View.INVISIBLE
+        }
+        if (!formOk)
+            return formOk
+
         if (!FormValidator.requiredField(binding.passwordET.text.toString(), 6)) {
             formOk = false
             binding.text1.visibility = View.VISIBLE
@@ -71,14 +83,16 @@ class ChangePasswordActivity : MyAppCompatActivity() {
             return formOk
 
 
-        if (binding.passwordET.text.toString() == binding.confirmPasswordET.text.toString()) {
+        if (binding.currentpasswordET.text.toString() == binding.passwordET.text.toString()) {
             formOk = false
 //            binding.text2.visibility = View.VISIBLE
             showSnackbar("Old and Current Password could not be same")
         }
 
-        if (binding.passwordET.text.toString() == binding.confirmPasswordET.text.toString()) {
-            binding.text2.visibility = View.INVISIBLE
+        if (binding.passwordET.text.toString() != binding.confirmPasswordET.text.toString()) {
+//            binding.text2.visibility = View.INVISIBLE
+            formOk = false
+            showSnackbar("Password and Confirm password should same")
         }
 
         if (!formOk)
@@ -91,7 +105,8 @@ class ChangePasswordActivity : MyAppCompatActivity() {
         val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val jsonObject = JSONObject()
         jsonObject.put("user_id", UserId)
-        jsonObject.put("old_password", binding.passwordET.text.toString())
+        jsonObject.put("old_password", binding.currentpasswordET.text.toString())
+        jsonObject.put("new_password", binding.passwordET.text.toString())
         jsonObject.put("new_password", binding.confirmPasswordET.text.toString())
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(jsonObject.toString()).asJsonObject

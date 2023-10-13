@@ -86,7 +86,13 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             workingdaysadapter?.updatePublic(it.operatingHours)
             imageslistadapter?.updatePublic(it.portfolio)
             reviewsadapter?.updatePublic(it.review)
+            if (it.review.size > 0) {
+               binding.reviewsTV.visibility = View.VISIBLE
+            } else {
+                binding.reviewsTV.visibility = View.GONE
+            }
             setUpDetals(it)
+
         }
         viewmodel.businessFavLiveData.observe(this, {
 
@@ -95,6 +101,13 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "businessdetailidddddd:onresume:::::: ${_id}")
+        viewModel.getBusinessdetail(_id)
+
     }
 
     val startEditBusinessForResult = registerForActivityResult(
@@ -305,5 +318,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
                 startEditBusinessForResult.launch(intent)
             }
         }
+
+
     }
 }

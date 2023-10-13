@@ -22,6 +22,7 @@
     <string name="signin">Sign  In</string>
     <string name="signup">Sign  Up</string>
     <string name="email">Email</string>
+    <string name="currentpassword">Current Password</string>
     <string name="password">Password</string>
     <string name="wrongEmail">Email which you entered is wrong</string>
     <string name="forgot">Forgot ?</string>
@@ -349,6 +350,7 @@
     <string name="Events_and_Offers">Events &amp; Offers</string>
     <string name="pro_name">Chipotle Mexican Grill</string>
     <string name="address_event">610 Newport Center Dr #1300, Newport Beach, CA 92660, United States </string>
+    <string name="success">Success</string>
 
 </resources>
 

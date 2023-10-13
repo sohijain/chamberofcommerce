@@ -30,16 +30,13 @@ import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
-import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
-import com.bitcot.chamberofcommerce.views.*
 import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
-import com.bitcot.chamberofcommerce.views.base.launch.SplashActivity
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -84,6 +81,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.generateToken(gsonObject)
         //setUpLoader(feauturedListingViewModel)
+
+        binding.searchIV.setOnClickListener {
+            val query = binding.searchView.text.toString()
+            performSearch(query)
+        }
     }
 
 
@@ -122,9 +124,6 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         })
 
     }
-
-
-
     fun iniViews() {
 
         binding.filterIcon.setOnClickListener {
@@ -198,6 +197,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 startActivity(intent)
             }
         }
+
+
+    }
+    private fun performSearch(query: String) {
 
 
     }
