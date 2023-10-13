@@ -193,11 +193,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         }
 
     }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.getBusinessdetail(_id)
-    }
+//
+//    override fun onResume() {
+//        super.onResume()
+//        viewModel.getBusinessdetail(_id)
+//    }
 
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
