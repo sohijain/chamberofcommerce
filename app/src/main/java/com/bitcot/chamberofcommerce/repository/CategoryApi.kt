@@ -16,7 +16,7 @@ interface CategoryApi {
     @POST("category")
     suspend fun addCategory(@Body gsonObject: JsonObject) : Response<AddCategoryApiResponse>
 
-    @GET("category?limit=100")
+    @GET("category?limit=1000")
     suspend fun getAllCategory(@Query("type")type : String?=null,
     ) : Response<CategoryListApiResponse>
 }

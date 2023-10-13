@@ -949,10 +949,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("about_company", "")
 
         val categoryArray = JSONArray()
-        for (i in 0 until selectedItemsList.size) {
+        for (i in 0 until categoryListData.size) {
             val category = JSONObject()
-            category.put("id", selectedItemsList[i].Id)
-            category.put("name", selectedItemsList[i].name)
+            category.put("id", categoryListData[i].Id)
+            category.put("name", categoryListData[i].name)
             categoryArray.put(category)
         }
 

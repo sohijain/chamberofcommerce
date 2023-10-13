@@ -5,86 +5,101 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/offersCV"
-    app:cardElevation="@dimen/margin_6x"
+    app:cardElevation="1dp"
     android:layout_marginStart="@dimen/margin_20x"
     android:layout_marginEnd="@dimen/margin_20x"
     android:layout_marginTop="@dimen/margin_10x">
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/edittext"
-        android:padding="@dimen/margin_10x"
-        tools:ignore="MissingConstraints">
+        android:layout_height="wrap_content">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/profileIV"
-            android:layout_width="@dimen/width_60x"
-            android:layout_height="@dimen/height_60x"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:src="@drawable/offerslist">
-
-        </de.hdodenhof.circleimageview.CircleImageView>
-
-        <TextView
-            android:id="@+id/eventsAndOffersTV"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constraint"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_10x"
-            android:fontFamily="@font/outfit"
-            android:gravity="center"
-            android:textColor="@color/primary"
-            android:textSize="12sp"
-            app:layout_constraintStart_toEndOf="@id/profileIV"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="@string/Events_and_Offers" />
+            android:background="@drawable/edittext"
+            android:padding="@dimen/margin_10x"
+            tools:ignore="MissingConstraints">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/profileIV"
+                android:layout_width="@dimen/width_60x"
+                android:layout_height="@dimen/height_60x"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:src="@drawable/offerslist">
+
+            </de.hdodenhof.circleimageview.CircleImageView>
+
+            <TextView
+                android:id="@+id/eventsAndOffersTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:fontFamily="@font/outfit"
+                android:gravity="center"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                app:layout_constraintStart_toEndOf="@id/profileIV"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="@string/Events_and_Offers" />
 
 
-        <ImageView
-            android:id="@+id/statusIV"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:src="@drawable/eventcrt"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginEnd="@dimen/margin_10x"
-            app:layout_constraintBottom_toBottomOf="parent">
+            <ImageView
+                android:id="@+id/statusIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/eventcrt"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginEnd="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="parent">
 
-        </ImageView>
+            </ImageView>
 
-        <TextView
-            android:id="@+id/offersNameTV"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_10x"
-            android:layout_marginTop="@dimen/margin_5x"
-            android:maxLines="2"
-            android:fontFamily="@font/outfit"
-            android:text="@string/pro_name"
-            android:textColor="@color/black"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@id/profileIV"
-            app:layout_constraintTop_toBottomOf="@id/eventsAndOffersTV" />
+            <TextView
+                android:id="@+id/offersNameTV"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:maxLines="2"
+                android:fontFamily="@font/outfit"
+                android:text="@string/pro_name"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toEndOf="@id/profileIV"
+                app:layout_constraintTop_toBottomOf="@id/eventsAndOffersTV" />
 
-        <TextView
-            android:id="@+id/addressTV"
-            android:layout_width="250dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_10x"
-            android:layout_marginTop="@dimen/margin_5x"
-            android:text="@string/address_offer"
-            android:textColor="@color/primary"
-            android:textSize="12sp"
+            <TextView
+                android:id="@+id/addressTV"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_10x"
+                android:layout_marginTop="@dimen/margin_5x"
+                android:text="@string/address_offer"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
 
-            android:maxLines="3"
-            app:layout_constraintStart_toEndOf="@id/profileIV"
-            app:layout_constraintTop_toBottomOf="@id/offersNameTV" />
+                android:maxLines="3"
+                app:layout_constraintStart_toEndOf="@id/profileIV"
+                app:layout_constraintTop_toBottomOf="@id/offersNameTV" />
 
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:id="@+id/view_offers"
+            android:layout_width="5dp"
+            android:layout_alignParentEnd="true"
+            android:layout_alignTop="@+id/constraint"
+            android:layout_alignBottom="@+id/constraint"
+            android:background="@color/green_status"
+            android:layout_height="match_parent"/>
+    </RelativeLayout>
+
 
     </androidx.cardview.widget.CardView>
 

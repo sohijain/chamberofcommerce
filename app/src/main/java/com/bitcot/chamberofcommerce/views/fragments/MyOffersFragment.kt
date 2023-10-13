@@ -1,7 +1,9 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -15,8 +17,9 @@ import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
-class MyOffersFragment(val offerList: java.util.ArrayList<MyActivityListData>) : MyBaseFragment(R.layout.fragment_my_offers) {
+class MyOffersFragment(private val offerList: java.util.ArrayList<MyActivityListData>) : MyBaseFragment(R.layout.fragment_my_offers) {
 
+    private lateinit var mCtx : Context
     private var adapter: MyBusinessOffersAdapter? = null
     var businessMarketingList: ArrayList<MyActivityListData> = ArrayList()
 
@@ -24,6 +27,15 @@ class MyOffersFragment(val offerList: java.util.ArrayList<MyActivityListData>) :
 
     val myActivityViewModel: MyBusinessViewModel by lazy {
         ViewModelProvider(this).get(MyBusinessViewModel::class.java)
+    }
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        try {
+            mCtx = context
+        } catch (e : Exception){
+            e.printStackTrace()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,31 +55,21 @@ class MyOffersFragment(val offerList: java.util.ArrayList<MyActivityListData>) :
     }
 
     override fun initObservers() {
-        myActivityViewModel.myofferLiveData.observe(this, {
-            adapter?.updatePublic(it)
-            businessMarketingList = it as ArrayList<MyActivityListData>
-        })
+        myActivityViewModel.myofferLiveData.observe(this) {
+            //adapter?.updatePublic(it)
+            //businessMarketingList = it as ArrayList<MyActivityListData>
+        }
     }
 
-
     private fun initViews() {
-
-
-        binding.myOfferRV.layoutManager = LinearLayoutManager(
-            requireContext(),
-            LinearLayoutManager.VERTICAL, false
-        )
-
-
-
-        adapter = MyBusinessOffersAdapter(object : MyBusinessOffersAdapter.OnItemClickListener {
+        adapter = MyBusinessOffersAdapter(mCtx, object : MyBusinessOffersAdapter.OnItemClickListener {
             override fun itemClick(position: Int, data: MyActivityListData) {
                 val intent = Intent(activity, EventDetailActivity::class.java)
                 // intent.putExtra("businessData",data)
                 startActivity(intent)
             }
         })
-        adapter!!.updatePublic(offerList)
+        adapter?.updatePublic(offerList)
 
         binding.myOfferRV.adapter = adapter
 

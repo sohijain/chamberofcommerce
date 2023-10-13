@@ -14,7 +14,7 @@ import com.bitcot.chamberofcommerce.viewmodel.MyBusinessViewModel
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
-class MyEventsFragment(val eventList: java.util.ArrayList<MyActivityListData>) :
+class MyEventsFragment(private val eventList: java.util.ArrayList<MyActivityListData>) :
     MyBaseFragment(R.layout.fragment_my_events) {
 
     private var adapter: MyBusinessEventsAdapter? = null
@@ -51,22 +51,16 @@ class MyEventsFragment(val eventList: java.util.ArrayList<MyActivityListData>) :
     }
 
     private fun initViews() {
-
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(
-            requireContext(),
-            LinearLayoutManager.VERTICAL, false
-        )
-
-
-
-        adapter = MyBusinessEventsAdapter(object : MyBusinessEventsAdapter.OnItemClickListener {
-            override fun itemClick(position: Int, data: MyActivityListData) {
-                val intent = Intent(activity, EventDetailActivity::class.java)
-                // intent.putExtra("businessData",data)
-                startActivity(intent)
-            }
-        })
-        adapter!!.updatePublic(eventList)
+        adapter = context?.let {
+            MyBusinessEventsAdapter(it,object : MyBusinessEventsAdapter.OnItemClickListener {
+                override fun itemClick(position: Int, data: MyActivityListData) {
+                    val intent = Intent(activity, EventDetailActivity::class.java)
+                    // intent.putExtra("businessData",data)
+                    startActivity(intent)
+                }
+            })
+        }
+        adapter?.updatePublic(eventList)
 
         binding.recentSearchRV.adapter = adapter
     }

@@ -15,6 +15,7 @@
    <androidx.recyclerview.widget.RecyclerView
        android:id="@+id/myOfferRV"
        android:layout_width="match_parent"
+       app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
        android:layout_height="wrap_content"
        android:layout_marginTop="@dimen/margin_10x"
        app:layout_constraintTop_toTopOf="parent">
