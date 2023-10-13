@@ -1,5 +1,7 @@
 package com.bitcot.chamberofcommerce.adapters
 
+import android.content.ContentValues
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,64 +11,80 @@ import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.helpers.DateHelper
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.views.fragments.MyOffersFragment
+import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessOffersAdapter(myOffersFragment: MyOffersFragment) : RecyclerView.Adapter<MyBusinessOffersAdapter.ViewHolder>() {
+class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
+    RecyclerView.Adapter<MyBusinessOffersAdapter.ViewHolder>() {
 
-//    private var name =  arrayOf("Panda Express","Starbucks","KFC","Burger King")
-//    private var image = arrayOf(
-//        R.drawable.offerslist, R.drawable.image_a, R.drawable.image_c,
-//        R.drawable.image_b
-//    )
-       private var title = (arrayListOf<BusinessMarketingListData>())
+    private var title = (arrayListOf<MyActivityListData>())
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v= LayoutInflater.from(parent.context).inflate(R.layout.item_mybusinessoffers,parent,false)
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_mybusinessoffers, parent, false)
         return ViewHolder(v)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemName.text = title[position].title
-        holder.offersName.text = title[position].business_name
-        holder.profileIV.load(title[position].image)
-//        holder.offerCV.setOnClickListener { listener.itemClick(position) }
-        holder.address.text = title[position].description
+        holder.businessname.text = title[position].business_name
+        holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
+        holder.title.text = title[position].title
+        holder.addressTV.text = title[position].description!!.trim()
 
+        if (title[position].image!!.isEmpty() == true) {
+            holder.itemImage.load(R.drawable.comp)
+        } else {
+            holder.itemImage.load(title[position].image)
+        }
 
+        if (title[position]._status == "approved"){
+            holder.status.setImageResource(R.drawable.approved)
+        } else if (title[position]._status == "decline") {
+            holder.status.setImageResource(R.drawable.decline)
+        } else if (title[position]._status == "panding") {
+            holder.status.setImageResource(R.drawable.pending)
+        }
     }
 
     override fun getItemCount(): Int {
+        Log.d(ContentValues.TAG, "MyOffersListingSize: ${title.size}")
         return title.size
     }
 
-    inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
-        var itemName: TextView
-        var profileIV: ImageView
-        var offersName : TextView
-        var address : TextView
-        var offerCV = itemView.findViewById<CardView>(R.id.offersCV)
-        var status : ImageView
+    inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        var itemImage: CircleImageView
+        var businessname: TextView
+        var title: TextView
+        var itemOffers: CardView
+        var addressTV: TextView
+        var status: ImageView
 
 
         init {
-            itemName = itemView.findViewById(R.id.eventsAndOffersTV)
-            offersName =  itemView.findViewById(R.id.offersNameTV)
-            address = itemView.findViewById(R.id.addressTV)
-            profileIV = itemView.findViewById(R.id.profileIV)
-            offerCV = itemView.findViewById(R.id.offersCV)
+            itemImage = itemView.findViewById(R.id.profileIV)
+            businessname = itemView.findViewById(R.id.eventsAndOffersTV)
+            title = itemView.findViewById(R.id.offersNameTV)
+            itemOffers = itemView.findViewById(R.id.offersCV)
+            addressTV = itemView.findViewById(R.id.addressTV)
             status = itemView.findViewById(R.id.statusIV)
+
+
         }
     }
-//    interface onItemClickListener {
-//        fun itemClick(position: Int)
-//    }
 
-    fun updatePublic(list: List<BusinessMarketingListData>) {
+    interface OnItemClickListener {
+        fun itemClick(position: Int, data: MyActivityListData)
+
+    }
+
+    fun updatePublic(list: List<MyActivityListData>) {
         title.clear()
         title.addAll(list)
         notifyDataSetChanged()
     }
-
 
 }

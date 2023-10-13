@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.KBConstants
@@ -71,6 +72,11 @@ class MyProfileActivity : MyAppCompatActivity() {
         }
         if (obj.email != null && obj.email != "") {
             binding.edtEmail.setText(obj.email)
+        }
+        if (!obj.profile.isNullOrEmpty() && obj.profile != null && obj.profile!!.isNotEmpty()) {
+            binding.profileIV.load(obj.profile)
+        } else {
+            binding.profileIV.load(R.drawable.comp2)
         }
     }
 

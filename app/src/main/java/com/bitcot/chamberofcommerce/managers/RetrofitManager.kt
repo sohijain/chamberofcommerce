@@ -19,6 +19,7 @@ import com.bitcot.chamberofcommerce.repository.AuthApi
 import com.bitcot.chamberofcommerce.repository.BusinessApi
 import com.bitcot.chamberofcommerce.repository.CategoryApi
 import com.bitcot.chamberofcommerce.repository.ProfileApi
+import com.bitcot.chamberofcommerce.repository.UserApi
 import com.google.gson.GsonBuilder
 //import com.jakewharton.retrofit2.adapter.kotlin.coroutines.CoroutineCallAdapterFactory
 import okhttp3.Interceptor
@@ -26,7 +27,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
-import retrofit2.create
 import java.util.concurrent.TimeUnit
 
 class RetrofitManager(context: Context) : ContextWrapper(context) {
@@ -134,6 +134,18 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     BusinessInterestedApiResponse::class.java,
                     BusinessInterestedApiResponse.BusinessInterestedApiResponseDeserializer()
                 )
+                .registerTypeAdapter(
+                    MyBusinessApiResponse::class.java,
+                    MyBusinessApiResponse.MyBusinessApiResponseDeserializer()
+                )
+                .registerTypeAdapter(
+                    MyEventApiResponse::class.java,
+                    MyEventApiResponse.myeventListApiResponseDeserializer()
+                )
+                .registerTypeAdapter(
+                    MyOffersApiResponse::class.java,
+                    MyOffersApiResponse.myOffersListApiResponseDeserializer()
+                )
 
 
                 .create()
@@ -203,6 +215,15 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
         }
         return retrofit!!.create(BusinessApi::class.java)
     }
+
+    fun getMyBusiness(): UserApi? {
+        if(retrofit==null){
+            initManager(applicationContext)
+        }
+        return retrofit!!.create(UserApi::class.java)
+    }
+
+
 
 
 

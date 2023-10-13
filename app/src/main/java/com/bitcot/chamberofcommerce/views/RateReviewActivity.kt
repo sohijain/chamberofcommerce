@@ -57,7 +57,7 @@ class RateReviewActivity : MyAppCompatActivity() {
 
         binding.ivBack.setOnClickListener { finish() }
         binding.tvPost.setOnClickListener {
-            val intent = Intent(this@RateReviewActivity,MainActivity::class.java)
+            val intent = Intent(this@RateReviewActivity,BusinessDetailActivity::class.java)
             setupData()
             startActivity(intent)
         }
@@ -65,6 +65,7 @@ class RateReviewActivity : MyAppCompatActivity() {
         viewModel.getBusinessdetail(_id)
 
     }
+
     override fun initObservers() {
         rateReviewViewModel.rateReviewViewModel.observe(this){
 

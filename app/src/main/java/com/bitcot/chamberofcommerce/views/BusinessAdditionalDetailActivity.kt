@@ -8,6 +8,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -24,6 +25,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
@@ -89,6 +91,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedPhotoUrl = ""
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
+    var categoryadapter: SelectedItemsAdapter? = null
     private var arrPortfolio : ArrayList<PortfolioData> = ArrayList()
 
 
@@ -171,10 +174,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
 
 
+
         if (edit){
             businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
             binding.headerLL.tvTitle.text = "Edit Business"
+
+            categoryadapter = SelectedItemsAdapter(categoryListData)
+
+            binding.recyclerview.adapter = categoryadapter
+            binding.recyclerview.layoutManager =
+                LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+
         }
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
@@ -727,13 +738,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         val videoUri: Uri = data.data!!
                         if (videoUri != null) {
                             val videoName = Utils.getFileNameFromUri(this@BusinessAdditionalDetailActivity, videoUri)
-                            binding.imgAddVideo.visibility = View.GONE
-                            binding.txtDragDrop2.visibility = View.GONE
-                            binding.txtBrowseFiles.visibility = View.GONE
                             binding.fullvideoIV.visibility = View.VISIBLE
-
+                            binding.closeIV.visibility = View.VISIBLE
                             binding.fullvideoIV.setVideoURI(videoUri)
-                            binding.fullvideoIV.start()
+                            binding.fullvideoIV.pause()
 
                             FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
@@ -746,6 +754,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 }
 
                             }).uploadImage(videoUri, videoName)
+
+                            binding.fullvideoIV.setOnClickListener {
+                                // Start the full-screen video playback
+                                startFullScreenVideo(videoUri)
+                            }
                         }
                     }
                 }
@@ -753,6 +766,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
+    private fun startFullScreenVideo(videoUri: Uri) {
+        val intent = Intent(this@BusinessAdditionalDetailActivity, FullScreenVideoActivity::class.java)
+        intent.putExtra("videoUri", videoUri.toString())
+        startActivity(intent)
+    }
     fun pickTime() {
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
@@ -978,9 +996,18 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
     fun setUpBusiness(obj: BusinessDetailData) {
 
-        if (obj.social.get(0).url != null && obj.social.get(0).url != "") {
-            binding.edtLinkedin.setText(obj.social.get(0).url)
+        for ((name1, url) in obj.social) {
+            if (name1.equals("LinkedIn")) {
+                binding.edtLinkedin.setText(url)
+            } else if (name1.equals("Facebook")) {
+                binding.edtFacebook.setText(url)
+            }else if (name1.equals("Twitter")) {
+                binding.edtTwitter.setText(url)
+            }else if (name1.equals("Instagram")) {
+                binding.edtInstagram.setText(url)
+            }
         }
+
         if (obj.brandColor != null && obj.brandColor != "") {
             binding.edtBrandcolor.setText(obj.brandColor)
         }
@@ -992,6 +1019,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
+
     }
 
 

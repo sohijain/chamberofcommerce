@@ -53,7 +53,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it!!)
     }
 
     override fun initObservers() {
