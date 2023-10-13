@@ -10,11 +10,16 @@ import com.bitcot.chamberofcommerce.models.gson.ReviewsList
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import java.lang.reflect.Type
 
 class MyBusinessApiResponse : BaseApiResponse() {
     var myBusinessList: ArrayList<MyActivityListData> = ArrayList()
+    var bodyObject1: JsonObject?=null
+
     class MyBusinessApiResponseDeserializer : JsonDeserializer<MyBusinessApiResponse> {
+        var bodyObject: JsonObject?=null
+
         override fun deserialize(
             json: JsonElement?,
             typeOfT: Type?,
@@ -27,7 +32,9 @@ class MyBusinessApiResponse : BaseApiResponse() {
                 myBusinessApi.status = jsonObject.get("status").asBoolean
                 if (myBusinessApi.status == true) {
                     if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
-                        val bodyObject = jsonObject.getAsJsonObject("body")
+                         bodyObject = jsonObject.getAsJsonObject("body")
+                        myBusinessApi.bodyObject1= bodyObject
+/*
                         if (bodyObject.has("BusinessListing") && bodyObject.get("BusinessListing").isJsonArray) {
                             val obj = bodyObject.get("BusinessListing").asJsonArray
                             for (i in obj) {
@@ -36,6 +43,7 @@ class MyBusinessApiResponse : BaseApiResponse() {
                                 myBusinessApi.myBusinessList.add(myBusinessList)
                             }
                         }
+*/
                     } else {
                         if (jsonObject.has("error")) {
                             myBusinessApi.error = jsonObject.get("error").asString

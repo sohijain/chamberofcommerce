@@ -30,24 +30,32 @@ class MyBusinessOffersAdapter(private val listener: OnItemClickListener) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.businessname.text = title[position].business_name
-        holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
-        holder.title.text = title[position].title
-        holder.addressTV.text = title[position].description!!.trim()
+        if (title[position] != null) {
+            holder.businessname.text = title[position].business_name
+            holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
+            holder.title.text = title[position].title
+            holder.addressTV.text = title[position].description!!.trim()
+            try {
+                if (title[position].image!!.isEmpty() == true) {
+                    holder.itemImage.load(R.drawable.comp)
+                } else {
+                    holder.itemImage.load(title[position].image)
+                }
 
-        if (title[position].image!!.isEmpty() == true) {
-            holder.itemImage.load(R.drawable.comp)
-        } else {
-            holder.itemImage.load(title[position].image)
+            } catch (e: java.lang.Exception) {
+
+            }
+
+            if (title[position]._status == "approved") {
+                holder.status.setImageResource(R.drawable.approved)
+            } else if (title[position]._status == "decline") {
+                holder.status.setImageResource(R.drawable.decline)
+            } else if (title[position]._status == "panding") {
+                holder.status.setImageResource(R.drawable.pending)
+            }
         }
 
-        if (title[position]._status == "approved"){
-            holder.status.setImageResource(R.drawable.approved)
-        } else if (title[position]._status == "decline") {
-            holder.status.setImageResource(R.drawable.decline)
-        } else if (title[position]._status == "panding") {
-            holder.status.setImageResource(R.drawable.pending)
-        }
+
     }
 
     override fun getItemCount(): Int {

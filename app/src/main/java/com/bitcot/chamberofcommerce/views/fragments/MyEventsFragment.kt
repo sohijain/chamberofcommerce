@@ -14,7 +14,8 @@ import com.bitcot.chamberofcommerce.viewmodel.MyBusinessViewModel
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
-class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
+class MyEventsFragment(val eventList: java.util.ArrayList<MyActivityListData>) :
+    MyBaseFragment(R.layout.fragment_my_events) {
 
     private var adapter: MyBusinessEventsAdapter? = null
     var businessMarketingList: ArrayList<MyActivityListData> = ArrayList()
@@ -41,14 +42,15 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
     }
 
     override fun initObservers() {
+/*
         myActivityViewModel.myeventLiveData.observe(this, {
             adapter?.updatePublic(it)
             businessMarketingList = it as ArrayList<MyActivityListData>
         })
+*/
     }
 
     private fun initViews() {
-
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(
             requireContext(),
@@ -64,6 +66,7 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
                 startActivity(intent)
             }
         })
+        adapter!!.updatePublic(eventList)
 
         binding.recentSearchRV.adapter = adapter
     }
@@ -71,6 +74,6 @@ class MyEventsFragment : MyBaseFragment(R.layout.fragment_my_events) {
     override fun onResume() {
         super.onResume()
         // Make the API call here when the fragment is visible
-        myActivityViewModel.geteventList()
+       // myActivityViewModel.geteventList()
     }
 }
