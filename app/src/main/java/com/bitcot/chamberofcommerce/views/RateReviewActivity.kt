@@ -8,6 +8,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityForgotPasswordBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityRateReviewBinding
@@ -57,18 +58,14 @@ class RateReviewActivity : MyAppCompatActivity() {
 
         binding.ivBack.setOnClickListener { finish() }
         binding.tvPost.setOnClickListener {
-            val intent = Intent(this@RateReviewActivity,BusinessDetailActivity::class.java)
             setupData()
-            startActivity(intent)
         }
-
         viewModel.getBusinessdetail(_id)
-
     }
 
     override fun initObservers() {
         rateReviewViewModel.rateReviewViewModel.observe(this){
-
+            finish()
         }
 
         viewModel.businessdetailLiveData.observe(this, {
