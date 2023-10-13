@@ -172,6 +172,11 @@ class BusinessDetailActivity : MyAppCompatActivity() {
 
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getBusinessdetail(_id)
+    }
+
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
