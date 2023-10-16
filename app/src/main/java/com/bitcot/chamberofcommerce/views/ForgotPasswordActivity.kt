@@ -4,6 +4,8 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
+import android.util.Patterns
+import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -12,6 +14,7 @@ import com.bitcot.chamberofcommerce.databinding.ActivityForgotPasswordBinding
 import com.bitcot.chamberofcommerce.helpers.FormValidator
 import com.bitcot.chamberofcommerce.viewmodel.ForgotPasswordViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.android.material.internal.ViewUtils.hideKeyboard
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
@@ -29,33 +32,24 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
         setUpLoader(viewModel)
         initViews()
 
-        binding.btnSend.setOnClickListener {
-            val intent = Intent(this,EmailVerificationActivity::class.java)
-            startActivity(intent)
-        }
     }
 
     override fun initObservers() {
         viewModel.forgotLiveData.observe(this, {
-            if (it != null) {
-                showToast(it)
-                val intent = Intent(this, SignInActivity::class.java)
+                val intent = Intent(this, EmailVerificationActivity::class.java)
                 startActivity(intent)
-                finish()
-            }
-        })
-        viewModel.errorMediatorLiveData.observe(this, {
-            showSnackbar(it)
         })
     }
 
     override fun onErrorCalled(it: String?) {
-        showSnackbar(it)
+//        showSnackbar(it)
     }
 
     fun initViews() {
 
-//        binding.header.backIV.setOnClickListener { finish() }
+        binding.cancelTv.setOnClickListener {
+            finish()
+        }
 
         binding.btnSend.setOnClickListener {
             hideKeyboard()
@@ -71,16 +65,26 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
     }
 
     fun validate(): Boolean {
-        if (!FormValidator.requiredField(binding.emailET.text.toString(), 1)) {
-            errormsg = "Please enter email"
+        if (binding.emailET.text.toString().isEmpty()) {
+            binding.enterValidateEmail.text = "Required"
+            binding.enterValidateEmail.visibility = View.VISIBLE
             return false
-        }
-        if (!FormValidator.validateEmail(binding.emailET.text.toString())) {
-            errormsg = "Please enter valid email"
+        }else if (!isValidEmail(binding.emailET.text.toString())) {
+            binding.enterValidateEmail.text = "Enter Validate Email"
+            binding.enterValidateEmail.visibility = View.VISIBLE
             return false
+        }else{
+            binding.enterValidateEmail.visibility = View.GONE
+            return true
         }
-        return true
+
     }
+
+
+    private fun isValidEmail(email: String): Boolean {
+        return Patterns.EMAIL_ADDRESS.matcher(email).matches()
+    }
+
 
     fun setupData() {
         val obj = JSONObject()

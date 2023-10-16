@@ -76,7 +76,7 @@ class MyProfileActivity : MyAppCompatActivity() {
         if (!obj.profile.isNullOrEmpty() && obj.profile != null && obj.profile!!.isNotEmpty()) {
             binding.profileIV.load(obj.profile)
         } else {
-            binding.profileIV.load(R.drawable.comp2)
+            binding.profileIV.load(R.drawable.imageprofile)
         }
     }
 

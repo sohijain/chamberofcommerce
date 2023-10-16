@@ -140,15 +140,19 @@ class CreateEventActivity : MyAppCompatActivity() {
             startAutocompleteIntent((getString(R.string.location)))
         }
 
-        viewModel.categoryListLiveData.observe(this) {
-            if (it != null) {
+        viewModel.categoryListLiveData.observe(this) { categoryList ->
+            if (categoryList != null) {
                 arrCategoryList.clear()
-                arrCategoryList.addAll(it)
+                // Add a default "Select Category" item to the list
+                arrCategoryList.add(CategoryListData("Select Category", "0"))
+                arrCategoryList.addAll(categoryList)
+
                 categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)
                 categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 binding.spinnerEvent.adapter = categoryAdapter
             }
         }
+
 
         businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
             if (it != null) {
@@ -491,10 +495,6 @@ class CreateEventActivity : MyAppCompatActivity() {
     private fun isValidate(): Boolean {
         if (binding.etEventName.text.toString().isEmpty()) {
             binding.eventNameErrorTV.text = "Field is required"
-            binding.eventNameErrorTV.visibility = View.VISIBLE
-            return false
-        } else if (!isValidName(binding.etEventName.text.toString())) {
-            binding.eventNameErrorTV.text = "Invalid Field"
             binding.eventNameErrorTV.visibility = View.VISIBLE
             return false
         } else if (binding.edtDescription.text.toString().isEmpty()) {

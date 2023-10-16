@@ -21,7 +21,7 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Listing>
 ) :
     RecyclerView.Adapter<FavouritesListAdapter.ViewHolder>() {
-    var onConnected: ((Int, String) -> Unit)? = null
+    var onConnected: ((Int,  String,String,String,String) -> Unit)? = null
     var onDirection: ((Int, String) -> Unit)? = null
     var onCall: ((Int, String) -> Unit)? = null
     var onImage: ((Int, String, String) -> Unit)? = null
@@ -86,7 +86,10 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
             mainLay.setOnClickListener {
                 onConnected?.invoke(
                     absoluteAdapterPosition,
-                    businessList[absoluteAdapterPosition]._id!!
+                    businessList[absoluteAdapterPosition]._id!!,
+                    businessList[absoluteAdapterPosition].userId!!,
+                    businessList[absoluteAdapterPosition].qr_url!!,
+                    businessList[absoluteAdapterPosition].name!!
                 )
             }
 

@@ -3,18 +3,25 @@ package com.bitcot.chamberofcommerce.views
 import android.content.ActivityNotFoundException
 import android.content.ContentValues
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.isEmpty
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -41,13 +48,21 @@ import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.api.LogDescriptor
 import com.google.gson.JsonParser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
+import java.io.OutputStream
 import java.text.ParseException
 
 
 class BusinessDetailActivity : MyAppCompatActivity() {
     lateinit var _id: String
     lateinit var userid : String
+    lateinit var qr_code : String
+    lateinit var name : String
     var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
@@ -76,6 +91,8 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         userid = intent.getStringExtra("userid").toString()
+        qr_code = intent.getStringExtra("qr_code").toString()
+        name = intent.getStringExtra("name").toString()
         Log.d(TAG, "businessdetailidddddd: ${_id}")
         initViews()
 
@@ -193,19 +210,55 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         }
 
     }
-//
-//    override fun onResume() {
-//        super.onResume()
-//        viewModel.getBusinessdetail(_id)
-//    }
-
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
+
+        val businessNameTextView: TextView = popupView.findViewById(R.id.bussinessNameTV)
+        val imageView_qrcode: ImageView = popupView.findViewById(R.id.imageView_qrcode)
+        val btnDownload: Button = popupView.findViewById(R.id.tv_referral)
+
+        businessNameTextView.text = name
+        imageView_qrcode.load(qr_code)
+
         val alertDialogBuilder = AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
         val alertDialog = alertDialogBuilder.create()
+
+        btnDownload.setOnClickListener {
+            // Download and save the image to the gallery
+            saveImageToGallery(context, imageView_qrcode.drawable.toBitmap(), "qr_image")
+            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT).show()
+            alertDialog.dismiss()
+        }
         alertDialog.show()
+    }
+
+
+    private fun saveImageToGallery(context: Context, bitmap: Bitmap, title: String) {
+        GlobalScope.launch(Dispatchers.IO) {
+            // Save image to external storage
+            val wrapper = ContextWrapper(context)
+            val directory = wrapper.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+            val file = File(directory, "$title.jpg")
+
+            try {
+                val stream: OutputStream = FileOutputStream(file)
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream)
+                stream.flush()
+                stream.close()
+
+                // Trigger MediaScanner to add the file to the media database
+                MediaStore.Images.Media.insertImage(
+                    context.contentResolver,
+                    file.absolutePath,
+                    title,
+                    "Image saved from ImageView"
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
     fun setUpDetals(obj: BusinessDetailData) {

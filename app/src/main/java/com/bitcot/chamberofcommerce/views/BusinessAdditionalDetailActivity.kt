@@ -757,7 +757,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             binding.fullvideoIV.visibility = View.VISIBLE
                             binding.closeIV.visibility = View.VISIBLE
                             binding.fullvideoIV.setVideoURI(videoUri)
-                            binding.fullvideoIV.pause()
+                            binding.fullvideoIV.start()
 
                             FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
