@@ -132,7 +132,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
 
         binding.btnSubmit.setOnClickListener {
-            if (!isValidate()) {
+            if (isValidate()) {
 
                 intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
                 intent.putExtra("_id", _id)
