@@ -132,7 +132,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
 
         binding.btnSubmit.setOnClickListener {
-            if (isValidate()) {
+            if (!isValidate()) {
 
                 intent = Intent(this, BusinessAdditionalDetailActivity::class.java)
                 intent.putExtra("_id", _id)
@@ -341,7 +341,21 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         }
         Log.d(TAG,"businessTypeNameeee : ${obj.businessTypeName}")
         if (obj.businessTypeName != null && obj.businessTypeName != "") {
-            selectedItemId = obj.businessTypeName.toString()
+            selectedItemId = obj.businessTypeId.toString()
+        }
+
+        if (obj.country != null && obj.country != "") {
+            selectedCountry = obj.country.toString()
+        }
+        if (obj.zipcode != null && obj.zipcode != "") {
+            selectedZipCOde = obj.zipcode.toString()
+        }
+
+        if (obj.latitude != null && obj.latitude != "") {
+            selectedLat = obj.latitude?.toDouble()
+        }
+        if (obj.longitude != null && obj.longitude != "") {
+            selectedLng = obj.longitude?.toDouble()
         }
 
     }

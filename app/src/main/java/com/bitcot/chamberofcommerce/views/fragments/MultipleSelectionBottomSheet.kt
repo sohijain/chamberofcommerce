@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.views.fragments
 
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,8 @@ import android.widget.Toast
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CustomAdapter
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.models.gson.CreatedAt
+import com.bitcot.chamberofcommerce.models.gson.UpdatedAt
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import okhttp3.internal.notify
 
@@ -45,7 +48,10 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
             object : CustomAdapter.OnItemSelected {
                 override fun onItemClick(arrCategorySelected: ArrayList<CategoryListData>) {
                     for (i in 0 until categoryListData.size) {
-                        if (categoryListData[i].Id == arrCategorySelected[arrCategorySelected.size-1].Id){
+                        if (arrCategorySelected.size == 1) {
+                            arrCategorySelected.add(arrCategorySelected.size-1,CategoryListData("",0, UpdatedAt(0,0), "", 0, CreatedAt(0,0),"",0,0,false))
+                        }
+                        if (categoryListData[i].Id == arrCategorySelected[arrCategorySelected.size - 1].Id){
                             arrSelectedItems.clear()
                             arrSelectedItems.addAll(arrCategorySelected)
                         }
