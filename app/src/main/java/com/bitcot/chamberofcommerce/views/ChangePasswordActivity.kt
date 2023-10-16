@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
@@ -53,6 +55,51 @@ class ChangePasswordActivity : MyAppCompatActivity() {
             val intent = Intent(this,SignInActivity::class.java)
             startActivity(intent)
         }
+
+        binding.ivEye.setOnClickListener() {
+            if (binding.currentpasswordET.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                (binding.ivEye).setImageResource(R.drawable.baseline_visibility_24)
+                // Show Password
+                binding.currentpasswordET.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+
+            } else {
+                (binding.ivEye).setImageResource(R.drawable.baseline_visibility_off_24)
+                // Hide Password
+                binding.currentpasswordET.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.currentpasswordET.setSelection(binding.currentpasswordET.text.length);
+        }
+
+        binding.ivEye2.setOnClickListener() {
+            if (binding.passwordET.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                (binding.ivEye2).setImageResource(R.drawable.baseline_visibility_24)
+                // Show Password
+                binding.passwordET.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+            } else {
+                (binding.ivEye2).setImageResource(R.drawable.baseline_visibility_off_24)
+                // Hide Password
+                binding.passwordET.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.passwordET.setSelection(binding.passwordET.text.length);
+        }
+        binding.ivEye3.setOnClickListener() {
+            if (binding.confirmPasswordET.transformationMethod == PasswordTransformationMethod.getInstance()) {
+                (binding.ivEye3).setImageResource(R.drawable.baseline_visibility_24)
+                // Show Password
+                binding.confirmPasswordET.transformationMethod =
+                    HideReturnsTransformationMethod.getInstance()
+            } else {
+                (binding.ivEye3).setImageResource(R.drawable.baseline_visibility_off_24)
+                // Hide Password
+                binding.confirmPasswordET.transformationMethod =
+                    PasswordTransformationMethod.getInstance()
+            }
+            binding.confirmPasswordET.setSelection(binding.confirmPasswordET.text.length);
+        }
     }
 
     fun validate(): Boolean {
@@ -92,7 +139,7 @@ class ChangePasswordActivity : MyAppCompatActivity() {
         if (binding.passwordET.text.toString() != binding.confirmPasswordET.text.toString()) {
 //            binding.text2.visibility = View.INVISIBLE
             formOk = false
-            showSnackbar("Password and Confirm password should same")
+            showSnackbar("Password and Confirm password should be same")
         }
 
         if (!formOk)
