@@ -144,7 +144,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             if (categoryList != null) {
                 arrCategoryList.clear()
                 // Add a default "Select Category" item to the list
-                arrCategoryList.add(CategoryListData("Select Category", "0"))
+                arrCategoryList.add(CategoryListData("Select Category", 0))
                 arrCategoryList.addAll(categoryList)
 
                 categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)

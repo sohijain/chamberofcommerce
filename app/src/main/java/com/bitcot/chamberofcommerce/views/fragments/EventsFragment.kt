@@ -179,12 +179,12 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 startActivity(intent)
 
             }
-
         })
         binding.recentSearchRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
             binding.headerLL.ivAdd.visibility = View.VISIBLE
+            binding.headerLL.ivCalendar.visibility = View.VISIBLE
             binding.headerLL.ivAdd.setOnClickListener {
                 val intent = Intent(activity, CreateEventActivity::class.java)
                 startActivity(intent)
@@ -192,6 +192,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
         }else{
             binding.headerLL.ivAdd.visibility = View.GONE
+            binding.headerLL.ivCalendar.visibility = View.GONE
         }
 
 /*
@@ -199,8 +200,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             onItemClick.onBackClick()
         }
 */
-        binding.headerLL.ivBack.visibility = View.VISIBLE
-        binding.headerLL.ivBack.setOnClickListener {
+        binding.headerLL.ivCalendar.setOnClickListener {
             val calendar = Calendar.getInstance()
             val currentYear = calendar.get(Calendar.YEAR)
             val currentMonth = calendar.get(Calendar.MONTH)
