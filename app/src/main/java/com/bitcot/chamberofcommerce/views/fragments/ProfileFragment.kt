@@ -19,6 +19,7 @@ import com.bitcot.chamberofcommerce.databinding.FragmentProfileBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.LoginData
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
+import com.bitcot.chamberofcommerce.viewmodel.LogOutViewModel
 import com.bitcot.chamberofcommerce.views.AboutUsActivity
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.ChangePasswordActivity
@@ -39,16 +40,43 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         ViewModelProvider(this).get(GetUserViewModel::class.java)
     }
 
+    val logOutViewModel: LogOutViewModel by lazy {
+        ViewModelProvider(this).get(LogOutViewModel::class.java)
+    }
+
     override fun onErrorCalled(it: String?) {
         TODO("Not yet implemented")
     }
 
+    override fun onResume() {
+        super.onResume()
+        logOutViewModel.logOutLiveData.observe(this) {
+            Log.d(TAG, "initObservers: logOutLiveData 2")
+            /*context?.let { it1 -> SharedPrefManager.getInstance(it1).clearPreference(KBConstants.USER) }
+            val intent = Intent(requireContext(), MainActivity::class.java)
+            startActivity(intent)
+            requireActivity().finishAffinity()*/
+        }
+    }
+
     override fun initObservers() {
-        viewModel.getUserLiveData.observe(this, {
+        viewModel.getUserLiveData.observe(this) {
             val gson = Gson()
             val user = gson.toJson(it)
             SharedPrefManager.getInstance(requireActivity()).setPreference(KBConstants.USER, user)
-        })
+        }
+
+        logOutViewModel.logOutLiveData.observe(this) {
+            if (it != null) {
+                Log.d(TAG, "initObservers: logOutLiveData")
+                context?.let { it1 ->
+                    SharedPrefManager.getInstance(it1).clearPreference(KBConstants.USER)
+                }
+                val intent = Intent(requireContext(), MainActivity::class.java)
+                startActivity(intent)
+                requireActivity().finishAffinity()
+            }
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -149,18 +177,10 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         val btncancel = popupView.findViewById<Button>(R.id.btn_cancel)
         val alertDialog = alertDialogBuilder.create()
         btnlogout.setOnClickListener {
-            SharedPrefManager.getInstance(context).clearPreference(KBConstants.USER)
-            requireActivity().finishAffinity()
-            val intent = Intent(requireContext(), MainActivity::class.java)
-            startActivity(intent)
-
+            logOutViewModel.logOut()
         }
         btncancel.setOnClickListener {
             alertDialog.dismiss()
-//            val transaction = supportFragmentManager.beginTransaction()
-//            transaction.replace(R.id.fragment_container, ProfileFragment())
-//            transaction.addToBackStack(null) // Optional: Allows you to navigate back to the previous fragment
-//            transaction.commit()
         }
 
         alertDialog.show()

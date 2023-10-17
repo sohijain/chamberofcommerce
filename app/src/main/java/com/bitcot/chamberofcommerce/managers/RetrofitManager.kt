@@ -151,6 +151,11 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                     ContactUsApiResponse::class.java,
                     ContactUsApiResponse.ContactUsApiDeserializer()
                 )
+                .registerTypeAdapter(
+                    LogoutApiResponse::class.java,
+                    LogoutApiResponse.LogoutApiDeserializer()
+                )
+
                 .create()
 
             retrofit = Retrofit.Builder()
@@ -232,6 +237,12 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
             initManager(applicationContext)
         }
         return retrofit?.create(ContactUsApi::class.java)
+    }
+    fun getLogOutApi(): AuthApi? {
+        if (retrofit == null) {
+            initManager(applicationContext)
+        }
+        return retrofit?.create(AuthApi::class.java)
     }
 
 
