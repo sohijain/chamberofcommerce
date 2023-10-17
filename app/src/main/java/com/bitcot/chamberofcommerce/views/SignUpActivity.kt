@@ -1,24 +1,17 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.app.AlertDialog
-import android.app.Dialog
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
-import android.util.Patterns
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
-import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
-import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySignUpBinding

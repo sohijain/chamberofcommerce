@@ -165,20 +165,22 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.VERTICAL, false
         )
-        adapter = EventsLIstAdapter(object : EventsLIstAdapter.OnItemClickListener {
+        adapter = context?.let {
+            EventsLIstAdapter(it,object : EventsLIstAdapter.OnItemClickListener {
 
-            override fun itemClick(position: Int, data: BusinessMarketingListData) {
-                val intent = Intent(activity, EventDetailActivity::class.java)
-                intent.putExtra("category_name", category)
-                intent.putExtra("description", description)
-                intent.putExtra("businessData", data)
-                intent.putExtra("eventId",data.id)
-                intent.putExtra("eventUserId",data.userId)
-                startActivity(intent)
+                override fun itemClick(position: Int, data: BusinessMarketingListData) {
+                    val intent = Intent(activity, EventDetailActivity::class.java)
+                    intent.putExtra("category_name", category)
+                    intent.putExtra("description", description)
+                    intent.putExtra("businessData", data)
+                    intent.putExtra("eventId", data.id)
+                    intent.putExtra("eventUserId", data.userId)
+                    startActivity(intent)
 
-            }
+                }
 
-        })
+            })
+        }
         binding.recentSearchRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
