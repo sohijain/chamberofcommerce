@@ -1,60 +1,67 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.content.ContentValues
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.adapters.MemberBenefitsAdapter
+import com.bitcot.chamberofcommerce.databinding.FragmentMonthlyYearlyBinding
+import com.bitcot.chamberofcommerce.models.gson.PlanPointsDataList
+import com.bitcot.chamberofcommerce.viewmodel.MemberBenefitsViewModel
+import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [MonthlyYearlyFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class MonthlyYearlyFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    var planPoints: ArrayList<PlanPointsDataList> = ArrayList()
+    var adapter: MemberBenefitsAdapter? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+
+    private val binding by viewBinding(FragmentMonthlyYearlyBinding::bind)
+
+    val ViewModel: MemberBenefitsViewModel by lazy {
+        ViewModelProvider(this).get(MemberBenefitsViewModel::class.java)
+    }
+
+    override fun onErrorCalled(it: String?) {
+        showSnackbar(it!!)
+    }
+
+    override fun initObservers() {
+
+        ViewModel.memberBenefitsListingLiveData.observe(this) { memberBenefitsList ->
+            val communityBusinessTierPlan =
+                memberBenefitsList.filter { it.title == "Premium Business Advantage" }
+            Log.d(ContentValues.TAG, "Received ${memberBenefitsList.size} items")
+            adapter?.updateBusinessList(memberBenefitsList.get(0).plan_points)
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_monthly_yearly, container, false)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setUpLoader(ViewModel)
+        iniViews()
+
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment MonthlyYearlyFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            MonthlyYearlyFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    fun iniViews(){
+
+        ViewModel.getMemberBenefitsListing()
+
+        adapter = MemberBenefitsAdapter(requireContext(), planPoints)
+        binding.recyclerview.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        binding.recyclerview.adapter = adapter
+
+
+
+
     }
+
 }

@@ -9,6 +9,7 @@ import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
 import com.bitcot.chamberofcommerce.models.EventDetailApiResponse
+import com.bitcot.chamberofcommerce.models.MemberBenefitsListApiResponse
 import com.bitcot.chamberofcommerce.models.MyBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.MyEventApiResponse
 import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
@@ -75,5 +76,9 @@ interface BusinessApi {
 
     @PUT("business-marketing/{id}/interested")
     suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
+
+    @GET("membership/benefits-plan?limit=1000")
+    suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
+
 
 }

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/working_time"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardCornerRadius="@dimen/size_10"
+    app:cardElevation="@dimen/margin_6x"
+    app:strokeWidth="@dimen/height_2x"
+    app:layout_constraintTop_toBottomOf="@+id/title"
+    android:layout_marginTop="@dimen/margin_5x">
+
+    <ImageView
+        android:id="@+id/DotOne"
+        android:layout_width="@dimen/width_5x"
+        android:layout_height="@dimen/height_5x"
+        android:background="@drawable/dot"
+        android:layout_marginTop="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:layout_marginStart="@dimen/margin_15x"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+
+    <TextView
+        android:id="@+id/tvWantsAds"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:drawablePadding="@dimen/margin_20x"
+        android:padding="@dimen/height_10x"
+        android:text="@string/want_ads"
+        android:textColor="@color/white"
+        android:layout_marginTop="@dimen/margin_2x"
+        app:layout_constraintStart_toEndOf="@+id/DotOne"
+        app:layout_constraintTop_toTopOf="parent"
+        android:fontFamily="@font/outfit"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

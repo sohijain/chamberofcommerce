@@ -14,7 +14,6 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryDropDownAdapter
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
-import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -23,7 +22,6 @@ import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
-import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
