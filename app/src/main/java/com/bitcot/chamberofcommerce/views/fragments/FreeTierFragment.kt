@@ -29,17 +29,20 @@ class FreeTierFragment : MyBaseFragment(R.layout.fragment_free_tier) {
     }
 
     override fun onErrorCalled(it: String?) {
-       showSnackbar(it!!)
+        showSnackbar(it!!)
     }
 
     override fun initObservers() {
 
         ViewModel.memberBenefitsListingLiveData.observe(this) { memberBenefitsList ->
-            val communityBusinessTierPlan =
-                memberBenefitsList.filter { it.title == "Community Business Tier" }
-            Log.d(ContentValues.TAG, "Received ${memberBenefitsList.size} items")
-            adapter?.updateBusinessList(memberBenefitsList.get(0).plan_points)
+            for (i in 0 until memberBenefitsList.size) {
+                if (memberBenefitsList.get(i).title == "Community Business Tier") {
+                    adapter?.updateBusinessList(memberBenefitsList.get(i).plan_points)
+                }
+
+            }
         }
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -49,7 +52,7 @@ class FreeTierFragment : MyBaseFragment(R.layout.fragment_free_tier) {
 
     }
 
-    fun iniViews(){
+    fun iniViews() {
 
         ViewModel.getMemberBenefitsListing()
 
@@ -57,8 +60,6 @@ class FreeTierFragment : MyBaseFragment(R.layout.fragment_free_tier) {
         binding.recyclerview.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recyclerview.adapter = adapter
-
-
 
 
     }

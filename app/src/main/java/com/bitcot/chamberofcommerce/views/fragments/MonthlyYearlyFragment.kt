@@ -36,10 +36,11 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
     override fun initObservers() {
 
         ViewModel.memberBenefitsListingLiveData.observe(this) { memberBenefitsList ->
-            val communityBusinessTierPlan =
-                memberBenefitsList.filter { it.title == "Premium Business Advantage" }
-            Log.d(ContentValues.TAG, "Received ${memberBenefitsList.size} items")
-            adapter?.updateBusinessList(memberBenefitsList.get(0).plan_points)
+            for (i in 0 until memberBenefitsList.size) {
+                if (memberBenefitsList.get(i).title == "Premium Business Advantage") {
+                    adapter?.updateBusinessList(memberBenefitsList.get(i).plan_points)
+                }
+            }
         }
     }
 

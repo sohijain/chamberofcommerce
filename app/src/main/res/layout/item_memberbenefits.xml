@@ -6,11 +6,9 @@
     android:id="@+id/working_time"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="@dimen/size_10"
     app:cardElevation="@dimen/margin_6x"
     app:strokeWidth="@dimen/height_2x"
-    app:layout_constraintTop_toBottomOf="@+id/title"
-    android:layout_marginTop="@dimen/margin_5x">
+    app:layout_constraintTop_toBottomOf="@+id/title">
 
     <ImageView
         android:id="@+id/DotOne"
