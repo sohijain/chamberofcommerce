@@ -370,7 +370,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     private fun showSelectedList() {
         showProgress()
         Log.d(TAG, "businessTypeNameeee : $selectedItemId")
-        if(listingArrayList!!.size>0){
+        if(listingArrayList!=null && listingArrayList!!.size>0){
             for (i in 0 until listingArrayList!!.size) {
                 if (listingArrayList!!.get(i)._id.equals(selectedItemId)) {
                     selectedIndex = i
