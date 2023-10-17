@@ -63,6 +63,10 @@ class BusinessListApiResponse : BaseApiResponse() {
             if (jsonObject.has("messages")) {
                 businessListApi.messages = jsonObject.get("messages").asString
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                businessListApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
 
 
 

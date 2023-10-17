@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.managers
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.SharedPreferences
+import com.bitcot.chamberofcommerce.constants.KBConstants
 
 class SharedPrefManager(context: Context) : ContextWrapper(context) {
 
@@ -15,6 +16,9 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
         fun getInstance(context: Context): SharedPrefManager {
             if (!isInitialized) {
                 isInitialized = true
+                initManager(context)
+            }
+            if(INSTANCE==null){
                 initManager(context)
             }
             return INSTANCE;
@@ -119,6 +123,10 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
         val editor = sharedPreferences.edit()
         editor.clear()
         editor.apply()
+    }
+    // Save the token to SharedPreferences
+    fun saveAuthToken(token: String) {
+        sharedPreferences.edit().putString(KBConstants.AUTH_TOKEN, token).apply()
     }
 
 }
