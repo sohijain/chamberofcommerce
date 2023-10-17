@@ -29,15 +29,13 @@ class ChangePasswordActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(viewModel)
         initViews()
-
-
     }
 
     override fun initObservers() {
-        viewModel.changepasswordLiveData.observe(this, {
+        viewModel.changepasswordLiveData.observe(this) {
             val intent = Intent(this, PasswordResetActivity::class.java)
             startActivity(intent)
-        })
+        }
     }
 
     override fun onErrorCalled(it: String?) {
