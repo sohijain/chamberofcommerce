@@ -45,7 +45,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
     }
 
     override fun onResume() {
