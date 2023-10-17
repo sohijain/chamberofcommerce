@@ -153,17 +153,21 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
 
 
-        businessListAdapter?.onConnected = { position, id , userId->
+        businessListAdapter?. onConnected = { position, id , userId,qr,name->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             intent.putExtra("userid", userId)
+            intent.putExtra("qr_code",qr)
+            intent.putExtra("name",name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
-        adapter?.onConnected = { position, id , userId->
+        adapter?.onConnected = { position, id , userId,qr,name->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             intent.putExtra("userid", userId)
+            intent.putExtra("qr_code",qr)
+            intent.putExtra("name",name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }

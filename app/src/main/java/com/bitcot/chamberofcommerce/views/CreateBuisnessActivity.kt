@@ -347,6 +347,24 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             showSelectedList()
         }
 
+        if (obj.businessTypeName != null && obj.businessTypeName != "") {
+            selectedItemId = obj.businessTypeId.toString()
+        }
+
+        if (obj.country != null && obj.country != "") {
+            selectedCountry = obj.country.toString()
+        }
+        if (obj.zipcode != null && obj.zipcode != "") {
+            selectedZipCOde = obj.zipcode.toString()
+        }
+
+        if (obj.latitude != null && obj.latitude != "") {
+            selectedLat = obj.latitude?.toDouble()
+        }
+        if (obj.longitude != null && obj.longitude != "") {
+            selectedLng = obj.longitude?.toDouble()
+        }
+
     }
 
     private fun showSelectedList() {
@@ -364,7 +382,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
         if (selectedIndex != -1) {
             binding.spinnerTypeListing.setSelection(selectedIndex!!)
-        } else {
+        }else {
             // Handle the case when the selected item is not found in the list.
             // You might want to log an error or take appropriate action.
             Log.e(TAG, "Selected item with ID $selectedItemId not found in the list.")

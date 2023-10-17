@@ -154,6 +154,9 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                 .registerTypeAdapter(
                     LogoutApiResponse::class.java,
                     LogoutApiResponse.LogoutApiDeserializer()
+                ).registerTypeAdapter(
+                    MemberBenefitsListApiResponse::class.java,
+                    MemberBenefitsListApiResponse.MemberbenefitsListApiResponseDeserializer()
                 )
 
                 .create()

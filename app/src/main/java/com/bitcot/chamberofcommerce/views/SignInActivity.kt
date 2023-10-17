@@ -107,7 +107,13 @@ class SignInActivity : MyAppCompatActivity() {
 
 
     private fun isValidate(): Boolean {
-        if (binding.edtEmail.text.toString().isEmpty()) {
+        if (binding.edtEmail.text.toString().isEmpty() && binding.edtPassword.text.toString().isEmpty()) {
+            binding.emailErrorTV.text = "required"
+            binding.passwordErrorTV.text = "required"
+            binding.emailErrorTV.visibility = View.VISIBLE
+            binding.passwordErrorTV.visibility = View.VISIBLE
+            return false
+        } else if (binding.edtEmail.text.toString().isEmpty()) {
             binding.emailErrorTV.text = "required"
             binding.emailErrorTV.visibility = View.VISIBLE
             return false
@@ -130,6 +136,8 @@ class SignInActivity : MyAppCompatActivity() {
             return true
         }
     }
+
+
 
     private fun isValidEmail(email: String): Boolean {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches()

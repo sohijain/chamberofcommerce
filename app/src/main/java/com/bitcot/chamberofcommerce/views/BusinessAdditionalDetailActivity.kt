@@ -83,10 +83,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var zipcode: String
     lateinit var country: String
     lateinit var website: String
-    lateinit var LinkedInid: String
-    lateinit var Facebookid: String
-    lateinit var Twitterid: String
-    lateinit var Instagramid: String
+    private var LinkedInid: String ?= ""
+    private var Facebookid: String ?= ""
+    private var Twitterid: String ?= ""
+    private var Instagramid: String ?= ""
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
     var dialog: BottomSheetDialog? = null
@@ -846,7 +846,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             binding.fullvideoIV.visibility = View.VISIBLE
                             binding.closeIV.visibility = View.VISIBLE
                             binding.fullvideoIV.setVideoURI(videoUri)
-                            binding.fullvideoIV.pause()
+                            binding.fullvideoIV.start()
 
                             FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
@@ -1050,10 +1050,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("about_company", "")
 
         val categoryArray = JSONArray()
-        for (i in 0 until categoryListData.size) {
+        for (i in 0 until selectedItemsList.size) {
             val category = JSONObject()
-            category.put("id", categoryListData[i].Id)
-            category.put("name", categoryListData[i].name)
+            category.put("id", selectedItemsList[i].Id)
+            category.put("name", selectedItemsList[i].name)
             categoryArray.put(category)
         }
 

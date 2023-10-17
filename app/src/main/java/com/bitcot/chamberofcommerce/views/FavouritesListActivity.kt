@@ -95,9 +95,12 @@ class FavouritesListActivity : MyAppCompatActivity() {
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)
 
-        adapters?.onConnected = { position, id ->
+        adapters?.onConnected = { position, id, userId,qr,name ->
             val intent = Intent(this, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
+            intent.putExtra("userid", userId)
+            intent.putExtra("qr_code",qr)
+            intent.putExtra("name",name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }

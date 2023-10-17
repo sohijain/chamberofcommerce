@@ -12,6 +12,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
+import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.KBConstants
@@ -149,6 +150,11 @@ class EditProfileActivity : MyAppCompatActivity() {
         if (obj.email != null && obj.email != "") {
             binding.edtEmail.setText(obj.email)
         }
+        if (!obj.profile.isNullOrEmpty() && obj.profile != null && obj.profile!!.isNotEmpty()) {
+            binding.profileIV.load(obj.profile)
+        } else {
+            binding.profileIV.load(R.drawable.imageprofile)
+        }
     }
 
 
@@ -167,11 +173,13 @@ class EditProfileActivity : MyAppCompatActivity() {
                         binding.profileIV.setImageBitmap(photo)
                         FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
+                                hideLoader()
                                 uploadedImageUrl = downloadUrl
                                 Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
+                                hideLoader()
                                 Log.d(
                                     TAG,
                                     "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
@@ -179,6 +187,8 @@ class EditProfileActivity : MyAppCompatActivity() {
                             }
 
                         }).uploadImage(imageUri, imageName)
+
+                        showLoader()
                     }
                 }
             } else if (requestCode == GALLERY_REQUEST) {
@@ -198,11 +208,13 @@ class EditProfileActivity : MyAppCompatActivity() {
                             binding.profileIV.setImageBitmap(selectedImage)
                             FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
+                                    hideLoader()
                                     uploadedImageUrl = downloadUrl
                                     Log.d(TAG, "onSuccessListener: gallery::::$uploadedImageUrl")
                                 }
 
                                 override fun onFailureListener(exceptionMessage: String?) {
+                                    hideLoader()
                                     Log.d(
                                         TAG,
                                         "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
@@ -210,6 +222,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                                 }
 
                             }).uploadImage(imageUri, imageName)
+                            showLoader()
                         }
                     }
                 } catch (e: Exception) {
@@ -217,6 +230,18 @@ class EditProfileActivity : MyAppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun showLoader() {
+        // Implement your logic to show the loader here
+        // For example, you can show a ProgressBar or a loading dialog
+        binding.profileProgressBar.visibility = View.VISIBLE
+    }
+
+    // Function to hide the loader
+    private fun hideLoader() {
+        // Implement your logic to hide the loader here
+        binding.profileProgressBar.visibility = View.GONE
     }
 
 }
