@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.viewmodel
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
@@ -39,6 +40,7 @@ class LoginViewModel(application: Application) : MyBaseViewModel(application){
                             .setPreference(Constants.HAS_OWN_BUSINESS, true)
                     }
                     SharedPrefManager.getInstance(getApplication()).setPreference(KBConstants.AUTH_TOKEN, loginData.access_token)
+                    Log.i(TAG,"token..."+loginData.access_token)
                     loginLiveData.postValue(true)
                 }catch (e: Exception) {
                     errorLiveData.postValue("Invalid User Credentials")

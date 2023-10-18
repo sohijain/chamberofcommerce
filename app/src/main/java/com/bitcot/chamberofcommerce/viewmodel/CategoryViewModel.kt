@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessTypeListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
@@ -31,6 +32,10 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
                     errorLiveData.postValue(apiResponse.messages)
                 }
             }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
+            }
             isLoading.postValue(LoaderStatus.success)
         }
     }
@@ -52,6 +57,10 @@ class CategoryViewModel(application: Application) : MyBaseViewModel(application)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
+            }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
             }
             isLoading.postValue(LoaderStatus.success)
         }

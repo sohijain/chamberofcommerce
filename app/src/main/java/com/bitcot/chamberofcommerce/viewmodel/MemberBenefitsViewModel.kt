@@ -4,15 +4,17 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.MemberBenefitsDataList
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-class MemberBenefitsViewModel(application: Application): MyBaseViewModel(application) {
+class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(application) {
 
-    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> = MutableLiveData()
+    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> =
+        MutableLiveData()
 
     fun getMemberBenefitsListing() {
         CoroutineScope(exceptionHandler).launch {
@@ -27,6 +29,10 @@ class MemberBenefitsViewModel(application: Application): MyBaseViewModel(applica
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
+            }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
             }
             isLoading.postValue(LoaderStatus.success)
         }
