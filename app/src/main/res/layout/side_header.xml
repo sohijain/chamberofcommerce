@@ -33,6 +33,18 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
+        android:id="@+id/ivCalendar"
+        android:layout_width="@dimen/width_20x"
+        android:layout_height="@dimen/height_20x"
+        android:layout_marginEnd="@dimen/margin_10x"
+        android:src="@drawable/calendarevents"
+        app:layout_constraintEnd_toStartOf="@id/ivAdd"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:visibility="gone"
+        />
+
+    <ImageView
         android:id="@+id/ivAdd"
         android:layout_width="@dimen/width_20x"
         android:layout_height="@dimen/height_20x"

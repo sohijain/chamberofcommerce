@@ -289,13 +289,13 @@
 
             <TextView
                 android:id="@+id/placeTV"
-                android:layout_width="@dimen/width_150x"
-                android:layout_height="@dimen/height_100x"
+                android:layout_width="@dimen/width_180x"
+                android:layout_height="@dimen/height_120x"
                 android:layout_marginStart="@dimen/margin_40x"
                 android:layout_marginTop="@dimen/margin_10x"
                 android:fontFamily="@font/outfit"
                 android:gravity="center_vertical"
-                android:text="place"
+                android:text="@string/place"
                 app:layout_constraintStart_toStartOf="@id/locationIV"
                 app:layout_constraintTop_toTopOf="@id/view2"
                 app:layout_constraintBottom_toTopOf="@id/view3"
@@ -306,8 +306,7 @@
             <ImageView
                 android:id="@+id/mapIV"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/height_80x"
-                android:layout_marginEnd="@dimen/margin_10x"
+                android:layout_height="wrap_content"
                 android:src="@drawable/maps"
                 app:layout_constraintBottom_toBottomOf="@id/view3"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -378,7 +377,6 @@
 
             </ImageView>
 
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/workingdayslRV"
                 android:layout_width="match_parent"
@@ -445,11 +443,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="B"
+                        android:layout_gravity="center"
                         android:textColor="@color/white"
                         android:textStyle="bold"
                         android:textSize="20sp"
-                        android:layout_marginStart="@dimen/margin_15x"
-                        android:layout_marginTop="@dimen/margin_6x"
                         android:fontFamily="@font/outfit">
 
                     </TextView>

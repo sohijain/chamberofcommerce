@@ -1,6 +1,5 @@
 package com.bitcot.chamberofcommerce.adapters
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 
-class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>) :
+class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>, private val listener: onItemRemoveClickListener) :
     RecyclerView.Adapter<SelectedItemsAdapter.ViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -20,19 +19,20 @@ class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        if (items[position].isSelected == true) {
+       // if (items[position].isSelected == true) {
             //items[position].name?.let { holder.bind(it) }
             holder.selectedItemTextView.text = items[position].name
 
             holder.selectedItemTextView.visibility = View.VISIBLE
             holder.ivClose.visibility = View.VISIBLE
-        } else {
+        /*} else {
             holder.selectedItemTextView.visibility = View.GONE
             holder.ivClose.visibility = View.GONE
         }
-
+*/
         holder.ivClose.setOnClickListener {
             if (position != RecyclerView.NO_POSITION) {
+                listener.onRemove(items[position])
                 items.removeAt(position)
                 notifyItemRemoved(position)
             }
@@ -51,13 +51,21 @@ class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>) :
             selectedItemTextView.text = item
 
             // Handle close icon click to remove the item
+/*
             ivClose.setOnClickListener {
                 val position = adapterPosition
                 if (position != RecyclerView.NO_POSITION) {
                     items.removeAt(position)
+                    listener.onRemove(items[position])
                     notifyItemRemoved(position)
                 }
             }
+*/
         }
     }
+
+    public interface onItemRemoveClickListener {
+        fun onRemove(categoryListData: CategoryListData)
+    }
+
 }
