@@ -1,22 +1,25 @@
 package com.bitcot.chamberofcommerce.views
 
-import android.app.ProgressDialog
 import android.content.Context
 import android.net.Uri
-import android.util.Log
+import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.google.firebase.storage.FirebaseStorage
 import com.google.firebase.storage.StorageReference
 import com.google.firebase.storage.UploadTask
-import java.util.Date
 
-class FirebaseStorageManager(val onFireStoreImageUploadingListener: OnFireStoreImageUploadingListener) {
+class FirebaseStorageManager(val context: Context,val onFireStoreImageUploadingListener: OnFireStoreImageUploadingListener) {
     private val TAG = FirebaseStorageManager::class.java.simpleName
 
     private val mStorageRef: StorageReference = FirebaseStorage.getInstance().reference
     private var downloadUrl: String? = ""
 
-    fun uploadImage(imageFileUri: Uri, imageName: String) {
-        val fileReference = mStorageRef.child("business_logo/$imageName")
+    val sharedPrefManager: SharedPrefManager
+        get() {
+            return SharedPrefManager.getInstance(context)
+        }
+    fun uploadProfileImage(imageFileUri: Uri, imageName: String) {
+        val fileReference = mStorageRef.child("public/user/profile/$imageName")
 
         val uploadTask: UploadTask = fileReference.putFile(imageFileUri)
 
@@ -29,21 +32,57 @@ class FirebaseStorageManager(val onFireStoreImageUploadingListener: OnFireStoreI
             onFireStoreImageUploadingListener.onFailureListener(exception.message)
         }
     }
-}
 
-class FirebaseStorageManagerProfile {
-    private val TAG = "FirebaseStorageManager"
+    fun uploadBusinessImage(imageFileUri: Uri, imageName: String) {
 
-    private val mStorageRef = FirebaseStorage.getInstance().reference
-    private lateinit var mProgressDialog: ProgressDialog
-    fun profileImage(context: Context, imageFileUri: Uri, imageName: String) {
-        mProgressDialog = ProgressDialog(context)
-        mProgressDialog.setMessage("Please wait, image being upload")
-        val uploadTask = mStorageRef.child("profile_image/$imageName").putFile(imageFileUri)
-        uploadTask.addOnSuccessListener {
-            Log.e("Frebase", "Image Upload success")
-        }.addOnFailureListener {
-            Log.e("Frebase", "Image Upload fail")
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val fileReference = mStorageRef.child("public/user/$UserId/business/$imageName")
+
+        val uploadTask: UploadTask = fileReference.putFile(imageFileUri)
+
+        uploadTask.addOnSuccessListener { taskSnapshot ->
+            fileReference.downloadUrl.addOnSuccessListener { uri ->
+                downloadUrl = uri.toString()
+                onFireStoreImageUploadingListener.onSuccessListener(downloadUrl)
+            }
+        }.addOnFailureListener { exception ->
+            onFireStoreImageUploadingListener.onFailureListener(exception.message)
+        }
+    }
+
+    fun uploadBusinessEventImage(imageFileUri: Uri, imageName: String) {
+
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val businessId = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
+        val fileReference = mStorageRef.child("public/user/$UserId/$businessId/offers/$imageName")
+
+        val uploadTask: UploadTask = fileReference.putFile(imageFileUri)
+
+        uploadTask.addOnSuccessListener { taskSnapshot ->
+            fileReference.downloadUrl.addOnSuccessListener { uri ->
+                downloadUrl = uri.toString()
+                onFireStoreImageUploadingListener.onSuccessListener(downloadUrl)
+            }
+        }.addOnFailureListener { exception ->
+            onFireStoreImageUploadingListener.onFailureListener(exception.message)
+        }
+    }
+
+    fun uploadBusinessOffersImage(imageFileUri: Uri, imageName: String) {
+
+        val UserId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+        val businessId = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
+        val fileReference = mStorageRef.child("public/user/$UserId/$businessId/offers/$imageName")
+
+        val uploadTask: UploadTask = fileReference.putFile(imageFileUri)
+
+        uploadTask.addOnSuccessListener { taskSnapshot ->
+            fileReference.downloadUrl.addOnSuccessListener { uri ->
+                downloadUrl = uri.toString()
+                onFireStoreImageUploadingListener.onSuccessListener(downloadUrl)
+            }
+        }.addOnFailureListener { exception ->
+            onFireStoreImageUploadingListener.onFailureListener(exception.message)
         }
     }
 }

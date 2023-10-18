@@ -783,8 +783,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     binding.fullimageIV.setImageURI(imageUri)
                                 }
                             }
-                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
+                                    hideLoader()
                                     when (selectedImage) {
                                         1 -> {
                                             selectedPhotoUrl = downloadUrl ?: ""
@@ -819,13 +820,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 }
 
                                 override fun onFailureListener(exceptionMessage: String?) {
+                                    hideLoader()
                                     Log.d(
                                         TAG,
                                         "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
                                     )
                                 }
 
-                            }).uploadImage(imageUri, imageName)
+                            }).uploadBusinessImage(imageUri, imageName)
+                            showLoader()
                         } else {
                             Log.e("Image Upload", "Invalid Image Name")
                         }
@@ -848,7 +851,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             binding.fullvideoIV.setVideoURI(videoUri)
                             binding.fullvideoIV.start()
 
-                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
                                     selectedVideoUrl = downloadUrl ?: ""
                                     arrPortfolio.add(
@@ -868,7 +871,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     )
                                 }
 
-                            }).uploadImage(videoUri, videoName)
+                            }).uploadBusinessImage(videoUri, videoName)
 
                             binding.fullvideoIV.setOnClickListener {
                                 // Start the full-screen video playback
@@ -1144,6 +1147,28 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
 
+    }
+
+    private fun showLoader() {
+        // Implement your logic to show the loader here
+        // For example, you can show a ProgressBar or a loading dialog
+        binding.profileProgressBar.visibility = View.VISIBLE
+    }
+
+    private fun hideLoader() {
+        // Implement your logic to hide the loader here
+        binding.profileProgressBar.visibility = View.GONE
+    }
+
+    private fun showLoaderLogo() {
+        // Implement your logic to show the loader here
+        // For example, you can show a ProgressBar or a loading dialog
+        binding.profileProgressBarTwo.visibility = View.VISIBLE
+    }
+
+    private fun hideLoaderLogo() {
+        // Implement your logic to hide the loader here
+        binding.profileProgressBarTwo.visibility = View.GONE
     }
 
 

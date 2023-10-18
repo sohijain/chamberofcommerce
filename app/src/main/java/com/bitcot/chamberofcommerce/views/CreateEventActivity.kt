@@ -411,7 +411,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                         binding.imageIV.visibility = View.GONE
                         binding.dragTV.visibility = View.GONE
                         binding.browerFileTV.visibility = View.INVISIBLE
-                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                        FirebaseStorageManager(this@CreateEventActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
                                 uploadedImageUrl = downloadUrl
                             }
@@ -423,7 +423,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                                 )
                             }
 
-                        }).uploadImage(imageUri, imageName)
+                        }).uploadBusinessEventImage(imageUri, imageName)
                     }
                 }
 
@@ -442,19 +442,22 @@ class CreateEventActivity : MyAppCompatActivity() {
                         binding.imageIV.visibility = View.GONE
                         binding.dragTV.visibility = View.GONE
                         binding.browerFileTV.visibility = View.INVISIBLE
-                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                        FirebaseStorageManager(this@CreateEventActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
+                                hideLoader()
                                 uploadedImageUrl = downloadUrl
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
+                                hideLoader()
                                 Log.d(
                                     TAG,
                                     "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
                                 )
                             }
 
-                        }).uploadImage(selectedImageUri, imageName)
+                        }).uploadBusinessEventImage(selectedImageUri, imageName)
+                        showLoader()
 
                     }
 
@@ -512,5 +515,15 @@ class CreateEventActivity : MyAppCompatActivity() {
         val regex = "^[A-Za-z\\s]{1,}[\\.]{0,1}[A-Za-z\\s]{0,}\$"
         return name.matches(Regex(regex))
     }
+    private fun showLoader() {
+        // Implement your logic to show the loader here
+        // For example, you can show a ProgressBar or a loading dialog
+        binding.profileProgressBar.visibility = View.VISIBLE
+    }
 
+    // Function to hide the loader
+    private fun hideLoader() {
+        // Implement your logic to hide the loader here
+        binding.profileProgressBar.visibility = View.GONE
+    }
 }

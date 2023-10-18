@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.app.DatePickerDialog
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -196,34 +197,30 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             binding.headerLL.ivCalendar.visibility = View.GONE
         }
 
-/*
-        binding.headerLL.ivBack.setOnClickListener {
-            onItemClick.onBackClick()
-        }
-*/
         binding.headerLL.ivCalendar.setOnClickListener {
-            val calendar = Calendar.getInstance()
-            val currentYear = calendar.get(Calendar.YEAR)
-            val currentMonth = calendar.get(Calendar.MONTH)
-            val builder = MonthPickerDialog.Builder(
-                requireActivity(),
-                MonthPickerDialog.OnDateSetListener { selectedMonth, selectedYear ->
-                    Log.i(TAG,"selectedYear..."+selectedYear+"...selectedMonth..."+selectedMonth)
 
-                    // Handle the selected year and month
-                    // Do something with selectedYear and selectedMonth
+            val currentDate = Calendar.getInstance()
+            val year = currentDate.get(Calendar.YEAR)
+            val month = currentDate.get(Calendar.MONTH)
+            val day = currentDate.get(Calendar.DAY_OF_MONTH)
+
+            val datePickerDialog = DatePickerDialog(
+                requireContext(),
+                { _, selectedYear, selectedMonth, selectedDay ->
+                    val selectedDate = Calendar.getInstance()
+                    selectedDate.set(selectedYear, selectedMonth, selectedDay)
+
+                    // Perform your logic with the selected date here
+
                 },
-                currentYear,
-                currentMonth
+                year,
+                month,
+                day
             )
+            datePickerDialog.datePicker.minDate = currentDate.timeInMillis
 
-            builder.setActivatedMonth(currentMonth)
-                .setMinYear(1900)
-                .setMaxYear(2100)
-                .setMonthRange(Calendar.JANUARY, Calendar.DECEMBER)
-               // .showMonthOnly()
-                .build()
-                .show()
+            datePickerDialog.show()
+
         }
     }
 
