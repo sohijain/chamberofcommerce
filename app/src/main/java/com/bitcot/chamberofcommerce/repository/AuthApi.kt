@@ -1,11 +1,7 @@
 package com.bitcot.chamberofcommerce.repository
 
 
-import com.bitcot.chamberofcommerce.models.ChangePasswordApiResponse
-import com.bitcot.chamberofcommerce.models.ForgotApiResponse
-import com.bitcot.chamberofcommerce.models.GetUserApiResponse
-import com.bitcot.chamberofcommerce.models.LoginApiResponse
-import com.bitcot.chamberofcommerce.models.LogoutApiResponse
+import com.bitcot.chamberofcommerce.models.*
 import com.google.gson.JsonObject
 import kotlinx.coroutines.Deferred
 import okhttp3.ResponseBody
@@ -29,6 +25,6 @@ interface AuthApi {
     suspend fun generateToken(@Body gsonObject: JsonObject): Response<GetUserApiResponse>
 
     @POST("auth/user/logout")
-    suspend fun logout(): Response<LogoutApiResponse>
+    suspend fun logout(): Response<BaseApiResponse>
 
 }

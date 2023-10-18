@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.models
 
 import com.bitcot.chamberofcommerce.helpers.JsonUtils
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
@@ -60,6 +61,11 @@ class BusinessMarketingListApiResponse : BaseApiResponse() {
             if (jsonObject?.has("messages") == true) {
                 businessListApi.messages = jsonObject.get("messages").asString
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                businessListApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
+
             return businessListApi
         }
 

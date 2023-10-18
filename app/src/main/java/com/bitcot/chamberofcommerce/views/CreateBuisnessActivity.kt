@@ -41,6 +41,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     var edit: Boolean = false
 
     val binding by viewBinding(ActivityCreateBuisnessBinding::inflate)
+    var selectedItemId: String = "";
 
     private val createViewModel: BusinessViewModel by lazy {
         ViewModelProvider(this)[BusinessViewModel::class.java]
@@ -68,7 +69,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
 
     }
 
-    var selectedItemId: String = "";
     var listingArrayList: ArrayList<BusinessTypeListData>? = null
     override fun initObservers() {
         createViewModel.BusniessTypeListLiveData.observe(this) {
@@ -103,6 +103,8 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                         // This method is called when nothing is selected. You can handle this case as needed.
                     }
                 }
+            Log.d(TAG, "businessTypeNameeee : $selectedItemId")
+
             if (selectedItemId != "") {
                 showSelectedList()
             }
@@ -339,7 +341,12 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         if (obj.website != null && obj.website != "") {
             binding.edtBusinessWebsite.setText(obj.website)
         }
-        Log.d(TAG,"businessTypeNameeee : ${obj.businessTypeName}")
+        if (obj.businessTypeId != null && obj.businessTypeId != "") {
+            Log.d(TAG, "businessTypeNameeee 1: $selectedItemId")
+            selectedItemId = obj.businessTypeId.toString()
+            showSelectedList()
+        }
+
         if (obj.businessTypeName != null && obj.businessTypeName != "") {
             selectedItemId = obj.businessTypeId.toString()
         }
@@ -361,10 +368,15 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     }
 
     private fun showSelectedList() {
-        for (i in 0 until listingArrayList!!.size) {
-            if (listingArrayList!!.get(i)._id.equals(selectedItemId)) {
-                selectedIndex = i
-                break
+        showProgress()
+        Log.d(TAG, "businessTypeNameeee : $selectedItemId")
+        if(listingArrayList!=null && listingArrayList!!.size>0){
+            for (i in 0 until listingArrayList!!.size) {
+                if (listingArrayList!!.get(i)._id.equals(selectedItemId)) {
+                    selectedIndex = i
+                    hideProgress()
+                    break
+                }
             }
         }
 

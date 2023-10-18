@@ -14,7 +14,6 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryDropDownAdapter
 import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
-import com.bitcot.chamberofcommerce.adapters.SpinnerAllCategories
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -23,7 +22,6 @@ import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
-import com.bitcot.chamberofcommerce.views.CreateOffersActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
@@ -179,12 +177,12 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 startActivity(intent)
 
             }
-
         })
         binding.recentSearchRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
             binding.headerLL.ivAdd.visibility = View.VISIBLE
+            binding.headerLL.ivCalendar.visibility = View.VISIBLE
             binding.headerLL.ivAdd.setOnClickListener {
                 val intent = Intent(activity, CreateEventActivity::class.java)
                 startActivity(intent)
@@ -192,6 +190,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
         }else{
             binding.headerLL.ivAdd.visibility = View.GONE
+            binding.headerLL.ivCalendar.visibility = View.GONE
         }
 
 /*
@@ -199,8 +198,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             onItemClick.onBackClick()
         }
 */
-        binding.headerLL.ivBack.visibility = View.VISIBLE
-        binding.headerLL.ivBack.setOnClickListener {
+        binding.headerLL.ivCalendar.setOnClickListener {
             val calendar = Calendar.getInstance()
             val currentYear = calendar.get(Calendar.YEAR)
             val currentMonth = calendar.get(Calendar.MONTH)

@@ -45,18 +45,10 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
     }
 
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
     }
 
     override fun onResume() {
         super.onResume()
-        logOutViewModel.logOutLiveData.observe(this) {
-            Log.d(TAG, "initObservers: logOutLiveData 2")
-            /*context?.let { it1 -> SharedPrefManager.getInstance(it1).clearPreference(KBConstants.USER) }
-            val intent = Intent(requireContext(), MainActivity::class.java)
-            startActivity(intent)
-            requireActivity().finishAffinity()*/
-        }
     }
 
     override fun initObservers() {
@@ -67,8 +59,9 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         }
 
         logOutViewModel.logOutLiveData.observe(this) {
+            Log.d(TAG, "initObservers: logOutLiveData")
+
             if (it != null) {
-                Log.d(TAG, "initObservers: logOutLiveData")
                 context?.let { it1 ->
                     SharedPrefManager.getInstance(it1).clearPreference(KBConstants.USER)
                 }
@@ -82,6 +75,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
+        setUpLoader(logOutViewModel)
 
     }
 

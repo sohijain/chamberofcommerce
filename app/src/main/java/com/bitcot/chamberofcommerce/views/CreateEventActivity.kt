@@ -6,13 +6,11 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
-import android.provider.MediaStore
 import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.DatePicker
 import android.widget.NumberPicker
-import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
 import android.widget.Toast
@@ -35,7 +33,6 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
-import com.bitcot.chamberofcommerce.views.fragments.EventsFragment
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.widget.Autocomplete
@@ -144,7 +141,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             if (categoryList != null) {
                 arrCategoryList.clear()
                 // Add a default "Select Category" item to the list
-                arrCategoryList.add(CategoryListData("Select Category", "0"))
+                arrCategoryList.add(CategoryListData("Select Category", 0))
                 arrCategoryList.addAll(categoryList)
 
                 categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)

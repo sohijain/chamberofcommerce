@@ -61,8 +61,6 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         var itemDateMonth: TextView
         var itemDate: TextView
 
-
-
         init {
             itemImage = itemView.findViewById(R.id.profileIV)
             itemTitle = itemView.findViewById(R.id.profileNameTV)

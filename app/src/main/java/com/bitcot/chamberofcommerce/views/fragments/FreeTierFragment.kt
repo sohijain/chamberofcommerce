@@ -1,50 +1,65 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
-import android.app.AlertDialog
-import android.content.Intent
+import android.content.ContentValues
 import android.os.Bundle
-import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
+import android.util.Log
 import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageButton
+import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
-import com.bitcot.chamberofcommerce.adapters.RecentSearchAdapter
-import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
-import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
+import com.bitcot.chamberofcommerce.adapters.MemberBenefitsAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentFreeTierBinding
-import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
-import com.bitcot.chamberofcommerce.views.CreateEventActivity
-import com.bitcot.chamberofcommerce.views.MyProfileActivity
+import com.bitcot.chamberofcommerce.models.gson.MemberBenefitsDataList
+import com.bitcot.chamberofcommerce.models.gson.PlanPointsDataList
+import com.bitcot.chamberofcommerce.viewmodel.MemberBenefitsViewModel
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
 class FreeTierFragment : MyBaseFragment(R.layout.fragment_free_tier) {
 
+    var planPoints: ArrayList<PlanPointsDataList> = ArrayList()
+    var adapter: MemberBenefitsAdapter? = null
+
 
     private val binding by viewBinding(FragmentFreeTierBinding::bind)
 
+    val ViewModel: MemberBenefitsViewModel by lazy {
+        ViewModelProvider(this).get(MemberBenefitsViewModel::class.java)
+    }
+
     override fun onErrorCalled(it: String?) {
-        TODO("Not yet implemented")
+        showSnackbar(it!!)
     }
 
     override fun initObservers() {
-        TODO("Not yet implemented")
+
+        ViewModel.memberBenefitsListingLiveData.observe(this) { memberBenefitsList ->
+            for (i in 0 until memberBenefitsList.size) {
+                if (memberBenefitsList.get(i).title == "Community Business Tier") {
+                    adapter?.updateBusinessList(memberBenefitsList.get(i).plan_points)
+                }
+
+            }
+        }
+
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpLoader(ViewModel)
         iniViews()
 
     }
 
-    fun iniViews(){
+    fun iniViews() {
 
+        ViewModel.getMemberBenefitsListing()
 
+        adapter = MemberBenefitsAdapter(requireContext(), planPoints)
+        binding.recyclerview.layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        binding.recyclerview.adapter = adapter
 
 
     }
