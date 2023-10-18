@@ -1,60 +1,96 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
+import android.app.Application
+import android.content.Context
 import android.os.Bundle
-import androidx.fragment.app.Fragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import com.aquaspy.crophesy.helpers.degates.viewBinding
 import android.view.ViewGroup
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.databinding.FragmentMonthlyYearlyBinding
+import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
+import com.stripe.stripeterminal.Terminal
+import com.stripe.stripeterminal.TerminalApplicationDelegate
+import com.stripe.stripeterminal.external.callable.ConnectionTokenCallback
+import com.stripe.stripeterminal.external.callable.ConnectionTokenProvider
+import com.stripe.stripeterminal.external.callable.TerminalListener
+import com.stripe.stripeterminal.external.models.ConnectionTokenException
+import com.stripe.stripeterminal.external.models.Reader
+import com.stripe.stripeterminal.log.LogLevel
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
-/**
- * A simple [Fragment] subclass.
- * Use the [MonthlyYearlyFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
-class MonthlyYearlyFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
+    val binding by viewBinding(FragmentMonthlyYearlyBinding::bind)
+    private var mCtx: Context? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        try {
+            mCtx = context
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
+    }
+
+    override fun onErrorCalled(it: String?) {
+    }
+
+    override fun initObservers() {
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_monthly_yearly, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment MonthlyYearlyFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            MonthlyYearlyFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        init()
+    }
+
+    private fun init() {
+        binding.tvReferral.setOnClickListener {
+            val listener = object : TerminalListener {
+                override fun onUnexpectedReaderDisconnect(reader: Reader) {
+                    Log.d(TAG, "onUnexpectedReaderDisconnect: ${reader.toString()}")
                 }
             }
+
+            val logLevel = LogLevel.VERBOSE
+
+            val tokenProvider = TokenProvider()
+
+            if (!Terminal.isInitialized()) {
+                Terminal.initTerminal(mCtx!!, logLevel, tokenProvider, listener)
+            }
+
+            Terminal.getInstance()
+        }
     }
+
+    class TokenProvider : ConnectionTokenProvider {
+        override fun fetchConnectionToken(callback: ConnectionTokenCallback) {
+            try {
+                val secretToken = ""
+                callback.onSuccess(secretToken)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                callback.onFailure(
+                    ConnectionTokenException("Failed to fetch connection token", e)
+                )
+            }
+        }
+    }
+
+    class StripeTerminalApplication : Application() {
+        override fun onCreate() {
+            super.onCreate()
+            TerminalApplicationDelegate.onCreate(this)
+        }
+    }
+
 }

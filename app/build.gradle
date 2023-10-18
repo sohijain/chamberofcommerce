@@ -201,4 +201,9 @@ dependencies {
 
     implementation 'com.github.bumptech.glide:glide:4.16.0'
 
+    /** Stripe Payment*/
+    implementation "com.stripe:stripeterminal:3.1.0"
+    implementation "com.stripe:stripe-android:20.25.2"
+
+
 }

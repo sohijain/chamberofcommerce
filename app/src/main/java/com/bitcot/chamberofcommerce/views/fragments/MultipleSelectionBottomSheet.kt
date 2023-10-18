@@ -49,7 +49,7 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
                 override fun onItemClick(arrCategorySelected: ArrayList<CategoryListData>) {
                     for (i in 0 until categoryListData.size) {
                         if (arrCategorySelected.size == 1) {
-                            arrCategorySelected.add(arrCategorySelected.size-1,CategoryListData("",0, UpdatedAt(0,0), "", 0, CreatedAt(0,0),"",0,0,false))
+                            arrCategorySelected.add(arrCategorySelected.size-1,CategoryListData("","", UpdatedAt(0,0), "", 0, CreatedAt(0,0),"",0,0,false))
                         }
                         if (categoryListData[i].Id == arrCategorySelected[arrCategorySelected.size - 1].Id){
                             arrSelectedItems.clear()
