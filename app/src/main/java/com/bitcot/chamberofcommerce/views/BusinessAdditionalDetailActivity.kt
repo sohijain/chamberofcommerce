@@ -78,10 +78,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     lateinit var zipcode: String
     lateinit var country: String
     lateinit var website: String
-    private var LinkedInid: String ?= ""
-    private var Facebookid: String ?= ""
-    private var Twitterid: String ?= ""
-    private var Instagramid: String ?= ""
+    private var LinkedInid: String? = ""
+    private var Facebookid: String? = ""
+    private var Twitterid: String? = ""
+    private var Instagramid: String? = ""
     val isAvailable = IntArray(7) { 0 }
     lateinit var listingId: String
     var dialog: BottomSheetDialog? = null
@@ -95,6 +95,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
     private var arrPortfolio: ArrayList<PortfolioData> = ArrayList()
+    var order:Int = 0
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -184,7 +185,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             category.isSelected = false
                             break
                         }
-                       // categoryListData.notify()
+                        // categoryListData.notify()
                     }
 
 /*
@@ -428,53 +429,85 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private fun updateDayButtonColors() {
         binding.checkbox.isChecked = false
+        binding.timePicker.text = ""
+        binding.timePickerTo.text = ""
+        binding.timePicker.setHint("Time")
+        binding.timePickerTo.setHint("Time")
         when (selectedDay) {
             "Monday" -> {
 
-                if (getButtonBackgroundColor(binding.btnMon) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnMon) == getColor(R.color.purple)) {
                     binding.btnMon.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Monday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Tuesday" -> {
-                if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)) {
                     binding.btnTue.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Wednesday" -> {
-                if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)) {
                     binding.btnWed.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Thursday" -> {
-                if (getButtonBackgroundColor(binding.btnThur) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnThur) == getColor(R.color.purple)) {
                     binding.btnThur.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Friday" -> {
-                if (getButtonBackgroundColor(binding.btnFri) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnFri) == getColor(R.color.purple)) {
                     binding.btnFri.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Friday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Saturday" -> {
-                if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)) {
                     binding.btnSat.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
             "Sunday" -> {
-                if (getButtonBackgroundColor(binding.btnSun) == getColor(R.color.purple)){
+                if (getButtonBackgroundColor(binding.btnSun) == getColor(R.color.purple)) {
                     binding.btnSun.background = getDrawable(R.drawable.btn_days_background)
+                    val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                    if(existingData!=null){
+                        dayTimeDataList.remove(existingData)
+                    }
                 } else {
                     binding.btnSun.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -482,7 +515,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
-    private fun getButtonBackgroundColor(btn : Button) : Int{
+    private fun getButtonBackgroundColor(btn: Button): Int {
         btn.isDrawingCacheEnabled = true
         btn.buildDrawingCache(true)
         val drawingCache: Bitmap = Bitmap.createBitmap(btn.drawingCache)
@@ -828,51 +861,52 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     binding.fullimageIV.setImageURI(imageUri)
                                 }
                             }
-                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,object : OnFireStoreImageUploadingListener {
-                                override fun onSuccessListener(downloadUrl: String?) {
-                                    hideLoader()
-                                    when (selectedImage) {
-                                        1 -> {
-                                            selectedPhotoUrl = downloadUrl ?: ""
-                                            arrPortfolio.add(
-                                                PortfolioData(
-                                                    imageName,
-                                                    selectedPhotoUrl,
-                                                    "1",
-                                                    "1"
+                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
+                                object : OnFireStoreImageUploadingListener {
+                                    override fun onSuccessListener(downloadUrl: String?) {
+                                        hideLoader()
+                                        when (selectedImage) {
+                                            1 -> {
+                                                selectedPhotoUrl = downloadUrl ?: ""
+                                                arrPortfolio.add(
+                                                    PortfolioData(
+                                                        imageName,
+                                                        selectedPhotoUrl,
+                                                        "1",
+                                                        "1"
+                                                    )
                                                 )
-                                            )
-                                        }
-                                        2 -> {
-                                            selectedVideoUrl = downloadUrl ?: ""
-                                        }
-                                        3 -> {
-                                            selectedLogoUrl = downloadUrl ?: ""
-                                            arrPortfolio.add(
-                                                PortfolioData(
-                                                    imageName,
-                                                    selectedPhotoUrl,
-                                                    "3",
-                                                    "3"
+                                            }
+                                            2 -> {
+                                                selectedVideoUrl = downloadUrl ?: ""
+                                            }
+                                            3 -> {
+                                                selectedLogoUrl = downloadUrl ?: ""
+                                                arrPortfolio.add(
+                                                    PortfolioData(
+                                                        imageName,
+                                                        selectedPhotoUrl,
+                                                        "3",
+                                                        "3"
+                                                    )
                                                 )
-                                            )
+                                            }
                                         }
+                                        Log.d(
+                                            TAG,
+                                            "ImageUpload:::onSuccessListener: downloadUrl:::$downloadUrl"
+                                        )
                                     }
-                                    Log.d(
-                                        TAG,
-                                        "ImageUpload:::onSuccessListener: downloadUrl:::$downloadUrl"
-                                    )
-                                }
 
-                                override fun onFailureListener(exceptionMessage: String?) {
-                                    hideLoader()
-                                    Log.d(
-                                        TAG,
-                                        "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
-                                    )
-                                }
+                                    override fun onFailureListener(exceptionMessage: String?) {
+                                        hideLoader()
+                                        Log.d(
+                                            TAG,
+                                            "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                        )
+                                    }
 
-                            }).uploadBusinessImage(imageUri, imageName)
+                                }).uploadBusinessImage(imageUri, imageName)
                             showLoader()
                         } else {
                             Log.e("Image Upload", "Invalid Image Name")
@@ -896,27 +930,28 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             binding.fullvideoIV.setVideoURI(videoUri)
                             binding.fullvideoIV.start()
 
-                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,object : OnFireStoreImageUploadingListener {
-                                override fun onSuccessListener(downloadUrl: String?) {
-                                    selectedVideoUrl = downloadUrl ?: ""
-                                    arrPortfolio.add(
-                                        PortfolioData(
-                                            videoName,
-                                            selectedVideoUrl,
-                                            "2",
-                                            "2"
+                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
+                                object : OnFireStoreImageUploadingListener {
+                                    override fun onSuccessListener(downloadUrl: String?) {
+                                        selectedVideoUrl = downloadUrl ?: ""
+                                        arrPortfolio.add(
+                                            PortfolioData(
+                                                videoName,
+                                                selectedVideoUrl,
+                                                "2",
+                                                "2"
+                                            )
                                         )
-                                    )
-                                }
+                                    }
 
-                                override fun onFailureListener(exceptionMessage: String?) {
-                                    Log.d(
-                                        TAG,
-                                        "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
-                                    )
-                                }
+                                    override fun onFailureListener(exceptionMessage: String?) {
+                                        Log.d(
+                                            TAG,
+                                            "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                        )
+                                    }
 
-                            }).uploadBusinessImage(videoUri, videoName)
+                                }).uploadBusinessImage(videoUri, videoName)
 
                             binding.fullvideoIV.setOnClickListener {
                                 // Start the full-screen video playback
@@ -940,7 +975,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
-        timePicker.setIs24HourView(true) // set 24 hours mode for the time picker
+        timePicker.setIs24HourView(true)
         setTimePickerInterval(timePicker)
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
@@ -958,10 +993,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                 // Format the selected time
                 val hours = if (selectedHour < 10) "0$selectedHour" else selectedHour.toString()
-                val min = if (selectedMinute < 1) "0${selectedMinute * 15}" else (selectedMinute * 15).toString()
+                val min =
+                    if (selectedMinute < 1) "0${selectedMinute * 15}" else (selectedMinute * 15).toString()
                 val msg = "$hours:$min"
                 val correctMsg = "$hours:$min"
-                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else if (amPm == "AM" && selectedHour == 12) "00" else selectedHour.toString()
+                val railwayHour =
+                    if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else if (amPm == "AM" && selectedHour == 12) "00" else selectedHour.toString()
                 val railwayData = "$railwayHour:$min"
 
                 changeTime(msg, correctMsg, railwayData)
