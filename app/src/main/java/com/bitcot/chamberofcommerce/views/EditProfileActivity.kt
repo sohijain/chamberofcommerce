@@ -120,7 +120,7 @@ class EditProfileActivity : MyAppCompatActivity() {
         // Create an Intent to pick an image from the gallery
         /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
-        ImagePicker.with(this).cameraOnly()
+        ImagePicker.with(this).galleryOnly()
             .crop()
             .start(GALLERY_REQUEST)
     }
