@@ -28,19 +28,22 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent" />
 
+
         <TextView
             android:id="@+id/bussinessNameTV"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_10x"
             android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginEnd="@dimen/margin_10x"
             android:fontFamily="@font/outfit"
             android:gravity="left"
+            android:singleLine="true"
             android:text="@string/business_name"
             android:textColor="@color/black"
             android:textSize="14sp"
             android:textStyle="bold"
-            app:layout_constraintLeft_toRightOf="@+id/imageIV"
+            app:layout_constraintEnd_toStartOf="@+id/scanIV"
+            app:layout_constraintStart_toStartOf="@+id/openLL"
             app:layout_constraintTop_toTopOf="parent" />
 
         <LinearLayout
@@ -71,8 +74,8 @@
             android:id="@+id/scanIV"
             android:layout_width="@dimen/size_20"
             android:layout_height="@dimen/size_20"
-            android:layout_marginTop="@dimen/margin_10x"
-            android:layout_marginEnd="@dimen/margin_16x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:layout_marginEnd="@dimen/margin_5x"
             android:scaleType="centerCrop"
             android:src="@drawable/scanner"
             app:layout_constraintEnd_toEndOf="parent"

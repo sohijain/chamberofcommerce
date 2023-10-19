@@ -182,6 +182,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
             })
         }
+
         binding.recentSearchRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {

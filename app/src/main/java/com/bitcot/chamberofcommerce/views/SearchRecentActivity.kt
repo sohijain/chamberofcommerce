@@ -119,6 +119,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 businessListingViewModel.viewsearch(query!!)
+                binding.recentSearchTV.visibility= View.VISIBLE
                 setUpLoader(businessListingViewModel)
                 businessListAdapter?.getFilter()?.filter(query)
                 return false
