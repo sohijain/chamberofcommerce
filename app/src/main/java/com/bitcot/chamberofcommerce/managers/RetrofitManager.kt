@@ -157,6 +157,9 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                 ).registerTypeAdapter(
                     MemberBenefitsListApiResponse::class.java,
                     MemberBenefitsListApiResponse.MemberbenefitsListApiResponseDeserializer()
+                ).registerTypeAdapter(
+                    CreatePaymentPlanApiResponse::class.java,
+                    CreatePaymentPlanApiResponse.CreatePaymentPlanApiResponseDeserializer()
                 )
 
                 .create()

@@ -7,9 +7,11 @@ import android.os.Looper
 import android.view.WindowManager
 import com.bitcot.chamberofcommerce.databinding.ActivitySplashBinding
 import com.aquaspy.crophesy.helpers.degates.viewBinding
+import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.views.MainActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.stripe.android.PaymentConfiguration
 
 
 class SplashActivity : MyAppCompatActivity() {
@@ -22,6 +24,11 @@ class SplashActivity : MyAppCompatActivity() {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         setContentView(binding.root)
         initViews()
+
+        PaymentConfiguration.init(
+            applicationContext,
+            getString(R.string.stripe_key)
+        )
     }
 
     fun initViews() {

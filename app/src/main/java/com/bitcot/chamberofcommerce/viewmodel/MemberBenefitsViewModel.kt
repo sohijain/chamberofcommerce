@@ -8,13 +8,14 @@ import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.MemberBenefitsDataList
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
+import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(application) {
 
-    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> =
-        MutableLiveData()
+    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> = MutableLiveData()
+    val createPaymentPlanLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> = MutableLiveData()
 
     fun getMemberBenefitsListing() {
         CoroutineScope(exceptionHandler).launch {
@@ -25,6 +26,28 @@ class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(applic
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
                     memberBenefitsListingLiveData.postValue(apiResponse.memberbenefitsList)
+
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
+            }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
+            }
+            isLoading.postValue(LoaderStatus.success)
+        }
+    }
+
+    fun createPaymentPlan(gsonObject: JsonObject) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
+            val response = request?.createPaymentPlan(gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    createPaymentPlanLiveData.postValue(apiResponse.memberbenefitsList)
 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
