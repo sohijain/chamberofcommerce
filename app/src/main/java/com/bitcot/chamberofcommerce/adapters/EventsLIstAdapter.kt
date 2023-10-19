@@ -13,11 +13,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.helpers.DateHelper
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import de.hdodenhof.circleimageview.CircleImageView
 
-class EventsLIstAdapter(private val listener: OnItemClickListener) :
+class EventsLIstAdapter(private val context: Context,private val listener: OnItemClickListener) :
     RecyclerView.Adapter<EventsLIstAdapter.ViewHolder>() {
 
     private var title = (arrayListOf<BusinessMarketingListData>())
@@ -29,21 +30,24 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemTitle.text = title[position].title
-        holder.itemEvent.setOnClickListener { listener.itemClick(position,title[position]) }
+        holder.itemTitle.text = title[position].created_at?._seconds?.times(1000L)
+            ?.let { Utils.getTimeAgo(it, context) }
+        holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
         holder.itemDetail.text = title[position].description!!.trim()
         holder.itemDateNumber.text = title[position].startDate
 
-        val dateNumber = DateHelper.getDateFromString(title[position].startDate?:"")
+        val dateNumber = DateHelper.getDateFromString(title[position].startDate ?: "")
 
         holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber!!)
         holder.itemDateMonth.text = title[position].startDate
-        val dateMonth = DateHelper.getDateFromString(title[position].startDate?:"")
+        val dateMonth = DateHelper.getDateFromString(title[position].startDate ?: "")
         holder.itemDateMonth.text = DateHelper.formatMonthToString(dateMonth!!)
-        holder.itemDate.text = title[position].startDate +"-"+ title[position].endDate
-        val fullDate = DateHelper.getDateFromString(title[position].startDate?:"" )
-        val fullDate1 = DateHelper.getDateFromString(title[position].endDate?:"")
-        holder.itemDate.text = DateHelper.formatDate(title[position].startDate?:"")+ " "+"-"+" "+DateHelper.formatDate1(title[position].endDate?:"")
+        holder.itemDate.text = title[position].startDate + "-" + title[position].endDate
+        val fullDate = DateHelper.getDateFromString(title[position].startDate ?: "")
+        val fullDate1 = DateHelper.getDateFromString(title[position].endDate ?: "")
+        holder.itemDate.text = DateHelper.formatDate(
+            title[position].startDate ?: ""
+        ) + " " + "-" + " " + DateHelper.formatDate1(title[position].endDate ?: "")
 
 
     }
@@ -60,6 +64,7 @@ class EventsLIstAdapter(private val listener: OnItemClickListener) :
         var itemDateNumber: TextView
         var itemDateMonth: TextView
         var itemDate: TextView
+
 
         init {
             itemImage = itemView.findViewById(R.id.profileIV)

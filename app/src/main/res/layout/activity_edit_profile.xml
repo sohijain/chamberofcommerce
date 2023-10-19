@@ -52,6 +52,7 @@
                     android:layout_gravity="center"
                     android:indeterminate="true"
                     android:visibility="gone"
+                    android:indeterminateTint="@color/dark_blue"
                     style="@android:style/Widget.ProgressBar.Small" />
             </androidx.cardview.widget.CardView>
 

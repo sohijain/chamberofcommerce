@@ -10,6 +10,8 @@ class BusinessMarketingListData(
     var title: String? = null,
     @SerializedName("description")
     var description: String? = null,
+    @SerializedName("created_at")
+    var created_at: CreatedAt? = null,
     @SerializedName("start_date")
     var startDate: String? = null,
     @SerializedName("end_date")

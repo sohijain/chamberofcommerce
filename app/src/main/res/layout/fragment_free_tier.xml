@@ -25,11 +25,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/margin_5x"
-            android:layout_marginTop="@dimen/margin_20x"
+            android:layout_marginTop="@dimen/margin_10x"
             android:fontFamily="@font/outfit"
             android:text="@string/community"
             android:textColor="@color/white"
-            android:textSize="@dimen/size_20"
+            android:textSize="18sp"
             android:textStyle="bold"
            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
