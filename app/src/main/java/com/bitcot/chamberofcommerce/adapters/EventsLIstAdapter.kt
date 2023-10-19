@@ -30,8 +30,8 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.itemTitle.text = title[position].created_at?._seconds?.times(1000L)
-            ?.let { Utils.getTimeAgo(it, context) }
+        holder.itemTitle.text = "Posted " + (title[position].created_at?._seconds?.times(1000L)
+            ?.let { Utils.getTimeAgo(it, context) })
         holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
         holder.itemDetail.text = title[position].description!!.trim()
         holder.itemDateNumber.text = title[position].startDate

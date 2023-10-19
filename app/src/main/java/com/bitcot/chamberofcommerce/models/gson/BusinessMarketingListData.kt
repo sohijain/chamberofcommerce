@@ -3,7 +3,7 @@ package com.bitcot.chamberofcommerce.models.gson
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
-class BusinessMarketingListData(
+data class BusinessMarketingListData(
     @SerializedName("_id")
     var id: String? = null,
     @SerializedName("title")

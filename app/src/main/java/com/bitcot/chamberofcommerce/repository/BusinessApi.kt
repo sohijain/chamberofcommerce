@@ -59,6 +59,7 @@ interface BusinessApi {
     /** For both Events & Offers */
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
+
     @PUT("business/{business_id}/review")
     suspend fun getRating(@Path("business_id") businessId: String,@Body gsonObject: JsonObject): Response<RateReviewApiResponse>
 
