@@ -239,61 +239,42 @@ class CreateEventActivity : MyAppCompatActivity() {
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
+        timePicker.setIs24HourView(true) // set 24 hours mode for the time picker
         setTimePickerInterval(timePicker)
-//        timePicker.currentMinute * TIME_PICKER_INTERVAL
-//        timePicker.minute * TIME_PICKER_INTERVAL
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
         dialog.setContentView(view)
         dialog.show()
-        dialog.onBackPressed()
-        timePicker.setOnTimeChangedListener { _, hour, minute ->
-//           minute * TIME_PICKER_INTERVAL
 
-            var hour = hour
-            var am_pm = ""
-            // AM_PM decider logic
-//            when {
-//                hour == 0 -> {
-//                    hour += 12
-//                    am_pm = "AM"
-//                }
-//
-//                hour == 12 -> am_pm = "PM"
-//                hour > 12 -> {
-//                    hour -= 12
-//                    am_pm = "PM"
-//                }
-//
-//                else -> am_pm = "AM"
-//            }
+        var timeUpdated = false
 
-            val hours = if (hour < 10) "0" + hour else hour
-            val min = if (minute < 1) "0" + minute * 15 else minute * 15
-
-            // display format of time
-            val msg = "$hours:$min $am_pm"
-            val correctMsg = "$hours:$min"
-            if (am_pm.contains("PM")) {
-                val railwayHour = 12 + hour
-                Log.d(TAG, "pickTime: $railwayHour")
-            }
-            val railwayHour =
-                if (am_pm.contains("PM") && hour < 12) 12 + hour else if (am_pm.contains("AM") && hour == 12) "00" else hour
-
-            Log.d(TAG, "24hr $railwayHour")
-            val railwayData = "$railwayHour:$min"
-            changeTime(msg, correctMsg)
-
-        }
         done.setOnClickListener {
-            dialog.dismiss()
+            if (!timeUpdated) {
+                // If the time hasn't been updated, update it and dismiss the dialog
+                val selectedHour = timePicker.hour
+                val selectedMinute = timePicker.minute
+                val amPm = "AM" // You may need to get the AM/PM value from your TimePicker
 
+                // Format the selected time
+                val hours = if (selectedHour < 10) "0$selectedHour" else selectedHour.toString()
+                val min = if (selectedMinute < 1) "0${selectedMinute * 15}" else (selectedMinute * 15).toString()
+                val msg = "$hours:$min"
+                val correctMsg = "$hours:$min"
+                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else if (amPm == "AM" && selectedHour == 12) "00" else selectedHour.toString()
+                val railwayData = "$railwayHour:$min"
+
+                changeTime(msg, correctMsg, railwayData)
+                timeUpdated = true
+            }
+            dialog.dismiss()
         }
 
+        timePicker.setOnTimeChangedListener { _, hour, minute ->
+            // Handle time changes if necessary
+        }
     }
 
-    fun changeTime(msg: String, railWayData: String) {
+    fun changeTime(msg: String, correctMsg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
         Log.d(TAG, "changeTime: $time")
         viewModel.timeLiveData.observe(this, {
