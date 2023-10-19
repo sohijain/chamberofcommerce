@@ -80,5 +80,8 @@ interface BusinessApi {
     @GET("membership/benefits-plan?limit=1000")
     suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
 
+    @POST("user/stripe/create-payment-plan")
+    suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<MemberBenefitsListApiResponse>
+
 
 }

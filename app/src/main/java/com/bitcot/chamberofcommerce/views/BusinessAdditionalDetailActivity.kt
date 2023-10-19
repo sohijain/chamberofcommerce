@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views
 
 
+import android.R.attr.button
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
@@ -8,7 +9,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
 import android.graphics.Bitmap
-import android.media.MediaPlayer
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -22,19 +23,15 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
-import com.bitcot.chamberofcommerce.adapters.EventsLIstAdapter
 import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter
-import com.bitcot.chamberofcommerce.adapters.SelectedItemsAdapter.onItemRemoveClickListener
 import com.bitcot.chamberofcommerce.adapters.UploadImageAdapter
 import com.bitcot.chamberofcommerce.constants.Constants
-import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
-import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
@@ -50,11 +47,9 @@ import com.flask.colorpicker.builder.ColorPickerDialogBuilder
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
-import okhttp3.internal.notify
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.*
-import kotlin.collections.ArrayList
 
 
 class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
@@ -435,15 +430,65 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.checkbox.isChecked = false
         when (selectedDay) {
             "Monday" -> {
-                binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
+
+                if (getButtonBackgroundColor(binding.btnMon) == getColor(R.color.purple)){
+                    binding.btnMon.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
+                }
             }
-            "Tuesday" -> binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
-            "Wednesday" -> binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
-            "Thursday" -> binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
-            "Friday" -> binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
-            "Saturday" -> binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
-            "Sunday" -> binding.btnSun.setBackgroundColor(resources.getColor(R.color.purple))
+            "Tuesday" -> {
+                if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)){
+                    binding.btnTue.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
+            "Wednesday" -> {
+                if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)){
+                    binding.btnWed.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
+            "Thursday" -> {
+                if (getButtonBackgroundColor(binding.btnThur) == getColor(R.color.purple)){
+                    binding.btnThur.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
+            "Friday" -> {
+                if (getButtonBackgroundColor(binding.btnFri) == getColor(R.color.purple)){
+                    binding.btnFri.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
+            "Saturday" -> {
+                if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)){
+                    binding.btnSat.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
+            "Sunday" -> {
+                if (getButtonBackgroundColor(binding.btnSun) == getColor(R.color.purple)){
+                    binding.btnSun.background = getDrawable(R.drawable.btn_days_background)
+                } else {
+                    binding.btnSun.setBackgroundColor(resources.getColor(R.color.purple))
+                }
+            }
         }
+    }
+
+    private fun getButtonBackgroundColor(btn : Button) : Int{
+        btn.isDrawingCacheEnabled = true
+        btn.buildDrawingCache(true)
+        val drawingCache: Bitmap = Bitmap.createBitmap(btn.drawingCache)
+        btn.isDrawingCacheEnabled = false
+
+        return drawingCache.getPixel(0, 0)
     }
 
     override fun initObservers() {

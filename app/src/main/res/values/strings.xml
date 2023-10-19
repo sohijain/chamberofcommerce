@@ -352,6 +352,7 @@
     <string name="pro_name">Chipotle Mexican Grill</string>
     <string name="address_event">610 Newport Center Dr #1300, Newport Beach, CA 92660, United States </string>
     <string name="success">Success</string>
+    <string name="stripe_key">pk_test_51NzE2IKHwDFuqmvV7O1tIvsdLAU4ROUTvOJa5QeUShFvG6jyVIhXPZuTkLCni5NqaeCSx5tmuRCPlulpQ76PE3pR007lW4m4uk</string>
 
 </resources>
 

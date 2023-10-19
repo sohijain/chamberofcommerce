@@ -33,7 +33,6 @@ class MemberBenefitsAdapter(
     }
 
     override fun getItemCount(): Int {
-        Log.d(ContentValues.TAG, "MemberBenefitsSize: ${planpointsList.size}")
         return planpointsList.size
     }
 
@@ -42,10 +41,8 @@ class MemberBenefitsAdapter(
     }
 
     fun updateBusinessList(list: ArrayList<PlanPointsDataList>) {
-        Log.d(ContentValues.TAG, "updateBusinessList: Size before update: ${planpointsList.size}")
         planpointsList.clear()
         planpointsList.addAll(list)
         notifyDataSetChanged()
-        Log.d(ContentValues.TAG, "updateBusinessList: Size after update: ${planpointsList.size}")
     }
 }
