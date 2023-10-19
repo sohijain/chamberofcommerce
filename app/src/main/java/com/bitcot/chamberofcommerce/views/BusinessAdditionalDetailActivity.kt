@@ -895,6 +895,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
+        timePicker.setIs24HourView(true) // set 24 hours mode for the time picker
         setTimePickerInterval(timePicker)
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
