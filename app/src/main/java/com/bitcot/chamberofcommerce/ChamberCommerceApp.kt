@@ -2,8 +2,8 @@ package com.bitcot.chamberofcommerce
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.viewbinding.BuildConfig
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.KBConstants.USER
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
@@ -27,11 +27,14 @@ class ChamberCommerceApp : Application() {
             }
             return null
         }
+
         fun getAuthToken(context: Context): String? {
-            if (authToken == null) {
-                authToken = SharedPrefManager.getInstance(context)
-                    .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
+            authToken = SharedPrefManager.getInstance(context)
+                .getPreference(KBConstants.AUTH_TOKEN)
+            if (authToken == null || authToken.equals("null")) {
+                authToken = ""
             }
+            Log.i("APP Token","authToken..."+authToken)
             return authToken
         }
 

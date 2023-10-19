@@ -123,6 +123,7 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
         val editor = sharedPreferences.edit()
         editor.clear()
         editor.apply()
+        editor.commit()
     }
     // Save the token to SharedPreferences
     fun saveAuthToken(token: String) {

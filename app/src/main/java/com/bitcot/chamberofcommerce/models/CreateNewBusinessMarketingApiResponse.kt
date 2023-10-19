@@ -42,6 +42,11 @@ class CreateNewBusinessMarketingApiResponse : BaseApiResponse() {
             if (bodyJsonObject.has("validationMessages") && bodyJsonObject.get("validationMessages") != null) {
                 createNewBusinessApi.messages = bodyJsonObject.get("validationMessages").asString
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                createNewBusinessApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
+
             return createNewBusinessApi
         }
     }

@@ -1,9 +1,6 @@
 package com.bitcot.chamberofcommerce.models
 
-import com.bitcot.chamberofcommerce.helpers.JsonUtils
-import com.bitcot.chamberofcommerce.models.gson.CategoryData
 import com.bitcot.chamberofcommerce.models.gson.Favorite
-import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
@@ -47,6 +44,10 @@ class BusinessInterestedApiResponse : BaseApiResponse() {
                             jsonObject.get("validationMessages").asString
                     }
                 }
+            }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                businessinterestedApi.auth = Gson().fromJson(obj, Auth::class.java)
             }
 
 

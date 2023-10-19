@@ -166,6 +166,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.VERTICAL, false
         )
+
         adapter = context?.let {
             EventsLIstAdapter(it,object : EventsLIstAdapter.OnItemClickListener {
 
