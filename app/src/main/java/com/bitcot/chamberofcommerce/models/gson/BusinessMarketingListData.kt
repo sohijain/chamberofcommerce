@@ -1,9 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import java.io.Serializable
-
-data class BusinessMarketingListData(
+import kotlinx.parcelize.Parcelize
+@Parcelize
+class BusinessMarketingListData(
     @SerializedName("_id")
     var id: String? = null,
     @SerializedName("title")
@@ -39,5 +40,7 @@ data class BusinessMarketingListData(
      @SerializedName("business_name")
     var business_name : String? = null,
     @SerializedName("total_interested")
-    var total_interested : String? = null
-    ) : Serializable
+    var total_interested : String? = null,
+    @SerializedName("company_name")
+    var companyName : String? = null,
+    ) : Parcelable

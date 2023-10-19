@@ -33,7 +33,7 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
         holder.itemTitle.text = "Posted " + (title[position].created_at?._seconds?.times(1000L)
             ?.let { Utils.getTimeAgo(it, context) })
         holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
-        holder.itemDetail.text = title[position].description!!.trim()
+        holder.itemDetail.text = title[position].companyName
         holder.itemDateNumber.text = title[position].startDate
 
         val dateNumber = DateHelper.getDateFromString(title[position].startDate ?: "")
@@ -68,8 +68,8 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
 
         init {
             itemImage = itemView.findViewById(R.id.profileIV)
-            itemTitle = itemView.findViewById(R.id.profileNameTV)
-            itemDetail = itemView.findViewById(R.id.immeriveTV)
+            itemTitle = itemView.findViewById(R.id.postTimeTV)
+            itemDetail = itemView.findViewById(R.id.eventNameTV)
             itemEvent = itemView.findViewById(R.id.eventsCV)
             itemDateNumber = itemView.findViewById(R.id.dateNumber)
             itemDateMonth = itemView.findViewById(R.id.dateMonth)

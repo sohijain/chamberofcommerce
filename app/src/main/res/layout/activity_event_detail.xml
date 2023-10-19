@@ -310,6 +310,7 @@
                   app:layout_constraintEnd_toEndOf="parent">
 
                   <androidx.constraintlayout.widget.ConstraintLayout
+                      android:id="@+id/shareIV"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:padding="@dimen/padding_12x"
