@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views
 
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -15,6 +16,7 @@ import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetail
 import com.bitcot.chamberofcommerce.databinding.ActivityEventDetailBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
+import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
@@ -40,7 +42,7 @@ class EventDetailActivity : MyAppCompatActivity() {
         setContentView(binding.root)
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(viewModel)
-        val data = intent.getSerializableExtra("businessData") as? BusinessMarketingListData
+        val data = intent.getParcelableExtra("businessData") as? BusinessMarketingListData
         val eventid = intent.getStringExtra("eventId").toString()
         val eventUserId = intent.getStringExtra("eventUserId").toString()
 
@@ -71,6 +73,14 @@ class EventDetailActivity : MyAppCompatActivity() {
             binding.interestedTv.visibility = View.GONE
         }
 
+        binding.shareIV.setOnClickListener {
+            val shareIntent = Intent(Intent.ACTION_SEND)
+            shareIntent.type = "text/plain"
+            val chooser = Intent.createChooser(shareIntent, "Share via")
+            if (shareIntent.resolveActivity(packageManager) != null) {
+                startActivity(chooser)
+            }
+        }
     }
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this, {
@@ -114,6 +124,7 @@ class EventDetailActivity : MyAppCompatActivity() {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
         }
+
 
 
  }

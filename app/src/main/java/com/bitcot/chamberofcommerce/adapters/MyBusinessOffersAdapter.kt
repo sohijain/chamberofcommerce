@@ -15,7 +15,7 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessOffersAdapter(private val mCtx: Context, private val listener: OnItemClickListener) :
+class MyBusinessOffersAdapter(private val mCtx: Context) :
     RecyclerView.Adapter<MyBusinessOffersAdapter.ViewHolder>() {
 
     private var title = (arrayListOf<MyActivityListData>())
@@ -30,7 +30,7 @@ class MyBusinessOffersAdapter(private val mCtx: Context, private val listener: O
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         if (title != null && title.size > 0) {
             holder.businessname.text = title[position].title
-            holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
+//            holder.itemOffers.setOnClickListener { listener.itemClick(position, title[position]) }
             holder.title.text = title[position].company_name
             holder.addressTV.text = title[position].description?.trim()
             try {
@@ -90,10 +90,10 @@ class MyBusinessOffersAdapter(private val mCtx: Context, private val listener: O
         }
     }
 
-    interface OnItemClickListener {
-        fun itemClick(position: Int, data: MyActivityListData)
-
-    }
+//    interface OnItemClickListener {
+//        fun itemClick(position: Int, data: MyActivityListData)
+//
+//    }
 
     fun updatePublic(list: List<MyActivityListData>) {
         title.clear()
@@ -102,3 +102,10 @@ class MyBusinessOffersAdapter(private val mCtx: Context, private val listener: O
     }
 
 }
+
+
+
+
+
+
+

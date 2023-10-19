@@ -1,6 +1,8 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
 data class BusinessListingData(
     @SerializedName("status"             ) var status             : Boolean? = null,
@@ -55,6 +57,8 @@ data class OperatingHours (
     @SerializedName("order"        ) var order       : Int?    = null
 
 )
+
+@Parcelize
 data class Review (
     @SerializedName("_id"            ) var Id           : String? = null,
     @SerializedName("user_name"      ) var userName     : String? = null,
@@ -64,7 +68,7 @@ data class Review (
     @SerializedName("review"         ) var review       : String? = null,
     @SerializedName("business_id"    ) var businessId   : String? = null
 
-)
+):Parcelable
 data class Listing (
     @SerializedName("_id"                ) var _id               : String?                   = null,
     @SerializedName("country"            ) var country          : String?                   = null,
