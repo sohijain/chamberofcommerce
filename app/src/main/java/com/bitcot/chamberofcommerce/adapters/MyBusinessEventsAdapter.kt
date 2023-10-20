@@ -2,7 +2,6 @@ package com.bitcot.chamberofcommerce.adapters
 
 import android.content.ContentValues.TAG
 import android.content.Context
-import android.nfc.Tag
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -14,11 +13,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.helpers.DateHelper
-import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import de.hdodenhof.circleimageview.CircleImageView
 
-class MyBusinessEventsAdapter(private val context: Context, private val listener: OnItemClickListener) :
+class MyBusinessEventsAdapter(private val context: Context) :
     RecyclerView.Adapter<MyBusinessEventsAdapter.ViewHolder>() {
 
     private var title = (arrayListOf<MyActivityListData>())
@@ -33,7 +31,7 @@ class MyBusinessEventsAdapter(private val context: Context, private val listener
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemTitle.text =
             title[position].created_at?._seconds?.times(1000L)?.let { Utils.getTimeAgo(it, context) }
-        holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
+//        holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
 //        holder.itemDetail.text = title[position].description!!.trim()
         holder.itemDetail.text = title[position].company_name?.trim()
         holder.itemDateNumber.text = title[position].start_date
@@ -95,15 +93,13 @@ class MyBusinessEventsAdapter(private val context: Context, private val listener
             status = itemView.findViewById(R.id.statusIV)
             view = itemView.findViewById(R.id.view_events)
 
-
         }
     }
 
-    interface OnItemClickListener {
-        fun itemClick(position: Int, data: MyActivityListData)
-
-    }
-
+//    interface OnItemClickListener {
+//        fun itemClick(position: Int, data: MyActivityListData)
+//
+//    }
     fun updatePublic(list: List<MyActivityListData>) {
         title.clear()
         title.addAll(list)

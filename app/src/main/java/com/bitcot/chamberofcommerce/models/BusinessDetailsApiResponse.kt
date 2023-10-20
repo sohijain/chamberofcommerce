@@ -32,6 +32,10 @@ class BusinessDetailsApiResponse : BaseApiResponse() {
             if(jsonObject.has("messages")){
                 getResponse.messages = jsonObject.get("messages").asString
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                getResponse.auth = Gson().fromJson(obj, Auth::class.java)
+            }
 
             return getResponse
         }

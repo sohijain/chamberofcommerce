@@ -37,6 +37,11 @@ class RateReviewApiResponse : BaseApiResponse() {
                     }
                 }
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                rateReviewApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
+
             return rateReviewApi
         }
     }

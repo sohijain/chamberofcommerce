@@ -71,9 +71,6 @@ interface BusinessApi {
     @PUT("business/{id}")
     suspend fun editbusiness(@Path("id") id : String, @Body gsonObject: JsonObject) : Response<CreateNewBusinessApiResponse>
 
-    @GET("business-marketing/{id}")
-    suspend fun getEventDetails(@Path("id")id: String) : Response<EventDetailApiResponse>
-
     @PUT("business-marketing/{id}/interested")
     suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
 

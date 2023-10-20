@@ -1,7 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class MyActivityListData(
     @SerializedName("_id")
     var _id: String? = null,
@@ -47,4 +50,4 @@ data class MyActivityListData(
     var _status: String? = null,
     @SerializedName("review")
     var review: ArrayList<Review>,
-)
+) : Parcelable

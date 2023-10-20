@@ -48,7 +48,7 @@ import java.io.OutputStream
 
 class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
-    var filterSortByName : String = ""
+    var filterSortByName: String = ""
     var filterByCategories: String = ""
 
     private val binding by viewBinding(FragmentSearchBinding::bind)
@@ -71,15 +71,15 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
-      //  setUpLoader(viewModel)
-        val authToken = SharedPrefManager.getInstance(requireActivity())
-            .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
-        Log.i(TAG,"Old token..."+authToken)
-        val obj = JSONObject()
-        obj.put("token",authToken)
-        val gsonParser = JsonParser()
-        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        viewModel.generateToken(gsonObject)
+        //  setUpLoader(viewModel)
+        /* val authToken = SharedPrefManager.getInstance(requireActivity())
+             .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
+         Log.i(TAG,"Old token..."+authToken)
+         val obj = JSONObject()
+         obj.put("token",authToken)
+         val gsonParser = JsonParser()
+         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+         viewModel.generateToken(gsonObject)*/
         //setUpLoader(feauturedListingViewModel)
 
         binding.searchIV.setOnClickListener {
@@ -109,7 +109,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             }
         }
 
-        feauturedListingViewModel.featuredListingLiveData.observe(this){
+        feauturedListingViewModel.featuredListingLiveData.observe(this) {
             if (it != null) {
                 businessdetail = it
                 adapter!!.updateBusinessList(businessdetail)
@@ -124,6 +124,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         })
 
     }
+
     fun iniViews() {
 
         binding.filterIcon.setOnClickListener {
@@ -137,8 +138,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         }
 
 
-        adapter = RecentSearchAdapter(requireContext(),businessdetail)
-        businessListAdapter = RecentSearchTagAdapter(requireContext(),businessdetail)
+        adapter = RecentSearchAdapter(requireContext(), businessdetail)
+        businessListAdapter = RecentSearchTagAdapter(requireContext(), businessdetail)
 
 
         binding.recentSearchRV.layoutManager =
@@ -150,24 +151,24 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         binding.basedRecentSearchTagRV.layoutManager = layoutManager
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
         feauturedListingViewModel.viewfeautured("1")
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
+        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
 
 
-        businessListAdapter?. onConnected = { position, id , userId,qr,name->
+        businessListAdapter?.onConnected = { position, id, userId, qr, name ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             intent.putExtra("userid", userId)
-            intent.putExtra("qr_code",qr)
-            intent.putExtra("name",name)
+            intent.putExtra("qr_code", qr)
+            intent.putExtra("name", name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
-        adapter?.onConnected = { position, id , userId,qr,name->
+        adapter?.onConnected = { position, id, userId, qr, name ->
             val intent = Intent(activity, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             intent.putExtra("userid", userId)
-            intent.putExtra("qr_code",qr)
-            intent.putExtra("name",name)
+            intent.putExtra("qr_code", qr)
+            intent.putExtra("name", name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
@@ -204,6 +205,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
 
     }
+
     private fun performSearch(query: String) {
 
 
@@ -230,7 +232,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         btnDownload.setOnClickListener {
             // Download and save the image to the gallery
             saveImageToGallery(context, imageView_qrcode.drawable.toBitmap(), "qr_image")
-            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT)
+                .show()
             alertDialog.dismiss()
         }
         alertDialog.show()
@@ -261,9 +264,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             }
         }
     }
+
     override fun onResume() {
         feauturedListingViewModel.viewfeautured("1")
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"0")
+        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
         super.onResume()
     }
 

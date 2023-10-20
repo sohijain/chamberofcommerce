@@ -36,13 +36,13 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
 
     override fun initObservers() {
         viewModel.forgotLiveData.observe(this, {
-                val intent = Intent(this, EmailVerificationActivity::class.java)
-                startActivity(intent)
+            val intent = Intent(this, EmailVerificationActivity::class.java)
+            startActivity(intent)
         })
     }
 
     override fun onErrorCalled(it: String?) {
-//        showSnackbar(it)
+        showSnackbar(it)
     }
 
     fun initViews() {
@@ -54,8 +54,8 @@ class ForgotPasswordActivity : MyAppCompatActivity() {
         binding.btnSend.setOnClickListener {
             hideKeyboard()
             if (!validate()) {
-                Log.d("SnackbarDebug", "initViews: Validation failed")
-                showSnackbar(errormsg)
+//                Log.d("SnackbarDebug", "initViews: Validation failed")
+//                showSnackbar(errormsg)
             } else {
                 Log.d("SnackbarDebug", "initViews: Validation passed, calling setupData()")
                 setupData()

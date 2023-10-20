@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
 import com.bitcot.chamberofcommerce.managers.RetrofitManager
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessListing
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
@@ -33,6 +34,10 @@ class MyBusinessViewModel(application: Application):MyBaseViewModel(application)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
+            }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
             }
             isLoading.postValue(LoaderStatus.success)
         }

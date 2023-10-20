@@ -135,7 +135,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
         // Create an Intent to pick an image from the gallery
         /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
-        ImagePicker.with(this).cameraOnly()
+        ImagePicker.with(this).galleryOnly()
             .crop()
             .start(GALLERY_REQUEST)
     }
@@ -157,7 +157,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                         binding.imgPortfolio.visibility = View.GONE
                         binding.txtDragDrop.visibility = View.GONE
                         binding.txtBrowseFile.visibility = View.INVISIBLE
-                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                        FirebaseStorageManager(this@CreateOffersActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
                                 uploadedImageUrl = downloadUrl
                                 Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
@@ -170,7 +170,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                                 )
                             }
 
-                        }).uploadImage(imageUri, imageName)
+                        }).uploadBusinessOffersImage(imageUri, imageName)
                     }
                 }
             } else if (requestCode == GALLERY_REQUEST) {
@@ -192,20 +192,23 @@ class CreateOffersActivity : MyAppCompatActivity() {
                             binding.imgPortfolio.visibility = View.GONE
                             binding.txtDragDrop.visibility = View.GONE
                             binding.txtBrowseFile.visibility = View.INVISIBLE
-                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            FirebaseStorageManager(this@CreateOffersActivity,object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
+                                    hideLoader()
                                     uploadedImageUrl = downloadUrl
                                     Log.d(TAG, "onSuccessListener: gallery::::$uploadedImageUrl")
                                 }
 
                                 override fun onFailureListener(exceptionMessage: String?) {
+                                    hideLoader()
                                     Log.d(
                                         TAG,
                                         "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
                                     )
                                 }
 
-                            }).uploadImage(imageUri, imageName)
+                            }).uploadBusinessOffersImage(imageUri, imageName)
+                            showLoader()
                         }
                     }
                 } catch (e: Exception) {
@@ -258,4 +261,16 @@ class CreateOffersActivity : MyAppCompatActivity() {
         return true
     }
 
+
+    private fun showLoader() {
+        // Implement your logic to show the loader here
+        // For example, you can show a ProgressBar or a loading dialog
+        binding.profileProgressBar.visibility = View.VISIBLE
+    }
+
+    // Function to hide the loader
+    private fun hideLoader() {
+        // Implement your logic to hide the loader here
+        binding.profileProgressBar.visibility = View.GONE
+    }
 }

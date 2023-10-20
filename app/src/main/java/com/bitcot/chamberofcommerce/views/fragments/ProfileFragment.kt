@@ -61,14 +61,13 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         logOutViewModel.logOutLiveData.observe(this) {
             Log.d(TAG, "initObservers: logOutLiveData")
 
-            if (it != null) {
-                context?.let { it1 ->
-                    SharedPrefManager.getInstance(it1).clearPreference(KBConstants.USER)
-                }
-                val intent = Intent(requireContext(), MainActivity::class.java)
-                startActivity(intent)
-                requireActivity().finishAffinity()
-            }
+            SharedPrefManager.getInstance(requireActivity()).removeAll()
+            SharedPrefManager.getInstance(requireActivity()).clearPreference(KBConstants.AUTH_TOKEN)
+            Log.i(TAG,"token..."+SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.AUTH_TOKEN))
+            val intent = Intent(requireContext(), MainActivity::class.java)
+            startActivity(intent)
+            requireActivity().finishAffinity()
+
         }
     }
 
@@ -80,7 +79,8 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
     }
 
     fun iniViews() {
-        val UserId = SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.USER_ID)
+        val UserId =
+            SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.USER_ID)
         if (UserId != null) {
             viewModel.getUser(UserId)
         }
@@ -109,24 +109,28 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
         binding.myBussinessTv.setOnClickListener {
-            if(SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)){
+            if (SharedPrefManager.getInstance(requireActivity())
+                    .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+            ) {
                 val intent = Intent(activity, BusinessDetailActivity::class.java)
                 intent.putExtra("edit", true)
-                intent.putExtra("_id", SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.BUSINESS_ID))
+                intent.putExtra("_id",
+                    SharedPrefManager.getInstance(requireActivity())
+                        .getPreference(KBConstants.BUSINESS_ID)
+                )
                 startActivity(intent)
-            }
-            else{
+            } else {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
             }
-           /* val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
-            Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
-            if (ownBusinessList.isNullOrEmpty()) {
+            /* val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
+             Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
+             if (ownBusinessList.isNullOrEmpty()) {
 
-            } else {
-                val firstBusinessId = ownBusinessList[0]._id
+             } else {
+                 val firstBusinessId = ownBusinessList[0]._id
 
-            }*/
+             }*/
         }
 
         binding.myBusninessActivityTV.setOnClickListener {
@@ -140,7 +144,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
         }
 
         binding.logOutTv.setOnClickListener {
-          showPopup(requireContext())
+            showPopup(requireContext())
         }
 
         binding.memberBenefitsTV.setOnClickListener {
@@ -179,9 +183,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
 
         alertDialog.show()
     }
-
-
-
 
 
 }

@@ -53,6 +53,11 @@ class BusinessFavouriteApiResponse : BaseApiResponse() {
             if (jsonObject.has("total_favorites")) {
                 businessfavApi.totalFavorite = jsonObject.get("total_favorites").asInt
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                businessfavApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
+
 
 
             return businessfavApi

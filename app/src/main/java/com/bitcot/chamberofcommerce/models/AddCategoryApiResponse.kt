@@ -46,6 +46,12 @@ class AddCategoryApiResponse : BaseApiResponse(){
                 }
 
             }
+            if (jsonObject?.has("auth") == true) {
+                val obj = jsonObject.get("auth").asJsonObject
+                addcategoryApi.auth = Gson().fromJson(obj, Auth::class.java)
+            }
+
+
             return addcategoryApi
         }
 

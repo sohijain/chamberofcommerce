@@ -120,7 +120,7 @@ class EditProfileActivity : MyAppCompatActivity() {
         // Create an Intent to pick an image from the gallery
         /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
-        ImagePicker.with(this).cameraOnly()
+        ImagePicker.with(this).galleryOnly()
             .crop()
             .start(GALLERY_REQUEST)
     }
@@ -171,7 +171,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                         selectedImageBitmap = photo
                         // You can set this photo in your ImageView or upload it as needed.
                         binding.profileIV.setImageBitmap(photo)
-                        FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                        FirebaseStorageManager(this@EditProfileActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
                                 hideLoader()
                                 uploadedImageUrl = downloadUrl
@@ -186,7 +186,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                                 )
                             }
 
-                        }).uploadImage(imageUri, imageName)
+                        }).uploadProfileImage(imageUri, imageName)
 
                         showLoader()
                     }
@@ -206,7 +206,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                             selectedImageBitmap = selectedImage
                             // You can set this image in your ImageView or upload it as needed.
                             binding.profileIV.setImageBitmap(selectedImage)
-                            FirebaseStorageManager(object : OnFireStoreImageUploadingListener {
+                            FirebaseStorageManager(this@EditProfileActivity,object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
                                     hideLoader()
                                     uploadedImageUrl = downloadUrl
@@ -221,7 +221,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                                     )
                                 }
 
-                            }).uploadImage(imageUri, imageName)
+                            }).uploadProfileImage(imageUri, imageName)
                             showLoader()
                         }
                     }

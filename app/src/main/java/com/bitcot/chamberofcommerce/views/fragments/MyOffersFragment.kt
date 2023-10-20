@@ -1,19 +1,15 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.MyBusinessOffersAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentMyOffersBinding
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.viewmodel.MyBusinessViewModel
-import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
@@ -62,13 +58,8 @@ class MyOffersFragment(private val offerList: java.util.ArrayList<MyActivityList
     }
 
     private fun initViews() {
-        adapter = MyBusinessOffersAdapter(mCtx, object : MyBusinessOffersAdapter.OnItemClickListener {
-            override fun itemClick(position: Int, data: MyActivityListData) {
-                val intent = Intent(activity, EventDetailActivity::class.java)
-                // intent.putExtra("businessData",data)
-                startActivity(intent)
-            }
-        })
+
+        adapter = MyBusinessOffersAdapter(mCtx)
         adapter?.updatePublic(offerList)
 
         binding.myOfferRV.adapter = adapter

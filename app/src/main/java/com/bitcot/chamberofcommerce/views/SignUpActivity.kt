@@ -1,24 +1,21 @@
 package com.bitcot.chamberofcommerce.views
 
 import android.app.AlertDialog
-import android.app.Dialog
+import android.content.Context
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
+import android.net.wifi.WifiInfo
+import android.net.wifi.WifiManager
+import android.os.Build
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.util.Log
-import android.util.Patterns
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
-import android.widget.ImageButton
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import com.aquaspy.crophesy.helpers.degates.viewBinding
-import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.ActivitySignUpBinding
@@ -99,7 +96,7 @@ class SignUpActivity : MyAppCompatActivity() {
 
         binding.btnSignup.setOnClickListener {
             if (isValidate()) {
-                setupData()
+                setupData(this)
             }
         }
 
@@ -265,13 +262,18 @@ class SignUpActivity : MyAppCompatActivity() {
         return formOk
     }
 
-    fun setupData() {
+    fun setupData(context: Context) {
+        val uniqueId = generateUniqueId()
+        val localIpAddress = getLocalIpAddress(context)
         val obj = JSONObject()
         obj.put("email", binding.edtEmail.text.toString())
         obj.put("password", binding.edtPassword.text.toString())
         obj.put("first_name", binding.edtName.text.toString())
         obj.put("last_name", binding.edtLastname.text.toString())
         obj.put("profile", "")
+        obj.put("is_platform", 2)
+        obj.put("device_unique_id", uniqueId)
+        obj.put("ip_address", localIpAddress)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.viewregister(gsonObject)
@@ -289,5 +291,34 @@ class SignUpActivity : MyAppCompatActivity() {
 
         })
 
+    }
+
+
+    fun generateUniqueId(): String {
+        // Use a combination of device-related information to create a pseudo-unique identifier
+        return Build.BOARD + Build.BRAND + Build.DEVICE + Build.DISPLAY + Build.HOST +
+                Build.ID + Build.MANUFACTURER + Build.MODEL + Build.PRODUCT + Build.TAGS +
+                Build.TYPE + Build.USER
+    }
+
+    fun getLocalIpAddress(context: Context): String {
+        try {
+            val wifiManager = context.getSystemService(Context.WIFI_SERVICE) as WifiManager
+            val wifiInfo: WifiInfo = wifiManager.connectionInfo
+            val ipAddress = wifiInfo.ipAddress
+
+            // Convert the IP address from integer format to dotted format
+            return String.format(
+                "%d.%d.%d.%d",
+                ipAddress and 0xff,
+                ipAddress shr 8 and 0xff,
+                ipAddress shr 16 and 0xff,
+                ipAddress shr 24 and 0xff
+            )
+        } catch (e: Exception) {
+            // Handle exceptions, return a default value, or log the error
+            e.printStackTrace()
+            return "0.0.0.0"
+        }
     }
 }

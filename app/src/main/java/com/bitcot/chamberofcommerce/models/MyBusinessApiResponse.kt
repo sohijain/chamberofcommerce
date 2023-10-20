@@ -7,10 +7,7 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.models.gson.MyBusiness
 import com.bitcot.chamberofcommerce.models.gson.ReviewsList
-import com.google.gson.JsonDeserializationContext
-import com.google.gson.JsonDeserializer
-import com.google.gson.JsonElement
-import com.google.gson.JsonObject
+import com.google.gson.*
 import java.lang.reflect.Type
 
 class MyBusinessApiResponse : BaseApiResponse() {
@@ -63,6 +60,10 @@ class MyBusinessApiResponse : BaseApiResponse() {
                 }
                 if (jsonObject.has("messages")) {
                     myBusinessApi.messages = jsonObject.get("messages").asString
+                }
+                if (jsonObject?.has("auth") == true) {
+                    val obj = jsonObject.get("auth").asJsonObject
+                    myBusinessApi.auth = Gson().fromJson(obj, Auth::class.java)
                 }
 
 

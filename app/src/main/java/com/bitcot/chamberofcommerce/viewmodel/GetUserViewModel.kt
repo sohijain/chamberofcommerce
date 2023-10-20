@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.viewmodel
 import android.app.Application
 import androidx.lifecycle.MutableLiveData
 import com.bitcot.chamberofcommerce.enums.LoaderStatus
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.GetUserData
 import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
@@ -27,6 +28,10 @@ class GetUserViewModel(application: Application) : MyBaseViewModel(application) 
                     errorLiveData.postValue(apiResponse?.messages)
                 }
             }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
+            }
             isLoading.postValue(LoaderStatus.success)
         }
     }
@@ -43,6 +48,10 @@ class GetUserViewModel(application: Application) : MyBaseViewModel(application) 
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
+            }
+            val token = response.body()?.auth?.token
+            if (token != null && token != "") {
+                SharedPrefManager.getInstance(getApplication()).saveAuthToken(token)
             }
             isLoading.postValue(LoaderStatus.success)
         }
