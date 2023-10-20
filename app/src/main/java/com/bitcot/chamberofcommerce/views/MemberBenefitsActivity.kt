@@ -48,27 +48,6 @@ class MemberBenefitsActivity : MyAppCompatActivity() {
         }
     }
 
-    class TokenProvider : ConnectionTokenProvider {
-        override fun fetchConnectionToken(callback: ConnectionTokenCallback) {
-            try {
-                val secretToken = ""
-                callback.onSuccess(secretToken)
-            } catch (e: Exception) {
-                e.printStackTrace()
-                callback.onFailure(
-                    ConnectionTokenException("Failed to fetch connection token", e)
-                )
-            }
-        }
-    }
-
-    class StripeTerminalApplication : Application() {
-        override fun onCreate() {
-            super.onCreate()
-            TerminalApplicationDelegate.onCreate(this)
-        }
-    }
-
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
