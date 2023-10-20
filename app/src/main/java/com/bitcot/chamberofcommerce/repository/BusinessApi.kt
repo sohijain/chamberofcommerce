@@ -30,19 +30,19 @@ interface BusinessApi {
     @GET("businessType?limit=100")
     suspend fun getBusinessTypeList() : Response<BusinessTypeListApiResponse>
 
-    @GET("business?limit=1000&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?limit=100&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(
         @Query("filter_sort_by_name")filter_sort_by_name : String,
         @Query("filter_by_categories")filter_by_categories : String,
         @Query("is_favorite")is_fav : String
     ): Response<BusinessListApiResponse>
 
-    @GET("business?limit=1000&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?limit=10")
     suspend fun searchbusiness(
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>
 
-    @GET("business?limit=1000&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?limit=10&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun featuredbusiness(
         @Query("is_featured")is_featured : String,
     ): Response<BusinessListApiResponse>

@@ -31,9 +31,12 @@
             app:searchIcon="@null" />
 
         <ImageView
+            android:id="@+id/searchicon"
             android:layout_width="@dimen/width_45x"
             android:layout_height="@dimen/height_40x"
             android:layout_marginTop="@dimen/margin_10x"
+            android:clickable="true"
+            android:focusable="true"
             android:src="@drawable/searchright"
             app:layout_constraintEnd_toEndOf="@id/searchView"
             app:layout_constraintTop_toBottomOf="@id/header">

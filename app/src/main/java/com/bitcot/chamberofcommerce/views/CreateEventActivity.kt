@@ -239,7 +239,8 @@ class CreateEventActivity : MyAppCompatActivity() {
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
-        timePicker.setIs24HourView(true) // set 24 hours mode for the time picker
+        // Set 12-hour mode for the time picker
+        timePicker.setIs24HourView(false)
         setTimePickerInterval(timePicker)
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
@@ -251,16 +252,16 @@ class CreateEventActivity : MyAppCompatActivity() {
         done.setOnClickListener {
             if (!timeUpdated) {
                 // If the time hasn't been updated, update it and dismiss the dialog
-                val selectedHour = timePicker.hour
+                val selectedHour = if (timePicker.hour > 12) timePicker.hour - 12 else timePicker.hour
                 val selectedMinute = timePicker.minute
-                val amPm = "AM" // You may need to get the AM/PM value from your TimePicker
+                val amPm = if (timePicker.hour >= 12) "PM" else "AM"
 
                 // Format the selected time
                 val hours = if (selectedHour < 10) "0$selectedHour" else selectedHour.toString()
-                val min = if (selectedMinute < 1) "0${selectedMinute * 15}" else (selectedMinute * 15).toString()
-                val msg = "$hours:$min"
-                val correctMsg = "$hours:$min"
-                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else if (amPm == "AM" && selectedHour == 12) "00" else selectedHour.toString()
+                val min = if (selectedMinute < 10) "0$selectedMinute" else selectedMinute.toString()
+                val msg = "$hours:$min $amPm"
+                val correctMsg = "$hours:$min $amPm"
+                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else selectedHour
                 val railwayData = "$railwayHour:$min"
 
                 changeTime(msg, correctMsg, railwayData)
@@ -273,7 +274,6 @@ class CreateEventActivity : MyAppCompatActivity() {
             // Handle time changes if necessary
         }
     }
-
     fun changeTime(msg: String, correctMsg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
         Log.d(TAG, "changeTime: $time")
@@ -287,7 +287,6 @@ class CreateEventActivity : MyAppCompatActivity() {
             }
         })
     }
-
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {
             val minutePicker = timePicker.findViewById(
@@ -371,7 +370,7 @@ class CreateEventActivity : MyAppCompatActivity() {
     private fun openGallery() {
         /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
-        ImagePicker.with(this).cameraOnly()
+        ImagePicker.with(this).galleryOnly()
             .crop()
             .start(GALLERY_REQUEST)
     }

@@ -864,9 +864,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
-                                        hideLoader()
+//                                        hideLoader()
                                         when (selectedImage) {
                                             1 -> {
+                                                hideLoader()
                                                 selectedPhotoUrl = downloadUrl ?: ""
                                                 arrPortfolio.add(
                                                     PortfolioData(
@@ -881,6 +882,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                                 selectedVideoUrl = downloadUrl ?: ""
                                             }
                                             3 -> {
+                                                hideLoader()
                                                 selectedLogoUrl = downloadUrl ?: ""
                                                 arrPortfolio.add(
                                                     PortfolioData(
@@ -975,7 +977,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
-        timePicker.setIs24HourView(true)
+        // Set 12-hour mode for the time picker
+        timePicker.setIs24HourView(false)
         setTimePickerInterval(timePicker)
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
@@ -987,18 +990,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         done.setOnClickListener {
             if (!timeUpdated) {
                 // If the time hasn't been updated, update it and dismiss the dialog
-                val selectedHour = timePicker.hour
+                val selectedHour = if (timePicker.hour > 12) timePicker.hour - 12 else timePicker.hour
                 val selectedMinute = timePicker.minute
-                val amPm = "AM" // You may need to get the AM/PM value from your TimePicker
+                val amPm = if (timePicker.hour >= 12) "PM" else "AM"
 
                 // Format the selected time
                 val hours = if (selectedHour < 10) "0$selectedHour" else selectedHour.toString()
-                val min =
-                    if (selectedMinute < 1) "0${selectedMinute * 15}" else (selectedMinute * 15).toString()
-                val msg = "$hours:$min"
-                val correctMsg = "$hours:$min"
-                val railwayHour =
-                    if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else if (amPm == "AM" && selectedHour == 12) "00" else selectedHour.toString()
+                val min = if (selectedMinute < 10) "0$selectedMinute" else selectedMinute.toString()
+                val msg = "$hours:$min "
+                val correctMsg = "$hours:$min $amPm"
+                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else selectedHour
                 val railwayData = "$railwayHour:$min"
 
                 changeTime(msg, correctMsg, railwayData)

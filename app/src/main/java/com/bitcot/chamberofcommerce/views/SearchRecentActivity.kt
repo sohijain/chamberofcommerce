@@ -78,7 +78,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
         setUpLoader(businessListingViewModel)
-       // setUpLoader(categoryListingViewModel)
         setUpLoader(viewmodel)
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
@@ -134,6 +133,15 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
 
         })
+
+        binding.searchicon.setOnClickListener {
+            // Get the current query text from the SearchView and perform the search action
+            val query = binding.searchView.query.toString()
+            businessListingViewModel.viewsearch(query)
+            binding.recentSearchTV.visibility = View.VISIBLE
+            setUpLoader(businessListingViewModel)
+            businessListAdapter?.getFilter()?.filter(query)
+        }
 
         categoryadapter = CategoryListAdapter(this,categorylist)
         binding.tagRV.adapter = categoryadapter
