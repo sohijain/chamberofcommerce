@@ -1057,7 +1057,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     fun showColorPickerDialog() {
         val context: Context = this
-
+        if (edit) {
+            currentBackgroundColor = Color.parseColor(binding.edtBrandcolor.text.trim().toString())
+        }
         ColorPickerDialogBuilder
             .with(context)
             .setTitle("Select Color")
