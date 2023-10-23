@@ -63,10 +63,12 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
             currentBusiness.category // Pass the entire ArrayList<Category>
         categoryAdapter.notifyDataSetChanged()
 
-        if (currentBusiness.category.isEmpty()) {
-            holder.recyclerView.visibility = View.GONE
+        if (businessList[position].category.isEmpty()) {
+            holder.bmiTV.visibility = View.VISIBLE // Show "No Tags Found" text
+            holder.recyclerView.visibility = View.GONE // Hide the RecyclerView
         } else {
-            holder.recyclerView.visibility = View.VISIBLE
+            holder.bmiTV.visibility = View.GONE // Hide "No Tags Found" text
+            holder.recyclerView.visibility = View.VISIBLE // Show the RecyclerView
         }
     }
 
@@ -77,6 +79,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val profileimage: ImageView = itemView.findViewById(R.id.imageIV)
         val name: TextView = itemView.findViewById(R.id.bussinessNameTV)
+        val bmiTV: TextView = itemView.findViewById(R.id.bmiTV)
         val scan: ImageView = itemView.findViewById(R.id.scanIV)
         val open: TextView = itemView.findViewById(R.id.openTV)
         val rating: RatingBar = itemView.findViewById(R.id.ratingBar)

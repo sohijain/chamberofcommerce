@@ -37,10 +37,10 @@ class BusinessMarketingListData(
     var image : String? = null,
     @SerializedName("status")
     var status : String? = null,
-     @SerializedName("business_name")
+    @SerializedName("business_name")
     var business_name : String? = null,
     @SerializedName("total_interested")
     var total_interested : String? = null,
     @SerializedName("company_name")
     var companyName : String? = null,
-    ) : Parcelable
+) : Parcelable

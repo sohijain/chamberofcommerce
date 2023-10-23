@@ -72,8 +72,16 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
-            adapter?.updatePublic(it)
-            businessMarketingList = it as ArrayList<BusinessMarketingListData>
+            if (it.isEmpty()) {
+                binding.noDataTextView.visibility = View.VISIBLE
+                // Hide the RecyclerView
+                binding.recentSearchRV.visibility = View.GONE
+            } else {
+                binding.noDataTextView.visibility = View.GONE
+                binding.recentSearchRV.visibility = View.VISIBLE
+                adapter?.updatePublic(it)
+                businessMarketingList = it as ArrayList<BusinessMarketingListData>
+            }
         }
         viewModel.categoryListLiveData.observe(this) {
             if (it != null)
