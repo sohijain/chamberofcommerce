@@ -163,19 +163,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnSaveSubmit.setOnClickListener {
-            Log.d(TAG, "Edit mode: $edit")
             if (edit) {
                 editBusinessData()
                 // showCreatedDialog()
             } else {
-                Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
                 setupData()
                 // showCreatedDialog()
             }
 
         }
-
-
 
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList,
             object : SelectedItemsAdapter.onItemRemoveClickListener {

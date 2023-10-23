@@ -116,12 +116,9 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
         })
 
     }
-
-
     override fun onErrorCalled(it: String?) {
 
     }
-
     fun initViews() {
         createViewModel.getBusniessTypeLIst()
 

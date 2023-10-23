@@ -154,6 +154,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:text="@string/images_size"
+                android:layout_marginStart="@dimen/margin_5x"
                 android:textColor="@color/grey"
                 android:textSize="15sp"
                 android:fontFamily="@font/outfit"

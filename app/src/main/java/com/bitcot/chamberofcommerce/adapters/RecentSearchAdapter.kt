@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.Listing
+import com.bumptech.glide.Glide
 
 class RecentSearchAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<RecentSearchAdapter.ViewHolder>() {
@@ -35,10 +36,21 @@ class RecentSearchAdapter(var context: Context, var businessList: ArrayList<List
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.name.text = "${businessList[position].name}"
 
-        if (businessList[position].portfolio.isEmpty() == true) {
-            holder.profileimage.load(R.drawable.comp)
+        if (businessList[position].portfolio.isEmpty()) {
+//            holder.profileimage.load(R.drawable.comp)
+            Glide.with(context)
+                .load(R.drawable.placeholder)
+                .placeholder(R.drawable.placeholder)
+                .error(R.drawable.placeholder)
+                .into(holder.profileimage)
+
         } else {
-            holder.profileimage.load(businessList[position].portfolio.get(0).url)
+//            holder.profileimage.load(businessList[position].portfolio.get(0).url)
+            Glide.with(context)
+                .load(businessList[position].portfolio.get(0).url)
+                .placeholder(R.drawable.placeholder)
+                .error(R.drawable.placeholder)
+                .into(holder.profileimage)
         }
         if (businessList[position].averageRating == null) {
             holder.rating.rating = 0.0f
@@ -103,14 +115,11 @@ class RecentSearchAdapter(var context: Context, var businessList: ArrayList<List
                 )
             }
         }
-
     }
-
     fun updateBusinessList(list: List<Listing>) {
         businessList.clear()
         businessList.addAll(list)
         notifyDataSetChanged()
 
     }
-
 }

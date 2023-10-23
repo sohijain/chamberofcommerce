@@ -167,14 +167,25 @@
 
                 <TextView
                     android:id="@+id/tv_addImages"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/margin_5x"
-                    android:layout_weight="1"
                     android:fontFamily="@font/outfit"
+                    android:textStyle="bold"
                     android:padding="@dimen/padding_5x"
                     android:text="@string/add_images"
                     android:textColor="@color/black" />
+
+                <TextView
+                    android:id="@+id/txt_images_sizes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/event_images_size"
+                    android:textColor="@color/grey"
+                    android:textSize="15sp"
+                    android:fontFamily="@font/outfit"
+                    app:layout_constraintStart_toEndOf="@id/tv_addImages"
+                    >
+                </TextView>
 
             </LinearLayout>
 

@@ -49,9 +49,7 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
         val rating: RatingBar = itemView.findViewById(R.id.ratingBar)
         val description: TextView = itemView.findViewById(R.id.descpTv)
         val date : TextView = itemView.findViewById(R.id.dateTv)
-
     }
-
     fun updatePublic(list: List<Review>) {
         reviewLists.clear()
         reviewLists.addAll(list)
