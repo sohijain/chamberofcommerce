@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.widget.Toast
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -14,14 +13,13 @@ import com.bitcot.chamberofcommerce.databinding.FragmentMonthlyYearlyBinding
 import com.bitcot.chamberofcommerce.models.gson.PlanPointsDataList
 import com.bitcot.chamberofcommerce.viewmodel.MemberBenefitsViewModel
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
-import com.google.gson.JsonParser
-import com.stripe.android.ApiResultCallback
-import com.stripe.android.PaymentConfiguration
+import com.stripe.android.ExperimentalPaymentSheetDecouplingApi
 import com.stripe.android.Stripe
-import com.stripe.android.createPaymentMethod
-import com.stripe.android.model.PaymentMethod
-import com.stripe.android.view.CardInputWidget
-import org.json.JSONObject
+import com.stripe.android.paymentsheet.PaymentSheet
+import com.stripe.android.paymentsheet.PaymentSheetResult
+import com.stripe.android.paymentsheet.PaymentSheetResultCallback
+import com.stripe.android.paymentsheet.addresselement.AddressDetails
+import com.stripe.android.paymentsheet.model.PaymentOption
 
 class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
@@ -35,6 +33,7 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
         super.onAttach(context)
         try {
             mCtx = context
+            initViews()
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -69,7 +68,7 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpLoader(viewModel)
-        initViews()
+        //initViews()
     }
 
     fun initViews() {
@@ -81,43 +80,26 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recyclerview.adapter = adapter
 
-        PaymentConfiguration.init(mCtx!!, getString(R.string.stripe_key))
+        /*PaymentConfiguration.init(mCtx!!, getString(R.string.stripe_key))
         val stripe = Stripe(mCtx!!, PaymentConfiguration.getInstance(mCtx!!).publishableKey)
-
-
         val cardInputContainer = binding.cardInputContainer
-
         val cardInputWidget = CardInputWidget(mCtx!!)
-
         cardInputWidget.setCardHint("Card Number")
         cardInputWidget.postalCodeRequired = false
+        cardInputContainer.addView(cardInputWidget)*/
 
-        cardInputContainer.addView(cardInputWidget)
+        val stripe = Stripe(mCtx!!, getString(R.string.stripe_key))
+        val cardParams = binding.cardInputWidget.cardParams
+        Log.d(TAG, "StripePayment : card:: initViews: ${cardParams.toString()}")
 
         binding.tvReferral.setOnClickListener {
-            /*val listener = object : TerminalListener {
-                override fun onUnexpectedReaderDisconnect(reader: Reader) {
-                    Log.d(TAG, "onUnexpectedReaderDisconnect: ${reader.toString()}")
-                }
-            }
-
-            val logLevel = LogLevel.VERBOSE
-
-            val tokenProvider = TokenProvider()
-
-            if (!Terminal.isInitialized()) {
-                Terminal.initTerminal(mCtx!!, logLevel, tokenProvider, listener)
-            }
-
-            Terminal.getInstance()*/
-
            /* val obj = JSONObject()
             obj.put("membership_benefits_plan_id", planId)
             val gsonParser = JsonParser()
             val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
             viewModel.createPaymentPlan(gsonObject)*/
 
-           /* val paymentMethodCreateParams = cardInputWidget.paymentMethodCreateParams
+            /*val paymentMethodCreateParams = cardInputWidget.paymentMethodCreateParams
 
             if (paymentMethodCreateParams != null) {
                 stripe.createPaymentMethod(paymentMethodCreateParams,getString(R.string.stripe_key), getString(R.string.stripe_key), object : ApiResultCallback<PaymentMethod>{
@@ -131,6 +113,55 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
                 })
             }*/
+
+            val paymentSheet = PaymentSheet(this
+            ) { paymentSheetResult ->
+                Log.d(TAG, "StripePayment ::: onPaymentSheetResult: ${paymentSheetResult.toString()}")
+            }
+            paymentSheet.presentWithPaymentIntent(getString(R.string.stripe_key))
+        }
+    }
+
+    val listener = object : PaymentSheet.FlowController {
+           override var shippingDetails: AddressDetails?
+            get() = TODO("Not yet implemented")
+            set(value) {}
+
+        @ExperimentalPaymentSheetDecouplingApi
+        override fun configureWithIntentConfiguration(
+            intentConfiguration: PaymentSheet.IntentConfiguration,
+            configuration: PaymentSheet.Configuration?,
+            callback: PaymentSheet.FlowController.ConfigCallback
+        ) {
+            TODO("Not yet implemented")
+        }
+
+        override fun configureWithPaymentIntent(
+            paymentIntentClientSecret: String,
+            configuration: PaymentSheet.Configuration?,
+            callback: PaymentSheet.FlowController.ConfigCallback
+        ) {
+            TODO("Not yet implemented")
+        }
+
+        override fun configureWithSetupIntent(
+            setupIntentClientSecret: String,
+            configuration: PaymentSheet.Configuration?,
+            callback: PaymentSheet.FlowController.ConfigCallback
+        ) {
+            TODO("Not yet implemented")
+        }
+
+        override fun confirm() {
+            TODO("Not yet implemented")
+        }
+
+        override fun getPaymentOption(): PaymentOption? {
+            TODO("Not yet implemented")
+        }
+
+        override fun presentPaymentOptions() {
+            TODO("Not yet implemented")
         }
     }
 

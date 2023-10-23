@@ -117,6 +117,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/height_15x"
+                    android:editable="false"
                     android:background="@drawable/edittext"
                     android:drawableEnd="@drawable/venueimg"
                     android:fontFamily="@font/outfit"
