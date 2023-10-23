@@ -206,6 +206,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
 
         }
+
         binding.edtBrandcolor.setOnClickListener() {
             showColorPickerDialog()
         }
