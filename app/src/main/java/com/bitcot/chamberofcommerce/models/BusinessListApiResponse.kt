@@ -67,9 +67,6 @@ class BusinessListApiResponse : BaseApiResponse() {
                 val obj = jsonObject.get("auth").asJsonObject
                 businessListApi.auth = Gson().fromJson(obj, Auth::class.java)
             }
-
-
-
             return businessListApi
         }
 

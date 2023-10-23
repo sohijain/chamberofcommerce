@@ -151,7 +151,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         binding.basedRecentSearchTagRV.layoutManager = layoutManager
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
         feauturedListingViewModel.viewfeautured("1")
-        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
+//        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
 
 
         businessListAdapter?.onConnected = { position, id, userId, qr, name ->
@@ -203,14 +203,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             }
         }
 
-
     }
 
     private fun performSearch(query: String) {
 
-
     }
-
     fun showPopup(context: Context, businessName: String, qrImageUrl: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)

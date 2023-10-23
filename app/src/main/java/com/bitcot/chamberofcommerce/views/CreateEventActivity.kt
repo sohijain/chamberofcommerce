@@ -390,7 +390,7 @@ class CreateEventActivity : MyAppCompatActivity() {
     private fun openGallery() {
         /*val galleryIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
         startActivityForResult(galleryIntent, GALLERY_REQUEST)*/
-        ImagePicker.with(this).cameraOnly()
+        ImagePicker.with(this).galleryOnly()
             .crop()
             .start(GALLERY_REQUEST)
     }

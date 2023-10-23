@@ -162,19 +162,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnSaveSubmit.setOnClickListener {
-            Log.d(TAG, "Edit mode: $edit")
             if (edit) {
                 editBusinessData()
                 // showCreatedDialog()
             } else {
-                Log.d(TAG, "CreateNewBusinessLiveData: ${setupData()}")
                 setupData()
                 // showCreatedDialog()
             }
 
         }
-
-
 
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList,
             object : SelectedItemsAdapter.onItemRemoveClickListener {
@@ -1023,7 +1019,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     fun showColorPickerDialog() {
         val context: Context = this
-
+//        if (edit) {
+//            currentBackgroundColor = Color.parseColor(binding.edtBrandcolor.text.trim().toString())
+//        }
         ColorPickerDialogBuilder
             .with(context)
             .setTitle("Select Color")

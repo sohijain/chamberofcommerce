@@ -182,6 +182,7 @@
     <string name="terms_conditions">Terms &amp; Conditions <font color='red'>*</font></string>
     <string name="offer_images">Offer Images </string>
     <string name="images_size">(1200*500)</string>
+    <string name="event_images_size">(393*365)</string>
     <string name="save_continue">Save &amp; Continue</string>
     <string name="required">Required</string>
 

@@ -60,7 +60,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
 
         logOutViewModel.logOutLiveData.observe(this) {
             Log.d(TAG, "initObservers: logOutLiveData")
-
             SharedPrefManager.getInstance(requireActivity()).removeAll()
             SharedPrefManager.getInstance(requireActivity()).clearPreference(KBConstants.AUTH_TOKEN)
             Log.i(TAG,"token..."+SharedPrefManager.getInstance(requireActivity()).getPreference(KBConstants.AUTH_TOKEN))
@@ -95,13 +94,14 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             binding.myBusninessActivityTV.visibility = View.VISIBLE
             binding.tvSignIn.visibility = View.GONE
             binding.logOutTv.visibility = View.VISIBLE
+            binding.changePasswordTv.visibility = View.VISIBLE
         } else {
             binding.myProfileTv.visibility = View.GONE
             binding.myBussinessTv.visibility = View.GONE
             binding.myBusninessActivityTV.visibility = View.GONE
             binding.tvSignIn.visibility = View.VISIBLE
             binding.logOutTv.visibility = View.GONE
-
+            binding.changePasswordTv.visibility = View.GONE
         }
 
         binding.myProfileTv.setOnClickListener {
