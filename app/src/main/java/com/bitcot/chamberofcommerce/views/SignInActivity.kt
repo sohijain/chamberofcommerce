@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
+import android.util.Log
 import android.util.Patterns
 import android.view.View
 import android.widget.Toast
@@ -16,10 +17,12 @@ import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.ChamberCommerceApp
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.constants.Constants
+import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivitySignInBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
@@ -147,19 +150,33 @@ class SignInActivity : MyAppCompatActivity() {
     }
 
     fun setupData(context: Context) {
-
         val uniqueId = generateUniqueId()
         val localIpAddress = getLocalIpAddress(context)
-        val obj = JSONObject()
-        obj.put("email", binding.edtEmail.text.toString())
-        obj.put("password", binding.edtPassword.text.toString())
-        obj.put("is_platform", 2)
-        obj.put("device_unique_id", uniqueId)
-        obj.put("ip_address", localIpAddress)
-        val gsonParser = JsonParser()
-        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        viewModel.viewLogin(gsonObject)
+
+        val data = JSONObject()
+        data.put("email", binding.edtEmail.text.toString())
+        data.put("password", binding.edtPassword.text.toString())
+        data.put("is_platform", 2)
+        data.put("device_unique_id", uniqueId)
+        data.put("ip_address", localIpAddress)
+        FirebaseMessaging.getInstance().token
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val fcmToken = task.result
+                    data.put("fcm_token", fcmToken)
+
+                    // Create JSON object and call your viewLogin function
+                    val jsonObject = JsonParser().parse(data.toString()).asJsonObject
+                    viewModel.viewLogin(jsonObject)
+                } else {
+                    // Handle token retrieval failure
+                }
+            }
+
+        val jsonObject = JsonParser().parse(data.toString()).asJsonObject
+        viewModel.viewLogin(jsonObject)
     }
+
 
     fun generateUniqueId(): String {
         // Use a combination of device-related information to create a pseudo-unique identifier

@@ -23,6 +23,7 @@ import com.bitcot.chamberofcommerce.helpers.FormValidator
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.JsonParser
 import org.json.JSONObject
 
@@ -274,6 +275,20 @@ class SignUpActivity : MyAppCompatActivity() {
         obj.put("is_platform", 2)
         obj.put("device_unique_id", uniqueId)
         obj.put("ip_address", localIpAddress)
+        FirebaseMessaging.getInstance().token
+            .addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    val fcmToken = task.result
+                    obj.put("fcm_token", fcmToken)
+
+                    // Create JSON object and call your viewLogin function
+                    val jsonObject = JsonParser().parse(obj.toString()).asJsonObject
+                    viewModel.viewLogin(jsonObject)
+                } else {
+                    // Handle token retrieval failure
+                }
+            }
+
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
         viewModel.viewregister(gsonObject)
