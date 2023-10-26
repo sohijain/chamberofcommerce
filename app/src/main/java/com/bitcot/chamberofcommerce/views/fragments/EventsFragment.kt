@@ -92,7 +92,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
 
     private fun setUpCategoryList(it: java.util.ArrayList<CategoryListData>) {
-
         val category = CategoryListData()
         category.name = "Show All Categories"
         it.add(0, category)
@@ -106,7 +105,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                     position: Int,
                     id: Long
                 ) {
-
                     if (position != 0) {
                         val selectedItem = it[position]
                         selectedItemId =

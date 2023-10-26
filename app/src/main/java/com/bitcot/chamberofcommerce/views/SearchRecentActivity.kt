@@ -114,7 +114,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
     }
 
     fun initViews() {
-
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 businessListingViewModel.viewsearch(query!!)
@@ -123,17 +122,13 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 businessListAdapter?.getFilter()?.filter(query)
                 return false
             }
-
-
             override fun onQueryTextChange(newText: String?): Boolean {
                 Log.d(TAG, "onQueryTextChange: $newText")
                 businessListAdapter?.getFilter()?.filter(newText)
                 businessListAdapter?.notifyDataSetChanged()
                 return true
             }
-
         })
-
         binding.searchicon.setOnClickListener {
             // Get the current query text from the SearchView and perform the search action
             val query = binding.searchView.query.toString()

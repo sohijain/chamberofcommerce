@@ -75,7 +75,6 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     }
 
     fun iniViews() {
-
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 businessMarketingListViewModel.viewsearch(0,query!!)
@@ -83,15 +82,12 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                 offerListAdapter?.getFilter()?.filter(query)
                 return false
             }
-
-
             override fun onQueryTextChange(newText: String?): Boolean {
                 Log.d(TAG, "onQueryTextChange: $newText")
                 offerListAdapter?.getFilter()?.filter(newText)
                 offerListAdapter?.notifyDataSetChanged()
                 return true
             }
-
         })
 
         binding.header.tvTitle.text = "Offers"
