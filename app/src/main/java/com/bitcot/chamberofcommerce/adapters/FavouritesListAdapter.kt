@@ -56,7 +56,7 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
             holder.open.setTextColor(ContextCompat.getColor(context, R.color.green))
             holder.open.setBackgroundResource(R.drawable.boxborder) // Replace with your drawable resource
         } else {
-            holder.open.text = "Close"
+            holder.open.text = "Closed"
             holder.open.setTextColor(ContextCompat.getColor(context, R.color.red))
             holder.open.setBackgroundResource(R.drawable.boxredbored) // Replace with your drawable resource
         }

@@ -19,6 +19,8 @@ class OffersListAdapter(private val listener: onItemClickListener):
 
     private var offerList = (arrayListOf<BusinessMarketingListData>())
 
+    val Listing: List<BusinessMarketingListData> = arrayListOf()
+
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val v= LayoutInflater.from(parent.context).inflate(R.layout.item_offers_listing,parent,false)
@@ -41,17 +43,17 @@ class OffersListAdapter(private val listener: onItemClickListener):
         return offerList.size
     }
 
-    var searchFilterList: List<BusinessMarketingListData> = offerList
+    var searchFilterList: List<BusinessMarketingListData> = Listing
 
     fun getFilter(): Filter {
         return object : Filter() {
             override fun performFiltering(constraint: CharSequence?): FilterResults {
                 val charSearch = constraint.toString()
                 if (charSearch.isEmpty()) {
-                    searchFilterList = offerList as ArrayList<BusinessMarketingListData>
+                    searchFilterList = Listing as ArrayList<BusinessMarketingListData>
                 } else {
                     val resultList = ArrayList<BusinessMarketingListData>()
-                    for (row in offerList) {
+                    for (row in Listing) {
                         val condition1 = row.business_name?.toLowerCase()
                             ?.contains(
                                 constraint.toString()

@@ -35,6 +35,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/header" />
 
             <ImageView
+                android:id="@+id/searchicon"
                 android:layout_width="@dimen/width_45x"
                 android:layout_height="@dimen/height_40x"
                 app:layout_constraintTop_toBottomOf="@id/header"
