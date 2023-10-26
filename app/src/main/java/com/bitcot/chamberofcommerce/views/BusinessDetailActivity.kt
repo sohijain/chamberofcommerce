@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.ContentValues
 import android.content.Context
@@ -47,6 +48,7 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.bumptech.glide.Glide
 import com.google.api.LogDescriptor
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
@@ -59,7 +61,7 @@ import java.io.OutputStream
 import java.text.ParseException
 
 
-class BusinessDetailActivity : MyAppCompatActivity() {
+class BusinessDetailActivity() : MyAppCompatActivity() {
     lateinit var _id: String
     lateinit var userid : String
     lateinit var qr_code : String
@@ -261,7 +263,7 @@ class BusinessDetailActivity : MyAppCompatActivity() {
             }
         }
     }
-
+    @SuppressLint("CheckResult")
     fun setUpDetals(obj: BusinessDetailData) {
         if (obj.name != null && obj.name != "") {
             binding.compTV.setText(obj.name)
@@ -269,10 +271,20 @@ class BusinessDetailActivity : MyAppCompatActivity() {
         if (obj.description != null && obj.description != "") {
             binding.aboutcompinfoTV.setText(obj.description)
         }
-        if (!obj.portfolio.isNullOrEmpty() && obj.portfolio[0].url != null && obj.portfolio[0].url!!.isNotEmpty()) {
-            binding.compIV.load(obj.portfolio[0].url)
-        } else {
-            binding.compIV.load(R.drawable.comp2)
+        Log.d(TAG, "detail_business :: aaaaaa")
+        if (obj.portfolio.isEmpty()) {
+                Glide.with(this)
+                    .load(R.drawable.comp)
+                    .placeholder(R.drawable.comp)
+                    .error(R.drawable.comp)
+                    .into(binding.compIV)
+            }
+         else {
+              Glide.with(this)
+                  .load(obj.portfolio.get(0).url)
+                  .placeholder(R.drawable.placeholder)
+                  .error(R.drawable.placeholder)
+                  .into(binding.compIV)
         }
 
         Log.d(TAG, "setUpDetals isFavorite: ${obj.isFavorite}")

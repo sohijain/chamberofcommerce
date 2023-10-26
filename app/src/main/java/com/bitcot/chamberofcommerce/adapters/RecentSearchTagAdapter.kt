@@ -55,6 +55,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
                 .placeholder(R.drawable.placeholder)
                 .error(R.drawable.placeholder)
                 .into(holder.profileimage)
+
         }
         if (businessList[position].averageRating == null) {
             holder.rating.rating = 0.0f
