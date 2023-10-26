@@ -241,7 +241,17 @@ class CreateEventActivity : MyAppCompatActivity() {
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
         // Set 12-hour mode for the time picker
         timePicker.setIs24HourView(false)
-        setTimePickerInterval(timePicker)
+
+        // Find the NumberPicker for minutes and set its displayed values
+        val minutePicker = timePicker.findViewById<NumberPicker>(Resources.getSystem().getIdentifier("minute", "id", "android"))
+        val minuteValues = (0..59).toList().map { it.toString().padStart(2, '0') }.toTypedArray()
+        minutePicker.displayedValues = minuteValues
+        minutePicker.minValue = 0
+        minutePicker.maxValue = minuteValues.size - 1
+
+        // Set the interval for minutes to 1
+        minutePicker.wrapSelectorWheel = false
+
         val done = view.findViewById<TextView>(R.id.done)
         dialog.setCancelable(false)
         dialog.setContentView(view)
@@ -253,7 +263,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             if (!timeUpdated) {
                 // If the time hasn't been updated, update it and dismiss the dialog
                 val selectedHour = if (timePicker.hour > 12) timePicker.hour - 12 else timePicker.hour
-                val selectedMinute = timePicker.minute
+                val selectedMinute = minutePicker.value // Use the custom minutePicker value
                 val amPm = if (timePicker.hour >= 12) "PM" else "AM"
 
                 // Format the selected time
@@ -274,6 +284,7 @@ class CreateEventActivity : MyAppCompatActivity() {
             // Handle time changes if necessary
         }
     }
+
     fun changeTime(msg: String, correctMsg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
         Log.d(TAG, "changeTime: $time")

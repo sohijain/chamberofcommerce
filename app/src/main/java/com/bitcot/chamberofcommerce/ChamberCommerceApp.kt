@@ -9,6 +9,7 @@ import com.bitcot.chamberofcommerce.constants.KBConstants.USER
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.LoginData
 import com.google.android.libraries.places.api.Places
+import com.google.firebase.FirebaseApp
 import com.google.gson.Gson
 
 
@@ -43,6 +44,7 @@ class ChamberCommerceApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        FirebaseApp.initializeApp(this)
         registerActivityLifecycleCallbacks(COCAppLifeCycleTracker())
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         if (!Places.isInitialized()) {

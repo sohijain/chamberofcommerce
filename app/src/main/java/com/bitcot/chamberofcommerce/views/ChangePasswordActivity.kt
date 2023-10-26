@@ -151,7 +151,6 @@ class ChangePasswordActivity : MyAppCompatActivity() {
         val jsonObject = JSONObject()
         jsonObject.put("user_id", UserId)
         jsonObject.put("old_password", binding.currentpasswordET.text.toString())
-        jsonObject.put("new_password", binding.passwordET.text.toString())
         jsonObject.put("new_password", binding.confirmPasswordET.text.toString())
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(jsonObject.toString()).asJsonObject
