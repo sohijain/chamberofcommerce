@@ -208,6 +208,8 @@ dependencies {
 
     implementation 'com.google.firebase:firebase-messaging:23.3.0'
 
+    implementation "androidx.paging:paging-runtime:3.0.1"
+
     //implementation 'com.stripe:stripe3ds2:9.0.3'
 
 

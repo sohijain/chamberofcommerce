@@ -397,17 +397,19 @@ class CreateEventActivity : MyAppCompatActivity() {
                     val imageName = Utils.getFileNameFromUri(this@CreateEventActivity, imageUri)
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
-                        binding.fullimageIV.setImageBitmap(photo)
+                        binding.fullimageIV.setImageURI(imageUri)
                         binding.fullimageIV.visibility = View.VISIBLE
                         binding.imageIV.visibility = View.GONE
                         binding.dragTV.visibility = View.GONE
                         binding.browerFileTV.visibility = View.INVISIBLE
                         FirebaseStorageManager(this@CreateEventActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
+                                hideLoader()
                                 uploadedImageUrl = downloadUrl
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
+                                hideLoader()
                                 Log.d(
                                     TAG,
                                     "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
@@ -415,6 +417,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                             }
 
                         }).uploadBusinessEventImage(imageUri, imageName)
+                        showLoader()
                     }
                 }
 

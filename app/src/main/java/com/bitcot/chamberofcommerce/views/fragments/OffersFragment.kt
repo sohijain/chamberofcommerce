@@ -98,6 +98,14 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
         })
 
+        binding.searchicon.setOnClickListener {
+            val query = binding.searchView.query.toString()
+            businessMarketingListViewModel.viewsearch(0,query)
+            binding.recentSearchTV.visibility = View.VISIBLE
+            setUpLoader(businessMarketingListViewModel)
+            offerListAdapter?.getFilter()?.filter(query)
+        }
+
         binding.header.tvTitle.text = "Offers"
 
         binding.recentSearchRV.layoutManager = LinearLayoutManager(

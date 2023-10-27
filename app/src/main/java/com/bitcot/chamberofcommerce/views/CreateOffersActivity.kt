@@ -152,18 +152,20 @@ class CreateOffersActivity : MyAppCompatActivity() {
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
                         // You can set this photo in your ImageView or upload it as needed.
-                        binding.fullimageIV.setImageBitmap(photo)
+                        binding.fullimageIV.setImageURI(imageUri)
                         binding.fullimageIV.visibility = View.VISIBLE
                         binding.imgPortfolio.visibility = View.GONE
                         binding.txtDragDrop.visibility = View.GONE
                         binding.txtBrowseFile.visibility = View.INVISIBLE
                         FirebaseStorageManager(this@CreateOffersActivity,object : OnFireStoreImageUploadingListener {
                             override fun onSuccessListener(downloadUrl: String?) {
+                                hideLoader()
                                 uploadedImageUrl = downloadUrl
                                 Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
+                                hideLoader()
                                 Log.d(
                                     TAG,
                                     "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
@@ -171,6 +173,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                             }
 
                         }).uploadBusinessOffersImage(imageUri, imageName)
+                        showLoader()
                     }
                 }
             } else if (requestCode == GALLERY_REQUEST) {

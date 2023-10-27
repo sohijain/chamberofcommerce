@@ -39,7 +39,7 @@ interface BusinessApi {
         @Query("limit") limit : Int
     ): Response<BusinessListApiResponse>
 
-    @GET("business?limit=10")
+    @GET("business?limit=10&offset=0")
     suspend fun searchbusiness(
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>
@@ -55,7 +55,7 @@ interface BusinessApi {
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
 
-    @GET("business-marketing?limit=1000")
+    @GET("business-marketing?limit=1000&offset=0")
     suspend fun searchoffer(@Query("event_type") eventType : Int,@Query("filter_by_search_text") seachText : String): Response<BusinessMarketingListApiResponse>
 
     /** For both Events & Offers */
