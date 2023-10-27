@@ -20,11 +20,11 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
     val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> =
         MutableLiveData()
 
-    fun getBusinessMarketingList(gsonObject: Int, eventType: Int,filter_by_category:String?=null) {
+    fun getBusinessMarketingList(limit: Int, offset : Int, eventType: Int,filter_by_category:String?=null) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
-            val response = request?.getBusinessMarketingListApi(gsonObject, eventType, filter_by_category)
+            val response = request?.getBusinessMarketingListApi(limit,offset, eventType, filter_by_category)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {

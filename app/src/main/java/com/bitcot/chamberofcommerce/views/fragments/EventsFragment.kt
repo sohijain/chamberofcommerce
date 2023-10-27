@@ -11,6 +11,7 @@ import android.view.ViewGroup
 import android.widget.AdapterView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.CategoryDropDownAdapter
@@ -20,6 +21,7 @@ import com.bitcot.chamberofcommerce.databinding.FragmentEventsBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
@@ -52,19 +54,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     }
     private var categoryListData = ArrayList<CategoryListData>()
 
-
-    val listing =
-        arrayOf(
-            "Show All Categories",
-            "Cultural and Arts Events",
-            "Recreational and Sporting Events",
-            "Educational and Workshops",
-            "Community Service and Volunteering",
-            "Social and Networking Events",
-            "Health and Wellness Events",
-            "Community Planning and Engagement",
-            "Women Welfare Event"
-        )
+    private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
+    private var page : Int = 1
+    private var offset : Int = 10
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -79,7 +71,8 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             } else {
                 binding.noDataTextView.visibility = View.GONE
                 binding.recentSearchRV.visibility = View.VISIBLE
-                adapter?.updatePublic(it)
+                arrEventList?.addAll(it)
+                arrEventList?.let { it1 -> adapter?.updatePublic(it1) }
                 businessMarketingList = it as ArrayList<BusinessMarketingListData>
             }
         }
@@ -114,7 +107,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         businessMarketingList.clear()
                         adapter?.updatePublic(businessMarketingList)
                         businessMarketingListViewModel.getBusinessMarketingList(
-                            100,
+                            100,offset,
                             1,
                             selectedItemId
                         )
@@ -124,7 +117,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         businessMarketingList.clear()
                         adapter?.updatePublic(businessMarketingList)
                         businessMarketingListViewModel.getBusinessMarketingList(
-                            100,
+                            100,offset,
                             1,
                         )
 
@@ -167,13 +160,23 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(100, 1)
+        businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1)
 
         binding.headerLL.tvTitle.text = "Events"
-        binding.recentSearchRV.layoutManager = LinearLayoutManager(
-            requireContext(),
-            LinearLayoutManager.VERTICAL, false
-        )
+        val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        binding.recentSearchRV.layoutManager = layoutManager
+
+        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (arrEventList?.size?.minus(1) ?: 0)){
+                    page += 1
+                    offset = (page-1)*20
+                    businessMarketingListViewModel.getBusinessMarketingList(10,offset, 1)
+                }
+            }
+        })
 
         adapter = context?.let {
             EventsLIstAdapter(it,object : EventsLIstAdapter.OnItemClickListener {
@@ -242,7 +245,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     override fun onResume() {
         super.onResume()
-        businessMarketingListViewModel.getBusinessMarketingList(100, 1)
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset,1)
         // Other logic to refresh data
     }
 

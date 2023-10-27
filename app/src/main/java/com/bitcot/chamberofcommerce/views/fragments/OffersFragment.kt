@@ -35,7 +35,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     private val binding by viewBinding(FragmentOffersBinding::bind)
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
 
-    private var adapter: OfferAdapter?= null
+    private var adapter: OfferAdapter? = null
 
     private var offerListAdapter: OffersListAdapter? = null
     var isShow = false
@@ -47,6 +47,10 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     val feauturedListingViewModel: FeauturedBusinessViewModel by lazy {
         ViewModelProvider(this).get(FeauturedBusinessViewModel::class.java)
     }
+
+    private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
+    private var page: Int = 1
+    private var offset: Int = 10
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -70,7 +74,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(feauturedListingViewModel)
 
-        businessMarketingListViewModel.getBusinessMarketingList(10, 0)
+        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0)
 
     }
 
@@ -78,7 +82,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
-                businessMarketingListViewModel.viewsearch(0,query!!)
+                businessMarketingListViewModel.viewsearch(0, query!!)
                 setUpLoader(businessMarketingListViewModel)
                 offerListAdapter?.getFilter()?.filter(query)
                 return false
@@ -100,7 +104,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.HORIZONTAL, false
         )
-        feauturedListingViewModel.getofferfeaturedList(10,1,0)
+        feauturedListingViewModel.getofferfeaturedList(10, 1, 0)
         adapter = OfferAdapter(object : OfferAdapter.OnItemClickListener {
 
             override fun itemClick(position: Int, data: BusinessMarketingListData) {
@@ -128,7 +132,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                 }
                 if (!data.title.isNullOrEmpty()) {
                     tvBusinessName.text = data.title
-                    txt_percentoff.text = "Win "+data.title
+                    txt_percentoff.text = "Win " + data.title
                 }
                 txtShow.setOnClickListener {
                     Log.d(TAG, "itemClick:::isShow::: $isShow")
@@ -156,14 +160,16 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
         binding.recentSearchRV.adapter = adapter
 
-        if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
+        if (SharedPrefManager.getInstance(requireActivity())
+                .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+        ) {
             binding.header.ivAdd.visibility = View.VISIBLE
             binding.header.ivAdd.setOnClickListener {
                 val intent = Intent(activity, CreateOffersActivity::class.java)
                 startActivity(intent)
             }
 
-        }else{
+        } else {
             binding.header.ivAdd.visibility = View.GONE
         }
         binding.offersListRV.setOnClickListener {
@@ -199,7 +205,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                     }
                     if (!data.title.isNullOrEmpty()) {
                         tvBusinessName.text = data.title
-                        txt_percentoff.text = "Win "+data.title
+                        txt_percentoff.text = "Win " + data.title
                     }
                     txtShow.setOnClickListener {
                         Log.d(TAG, "itemClick:::isShow::: $isShow")
@@ -231,11 +237,12 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
     }
 
     public interface onItemClickListener {
-        fun onBackClick()    }
+        fun onBackClick()
+    }
 
     override fun onResume() {
         super.onResume()
-        businessMarketingListViewModel.getBusinessMarketingList(100, 0)
+        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0)
         // Other logic to refresh data
     }
 

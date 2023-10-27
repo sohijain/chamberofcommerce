@@ -22,6 +22,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -74,6 +75,11 @@ class SearchRecentActivity : MyAppCompatActivity() {
     var businessdetail: ArrayList<Listing> = ArrayList()
     var categorylist: ArrayList<CategoryListData> = ArrayList()
     var businessListAdapter: SearchResultsAdapter? = null
+
+    private var page : Int = 1
+    private var arrBusinessList : ArrayList<Listing> ?= null
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -82,31 +88,32 @@ class SearchRecentActivity : MyAppCompatActivity() {
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
 
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite)
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite, 0)
     }
 
     override fun onResume() {
         super.onResume()
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite)
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite, 0)
     }
 
     override fun initObservers() {
 
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
-                businessListAdapter?.updateBusinessList(it)
+                arrBusinessList?.addAll(it)
+                businessListAdapter?.updateBusinessList(arrBusinessList!!)
             }
             businessdetail = it as ArrayList<Listing>
         }
 
-        categoryListingViewModel.categoryListLiveData.observe(this,{
+        categoryListingViewModel.categoryListLiveData.observe(this) {
             categoryadapter?.updateCategoryList(it)
 
-        })
+        }
 
-        viewmodel.businessFavLiveData.observe(this,{
+        viewmodel.businessFavLiveData.observe(this) {
 
-        })
+        }
     }
 
     override fun onErrorCalled(it: String?) {
@@ -150,8 +157,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
         categoryadapter?.onConnected = { position, id ->
             filterByCategories = id
-            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories,isFavorite)
-            Log.d(TAG, "category_idddd: $id")
+            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories,isFavorite, 0)
             intent.putExtra("category_id", id)
         }
         categoryListingViewModel.getCategoryList()
@@ -167,8 +173,22 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
         businessListAdapter = SearchResultsAdapter(this,businessdetail)
         binding.recentSearchRV.adapter = businessListAdapter
-        binding.recentSearchRV.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        binding.recentSearchRV.layoutManager = layoutManager
+
+        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (arrBusinessList?.size?.minus(1) ?: 0)){
+                    page += 1
+                    val offset = (page - 1) * 20
+                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
+                }
+            }
+        })
+
+
         businessListAdapter?.onConnected = { position, id , userId,qr,name->
             val intent = Intent(this, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
@@ -312,7 +332,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 return@setOnClickListener
             }
             binding.alphabeticalZtoATV.isChecked = false
-            businessListingViewModel.getBusinessListing("desc", filterByCategories,isFavorite)
+            businessListingViewModel.getBusinessListing("desc", filterByCategories,isFavorite,0)
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
@@ -320,7 +340,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 return@setOnClickListener
             }
             binding.alphabeticalAtoZTV.isChecked = false
-            businessListingViewModel.getBusinessListing("asc", filterByCategories,isFavorite)
+            businessListingViewModel.getBusinessListing("asc", filterByCategories,isFavorite, 0)
         }
     }
     fun showPopup(context: Context, businessName: String, qrImageUrl: String) {

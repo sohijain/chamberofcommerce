@@ -19,7 +19,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -58,6 +60,9 @@ class FavouritesListActivity : MyAppCompatActivity() {
         ViewModelProvider(this).get(BusinessFavViewModel::class.java)
     }
 
+    private var page : Int = 1
+    private var arrBusinessList : ArrayList<Listing> ?= null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -71,7 +76,8 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
-                adapters?.updateBusinessList(it)
+                arrBusinessList?.addAll(it)
+                arrBusinessList?.let { it1 -> adapters?.updateBusinessList(it1) }
             }
             businessdetail = it as ArrayList<Listing>
         }
@@ -89,8 +95,22 @@ class FavouritesListActivity : MyAppCompatActivity() {
     fun initView(){
 
         adapters = FavouritesListAdapter(this,businessdetail)
+        val layoutManager = GridLayoutManager(this@FavouritesListActivity, 2, GridLayoutManager.VERTICAL, false)
+        binding.recentSearchRV.layoutManager = layoutManager
         binding.recentSearchRV.adapter = adapters
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"1")
+
+        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (arrBusinessList?.size?.minus(1) ?: 0)){
+                    page += 1
+                    val offset = (page-1)*20
+                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
+                }
+            }
+        })
+        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"1", 0)
         binding.header.tvTitle.text = "Favourites"
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
             LinearLayoutManager.VERTICAL,false)

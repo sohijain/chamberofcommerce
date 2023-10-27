@@ -30,11 +30,13 @@ interface BusinessApi {
     @GET("businessType?limit=100")
     suspend fun getBusinessTypeList() : Response<BusinessTypeListApiResponse>
 
-    @GET("business?limit=100&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(
         @Query("filter_sort_by_name")filter_sort_by_name : String,
         @Query("filter_by_categories")filter_by_categories : String,
-        @Query("is_favorite")is_fav : String
+        @Query("is_favorite")is_fav : String,
+        @Query("offset") offset : Int,
+        @Query("limit") limit : Int
     ): Response<BusinessListApiResponse>
 
     @GET("business?limit=10")
@@ -48,7 +50,7 @@ interface BusinessApi {
     ): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
-    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("offset") offset : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>

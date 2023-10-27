@@ -19,6 +19,7 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -30,18 +31,16 @@ import com.bitcot.chamberofcommerce.databinding.FragmentSearchBinding
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
-import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
 import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
+import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
 import com.bitcot.chamberofcommerce.views.BusinessDetailActivity
 import com.bitcot.chamberofcommerce.views.FavouritesListActivity
 import com.bitcot.chamberofcommerce.views.SearchRecentActivity
 import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
-import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.io.OutputStream
@@ -67,6 +66,10 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     var businessdetail: ArrayList<Listing> = ArrayList()
     var adapter: RecentSearchAdapter? = null
     var businessListAdapter: RecentSearchTagAdapter? = null
+
+    private var businessList: ArrayList<Listing>? = ArrayList()
+    private var page : Int = 1
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
@@ -105,7 +108,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
-                businessListAdapter!!.updateBusinessList(it)
+                //businessList = it
+                businessList?.addAll(it)
+                businessListAdapter?.updateBusinessList(businessList!!)
             }
         }
 
@@ -141,15 +146,41 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         adapter = RecentSearchAdapter(requireContext(), businessdetail)
         businessListAdapter = RecentSearchTagAdapter(requireContext(), businessdetail)
 
-
-        binding.recentSearchRV.layoutManager =
-            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        val featuredLayoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        binding.recentSearchRV.layoutManager = featuredLayoutManager
         binding.recentSearchRV.adapter = adapter
+
+        binding.recentSearchRV.addOnScrollListener(object :
+            RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                val lastVisibleItemPosition = featuredLayoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (businessdetail?.size?.minus(1) ?: 0)){
+                    page += 1
+                    val offset = (page-1)*20
+                    feauturedListingViewModel.viewfeautured("1")
+                }
+            }
+        })
 
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
         val layoutManager = GridLayoutManager(activity, 2, GridLayoutManager.VERTICAL, false)
         binding.basedRecentSearchTagRV.layoutManager = layoutManager
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
+
+        binding.basedRecentSearchTagRV.addOnScrollListener(object :
+            RecyclerView.OnScrollListener() {
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                super.onScrollStateChanged(recyclerView, newState)
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (businessList?.size?.minus(1) ?: 0)){
+                    page += 1
+                    val offset = (page-1)*20
+                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
+                }
+            }
+        })
+
         feauturedListingViewModel.viewfeautured("1")
 //        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
 
@@ -264,7 +295,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     override fun onResume() {
         feauturedListingViewModel.viewfeautured("1")
-        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
+        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", 0)
         super.onResume()
     }
 

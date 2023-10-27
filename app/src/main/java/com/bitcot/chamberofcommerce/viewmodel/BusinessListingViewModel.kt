@@ -21,11 +21,11 @@ class BusinessListingViewModel(application: Application):MyBaseViewModel(applica
     val businessListingLiveData: MutableLiveData<ArrayList<Listing>> = MutableLiveData()
     val businessdetailLiveData: MutableLiveData<BusinessDetailData> = MutableLiveData()
 
-    fun getBusinessListing(filter_sort_by_name : String,filter_by_categories : String,is_fav : String) {
+    fun getBusinessListing(filter_sort_by_name : String,filter_by_categories : String,is_fav : String, offset : Int) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
-            val response = request?.getBusinessListing(filter_sort_by_name,filter_by_categories,is_fav)
+            val response = request?.getBusinessListing(filter_sort_by_name,filter_by_categories,is_fav,offset,20)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
