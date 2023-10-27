@@ -87,18 +87,15 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                         position: Int,
                         id: Long
                     ) {
-
-                        if (position != 0) {
+                        if (position == 0) {
                             val selectedItem = it[position]
                             selectedItemId =
                                 selectedItem._id.toString() // Replace '_id' with the actual property name if needed
-
                         }
 
                         // Now, 'selectedItemId' contains the ID of the selected item.
                         // You can use it as needed.
                     }
-
                     override fun onNothingSelected(parent: AdapterView<*>?) {
                         // This method is called when nothing is selected. You can handle this case as needed.
                     }
@@ -108,7 +105,6 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             if (selectedItemId != "") {
                 showSelectedList()
             }
-
         }
 
         businessdetail.businessdetailLiveData.observe(this, {

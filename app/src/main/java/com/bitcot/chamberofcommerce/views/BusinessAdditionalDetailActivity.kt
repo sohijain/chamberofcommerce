@@ -845,7 +845,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     binding.txtDragDrop.visibility = View.GONE
                                     binding.txtBrowseFile.visibility = View.GONE
                                     binding.ivFullImagePortfolio.visibility = View.VISIBLE
-
                                     binding.ivFullImagePortfolio.setImageURI(imageUri)
                                 }
 
@@ -854,7 +853,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     binding.txtDragDrop3.visibility = View.GONE
                                     binding.txtBrowseFilesHere.visibility = View.GONE
                                     binding.fullimageIV.visibility = View.VISIBLE
-
                                     binding.fullimageIV.setImageURI(imageUri)
                                 }
                             }

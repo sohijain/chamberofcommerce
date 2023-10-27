@@ -147,6 +147,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
             if (requestCode == CAMERA_REQUEST) {
                 val photo = data?.extras?.get("data") as Bitmap?
                 val imageUri = data?.data
+
                 if (imageUri != null) {
                     val imageName = Utils.getFileNameFromUri(this@CreateOffersActivity, imageUri)
                     if (imageName.isNotEmpty()) {

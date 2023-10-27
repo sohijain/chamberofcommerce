@@ -20,6 +20,7 @@ import com.bitcot.chamberofcommerce.models.gson.MyActivityListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
+import com.bumptech.glide.Glide
 import com.google.gson.JsonParser
 import org.json.JSONObject
 import java.util.ArrayList
@@ -114,21 +115,21 @@ class EventDetailActivity : MyAppCompatActivity() {
             binding.categoryTv.setText(data.category)
         }
         if (data.image != null && data.image!!.isNotEmpty()) {
-            binding.companyIV.load(data.image){
-                placeholder(R.drawable.eventdetail)
-            }
-        } else {
-            binding.companyIV.load(R.drawable.comp)
+            Glide.with(this)
+                .load(data.image)
+                .placeholder(R.drawable.placeholder)
+                .error(R.drawable.placeholder)
+                .into(binding.companyIV)
+        }else{
+            Glide.with(this)
+                .load(R.drawable.comp2)
+                .placeholder(R.drawable.comp2)
+                .error(R.drawable.comp2)
+                .into(binding.companyIV)
         }
         if (data.total_interested != null && data.total_interested!!.isNotBlank()) {
             val interestedText = "Interested Attendee Total: ${data.total_interested}"
             binding.interestedTv.text = interestedText
         }
-
-
-
  }
-
-
-
 }
