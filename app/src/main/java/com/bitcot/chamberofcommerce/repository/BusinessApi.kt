@@ -50,7 +50,7 @@ interface BusinessApi {
     ): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
-    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("offset") offset : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("offset") offset : String,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
