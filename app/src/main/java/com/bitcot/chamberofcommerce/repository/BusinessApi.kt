@@ -44,7 +44,7 @@ interface BusinessApi {
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>
 
-    @GET("business?limit=10&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
+    @GET("business?limit=20&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun featuredbusiness(
         @Query("is_featured")is_featured : String,
     ): Response<BusinessListApiResponse>

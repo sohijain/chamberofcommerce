@@ -108,7 +108,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.HORIZONTAL, false
         )
-        feauturedListingViewModel.getofferfeaturedList(10, 1, 0)
+        feauturedListingViewModel.getofferfeaturedList(20, 1, 0)
         adapter = OfferAdapter(object : OfferAdapter.OnItemClickListener {
 
             override fun itemClick(position: Int, data: BusinessMarketingListData) {

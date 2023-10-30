@@ -1,7 +1,6 @@
 package com.bitcot.chamberofcommerce.views
 
 
-import android.R.attr.button
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
@@ -20,6 +19,7 @@ import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -56,12 +56,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     MultipleSelectionBottomSheet.MultipleSelectionListener, OnColorSelectedListener {
 
     private var dialogCat = MultipleSelectionBottomSheet(ArrayList())
-    private lateinit var selectedImages: MutableList<Bitmap>
-    private lateinit var imagesAdapter: UploadImageAdapter
     private val REQUEST_CAMERA = 1001
     private val REQUEST_GALLERY = 1002
     private val REQUEST_VIDEO = 1003
-    private val SELECT_VIDEO_REQUEST = 100
+    private val PICK_IMAGES_REQUEST = 1
+    private val MAX_IMAGE_COUNT = 10
     private var selectedImageBitmap: Bitmap? = null
     private val TIME_PICKER_INTERVAL = 15
     var time: String? = ""
@@ -94,8 +93,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private var selectedPhotoUrl = ""
     private var selectedVideoUrl = ""
     private var selectedLogoUrl = ""
+    private var selectedImageCount = 0
+    private val selectedImageUrls = ArrayList<String>()
     private var arrPortfolio: ArrayList<PortfolioData> = ArrayList()
-    var order:Int = 0
+    var order: Int = 0
 
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
@@ -138,9 +139,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
-        selectedImages = mutableListOf()
-        imagesAdapter = UploadImageAdapter(this, selectedImages as ArrayList<Bitmap>)
+//        imagesAdapter = UploadImageAdapter(this, imageList)
         binding.headerLL.ivBack.setOnClickListener { finish() }
+
+
+//        val imageRecyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
+//        imageRecyclerView.visibility = View.VISIBLE
+//        imageRecyclerView.layoutManager =
+//            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+//        imageRecyclerView.adapter = imagesAdapter
 
         binding.headerLL.tvTitle.text = "Create a Business"
         binding.txtAddMore.setOnClickListener {
@@ -184,13 +191,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         // categoryListData.notify()
                     }
 
-/*
-                    if (isIDMatch(data.Id!!, categoryListData)) {
-                        selectCategoryById(data.Id!!, categoryListData)
-                    } else {
+                    /*
+                                        if (isIDMatch(data.Id!!, categoryListData)) {
+                                            selectCategoryById(data.Id!!, categoryListData)
+                                        } else {
 
-                    }
-*/
+                                        }
+                    */
                 }
             })
 
@@ -351,6 +358,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 dialog = BottomSheetDialog(this)
                 val view = layoutInflater.inflate(R.layout.item_media, null)
                 val camera = view.findViewById<TextView>(R.id.mediaTV)
+                val viewone = view.findViewById<View>(R.id.viewone)
                 val photo = view.findViewById<TextView>(R.id.noTv)
                 val cancel = view.findViewById<TextView>(R.id.cancelTv)
                 dialog?.setCancelable(true)
@@ -361,14 +369,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
 
                 photo.setOnClickListener {
-                    pickImageFromGallery()
+                    takeMultipleImage()
                     dialog?.dismiss()
                 }
 
-                camera.setOnClickListener {
-                    captureImageFromCamera()
-                    dialog?.dismiss()
-                }
+                viewone.visibility = View.GONE
+                camera.visibility = View.GONE
 
                 cancel.setOnClickListener {
                     dialog?.dismiss()
@@ -376,6 +382,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
+
 
         binding.clAddVideo.setOnClickListener {
             if (binding.fullvideoIV.visibility == View.GONE) {
@@ -411,6 +418,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
+    private fun takeMultipleImage() {
+        val intent = Intent(Intent.ACTION_GET_CONTENT)
+        intent.type = "image/*"
+        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+        startActivityForResult(Intent.createChooser(intent, "Select Images"), REQUEST_GALLERY)
+    }
+
+
     private fun takeVideoFromCamera() {
         val intent = Intent(MediaStore.ACTION_VIDEO_CAPTURE)
         intent.putExtra(MediaStore.EXTRA_VIDEO_QUALITY, 1)
@@ -436,73 +451,79 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 if (getButtonBackgroundColor(binding.btnMon) == getColor(R.color.purple)) {
                     binding.btnMon.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Monday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Tuesday" -> {
                 if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)) {
                     binding.btnTue.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Wednesday" -> {
                 if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)) {
                     binding.btnWed.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Thursday" -> {
                 if (getButtonBackgroundColor(binding.btnThur) == getColor(R.color.purple)) {
                     binding.btnThur.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Thursday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Friday" -> {
                 if (getButtonBackgroundColor(binding.btnFri) == getColor(R.color.purple)) {
                     binding.btnFri.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Friday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Saturday" -> {
                 if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)) {
                     binding.btnSat.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
                     binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
                 }
             }
+
             "Sunday" -> {
                 if (getButtonBackgroundColor(binding.btnSun) == getColor(R.color.purple)) {
                     binding.btnSun.background = getDrawable(R.drawable.btn_days_background)
                     val existingData = dayTimeDataList.find { it.day == "Sunday" }
-                    if(existingData!=null){
+                    if (existingData != null) {
                         dayTimeDataList.remove(existingData)
                     }
                 } else {
@@ -832,7 +853,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             when (requestCode) {
                 REQUEST_CAMERA, REQUEST_GALLERY -> {
                     val imageUri = data?.data
-
                     if (imageUri != null) {
                         val imageName = Utils.getFileNameFromUri(
                             this@BusinessAdditionalDetailActivity,
@@ -840,14 +860,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         )
                         if (imageName.isNotEmpty()) {
                             when (selectedImage) {
-                                1 -> {
-                                    binding.imgPortfolio.visibility = View.GONE
-                                    binding.txtDragDrop.visibility = View.GONE
-                                    binding.txtBrowseFile.visibility = View.GONE
-                                    binding.ivFullImagePortfolio.visibility = View.VISIBLE
-                                    binding.ivFullImagePortfolio.setImageURI(imageUri)
-                                }
-
                                 3 -> {
                                     binding.imgBusinessLogo.visibility = View.GONE
                                     binding.txtDragDrop3.visibility = View.GONE
@@ -861,21 +873,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     override fun onSuccessListener(downloadUrl: String?) {
 //                                        hideLoader()
                                         when (selectedImage) {
-                                            1 -> {
-                                                hideLoader()
-                                                selectedPhotoUrl = downloadUrl ?: ""
-                                                arrPortfolio.add(
-                                                    PortfolioData(
-                                                        imageName,
-                                                        selectedPhotoUrl,
-                                                        "1",
-                                                        "1"
-                                                    )
-                                                )
-                                            }
                                             2 -> {
                                                 selectedVideoUrl = downloadUrl ?: ""
                                             }
+
                                             3 -> {
                                                 hideLoader()
                                                 selectedLogoUrl = downloadUrl ?: ""
@@ -911,6 +912,58 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     } else {
                         // Handle the case where data.data is null
                         Log.e("Image Upload", "Image Uri is null")
+                    }
+                }
+
+                REQUEST_GALLERY -> {
+                    val clipData = data?.clipData
+                    Log.d(TAG, "ClipData: $clipData")
+
+
+                    if (clipData != null) {
+
+                        for (i in 0 until clipData.itemCount) {
+                            val imageUri = clipData.getItemAt(i).uri
+                            val imageName = Utils.getFileNameFromUri(this, imageUri)
+                            Log.d(TAG, "SelectedImageCount: $selectedImageCount")
+                            if (selectedImageCount < 10) {
+
+                                Log.d(TAG, "ImageUri: $imageUri")
+                                selectedImageUrls.add(imageUri.toString())
+
+                                // You can display the selected images in a RecyclerView here
+                                binding.addimgaesrecyclerview.visibility = View.VISIBLE
+                                val recyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
+                                val imageAdapter = UploadImageAdapter(selectedImageUrls)
+                                recyclerView.layoutManager = LinearLayoutManager(this)
+                                recyclerView.adapter = imageAdapter
+
+                                selectedImageCount++
+                            }
+
+                            FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
+                                object : OnFireStoreImageUploadingListener {
+                                    override fun onSuccessListener(downloadUrl: String?) {
+                                        selectedPhotoUrl = downloadUrl ?: ""
+                                        arrPortfolio.add(
+                                            PortfolioData(
+                                                imageName,
+                                                selectedPhotoUrl,
+                                                "1",
+                                                "1"
+                                            )
+                                        )
+                                    }
+
+                                    override fun onFailureListener(exceptionMessage: String?) {
+                                        Log.d(
+                                            TAG,
+                                            "ImageUpload:::onFailureListener: exceptionMessage:::$exceptionMessage"
+                                        )
+                                    }
+
+                                }).uploadBusinessImage(imageUri, imageName)
+                        }
                     }
                 }
 
@@ -1017,6 +1070,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             // Handle time changes if necessary
         }
     }
+
 
     fun changeTime(msg: String, correctMsg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
@@ -1246,17 +1300,5 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         // Implement your logic to hide the loader here
         binding.profileProgressBar.visibility = View.GONE
     }
-
-    private fun showLoaderLogo() {
-        // Implement your logic to show the loader here
-        // For example, you can show a ProgressBar or a loading dialog
-        binding.profileProgressBarTwo.visibility = View.VISIBLE
-    }
-
-    private fun hideLoaderLogo() {
-        // Implement your logic to hide the loader here
-        binding.profileProgressBarTwo.visibility = View.GONE
-    }
-
 
 }
