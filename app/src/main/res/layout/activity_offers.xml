@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" >
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <include
+                android:id="@+id/header"
+                layout="@layout/side_header"/>
+
+
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height_40x"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:layout_marginEnd="@dimen/margin_20x"
+                android:background="@drawable/bgborder"
+                app:iconifiedByDefault="false"
+                app:queryHint="@string/search"
+                app:searchIcon="@null"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/header" />
+
+            <ImageView
+                android:id="@+id/searchicon"
+                android:layout_width="@dimen/width_45x"
+                android:layout_height="@dimen/height_40x"
+                app:layout_constraintTop_toBottomOf="@id/header"
+                android:src="@drawable/searchright"
+                app:layout_constraintEnd_toEndOf="@id/searchView"/>
+
+
+            <TextView
+                android:id="@+id/recentSearchTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TextView.Headline6.Normal.black"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:gravity="left"
+                android:text="@string/feature_offers"
+                android:textColor="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/searchView" />
+
+
+            <LinearLayout
+                android:id="@+id/recentSearchLL"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_constraintTop_toBottomOf="@+id/recentSearchTV"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:ignore="Orientation"
+                android:layout_margin="@dimen/margin_15x"
+                >
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recentSearchRV"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recentSearchLL"/>
+
+
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/imageIV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:scaleType="fitXY"
+                android:src="@drawable/bannerimg"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/recentSearchLL" />
+
+
+            <TextView
+                android:id="@+id/offersListTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/TextView.Headline6.Normal.black"
+                android:layout_marginTop="@dimen/margin_20x"
+                android:layout_marginStart="@dimen/margin_20x"
+                android:gravity="left"
+                android:text="@string/offers_listing"
+                android:textColor="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/imageIV" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/offersListRV"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/offersListTv"
+                android:layout_margin="@dimen/margin_15x"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

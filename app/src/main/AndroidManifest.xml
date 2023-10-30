@@ -28,6 +28,15 @@
         android:theme="@style/Theme.KotlinBaseNew"
         android:usesCleartextTraffic="true">
         <activity
+            android:name=".views.OffersActivity"
+            android:exported="true">
+<!--        <intent-filter>-->
+<!--            <action android:name="android.intent.action.MAIN" />-->
+
+<!--            <category android:name="android.intent.category.LAUNCHER" />-->
+<!--        </intent-filter>-->
+        </activity>
+        <activity
             android:name=".stripePayment.PaymentActivity"
             android:exported="false" />
         <activity
@@ -171,7 +180,6 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
     </application>
 
 </manifest>

@@ -59,11 +59,11 @@
         </ImageView>
 
         <TextView
-            android:layout_width="190dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_10x"
-            android:layout_marginEnd="@dimen/margin_10x"
             android:textColor="@color/black"
+            app:layout_constraintEnd_toEndOf="parent"
             android:textSize="13sp"
             android:fontFamily="@font/outfit"
             app:layout_constraintTop_toBottomOf="@id/chamber_of_commerce"
@@ -93,6 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@id/company2IV"
+            app:layout_constraintEnd_toEndOf="parent"
             android:src="@drawable/company3"
             android:layout_marginTop="@dimen/margin_25x"
             app:layout_constraintStart_toEndOf="@id/company3TV_detail">
