@@ -2,6 +2,7 @@ package com.bitcot.chamberofcommerce.adapters
 
 import android.content.Context
 import android.text.Layout
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +34,7 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
         holder.itemTitle.text = "Posted " + (title[position].created_at?._seconds?.times(1000L)
             ?.let { Utils.getTimeAgo(it, context) })
         holder.itemEvent.setOnClickListener { listener.itemClick(position, title[position]) }
-        holder.itemDetail.text = title[position].title!!.trim()
+        holder.itemDetail.text = title[position].title?.trim()
         holder.itemDateNumber.text = title[position].startDate
 
         val dateNumber = DateHelper.getDateFromString(title[position].startDate ?: "")
@@ -86,6 +87,7 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
     fun updatePublic(list: List<BusinessMarketingListData>) {
         title.clear()
         title.addAll(list)
+        Log.d("PK_TAG", "updatePublic: ${title.size}")
         notifyDataSetChanged()
     }
 
