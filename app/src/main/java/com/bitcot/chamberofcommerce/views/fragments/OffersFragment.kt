@@ -14,6 +14,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.OfferAdapter
@@ -48,7 +49,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         ViewModelProvider(this).get(FeauturedBusinessViewModel::class.java)
     }
 
-    private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
+    private var arrOfferList: ArrayList<BusinessMarketingListData>? = ArrayList()
     private var page: Int = 1
     private var offset: Int = 10
 
@@ -108,6 +109,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
             requireContext(),
             LinearLayoutManager.HORIZONTAL, false
         )
+
         feauturedListingViewModel.getofferfeaturedList(20, 1, 0)
         adapter = OfferAdapter(object : OfferAdapter.OnItemClickListener {
 
@@ -176,9 +178,6 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         } else {
             binding.header.ivAdd.visibility = View.GONE
         }
-        binding.offersListRV.setOnClickListener {
-
-        }
 
         binding.offersListRV.apply {
             layoutManager = GridLayoutManager(activity, 2)
@@ -232,14 +231,23 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
                     alertDialog.show()
                 }
-
-
             })
             binding.offersListRV.adapter = offerListAdapter
         }
-
+        val layoutManager = GridLayoutManager(activity,2, GridLayoutManager.VERTICAL, false)
+        binding.offersListRV.layoutManager = layoutManager
+        binding.offersListRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                if (lastVisibleItemPosition == (arrOfferList?.size?.minus(1) ?: 0)){
+                    page += 1
+                    offset = (page-1)*20
+                    businessMarketingListViewModel.getBusinessMarketingList(10,offset, 0)
+                }
+            }
+        })
     }
-
     public interface onItemClickListener {
         fun onBackClick()
     }

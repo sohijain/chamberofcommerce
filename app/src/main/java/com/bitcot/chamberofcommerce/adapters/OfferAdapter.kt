@@ -50,8 +50,6 @@ class OfferAdapter(private val listener: OnItemClickListener):
             itemName = itemView.findViewById(R.id.bussinessNameTV)
 
         }
-
-
     }
     interface OnItemClickListener{
         fun itemClick(position: Int, data: BusinessMarketingListData)

@@ -76,17 +76,15 @@ class CreateOffersActivity : MyAppCompatActivity() {
                 businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
             }
         }
+    }
 
+    override fun initObservers() {
         businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
             if (it != null) {
                 Toast.makeText(this@CreateOffersActivity, "Business offer created successfully", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
-
-    }
-
-    override fun initObservers() {
     }
 
     override fun onErrorCalled(it: String?) {
