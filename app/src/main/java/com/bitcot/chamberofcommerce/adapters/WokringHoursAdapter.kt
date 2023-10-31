@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -36,8 +37,8 @@ class WokringHoursAdapter(var context: Context) :
 
         try {
             if (workinghoursLists[position].start_time != null) {
-                val startTime = workinghoursLists[position].start_time
-                val endTime = workinghoursLists[position].end_time
+                val startTime = Utils.convertTimeTo12HourFormat(workinghoursLists[position].start_time ?: "")
+                val endTime = Utils.convertTimeTo12HourFormat(workinghoursLists[position].end_time ?: "")
                 val startTimeWithAMPM = "$startTime AM"
                 val endTimeWithAMPM = "$endTime PM"
                 holder.day_time.text = "$startTimeWithAMPM - $endTimeWithAMPM"

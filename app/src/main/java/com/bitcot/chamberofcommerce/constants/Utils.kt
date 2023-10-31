@@ -3,6 +3,8 @@ package com.bitcot.chamberofcommerce.constants
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.util.Log
+import java.text.SimpleDateFormat
 
 object Utils {
 
@@ -60,6 +62,35 @@ object Utils {
         }
     }
 
+    fun convertTimeTo24HourFormat(time12Hour: String): String {
+        val inputFormat = SimpleDateFormat("hh:mm a")
+        val outputFormat = SimpleDateFormat("HH:mm")
+        try {
+            val date = inputFormat.parse(time12Hour)
+            if (date != null) {
+                val time = outputFormat.format(date)
+                Log.d("TAG", "setupData: dayTimeDataList.time  :: $time")
+                return time
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return time12Hour
+    }
+
+    fun convertTimeTo12HourFormat(time24Hour: String): String {
+        val inputFormat = SimpleDateFormat("HH:mm")
+        val outputFormat = SimpleDateFormat("hh:mm")
+        try {
+            val date = inputFormat.parse(time24Hour)
+            if (date != null) {
+                return outputFormat.format(date)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return time24Hour
+    }
 
 
 }

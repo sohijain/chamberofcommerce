@@ -50,10 +50,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
     val businessdetail: BusinessListingViewModel by lazy {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
-
-
-    val businessTYpeList: ArrayList<BusinessTypeListData> = ArrayList()
-
+    private var businessDetailData : BusinessDetailData ?= null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -107,9 +104,10 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
             }
         }
 
-        businessdetail.businessdetailLiveData.observe(this, {
+        businessdetail.businessdetailLiveData.observe(this) {
             setUpBusiness(it)
-        })
+            businessDetailData = it
+        }
 
     }
     override fun onErrorCalled(it: String?) {
@@ -156,6 +154,7 @@ class CreateBuisnessActivity : MyAppCompatActivity() {
                 intent.putExtra("city", selectedCity)
                 intent.putExtra("zipcode", selectedZipCOde)
                 intent.putExtra("country", selectedCountry)
+                intent.putExtra("allData", businessDetailData)
                 startActivity(intent)
             }
         }
