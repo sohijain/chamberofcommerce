@@ -56,7 +56,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
     private var page : Int = 1
-    private var offset : Int = 10
+    private var offset : Int = 1000
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -69,9 +69,11 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 // Hide the RecyclerView
                 binding.recentSearchRV.visibility = View.GONE
             } else {
+                Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 binding.noDataTextView.visibility = View.GONE
                 binding.recentSearchRV.visibility = View.VISIBLE
                 arrEventList?.addAll(it)
+                Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 arrEventList?.let { it1 -> adapter?.updatePublic(it1) }
                 businessMarketingList = it as ArrayList<BusinessMarketingListData>
             }
@@ -114,10 +116,10 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                     else{
                         businessMarketingList.clear()
                         adapter?.updatePublic(businessMarketingList)
-                        businessMarketingListViewModel.getBusinessMarketingList(
+                        /*businessMarketingListViewModel.getBusinessMarketingList(
                             100,offset,
                             1,
-                        )
+                        )*/
 
                     }
 
@@ -158,7 +160,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         obj.put("limit", 10)
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1)
+        //businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1)
 
         binding.headerLL.tvTitle.text = "Events"
         val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
@@ -171,7 +173,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 if (lastVisibleItemPosition == (arrEventList?.size?.minus(1) ?: 0)){
                     page += 1
                     offset = (page-1)*20
-                    businessMarketingListViewModel.getBusinessMarketingList(10,offset, 1)
+                    businessMarketingListViewModel.getBusinessMarketingList(1000,offset, 1)
                 }
             }
         })
