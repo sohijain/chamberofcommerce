@@ -150,13 +150,6 @@ class CreateEventActivity : MyAppCompatActivity() {
             }
         }
 
-
-        businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
-            if (it != null) {
-                Toast.makeText(this@CreateEventActivity, "Business event created successfully", Toast.LENGTH_SHORT).show()
-                finish()
-            }
-        }
     }
 
     private fun startAutocompleteIntent(location: String) {
@@ -327,6 +320,12 @@ class CreateEventActivity : MyAppCompatActivity() {
                 categoryAdapter = SpinnerEventAdapter(this, R.layout.spinner_event, arrCategoryList)
                 categoryAdapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 binding.spinnerEvent.adapter = categoryAdapter
+            }
+        }
+        businessMarketingViewModel.createNewBusinessMarketingLiveData.observe(this) {
+            if (it != null) {
+                Toast.makeText(this@CreateEventActivity, "Business event created successfully", Toast.LENGTH_SHORT).show()
+                finish()
             }
         }
     }

@@ -80,10 +80,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             if (it != null)
                 setUpCategoryList(it)
         }
-
     }
-
-
     private fun setUpCategoryList(it: java.util.ArrayList<CategoryListData>) {
         val category = CategoryListData()
         category.name = "Show All Categories"
