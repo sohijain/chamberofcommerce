@@ -592,6 +592,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         showSnackbar(it)
     }
 
+
+
     fun setupData() {
         val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val obj = JSONObject()
@@ -833,7 +835,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
     }
-
     private fun captureImageFromCamera() {
         ImagePicker.with(this).cameraOnly()
             .crop()

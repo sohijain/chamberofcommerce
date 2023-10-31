@@ -32,8 +32,8 @@
                 android:layout_marginTop="@dimen/margin_10x"
                 android:layout_marginEnd="@dimen/margin_20x"
                 android:scaleType="fitXY"
-                android:visibility="gone"
                 android:src="@drawable/editbusinessimg"
+                android:visibility="gone"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -57,8 +57,8 @@
                 android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/likeIV"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
             </TextView>
@@ -67,12 +67,12 @@
                 android:id="@+id/likeIV"
                 android:layout_width="25dp"
                 android:layout_height="20dp"
+                android:layout_marginTop="@dimen/margin_2x"
                 android:layout_marginEnd="@dimen/margin_15x"
                 android:background="@drawable/background_toggle_button"
                 android:textOff=""
                 android:textOn=""
                 android:visibility="visible"
-                android:layout_marginTop="@dimen/margin_2x"
                 app:layout_constraintEnd_toStartOf="@+id/scanIV"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -106,13 +106,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
+                android:fontFamily="@font/outfit"
                 android:text="@string/about_comp"
                 android:textColor="@color/black"
                 android:textSize="16sp"
                 android:textStyle="normal"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/rBar"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/rBar">
 
             </TextView>
 
@@ -121,13 +121,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_5x"
+                android:fontFamily="@font/outfit"
                 android:text="@string/about_comp_info"
                 android:textColor="@color/black"
                 android:textSize="12sp"
                 android:textStyle="normal"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/aboutcompTV"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/aboutcompTV">
 
             </TextView>
 
@@ -141,129 +141,158 @@
 
             </View>
 
-            <com.nex3z.flowlayout.FlowLayout
+            <LinearLayout
                 android:id="@+id/week_flowlayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_20x"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:orientation="horizontal"
+                android:weightSum="5"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/view">
 
-                <ImageView
-                    android:id="@+id/phoneIV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_10x"
-                    android:src="@drawable/contact"
-                    android:clickable="true"
-                    android:focusable="true"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
+                    <ImageView
+                        android:id="@+id/phoneIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:src="@drawable/contact"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                <ImageView
-                    android:id="@+id/emailIV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="52dp"
-                    android:src="@drawable/email"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
+                    <TextView
+                        android:id="@+id/phoneTV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit"
+                        android:text="@string/phone"
+                        android:gravity="center"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                <ImageView
-                    android:id="@+id/directionIV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="52dp"
-                    android:src="@drawable/direction"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
+                </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/webIV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="52dp"
-                    android:src="@drawable/web"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/shareIV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="52dp"
-                    android:src="@drawable/shareimg"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                    <ImageView
+                        android:id="@+id/emailIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/email"
+                        app:layout_constraintStart_toEndOf="@id/phoneIV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
+                    <TextView
+                        android:id="@+id/emailTV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit"
+                        android:text="@string/email"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toEndOf="@id/phoneTV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-            </com.nex3z.flowlayout.FlowLayout>
+                </LinearLayout>
 
-            <com.nex3z.flowlayout.FlowLayout
-                android:id="@+id/detaildFl"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_10x"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/week_flowlayout">
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/phoneTV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/margin_5x"
-                    android:text="@string/phone"
-                    android:fontFamily="@font/outfit"
-                    android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                    <ImageView
+                        android:id="@+id/directionIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/direction"
+                        app:layout_constraintStart_toEndOf="@id/emailIV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
+                    <TextView
+                        android:id="@+id/directiontV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit"
+                        android:gravity="center"
+                        android:text="@string/direction"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toEndOf="@id/emailTV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                <TextView
-                    android:id="@+id/emailTV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="42dp"
-                    android:text="@string/email"
-                    android:fontFamily="@font/outfit"
-                    android:textColor="@color/black"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/directiontV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="32dp"
-                    android:text="@string/direction"
-                    android:fontFamily="@font/outfit"
-                    android:textColor="@color/black"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout"/>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/webtV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="25dp"
-                    android:text="@string/website"
-                    android:fontFamily="@font/outfit"
-                    android:textColor="@color/black"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                    <ImageView
+                        android:id="@+id/webIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/web"
+                        app:layout_constraintStart_toEndOf="@id/directionIV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                <TextView
-                    android:id="@+id/shareTV"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="37dp"
-                    android:text="@string/share"
-                    android:fontFamily="@font/outfit"
-                    android:textColor="@color/black"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/week_flowlayout" />
+                    <TextView
+                        android:id="@+id/webtV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit"
+                        android:gravity="center"
+                        android:text="@string/website"
+                        android:textColor="@color/black"
+                        app:layout_constraintStart_toEndOf="@id/directiontV"
+                        app:layout_constraintTop_toTopOf="parent" />
 
+                </LinearLayout>
 
-            </com.nex3z.flowlayout.FlowLayout>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/shareIV"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:src="@drawable/shareimg" />
+
+                    <TextView
+                        android:id="@+id/shareTV"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/outfit"
+                        android:text="@string/share"
+                        android:gravity="center"
+                        android:textColor="@color/black"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/webtV"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </LinearLayout>
+
+            </LinearLayout>
 
             <View
                 android:id="@+id/view2"
@@ -271,7 +300,7 @@
                 android:layout_height="1dp"
                 android:layout_marginTop="@dimen/margin_20x"
                 android:background="@color/gray"
-                app:layout_constraintTop_toBottomOf="@id/detaildFl">
+                app:layout_constraintTop_toBottomOf="@id/week_flowlayout">
 
             </View>
 
@@ -279,9 +308,9 @@
                 android:id="@+id/locationIV"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/location"
                 android:layout_marginStart="@dimen/margin_20x"
-               app:layout_constraintBottom_toBottomOf="@id/view3"
+                android:src="@drawable/location"
+                app:layout_constraintBottom_toBottomOf="@id/view3"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/view2">
 
@@ -296,10 +325,9 @@
                 android:fontFamily="@font/outfit"
                 android:gravity="center_vertical"
                 android:text="@string/place"
-                app:layout_constraintStart_toStartOf="@id/locationIV"
-                app:layout_constraintTop_toTopOf="@id/view2"
                 app:layout_constraintBottom_toTopOf="@id/view3"
-                >
+                app:layout_constraintStart_toStartOf="@id/locationIV"
+                app:layout_constraintTop_toTopOf="@id/view2">
 
             </TextView>
 
@@ -342,10 +370,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_30x"
                 android:layout_marginTop="@dimen/margin_6x"
+                android:fontFamily="@font/outfit"
                 android:text="@string/open"
                 app:layout_constraintStart_toEndOf="@id/timeIV"
-                app:layout_constraintTop_toBottomOf="@id/view3"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/view3">
 
             </TextView>
 
@@ -356,12 +384,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_20x"
                 android:layout_marginTop="@dimen/margin_8x"
+                android:fontFamily="@font/outfit"
                 android:text="@string/time"
                 android:textColor="@color/black"
                 android:textSize="12sp"
                 app:layout_constraintStart_toEndOf="@id/openTV"
-                app:layout_constraintTop_toBottomOf="@id/view3"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/view3">
 
             </TextView>
 
@@ -382,7 +410,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@id/downarrowIV"/>
+                app:layout_constraintTop_toBottomOf="@id/downarrowIV" />
 
             <View
                 android:id="@+id/view4"
@@ -399,8 +427,8 @@
                 android:id="@+id/businessDetailRV"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/view4"
-                app:layout_constraintBottom_toTopOf="@id/view5">
+                app:layout_constraintBottom_toTopOf="@id/view5"
+                app:layout_constraintTop_toBottomOf="@id/view4">
 
             </androidx.recyclerview.widget.RecyclerView>
 
@@ -418,36 +446,35 @@
                 android:id="@+id/profile"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toBottomOf="@id/view5"
                 android:padding="@dimen/margin_10x"
+                app:layout_constraintTop_toBottomOf="@id/view5"
                 tools:ignore="MissingConstraints">
 
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/profileCV"
                     android:layout_width="@dimen/width_40x"
                     android:layout_height="@dimen/height_40x"
-                    android:id="@+id/profileCV"
                     app:cardCornerRadius="@dimen/margin_60x"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    >
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
 
                     <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/profileIV"
                         android:layout_width="@dimen/width_40x"
                         android:layout_height="@dimen/height_40x"
-                        android:id = "@+id/profileIV"
-                        android:background="@color/black"/>
+                        android:background="@color/black" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="B"
                         android:layout_gravity="center"
+                        android:fontFamily="@font/outfit"
+                        android:text="B"
                         android:textColor="@color/white"
-                        android:textStyle="bold"
                         android:textSize="20sp"
-                        android:fontFamily="@font/outfit">
+                        android:textStyle="bold">
 
                     </TextView>
 
@@ -457,15 +484,15 @@
                     android:id="@+id/profileNameTV"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:layout_constraintStart_toEndOf="@id/profileCV"
-                    android:textSize="15sp"
+                    android:layout_marginTop="@dimen/margin_10x"
+                    android:fontFamily="@font/outfit"
                     android:text="@string/rate_review"
                     android:textColor="@color/black"
-                    app:layout_constraintStart_toStartOf="parent"
+                    android:textSize="15sp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_marginTop="@dimen/margin_10x"
-                    app:layout_constraintTop_toBottomOf="@id/profileCV"
-                    android:fontFamily="@font/outfit"/>
+                    app:layout_constraintStart_toEndOf="@id/profileCV"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/profileCV" />
 
 
                 <TextView
@@ -474,13 +501,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/margin_10x"
                     android:layout_marginTop="@dimen/margin_5x"
+                    android:fontFamily="@font/outfit"
                     android:text="@string/rate_review_share"
                     android:textColor="@color/grey"
                     android:textSize="14sp"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/profileNameTV"
-                    android:fontFamily="@font/outfit"/>
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/profileNameTV" />
 
                 <TextView
                     android:id="@+id/clickHereTv"
@@ -488,14 +515,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/margin_10x"
                     android:layout_marginTop="@dimen/margin_5x"
+                    android:fontFamily="@font/outfit"
                     android:text="@string/click_here"
                     android:textColor="@color/dark_blue"
                     android:textSize="14sp"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/share_reviewTv"
-                    android:fontFamily="@font/outfit"/>
-
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/share_reviewTv" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -516,12 +542,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_10x"
+                android:fontFamily="@font/outfit"
                 android:text="@string/reviews"
                 android:textColor="@color/black"
                 android:textSize="15sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/view6"
-                android:fontFamily="@font/outfit">
+                app:layout_constraintTop_toBottomOf="@id/view6">
 
             </TextView>
 
@@ -530,13 +556,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/margin_10x"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/reviewsTV"
-                app:layout_constraintBottom_toBottomOf="parent"/>
+                app:layout_constraintTop_toBottomOf="@+id/reviewsTV" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
