@@ -77,7 +77,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
     var businessListAdapter: SearchResultsAdapter? = null
 
     private var page : Int = 1
-    private var arrBusinessList : ArrayList<Listing> ?= null
+    private var arrBusinessList : ArrayList<Listing> ?= ArrayList()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,7 +88,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         initViews()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
 
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite, 0)
+        //businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite, 0)
     }
 
     override fun onResume() {
@@ -101,7 +101,9 @@ class SearchRecentActivity : MyAppCompatActivity() {
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
                 arrBusinessList?.addAll(it)
-                businessListAdapter?.updateBusinessList(arrBusinessList!!)
+                if (arrBusinessList != null) {
+                    businessListAdapter?.updateBusinessList(arrBusinessList!!)
+                }
             }
             businessdetail = it as ArrayList<Listing>
         }
