@@ -59,6 +59,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private val REQUEST_CAMERA = 1001
     private val REQUEST_GALLERY = 1002
     private val REQUEST_VIDEO = 1003
+    private val REQUEST_GALLERY_MULTIPLE = 1004
     private val PICK_IMAGES_REQUEST = 1
     private val MAX_IMAGE_COUNT = 10
     private var selectedImageBitmap: Bitmap? = null
@@ -97,7 +98,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private val selectedImageUrls = ArrayList<String>()
     private var arrPortfolio: ArrayList<PortfolioData> = ArrayList()
     var order: Int = 0
-
+    private var businessDetailData : BusinessDetailData ?= null
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -139,6 +140,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         phone = intent.getStringExtra(KBConstants.BUSINESS_PHONENUMBER).toString()
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
+        businessDetailData = intent.getParcelableExtra<BusinessDetailData>("allData")
 //        imagesAdapter = UploadImageAdapter(this, imageList)
         binding.headerLL.ivBack.setOnClickListener { finish() }
 
@@ -422,7 +424,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val intent = Intent(Intent.ACTION_GET_CONTENT)
         intent.type = "image/*"
         intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
-        startActivityForResult(Intent.createChooser(intent, "Select Images"), REQUEST_GALLERY)
+//        startActivityForResult(Intent.createChooser(intent, "Select Images"), REQUEST_GALLERY)
+        startActivityForResult(intent, REQUEST_GALLERY_MULTIPLE)
     }
 
 
@@ -653,26 +656,28 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         val operatingHoursarray = JSONArray()
 
-        for (i in 0 until 7) {
+        for (i in 0 until dayTimeDataList.size) {
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
             operationHours.put("day", getDayOfWeekName(i))
-            operationHours.put("start_time", dayTimeData?.startTime ?: "")
-            operationHours.put("end_time", dayTimeData?.endTime ?: "")
+            /*operationHours.put("start_time", dayTimeData?.startTime)
+            operationHours.put("end_time", dayTimeData?.endTime ?: "")*/
+            operationHours.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: ""))
+            operationHours.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: ""))
             operationHours.put("is_available", isAvailable[i])
             operationHours.put("order", dayTimeData?.order ?: 0)
             operatingHoursarray.put(operationHours)
         }
 
-        val socialMediaarray = JSONArray()
-        socialMediaarray.put(linkedIn)
-        socialMediaarray.put(facebook)
-        socialMediaarray.put(twitter)
-        socialMediaarray.put(instagram)
+        val socialMediaArray = JSONArray()
+        socialMediaArray.put(linkedIn)
+        socialMediaArray.put(facebook)
+        socialMediaArray.put(twitter)
+        socialMediaArray.put(instagram)
 
         obj.put("category", categoryArray)
         obj.put("portfolio", portfolioArray)
-        obj.put("social_media_link", socialMediaarray)
+        obj.put("social_media_link", socialMediaArray)
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
@@ -687,8 +692,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (dayTimeData in dayTimeDataList) {
             val jsonObject = JSONObject()
             jsonObject.put("day", dayTimeData.day)
-            jsonObject.put("start_time", dayTimeData.startTime)
-            jsonObject.put("end_time", dayTimeData.endTime)
+            /*jsonObject.put("start_time", dayTimeData.startTime)
+            jsonObject.put("end_time", dayTimeData.endTime)*/
+
+            jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
+            jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
             jsonObject.put("is_available", 0) // Set your desired default value for is_available
             jsonObject.put("order", dayTimeData.order)
 
@@ -916,9 +924,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     }
                 }
 
-                REQUEST_GALLERY -> {
+                REQUEST_GALLERY_MULTIPLE -> {
                     val clipData = data?.clipData
-                    Log.d(TAG, "ClipData: $clipData")
+                    Log.d("PK_TAG", "ClipData: $clipData")
 
 
                     if (clipData != null) {
@@ -926,17 +934,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         for (i in 0 until clipData.itemCount) {
                             val imageUri = clipData.getItemAt(i).uri
                             val imageName = Utils.getFileNameFromUri(this, imageUri)
-                            Log.d(TAG, "SelectedImageCount: $selectedImageCount")
+                            Log.d("PK_TAG", "SelectedImageCount: $selectedImageCount")
                             if (selectedImageCount < 10) {
 
-                                Log.d(TAG, "ImageUri: $imageUri")
+                                Log.d("PK_TAG", "ImageUri: $imageUri")
                                 selectedImageUrls.add(imageUri.toString())
 
-                                // You can display the selected images in a RecyclerView here
                                 binding.addimgaesrecyclerview.visibility = View.VISIBLE
                                 val recyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
                                 val imageAdapter = UploadImageAdapter(selectedImageUrls)
-                                recyclerView.layoutManager = LinearLayoutManager(this)
+                                //recyclerView.layoutManager = LinearLayoutManager(this)
                                 recyclerView.adapter = imageAdapter
 
                                 selectedImageCount++

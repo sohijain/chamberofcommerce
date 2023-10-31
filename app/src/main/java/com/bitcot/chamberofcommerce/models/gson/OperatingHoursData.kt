@@ -1,7 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class OperatingHoursData (
     @SerializedName("_id")
     var _id: String? = null,
@@ -15,4 +18,4 @@ data class OperatingHoursData (
     var is_available: String?= null,
     @SerializedName("order")
     var order: String?= null
-)
+) : Parcelable

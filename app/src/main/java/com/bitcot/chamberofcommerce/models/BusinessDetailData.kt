@@ -1,5 +1,6 @@
 package com.bitcot.chamberofcommerce.models
 
+import android.os.Parcelable
 import com.bitcot.chamberofcommerce.models.gson.Category
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
 import com.bitcot.chamberofcommerce.models.gson.OperatingHours
@@ -10,7 +11,9 @@ import com.bitcot.chamberofcommerce.models.gson.Review
 import com.bitcot.chamberofcommerce.models.gson.Social
 import com.bitcot.chamberofcommerce.models.gson.SocialMediaLinkData
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class BusinessDetailData(
     @SerializedName("_id")
     var _id: String? = null,
@@ -77,4 +80,4 @@ data class BusinessDetailData(
     @SerializedName("review")
     var review: ArrayList<Review>,
 
-)
+) : Parcelable

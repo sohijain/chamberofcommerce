@@ -1,7 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class SocialMediaLinkData (
     @SerializedName("_id")
     var _id: String? = null,
@@ -11,4 +14,4 @@ data class SocialMediaLinkData (
     var url: String?= null,
     @SerializedName("order")
     var order: String?= null
-)
+) : Parcelable

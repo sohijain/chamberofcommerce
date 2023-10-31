@@ -39,6 +39,7 @@ import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
 import com.bitcot.chamberofcommerce.adapters.businessDetaildata
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
+import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.GetUserData
@@ -302,8 +303,8 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
         }
         try {
             if (obj.operatingHours.isNotEmpty() && obj.operatingHours[0].start_time != null) {
-                val startTime = obj.operatingHours[0].start_time
-                val endTime = obj.operatingHours[0].end_time
+                val startTime = Utils.convertTimeTo12HourFormat(obj.operatingHours[0].start_time?:"")
+                val endTime = Utils.convertTimeTo12HourFormat(obj.operatingHours[0].end_time?:"")
                 val startTimeWithAMPM = "$startTime AM"
                 val endTimeWithAMPM = "$endTime PM"
                 binding.timeTV.text = "$startTimeWithAMPM - $endTimeWithAMPM"

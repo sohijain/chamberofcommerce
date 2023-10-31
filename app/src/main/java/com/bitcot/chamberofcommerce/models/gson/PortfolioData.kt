@@ -1,7 +1,10 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.android.parcel.Parcelize
 
+@Parcelize
 data class PortfolioData (
     @SerializedName("_id")
     var _id: String? = null,
@@ -13,4 +16,4 @@ data class PortfolioData (
     var order: String?= null,
     @SerializedName("type")
     var type: String?= null
-)
+) : Parcelable
