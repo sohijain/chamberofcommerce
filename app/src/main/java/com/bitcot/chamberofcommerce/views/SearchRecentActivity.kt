@@ -99,12 +99,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
     override fun initObservers() {
 
         businessListingViewModel.businessListingLiveData.observe(this) {
-            if (it != null) {
-                arrBusinessList?.addAll(it)
-                if (arrBusinessList != null) {
-                    businessListAdapter?.updateBusinessList(arrBusinessList!!)
-                }
-            }
+//            if (it != null) {
+//                arrBusinessList?.addAll(it)
+//                if (arrBusinessList != null) {
+                    businessListAdapter?.updateBusinessList(it)
+//                }
+//            }
             businessdetail = it as ArrayList<Listing>
         }
 
