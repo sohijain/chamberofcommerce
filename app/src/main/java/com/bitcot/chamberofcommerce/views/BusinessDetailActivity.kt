@@ -282,7 +282,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             }
          else {
               Glide.with(this)
-                  .load(obj.portfolio.get(0).url)
+                  .load(obj.portfolio.get(0).name)
                   .placeholder(R.drawable.placeholder)
                   .error(R.drawable.placeholder)
                   .into(binding.compIV)

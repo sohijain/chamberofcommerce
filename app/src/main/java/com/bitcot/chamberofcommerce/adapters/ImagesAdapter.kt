@@ -25,8 +25,8 @@ class ImagesAdapter(var context: Context): RecyclerView.Adapter<ImagesAdapter.Vi
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         Glide.with(context)
-            .load(imageLists[position].url!!)
-            .placeholder(R.drawable.comp) // Add your placeholder image resource here
+            .load(imageLists[position].name!!)
+//            .placeholder(R.drawable.comp) // Add your placeholder image resource here
             .into(holder.itemImage)
 
     }

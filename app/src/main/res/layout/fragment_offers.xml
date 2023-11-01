@@ -114,6 +114,19 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_behavior="@string/appbar_scrolling_view_behavior"/>
 
+            <TextView
+                android:id="@+id/noDataTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NO DATA AVAILABLE"
+                android:layout_marginTop="@dimen/margin_20x"
+                app:layout_constraintTop_toBottomOf="@id/offersListRV"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                android:gravity="center"/>
+
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
