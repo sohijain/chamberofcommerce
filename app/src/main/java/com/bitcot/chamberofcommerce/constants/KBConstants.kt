@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.constants
 object KBConstants {
     val AUTH_TOKEN = "AUTH_TOKEN"
     val PUSH_NOTIFCATIONS="PUSH_NOTIFCATIONS"
+    val ACTION_PUSH_NOTIFICATION = "push-notification"
     val USER_ID ="USERID"
     val BUSINESS_ID ="BUSINESSID"
     val USER = "USER"

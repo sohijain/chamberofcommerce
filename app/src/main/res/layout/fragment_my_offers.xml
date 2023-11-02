@@ -18,7 +18,8 @@
        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
        android:layout_height="wrap_content"
        android:layout_marginTop="@dimen/margin_10x"
-       app:layout_constraintTop_toTopOf="parent">
+       app:layout_constraintTop_toTopOf="parent"
+       android:layout_marginBottom="@dimen/margin_20x">
 
    </androidx.recyclerview.widget.RecyclerView>
 

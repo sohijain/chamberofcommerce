@@ -71,8 +71,8 @@ class MyBussinessActivity : MyAppCompatActivity() {
                 Log.i(TAG,"myeventList1..."+myeventList1.size)
 
             }
-            if(myActivityListData.has("BusinessListing")){
-                val obj = myActivityListData.get("BusinessListing").asJsonArray
+            if(myActivityListData.has("offersListing")){
+                val obj = myActivityListData.get("offersListing").asJsonArray
                 for (i in obj) {
                     val myBusinessList: MyActivityListData =
                         JsonUtils.parseJson<MyActivityListData>(i.toString())
