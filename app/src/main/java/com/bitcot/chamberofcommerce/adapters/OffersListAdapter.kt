@@ -29,6 +29,7 @@ class OffersListAdapter(private val listener: onItemClickListener):
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         holder.itemName.text = offerList[position].business_name
+        holder.offersTv.text = offerList[position].title
         holder.offerAddressTv.text = offerList[position].description
         if (offerList[position].image!!.isEmpty() == true) {
             holder.profileIV.load(R.drawable.comp)
@@ -86,6 +87,7 @@ class OffersListAdapter(private val listener: onItemClickListener):
     inner class ViewHolder(itemView: View): RecyclerView.ViewHolder(itemView){
         var itemName: TextView
         var offerAddressTv: TextView
+        var offersTv : TextView
         var profileIV: ImageView
         var cardView = itemView.findViewById<CardView>(R.id.card_view)
 
@@ -94,6 +96,7 @@ class OffersListAdapter(private val listener: onItemClickListener):
             itemName = itemView.findViewById(R.id.nameTV)
             offerAddressTv = itemView.findViewById(R.id.offerAddressTv)
             profileIV = itemView.findViewById(R.id.profileIV)
+            offersTv = itemView.findViewById(R.id.offersTv)
 
         }
     }

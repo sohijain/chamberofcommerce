@@ -385,7 +385,13 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
                 startEditBusinessForResult.launch(intent)
             }
         }
-
-
+        if (sharedPrefManager.getBooleanPreference(Constants.IS_LOGIN)){
+            binding.profile.visibility = View.VISIBLE
+        }
+        else{
+            binding.profile.visibility = View.GONE
+            binding.reviews.visibility = View.VISIBLE
+            binding.view6.visibility = View.GONE
+        }
     }
 }

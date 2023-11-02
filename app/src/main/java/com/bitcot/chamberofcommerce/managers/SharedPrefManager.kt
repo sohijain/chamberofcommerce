@@ -18,9 +18,6 @@ class SharedPrefManager(context: Context) : ContextWrapper(context) {
                 isInitialized = true
                 initManager(context)
             }
-            if(INSTANCE==null){
-                initManager(context)
-            }
             return INSTANCE;
         }
 

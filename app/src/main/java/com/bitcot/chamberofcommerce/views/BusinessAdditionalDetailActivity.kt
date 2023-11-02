@@ -375,7 +375,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     dialog?.dismiss()
                 }
 
-                viewone.visibility = View.GONE
+                viewone.visibility = View.VISIBLE
                 camera.visibility = View.GONE
 
                 cancel.setOnClickListener {
