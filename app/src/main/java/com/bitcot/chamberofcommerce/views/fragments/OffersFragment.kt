@@ -51,7 +51,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
     private var arrOfferList: ArrayList<BusinessMarketingListData>? = ArrayList()
     private var page: Int = 1
-    private var offset: Int = 10
+    private var offset: Int = 0
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -59,8 +59,16 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
     override fun initObservers() {
         businessMarketingListViewModel.businessMarketingLiveData.observe(this) {
-            offerListAdapter?.updatePublic(it)
-            businessMarketingList = it as ArrayList<BusinessMarketingListData>
+            if (it.isEmpty()) {
+                binding.noDataTextView.visibility = View.VISIBLE
+                // Hide the RecyclerView
+                binding.offersListRV.visibility = View.GONE
+            }else {
+                binding.noDataTextView.visibility = View.GONE
+                binding.offersListRV.visibility = View.VISIBLE
+                offerListAdapter?.updatePublic(it)
+                businessMarketingList = it as ArrayList<BusinessMarketingListData>
+            }
         }
 
         feauturedListingViewModel.businessfeaturedLiveData.observe(this) {
@@ -236,17 +244,17 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         }
         val layoutManager = GridLayoutManager(activity,2, GridLayoutManager.VERTICAL, false)
         binding.offersListRV.layoutManager = layoutManager
-        binding.offersListRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
-                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (arrOfferList?.size?.minus(1) ?: 0)){
-                    page += 1
-                    offset = (page-1)*20
-                    businessMarketingListViewModel.getBusinessMarketingList(10,offset, 0)
-                }
-            }
-        })
+//        binding.offersListRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+//            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+//                super.onScrolled(recyclerView, dx, dy)
+//                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+//                if (lastVisibleItemPosition == (arrOfferList?.size?.minus(1) ?: 0)){
+//                    page += 1
+//                    offset = (page-1)*20
+//                    businessMarketingListViewModel.getBusinessMarketingList(100,offset, 0)
+//                }
+//            }
+//        })
     }
     public interface onItemClickListener {
         fun onBackClick()
@@ -254,7 +262,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
     override fun onResume() {
         super.onResume()
-        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0)
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 0)
         // Other logic to refresh data
     }
 

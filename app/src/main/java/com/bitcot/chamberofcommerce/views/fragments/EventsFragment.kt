@@ -56,7 +56,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
     private var page : Int = 1
-    private var offset : Int = 1000
+    private var offset : Int = 0
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -163,19 +163,17 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recentSearchRV.layoutManager = layoutManager
 
-        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
-                val totalItemCount = layoutManager.itemCount
-                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-
-                if (lastVisibleItemPosition == (arrEventList?.size?.plus(5) ?: 0)){
-                    page += 1
-                    offset = (page-1)*20
-                    businessMarketingListViewModel.getBusinessMarketingList(1000,offset, 1)
-                }
-            }
-        })
+//        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+//            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+//                super.onScrolled(recyclerView, dx, dy)
+//                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+//                if (lastVisibleItemPosition == (arrEventList?.size?.minus(1) ?: 0)){
+//                    page += 1
+////                    offset = (page-1)*20
+//                    businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1)
+//                }
+//            }
+//        })
 
         adapter = context?.let {
             EventsLIstAdapter(it,object : EventsLIstAdapter.OnItemClickListener {

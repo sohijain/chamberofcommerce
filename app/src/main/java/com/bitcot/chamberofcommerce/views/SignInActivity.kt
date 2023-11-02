@@ -2,6 +2,8 @@ package com.bitcot.chamberofcommerce.views
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.wifi.WifiInfo
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -24,6 +26,8 @@ import com.bitcot.chamberofcommerce.viewmodel.LoginViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.firebase.messaging.FirebaseMessaging
 import com.google.gson.JsonParser
+import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.json.JSONObject
 
 
@@ -187,24 +191,57 @@ class SignInActivity : MyAppCompatActivity() {
 
     fun getLocalIpAddress(context: Context): String {
         try {
+            val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            val activeNetwork = connectivityManager.activeNetwork
             val wifiManager = context.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            val wifiInfo: WifiInfo = wifiManager.connectionInfo
-            val ipAddress = wifiInfo.ipAddress
 
-            // Convert the IP address from integer format to dotted format
-            return String.format(
-                "%d.%d.%d.%d",
-                ipAddress and 0xff,
-                ipAddress shr 8 and 0xff,
-                ipAddress shr 16 and 0xff,
-                ipAddress shr 24 and 0xff
-            )
+            if (activeNetwork != null) {
+                val networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork)
+
+                if (networkCapabilities != null) {
+                    if (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                        // Get Wi-Fi IP address
+                        val wifiInfo: WifiInfo = wifiManager.connectionInfo
+                        val ipAddress = wifiInfo.ipAddress
+
+                        // Convert the IP address from integer format to dotted format
+                        return String.format(
+                            "%d.%d.%d.%d",
+                            ipAddress and 0xff,
+                            ipAddress shr 8 and 0xff,
+                            ipAddress shr 16 and 0xff,
+                            ipAddress shr 24 and 0xff
+                        )
+                    } else if (networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                        // For mobile network, you may need to make an external request to get the public IP address
+                        // You can use libraries like OkHttp or Retrofit to make an HTTP request to a service
+                        // that provides the public IP address. Here's a simple example using OkHttp:
+
+                        val client = OkHttpClient()
+                        val request = Request.Builder()
+                            .url("https://api.ipify.org?format=json") // Use an IP retrieval service
+                            .build()
+
+                        val response = client.newCall(request).execute()
+                        if (response.isSuccessful) {
+                            val body = response.body?.string()
+                            val json = JSONObject(body)
+                            return json.optString("ip")
+                        } else {
+                            // Handle the request failure
+                        }
+                    }
+                }
+            }
         } catch (e: Exception) {
             // Handle exceptions, return a default value, or log the error
             e.printStackTrace()
-            return "0.0.0.0"
         }
+
+        return "0.0.0.0" // Default IP address if retrieval fails
     }
+
+
 
 
 }
