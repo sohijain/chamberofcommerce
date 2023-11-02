@@ -224,6 +224,19 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.recyclerview.adapter = selectedItemsAdapter
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+
+            binding.timePicker.isEnabled = isChecked
+            binding.timePickerTo.isEnabled = isChecked
+
+            // Set the color of the TimePicker and TimePickerTo based on the checkbox state
+            if (isChecked) {
+                binding.timePicker.setBackgroundResource(R.drawable.edittext)
+                binding.timePickerTo.setBackgroundResource(R.drawable.edittext)
+            } else {
+                binding.timePicker.setBackgroundResource(R.drawable.timeedittext)
+                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
+            }
+
             if (isChecked) {
                 val data = DayTimeData()
                 val startTime = binding.timePicker.text.toString()
