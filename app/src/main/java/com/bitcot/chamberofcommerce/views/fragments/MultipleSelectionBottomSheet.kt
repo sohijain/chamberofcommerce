@@ -58,22 +58,24 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
                                 arrSelectedItems.clear()
                                 arrSelectedItems.addAll(arrCategorySelected)
                             }
+
                         }
                     }
+
                 }
             })
 
         listView.adapter = customAdapter
         listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
 
-        /*listView.setOnItemClickListener { _, _, position, _ ->
-            val selectedItem = categoryListData[position]
-            if (selectedItems.contains(selectedItem)) {
-                selectedItems.remove(selectedItem)
-            } else {
-                selectedItems.add(selectedItem)
-            }
-        }*/
+//        listView.setOnItemClickListener { _, _, position, _ ->
+//            val selectedItem = categoryListData[position]
+//            if (selectedItems.contains(selectedItem)) {
+//                selectedItems.remove(selectedItem)
+//            } else {
+//                selectedItems.add(selectedItem)
+//            }
+//        }
 
         confirmButton.setOnClickListener {
             if (arrSelectedItems.size > 0) {

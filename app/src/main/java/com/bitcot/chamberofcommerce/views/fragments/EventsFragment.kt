@@ -166,8 +166,10 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
+                val totalItemCount = layoutManager.itemCount
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (arrEventList?.size?.minus(1) ?: 0)){
+
+                if (lastVisibleItemPosition == (arrEventList?.size?.plus(5) ?: 0)){
                     page += 1
                     offset = (page-1)*20
                     businessMarketingListViewModel.getBusinessMarketingList(1000,offset, 1)
