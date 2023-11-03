@@ -8,10 +8,7 @@ import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
 import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
 import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
-import com.bitcot.chamberofcommerce.models.EventDetailApiResponse
 import com.bitcot.chamberofcommerce.models.MemberBenefitsListApiResponse
-import com.bitcot.chamberofcommerce.models.MyBusinessApiResponse
-import com.bitcot.chamberofcommerce.models.MyEventApiResponse
 import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
 import com.google.gson.JsonObject
 import retrofit2.Response
@@ -50,7 +47,12 @@ interface BusinessApi {
     ): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
-    suspend fun getBusinessMarketingListApi(@Query("limit") limit : Int,@Query("offset") offset : String,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+    suspend fun getBusinessMarketingListApi(
+        @Query("limit") limit: Int,
+        @Query("offset") offset: String,
+        @Query("event_type") eventType: Int,
+        @Query("filter_by_category") filter_by_category: String? = null,
+        @Query("filter_by_end_date")filter_by_end_date: String?,): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>

@@ -47,6 +47,7 @@ import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.bumptech.glide.Glide
@@ -67,6 +68,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
     lateinit var userid : String
     lateinit var qr_code : String
     lateinit var name : String
+    lateinit var type : String
     var businessList: ArrayList<Portfolio> = ArrayList()
     var isFav: Boolean = false
     var workingdaysadapter: WokringHoursAdapter? = null
@@ -81,10 +83,13 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
 
-
     val viewmodel: BusinessFavViewModel by lazy {
         ViewModelProvider(this).get(BusinessFavViewModel::class.java)
     }
+    val categoryViewModel: CategoryViewModel by lazy {
+        ViewModelProvider(this).get(CategoryViewModel::class.java)
+    }
+
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -172,6 +177,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
         binding.workingdayslRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         viewModel.getBusinessdetail(_id)
+        categoryViewModel.getCategoryList(type)
         binding.scanIV.setOnClickListener {
             showPopup(this)
         }

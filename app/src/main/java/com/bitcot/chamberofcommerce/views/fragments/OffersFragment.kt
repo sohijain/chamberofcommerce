@@ -90,7 +90,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(feauturedListingViewModel)
 
-        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0)
+        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0,"","")
 
     }
 
