@@ -24,6 +24,8 @@
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:src="@drawable/business"
+            android:scaleType="fitXY"
+            android:background="#12000000"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
 

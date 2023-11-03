@@ -750,6 +750,7 @@
                             android:scaleType="fitXY"
                             android:src="@drawable/upload"
                             android:visibility="gone"
+                            android:background="#12000000"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />

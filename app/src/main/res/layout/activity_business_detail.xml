@@ -164,7 +164,8 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
-                        android:src="@drawable/contact"
+                        android:background="@drawable/background_circle_dynamic_business_detail"
+                        android:src="@drawable/ic_call"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -172,6 +173,7 @@
                         android:id="@+id/phoneTV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/padding_5x"
                         android:fontFamily="@font/outfit"
                         android:text="@string/phone"
                         android:gravity="center"
@@ -192,7 +194,8 @@
                         android:id="@+id/emailIV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/email"
+                        android:src="@drawable/ic_email"
+                        android:background="@drawable/background_circle_dynamic_business_detail"
                         app:layout_constraintStart_toEndOf="@id/phoneIV"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -203,6 +206,7 @@
                         android:fontFamily="@font/outfit"
                         android:text="@string/email"
                         android:textColor="@color/black"
+                        android:paddingTop="@dimen/padding_5x"
                         app:layout_constraintStart_toEndOf="@id/phoneTV"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -219,8 +223,9 @@
                         android:id="@+id/directionIV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/direction"
+                        android:src="@drawable/ic_direction"
                         app:layout_constraintStart_toEndOf="@id/emailIV"
+                        android:background="@drawable/background_circle_dynamic_business_detail"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
@@ -228,6 +233,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/outfit"
+                        android:paddingTop="@dimen/padding_5x"
                         android:gravity="center"
                         android:text="@string/direction"
                         android:textColor="@color/black"
@@ -247,7 +253,8 @@
                         android:id="@+id/webIV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@drawable/web"
+                        android:src="@drawable/ic_website"
+                        android:background="@drawable/background_circle_dynamic_business_detail"
                         app:layout_constraintStart_toEndOf="@id/directionIV"
                         app:layout_constraintTop_toTopOf="parent" />
 
@@ -255,6 +262,7 @@
                         android:id="@+id/webtV"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:paddingTop="@dimen/padding_5x"
                         android:fontFamily="@font/outfit"
                         android:gravity="center"
                         android:text="@string/website"
@@ -275,8 +283,9 @@
                         android:id="@+id/shareIV"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/background_circle_dynamic_business_detail"
                         android:layout_gravity="center"
-                        android:src="@drawable/shareimg" />
+                        android:src="@drawable/ic_share" />
 
                     <TextView
                         android:id="@+id/shareTV"
@@ -284,6 +293,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/outfit"
                         android:text="@string/share"
+                        android:paddingTop="@dimen/padding_5x"
                         android:gravity="center"
                         android:textColor="@color/black"
                         app:layout_constraintEnd_toEndOf="parent"
