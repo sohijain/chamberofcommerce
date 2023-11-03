@@ -40,6 +40,7 @@
             android:layout_marginTop="@dimen/margin_10x"
             android:fontFamily="@font/outfit"
             android:text="@string/business_name"
+            android:gravity="center"
             android:textColor="@color/black"
             android:textSize="16sp"
             android:textStyle="bold"
@@ -48,33 +49,39 @@
             app:layout_constraintTop_toBottomOf="@+id/profileIV" />
 
         <TextView
+            android:id="@+id/offersTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margin_5x"
+            android:layout_marginTop="@dimen/margin_5x"
+            android:fontFamily="@font/outfit"
+            android:gravity="center"
+            android:text="@string/event_offers"
+            android:textColor="@color/grey"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/nameTV"
+            android:visibility="visible"/>
+
+
+
+        <TextView
             android:id="@+id/offerAddressTv"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_5x"
             android:layout_marginTop="@dimen/margin_5x"
             android:fontFamily="@font/outfit"
+            android:gravity="center"
             android:text="@string/address_offer"
             android:textColor="@color/grey"
             android:textSize="12sp"
-            android:singleLine="true"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/nameTV"/>
+            android:maxLines="3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/offersTv"/>
 
-        <TextView
-            android:id="@+id/eventsAndOffersTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/margin_5x"
-            android:layout_marginTop="@dimen/margin_5x"
-            android:fontFamily="@font/outfit"
-            android:text="@string/event_offers"
-            android:textColor="@color/grey"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv"
-            android:visibility="gone"/>
+
 
         <View
             android:id="@+id/viewOne"
@@ -86,7 +93,7 @@
             android:background="@color/grey"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/eventsAndOffersTv"
+            app:layout_constraintTop_toBottomOf="@+id/offerAddressTv"
             android:visibility="gone"/>
 
         <TextView

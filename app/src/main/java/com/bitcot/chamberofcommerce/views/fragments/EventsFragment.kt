@@ -55,9 +55,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     private var categoryListData = ArrayList<CategoryListData>()
 
     private var arrEventList: ArrayList<BusinessMarketingListData>? = ArrayList()
-    private var page : Int = 1
-    private var offset : Int = 0
-    private var isLoading : Boolean = false
+    private var page: Int = 1
+    private var offset: Int = 0
+    private var isLoading: Boolean = false
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
@@ -78,6 +78,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 arrEventList?.let { it1 -> adapter?.updatePublic(it1) }
                 businessMarketingList = it as ArrayList<BusinessMarketingListData>
+                adapter?.notifyDataSetChanged()
             }
         }
         viewModel.categoryListLiveData.observe(this) {
@@ -85,6 +86,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 setUpCategoryList(it)
         }
     }
+
     private fun setUpCategoryList(it: java.util.ArrayList<CategoryListData>) {
         val category = CategoryListData()
         category.name = "Show All Categories"
@@ -99,20 +101,28 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                     position: Int,
                     id: Long
                 ) {
-                    if (position != 0) {
+                    if (position == 0) {
+                        businessMarketingList.clear()
+                        arrEventList?.clear()
+                        businessMarketingListViewModel.getBusinessMarketingList(
+                            100, offset,
+                            1
+                        )
+                        adapter?.updatePublic(businessMarketingList)
+                    } else if (position != 0) {
                         val selectedItem = it[position]
                         selectedItemId =
                             selectedItem.Id.toString() // Replace '_id' with the actual property name if needed
                         businessMarketingList.clear()
+                        arrEventList?.clear()
                         adapter?.updatePublic(businessMarketingList)
                         businessMarketingListViewModel.getBusinessMarketingList(
-                            100,offset,
+                            100, offset,
                             1,
                             selectedItemId
                         )
                         isLoading = true
-                    }
-                    else{
+                    } else {
                         businessMarketingList.clear()
                         adapter?.updatePublic(businessMarketingList)
                     }
@@ -151,10 +161,11 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
     private fun iniViews() {
         binding.headerLL.tvTitle.text = "Events"
-        val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         binding.recentSearchRV.layoutManager = layoutManager
 
-        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
@@ -163,7 +174,10 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                     val layoutManagerNew = recyclerView.layoutManager as LinearLayoutManager
                     val totalItemCount = layoutManagerNew.itemCount
                     val lastVisibleItem = layoutManagerNew.findLastVisibleItemPosition()
-                    Log.d(TAG, "EventListApi ::: onScrolled: totalItemCount :: $totalItemCount :: lastVisibleItem :: $lastVisibleItem lastVisibleItemPosition :: $lastVisibleItemPosition")
+                    Log.d(
+                        TAG,
+                        "EventListApi ::: onScrolled: totalItemCount :: $totalItemCount :: lastVisibleItem :: $lastVisibleItem lastVisibleItemPosition :: $lastVisibleItemPosition"
+                    )
                     if (lastVisibleItem == totalItemCount - 1) {
                         Log.d(TAG, "EventListApi ::: onScrolled: scroll")
                     }
@@ -184,7 +198,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         })
 
         adapter = context?.let {
-            EventsLIstAdapter(it,object : EventsLIstAdapter.OnItemClickListener {
+            EventsLIstAdapter(it, object : EventsLIstAdapter.OnItemClickListener {
 
                 override fun itemClick(position: Int, data: BusinessMarketingListData) {
                     val intent = Intent(activity, EventDetailActivity::class.java)
@@ -202,7 +216,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
         binding.recentSearchRV.adapter = adapter
 
-        if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
+        if (SharedPrefManager.getInstance(requireActivity())
+                .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+        ) {
             binding.headerLL.ivAdd.visibility = View.VISIBLE
             binding.headerLL.ivCalendar.visibility = View.VISIBLE
             binding.headerLL.ivAdd.setOnClickListener {
@@ -210,7 +226,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 startActivity(intent)
             }
 
-        }else{
+        } else {
             binding.headerLL.ivAdd.visibility = View.GONE
             binding.headerLL.ivCalendar.visibility = View.GONE
         }
@@ -251,7 +267,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     override fun onResume() {
         super.onResume()
         isLoading = true
-        businessMarketingListViewModel.getBusinessMarketingList(100, offset,1)
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1)
         // Other logic to refresh data
     }
 

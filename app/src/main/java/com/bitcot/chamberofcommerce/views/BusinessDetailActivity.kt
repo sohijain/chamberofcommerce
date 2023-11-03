@@ -2,14 +2,12 @@ package com.bitcot.chamberofcommerce.views
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
-import android.content.ContentValues
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
@@ -23,34 +21,28 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.graphics.drawable.toBitmap
-import androidx.core.view.isEmpty
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.AllReviewsListAdapter
-import com.bitcot.chamberofcommerce.adapters.BusinessDetailAdapter
 import com.bitcot.chamberofcommerce.adapters.ImagesAdapter
 import com.bitcot.chamberofcommerce.adapters.WokringHoursAdapter
-import com.bitcot.chamberofcommerce.adapters.businessDetaildata
 import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
-import com.bitcot.chamberofcommerce.models.gson.GetUserData
-import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
-import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.bumptech.glide.Glide
-import com.google.api.LogDescriptor
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -380,12 +372,35 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             binding.editBusinessIV.setOnClickListener {
                 val intent = Intent(this, CreateBuisnessActivity::class.java)
                 intent.putExtra("edit", edit)
-                Log.d(TAG, "editBusinessidd: $_id")
                 intent.putExtra("_id", _id)
                 startEditBusinessForResult.launch(intent)
             }
         }
+        if (sharedPrefManager.getBooleanPreference(Constants.IS_LOGIN)){
+            binding.profile.visibility = View.VISIBLE
+        }
+        else{
+            binding.profile.visibility = View.GONE
+            binding.reviews.visibility = View.VISIBLE
+            binding.view6.visibility = View.GONE
+        }
 
-
+        if (!obj.brandColor?.equals("string")!!){
+            var brandColor = ""
+            if (!obj.brandColor?.contains("#")!!) {
+                brandColor = "#" + obj.brandColor
+            } else {
+                brandColor = obj.brandColor ?:""
+            }
+            binding.compTV.setTextColor(Color.parseColor(brandColor))
+            val unwrappedDrawable = AppCompatResources.getDrawable(this@BusinessDetailActivity, R.drawable.background_circle_dynamic_business_detail)
+            val wrappedDrawable = DrawableCompat.wrap(unwrappedDrawable!!)
+            DrawableCompat.setTint(wrappedDrawable, Color.parseColor(brandColor))
+            binding.phoneIV.background = AppCompatResources.getDrawable(this@BusinessDetailActivity,R.drawable.background_circle_dynamic_business_detail)
+            binding.emailIV.background = AppCompatResources.getDrawable(this@BusinessDetailActivity,R.drawable.background_circle_dynamic_business_detail)
+            binding.directionIV.background = AppCompatResources.getDrawable(this@BusinessDetailActivity,R.drawable.background_circle_dynamic_business_detail)
+            binding.webIV.background = AppCompatResources.getDrawable(this@BusinessDetailActivity,R.drawable.background_circle_dynamic_business_detail)
+            binding.shareIV.background = AppCompatResources.getDrawable(this@BusinessDetailActivity,R.drawable.background_circle_dynamic_business_detail)
+        }
     }
 }

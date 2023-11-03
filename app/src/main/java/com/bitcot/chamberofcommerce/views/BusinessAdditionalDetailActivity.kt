@@ -33,12 +33,15 @@ import com.bitcot.chamberofcommerce.helpers.COCLog
 import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.CategoryListData
+import com.bitcot.chamberofcommerce.models.gson.CreatedAt
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
+import com.bitcot.chamberofcommerce.models.gson.UpdatedAt
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.bitcot.chamberofcommerce.views.fragments.MultipleSelectionBottomSheet
+import com.bumptech.glide.Glide
 import com.flask.colorpicker.ColorPickerView
 import com.flask.colorpicker.OnColorChangedListener
 import com.flask.colorpicker.OnColorSelectedListener
@@ -118,6 +121,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = ArrayList<CategoryListData>()
+    private var imageAdapter = UploadImageAdapter(selectedImageUrls)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
@@ -143,7 +148,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         businessDetailData = intent.getParcelableExtra<BusinessDetailData>("allData")
 //        imagesAdapter = UploadImageAdapter(this, imageList)
         binding.headerLL.ivBack.setOnClickListener { finish() }
-
 
 //        val imageRecyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
 //        imageRecyclerView.visibility = View.VISIBLE
@@ -203,6 +207,61 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             })
 
+        for (i in 0 until businessDetailData?.category?.size!!){
+            selectedItemsList.add(
+                CategoryListData(businessDetailData?.category?.get(i)?._id,0, UpdatedAt(0,0),
+                    businessDetailData?.category?.get(i)?.name,0, CreatedAt(0,0),"",0,0,true)
+            )
+            selectedItemsAdapter.notifyDataSetChanged()
+        }
+
+        for (i in 0 until businessDetailData?.social?.size!!) {
+            //linkedIn
+            if (businessDetailData?.social?.get(i)?.order.equals("1")) {
+                binding.edtLinkedin.setText(businessDetailData?.social?.get(i)?.url)
+            }
+            // facebook
+            else if (businessDetailData?.social?.get(i)?.order.equals("2")) {
+                binding.edtFacebook.setText(businessDetailData?.social?.get(i)?.url)
+            }
+            //twitter
+            else if (businessDetailData?.social?.get(i)?.order.equals("3")) {
+                binding.edtTwitter.setText(businessDetailData?.social?.get(i)?.url)
+            }
+            //instagram
+            else if (businessDetailData?.social?.get(i)?.order.equals("4")) {
+                binding.edtInstagram.setText(businessDetailData?.social?.get(i)?.url)
+            }
+        }
+
+        for (i in 0 until businessDetailData?.portfolio?.size!!) {
+            if (businessDetailData?.portfolio?.get(i)?.order?.equals("1") == true){
+                selectedImageUrls.add(businessDetailData?.portfolio?.get(i)?.url?:"")
+                binding.addimgaesrecyclerview.visibility = View.VISIBLE
+                binding.addimgaesrecyclerview.adapter = imageAdapter
+            }
+
+            else if (businessDetailData?.portfolio?.get(i)?.order?.equals("2") == true){
+                binding.fullvideoIV.setVideoPath(businessDetailData?.portfolio?.get(i)?.url)
+                binding.fullvideoIV.visibility = View.VISIBLE
+                binding.closeIV.visibility = View.VISIBLE
+                binding.fullvideoIV.start()
+            }
+
+            else if (businessDetailData?.portfolio?.get(i)?.order?.equals("3") == true){
+                Glide.with(this@BusinessAdditionalDetailActivity)
+                    .load(businessDetailData?.portfolio?.get(i)?.url)
+                    .placeholder(R.drawable.place_holder_image)
+                    .error(R.drawable.place_holder_image)
+                    .into(binding.fullimageIV)
+                binding.imgBusinessLogo.visibility = View.GONE
+                binding.txtDragDrop3.visibility = View.GONE
+                binding.txtBrowseFilesHere.visibility = View.GONE
+                binding.fullimageIV.visibility = View.VISIBLE
+            }
+        }
+
+
         if (edit) {
             businessdetail.getBusinessdetail(_id)
             binding.btnSaveSubmit.text = "Update"
@@ -224,6 +283,19 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.recyclerview.adapter = selectedItemsAdapter
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
+
+            binding.timePicker.isEnabled = isChecked
+            binding.timePickerTo.isEnabled = isChecked
+
+            // Set the color of the TimePicker and TimePickerTo based on the checkbox state
+            if (isChecked) {
+                binding.timePicker.setBackgroundResource(R.drawable.edittext)
+                binding.timePickerTo.setBackgroundResource(R.drawable.edittext)
+            } else {
+                binding.timePicker.setBackgroundResource(R.drawable.timeedittext)
+                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
+            }
+
             if (isChecked) {
                 val data = DayTimeData()
                 val startTime = binding.timePicker.text.toString()
@@ -375,7 +447,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     dialog?.dismiss()
                 }
 
-                viewone.visibility = View.GONE
+                viewone.visibility = View.VISIBLE
                 camera.visibility = View.GONE
 
                 cancel.setOnClickListener {
@@ -941,10 +1013,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 selectedImageUrls.add(imageUri.toString())
 
                                 binding.addimgaesrecyclerview.visibility = View.VISIBLE
-                                val recyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
-                                val imageAdapter = UploadImageAdapter(selectedImageUrls)
+
                                 //recyclerView.layoutManager = LinearLayoutManager(this)
-                                recyclerView.adapter = imageAdapter
+                                imageAdapter?.notifyDataSetChanged()
 
                                 selectedImageCount++
                             }

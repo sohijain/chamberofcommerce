@@ -1,14 +1,10 @@
 package com.bitcot.chamberofcommerce.models
 
 import android.os.Parcelable
-import com.bitcot.chamberofcommerce.models.gson.Category
 import com.bitcot.chamberofcommerce.models.gson.CategoryData
-import com.bitcot.chamberofcommerce.models.gson.OperatingHours
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
-import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.models.gson.PortfolioData
 import com.bitcot.chamberofcommerce.models.gson.Review
-import com.bitcot.chamberofcommerce.models.gson.Social
 import com.bitcot.chamberofcommerce.models.gson.SocialMediaLinkData
 import com.google.gson.annotations.SerializedName
 import kotlinx.android.parcel.Parcelize

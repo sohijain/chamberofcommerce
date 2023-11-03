@@ -2,6 +2,9 @@ package com.bitcot.chamberofcommerce.views.fragments
 
 
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
@@ -10,7 +13,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
+import androidx.cardview.widget.CardView
+import androidx.core.content.ContextCompat.getSystemService
+import androidx.core.content.getSystemService
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -63,7 +70,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                 binding.noDataTextView.visibility = View.VISIBLE
                 // Hide the RecyclerView
                 binding.offersListRV.visibility = View.GONE
-            }else {
+            } else {
                 binding.noDataTextView.visibility = View.GONE
                 binding.offersListRV.visibility = View.VISIBLE
                 offerListAdapter?.updatePublic(it)
@@ -95,6 +102,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                 offerListAdapter?.getFilter()?.filter(query)
                 return false
             }
+
             override fun onQueryTextChange(newText: String?): Boolean {
                 Log.d(TAG, "onQueryTextChange: $newText")
                 offerListAdapter?.getFilter()?.filter(newText)
@@ -105,7 +113,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
         binding.searchicon.setOnClickListener {
             val query = binding.searchView.query.toString()
-            businessMarketingListViewModel.viewsearch(0,query)
+            businessMarketingListViewModel.viewsearch(0, query)
             binding.recentSearchTV.visibility = View.VISIBLE
             setUpLoader(businessMarketingListViewModel)
             offerListAdapter?.getFilter()?.filter(query)
@@ -123,12 +131,12 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
             override fun itemClick(position: Int, data: BusinessMarketingListData) {
                 val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
-                val dialogView =
-                    LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
+                val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
                 builder.setView(dialogView)
                 val alertDialog = builder.create()
                 alertDialog.setCancelable(true)
                 val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
+                val txtCopy = dialogView.findViewById<TextView>(R.id.txt_copy)
                 val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
                 val offer_text = dialogView.findViewById<TextView>(R.id.offer_text)
                 val txt_percentoff = dialogView.findViewById<TextView>(R.id.txt_percentoff)
@@ -162,6 +170,14 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                     }
                 }
 
+              txtCopy.setOnClickListener {
+                    /*val clipboardManager = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    val copy = view?.findViewById<TextView>(R.id.txt_code)?.text.toString()
+//                        val copy = txtCopy.text.toString()
+                    val clipData = ClipData.newPlainText("Label", copy)
+                    clipboardManager.setPrimaryClip(clipData)*/
+                    Toast.makeText(requireContext(), "copied", Toast.LENGTH_SHORT).show()
+                }
                 val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
                 ivClose.setOnClickListener() {
                     alertDialog.dismiss()
@@ -242,7 +258,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
             })
             binding.offersListRV.adapter = offerListAdapter
         }
-        val layoutManager = GridLayoutManager(activity,2, GridLayoutManager.VERTICAL, false)
+        val layoutManager = GridLayoutManager(activity, 2, GridLayoutManager.VERTICAL, false)
         binding.offersListRV.layoutManager = layoutManager
 //        binding.offersListRV.addOnScrollListener(object : RecyclerView.OnScrollListener(){
 //            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
@@ -256,6 +272,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 //            }
 //        })
     }
+
     public interface onItemClickListener {
         fun onBackClick()
     }

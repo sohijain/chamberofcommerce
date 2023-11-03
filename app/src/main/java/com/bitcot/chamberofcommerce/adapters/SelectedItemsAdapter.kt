@@ -19,24 +19,25 @@ class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>, priva
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-       // if (items[position].isSelected == true) {
-            //items[position].name?.let { holder.bind(it) }
+        if (items[position].isSelected == true) {
+            items[position].name?.let { holder.bind(it) }
             holder.selectedItemTextView.text = items[position].name
-
             holder.selectedItemTextView.visibility = View.VISIBLE
             holder.ivClose.visibility = View.VISIBLE
-        /*} else {
+
+    } else {
             holder.selectedItemTextView.visibility = View.GONE
             holder.ivClose.visibility = View.GONE
         }
-*/
         holder.ivClose.setOnClickListener {
-            if (position != RecyclerView.NO_POSITION) {
+//            if (position != RecyclerView.NO_POSITION) {
+            if (position in 0 until items.size) {
                 listener.onRemove(items[position])
                 items.removeAt(position)
                 notifyItemRemoved(position)
             }
         }
+
     }
 
     override fun getItemCount(): Int {
