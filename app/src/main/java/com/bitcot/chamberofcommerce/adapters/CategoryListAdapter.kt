@@ -74,5 +74,9 @@ class CategoryListAdapter(var context: Context, var categoryList: ArrayList<Cate
         notifyDataSetChanged()
     }
 
+    fun showOnlySixItems() {
+        showAllItems = false
+        notifyDataSetChanged()
+    }
 
 }

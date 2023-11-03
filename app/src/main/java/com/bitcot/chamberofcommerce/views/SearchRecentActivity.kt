@@ -49,10 +49,10 @@ import java.io.OutputStream
 
 class SearchRecentActivity : MyAppCompatActivity() {
     lateinit var listingId: String
-    var filterSortByName : String = ""
+    var filterSortByName: String = ""
     var filterByCategories: String = ""
     var isFavorite: String = ""
-
+    var isShowingAllItems = false
 
 
     val binding by viewBinding(ActivitySearchRecentBinding::inflate)
@@ -70,14 +70,14 @@ class SearchRecentActivity : MyAppCompatActivity() {
     }
 
 
-    var categoryadapter: CategoryListAdapter?= null
+    var categoryadapter: CategoryListAdapter? = null
 
     var businessdetail: ArrayList<Listing> = ArrayList()
     var categorylist: ArrayList<CategoryListData> = ArrayList()
     var businessListAdapter: SearchResultsAdapter? = null
 
-    private var page : Int = 1
-    private var arrBusinessList : ArrayList<Listing> ?= ArrayList()
+    private var page: Int = 1
+    private var arrBusinessList: ArrayList<Listing>? = ArrayList()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,18 +93,18 @@ class SearchRecentActivity : MyAppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,isFavorite, 0)
+        businessListingViewModel.getBusinessListing(
+            filterSortByName,
+            filterByCategories,
+            isFavorite,
+            0
+        )
     }
 
     override fun initObservers() {
 
         businessListingViewModel.businessListingLiveData.observe(this) {
-//            if (it != null) {
-//                arrBusinessList?.addAll(it)
-//                if (arrBusinessList != null) {
-                    businessListAdapter?.updateBusinessList(it)
-//                }
-//            }
+            businessListAdapter?.updateBusinessList(it)
             businessdetail = it as ArrayList<Listing>
         }
 
@@ -126,11 +126,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 businessListingViewModel.viewsearch(query!!)
-                binding.recentSearchTV.visibility= View.VISIBLE
+                binding.recentSearchTV.visibility = View.VISIBLE
                 setUpLoader(businessListingViewModel)
                 businessListAdapter?.getFilter()?.filter(query)
                 return false
             }
+
             override fun onQueryTextChange(newText: String?): Boolean {
                 Log.d(TAG, "onQueryTextChange: $newText")
                 businessListAdapter?.getFilter()?.filter(newText)
@@ -147,28 +148,39 @@ class SearchRecentActivity : MyAppCompatActivity() {
             businessListAdapter?.getFilter()?.filter(query)
         }
 
-        categoryadapter = CategoryListAdapter(this,categorylist)
+        categoryadapter = CategoryListAdapter(this, categorylist)
         binding.tagRV.adapter = categoryadapter
         binding.tagRV.apply {
             layoutManager = GridLayoutManager(this@SearchRecentActivity, 3)
         }
         categoryadapter?.onConnected = { position, id ->
             filterByCategories = id
-            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories,isFavorite, 0)
+            businessListingViewModel.getBusinessListing(
+                filterSortByName,
+                filterByCategories,
+                isFavorite,
+                0
+            )
             intent.putExtra("category_id", id)
         }
         categoryListingViewModel.getCategoryList()
 
 
         binding.seeMoreTV.setOnClickListener {
-            categoryadapter!!.showAllItems()
-            binding.seeMoreTV.visibility = View.GONE
+            if (isShowingAllItems) {
+                categoryadapter!!.showOnlySixItems()
+                binding.seeMoreTV.text = "See More"
+            } else {
+                categoryadapter!!.showAllItems()
+                binding.seeMoreTV.text = "Show Less"
+            }
+            isShowingAllItems = !isShowingAllItems
         }
 
 
         binding.header.ivFav.visibility = View.VISIBLE
 
-        businessListAdapter = SearchResultsAdapter(this,businessdetail)
+        businessListAdapter = SearchResultsAdapter(this, businessdetail)
         binding.recentSearchRV.adapter = businessListAdapter
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         binding.recentSearchRV.layoutManager = layoutManager
@@ -177,35 +189,40 @@ class SearchRecentActivity : MyAppCompatActivity() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (arrBusinessList?.size?.minus(1) ?: 0)){
+                if (lastVisibleItemPosition == (arrBusinessList?.size?.minus(1) ?: 0)) {
                     page += 1
                     val offset = (page - 1) * 20
-                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
+                    businessListingViewModel.getBusinessListing(
+                        filterSortByName,
+                        filterByCategories,
+                        "0",
+                        offset
+                    )
                 }
             }
         })
 
 
-        businessListAdapter?.onConnected = { position, id , userId,qr,name->
+        businessListAdapter?.onConnected = { position, id, userId, qr, name ->
             val intent = Intent(this, BusinessDetailActivity::class.java)
             intent.putExtra("_id", id)
             intent.putExtra("userid", userId)
-            intent.putExtra("qr_code",qr)
-            intent.putExtra("name",name)
+            intent.putExtra("qr_code", qr)
+            intent.putExtra("name", name)
             Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
-        businessListAdapter?.onFav = { position , id ->
+        businessListAdapter?.onFav = { position, id ->
             val obj = JSONObject()
             val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-            val businessId : String ? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
+            val businessId: String? = sharedPrefManager.getPreference(KBConstants.BUSINESS_ID)
             obj.put("is_favorite", position)
-            obj.put("user_id",userId)
+            obj.put("user_id", userId)
             val gsonParser = JsonParser()
             val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewmodel.isFavourite(businessId?:"",gsonObject)
+            viewmodel.isFavourite(businessId ?: "", gsonObject)
         }
-        businessListAdapter?.onImage = {position, name, qr ->
+        businessListAdapter?.onImage = { position, name, qr ->
             showPopup(this, name, qr)
         }
         businessListAdapter?.onDirection = { position, location ->
@@ -251,8 +268,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 }) {
                 val intent = Intent(this, FavouritesListActivity::class.java)
                 startActivity(intent)
-            }
-            else{
+            } else {
                 val intent = Intent(this, SignInActivity::class.java)
                 startActivity(intent)
             }
@@ -299,7 +315,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
 
         binding.categoriesTitleTV.setOnClickListener {
-            if (binding.tagRV.isVisible){
+            if (binding.tagRV.isVisible) {
                 binding.tagRV.visibility = View.GONE
 
                 binding.categoriesTitleTV.setCompoundDrawablesWithIntrinsicBounds(
@@ -322,14 +338,14 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
 
 
-            }
+        }
 
         binding.alphabeticalAtoZTV.setOnClickListener {
             if (!binding.alphabeticalAtoZTV.isChecked) {
                 return@setOnClickListener
             }
             binding.alphabeticalZtoATV.isChecked = false
-            businessListingViewModel.getBusinessListing("desc", filterByCategories,isFavorite,0)
+            businessListingViewModel.getBusinessListing("desc", filterByCategories, isFavorite, 0)
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
@@ -337,9 +353,10 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 return@setOnClickListener
             }
             binding.alphabeticalAtoZTV.isChecked = false
-            businessListingViewModel.getBusinessListing("asc", filterByCategories,isFavorite, 0)
+            businessListingViewModel.getBusinessListing("asc", filterByCategories, isFavorite, 0)
         }
     }
+
     fun showPopup(context: Context, businessName: String, qrImageUrl: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
@@ -360,7 +377,8 @@ class SearchRecentActivity : MyAppCompatActivity() {
         btnDownload.setOnClickListener {
             // Download and save the image to the gallery
             saveImageToGallery(context, imageView_qrcode.drawable.toBitmap(), "qr_image")
-            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "QR Image downloaded and saved to gallery", Toast.LENGTH_SHORT)
+                .show()
             alertDialog.dismiss()
         }
         alertDialog.show()

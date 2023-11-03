@@ -46,6 +46,7 @@ class PushListenerService : FirebaseMessagingService() {
         super.onMessageReceived(remoteMessage)
         Log.d(TAG, "onMessageReceived: " + remoteMessage.data)
 
+        val user_id: Int? = JSONObject(remoteMessage.data.get("aps")).optInt("_id")
         val message = JSONObject(remoteMessage.data.get("aps")).optString("message") ?: remoteMessage.data.toString()
         val token = JSONObject(remoteMessage.data.get("aps")).optString("access_token")
 
@@ -54,7 +55,7 @@ class PushListenerService : FirebaseMessagingService() {
         if (token != null) {
             val notificationBuilder = notificationHelper.getNotification(
                 "Chamber Of Commerce",
-                message,token
+                message,user_id,token
             )
 
 
@@ -63,7 +64,7 @@ class PushListenerService : FirebaseMessagingService() {
         } else {
             val notificationBuilder = notificationHelper.getNotification(
                 "Chamber Of Commerce",
-                message,null
+                message,user_id,null
             )
 
 

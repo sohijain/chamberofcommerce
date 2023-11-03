@@ -52,18 +52,20 @@ class OreoNotificationHelper(context: Context) : ContextWrapper(context) {
     public fun getNotification(
         title: String,
         body: String,
+        userId: Int?,
         token: String?,
     ): NotificationCompat.Builder {
 
-        Log.d(TAG, "token $token")
+        Log.d(TAG, "tokennnn $token")
 
         val resultIntent = if (token?.isNotEmpty() == true) {
             Intent(this, MainActivity::class.java)
         } else {
             Intent(this, MainActivity::class.java)
         }
-        Log.d(TAG, "token $token")
+        Log.d(TAG, "tokennn $token")
 
+        resultIntent.putExtra(KBConstants.USER_ID, userId)
         resultIntent.putExtra(KBConstants.AUTH_TOKEN, token)
 
         // resultIntent.putExtra(Constants.CLIENT_ID, eventId)
