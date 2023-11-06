@@ -24,6 +24,8 @@ import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.gson.JsonParser
 import org.json.JSONObject
+import java.io.File
+import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -37,6 +39,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
     private var selectedImageBitmap: Bitmap? = null
     val binding by viewBinding(ActivityCreateOffersBinding::inflate)
     private var uploadedImageUrl: String? = ""
+    private var uploadedImageUriPath: String? = ""
 
     private val businessMarketingViewModel: BusinessMarketingViewModel by lazy {
         ViewModelProvider(this)[BusinessMarketingViewModel::class.java]
@@ -71,6 +74,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                 obj.put("promocode", binding.edtPromocode.text.toString())
                 obj.put("user_id", userId)
                 obj.put("business_id", businessId)
+                obj.put("file_path", uploadedImageUriPath)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
                 businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
@@ -147,6 +151,8 @@ class CreateOffersActivity : MyAppCompatActivity() {
                 val imageUri = data?.data
 
                 if (imageUri != null) {
+                    val file = File(URI(imageUri.toString()))
+                    uploadedImageUriPath = file.absolutePath
                     val imageName = Utils.getFileNameFromUri(this@CreateOffersActivity, imageUri)
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
@@ -178,6 +184,8 @@ class CreateOffersActivity : MyAppCompatActivity() {
             } else if (requestCode == GALLERY_REQUEST) {
                 // Photo was selected from the gallery, and you can handle the selected image here.
                 val selectedImageUri = data?.data
+                val file = File(URI(selectedImageUri.toString()))
+                uploadedImageUriPath = file.absolutePath
                 val resolver = contentResolver
                 try {
                     // Load the selected image as a bitmap

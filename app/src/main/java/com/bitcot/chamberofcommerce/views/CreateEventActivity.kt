@@ -40,6 +40,8 @@ import com.google.android.libraries.places.widget.model.AutocompleteActivityMode
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONObject
+import java.io.File
+import java.net.URI
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -54,6 +56,7 @@ class CreateEventActivity : MyAppCompatActivity() {
     var time: String? = ""
     var railwayFormat1: String? = ""
     private var uploadedImageUrl: String? = ""
+    private var uploadedImageUriPath: String? = ""
     private var location: String = ""
     private var selectedLat: Double = 0.0
     private var selectedLng: Double = 0.0
@@ -118,6 +121,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                 obj.put("longitude", selectedLng.toString())
                 obj.put("user_id", userId)
                 obj.put("business_id", businessId)
+                obj.put("file_path", uploadedImageUriPath)
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
                 businessMarketingViewModel.createNewBusinessMarketing(gsonObject)
@@ -393,6 +397,10 @@ class CreateEventActivity : MyAppCompatActivity() {
                 val photo = data?.extras?.get("data") as Bitmap?
                 val imageUri = data?.data
                 if (imageUri != null) {
+
+                    val file = File(URI(imageUri.toString()))
+                    uploadedImageUriPath = file.absolutePath
+
                     val imageName = Utils.getFileNameFromUri(this@CreateEventActivity, imageUri)
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
@@ -422,6 +430,8 @@ class CreateEventActivity : MyAppCompatActivity() {
 
             } else if (requestCode == GALLERY_REQUEST) {
                 val selectedImageUri = data?.data
+                val file = File(URI(selectedImageUri.toString()))
+                uploadedImageUriPath = file.absolutePath
                 val resolver = contentResolver
                 try {
                     val imageName =

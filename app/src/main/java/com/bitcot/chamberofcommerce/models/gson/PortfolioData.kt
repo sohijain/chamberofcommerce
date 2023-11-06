@@ -15,5 +15,7 @@ data class PortfolioData (
     @SerializedName("order")
     var order: String?= null,
     @SerializedName("type")
-    var type: String?= null
+    var type: String?= null,
+    @SerializedName("file_path")
+    var filePath: String?= null
 ) : Parcelable

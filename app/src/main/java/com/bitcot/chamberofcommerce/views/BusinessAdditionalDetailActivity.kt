@@ -52,6 +52,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.net.URI
 import java.util.*
 
 
@@ -176,14 +178,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         binding.btnSaveSubmit.setOnClickListener {
-            if (edit) {
-                editBusinessData()
-                // showCreatedDialog()
-            } else {
-                setupData()
-                // showCreatedDialog()
+            if (isValidate()) {
+                if (edit) {
+                    editBusinessData()
+                } else {
+                    setupData()
+                }
             }
-
         }
 
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList,
@@ -207,57 +208,65 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             })
 
-        for (i in 0 until businessDetailData?.category?.size!!){
-            selectedItemsList.add(
-                CategoryListData(businessDetailData?.category?.get(i)?._id,0, UpdatedAt(0,0),
-                    businessDetailData?.category?.get(i)?.name,0, CreatedAt(0,0),"",0,0,true)
-            )
-            selectedItemsAdapter.notifyDataSetChanged()
-        }
-
-        for (i in 0 until businessDetailData?.social?.size!!) {
-            //linkedIn
-            if (businessDetailData?.social?.get(i)?.order.equals("1")) {
-                binding.edtLinkedin.setText(businessDetailData?.social?.get(i)?.url)
-            }
-            // facebook
-            else if (businessDetailData?.social?.get(i)?.order.equals("2")) {
-                binding.edtFacebook.setText(businessDetailData?.social?.get(i)?.url)
-            }
-            //twitter
-            else if (businessDetailData?.social?.get(i)?.order.equals("3")) {
-                binding.edtTwitter.setText(businessDetailData?.social?.get(i)?.url)
-            }
-            //instagram
-            else if (businessDetailData?.social?.get(i)?.order.equals("4")) {
-                binding.edtInstagram.setText(businessDetailData?.social?.get(i)?.url)
-            }
-        }
-
-        for (i in 0 until businessDetailData?.portfolio?.size!!) {
-            if (businessDetailData?.portfolio?.get(i)?.order?.equals("1") == true){
-                selectedImageUrls.add(businessDetailData?.portfolio?.get(i)?.url?:"")
-                binding.addimgaesrecyclerview.visibility = View.VISIBLE
-                binding.addimgaesrecyclerview.adapter = imageAdapter
+        if (businessDetailData != null) {
+            if (businessDetailData?.category != null) {
+                for (i in 0 until businessDetailData?.category?.size!!){
+                    selectedItemsList.add(
+                        CategoryListData(businessDetailData?.category?.get(i)?._id,0, UpdatedAt(0,0),
+                            businessDetailData?.category?.get(i)?.name,0, CreatedAt(0,0),"",0,0,true)
+                    )
+                    selectedItemsAdapter.notifyDataSetChanged()
+                }
             }
 
-            else if (businessDetailData?.portfolio?.get(i)?.order?.equals("2") == true){
-                binding.fullvideoIV.setVideoPath(businessDetailData?.portfolio?.get(i)?.url)
-                binding.fullvideoIV.visibility = View.VISIBLE
-                binding.closeIV.visibility = View.VISIBLE
-                binding.fullvideoIV.start()
+            if (businessDetailData?.social != null) {
+                for (i in 0 until businessDetailData?.social?.size!!) {
+                    //linkedIn
+                    if (businessDetailData?.social?.get(i)?.order.equals("1")) {
+                        binding.edtLinkedin.setText(businessDetailData?.social?.get(i)?.url)
+                    }
+                    // facebook
+                    else if (businessDetailData?.social?.get(i)?.order.equals("2")) {
+                        binding.edtFacebook.setText(businessDetailData?.social?.get(i)?.url)
+                    }
+                    //twitter
+                    else if (businessDetailData?.social?.get(i)?.order.equals("3")) {
+                        binding.edtTwitter.setText(businessDetailData?.social?.get(i)?.url)
+                    }
+                    //instagram
+                    else if (businessDetailData?.social?.get(i)?.order.equals("4")) {
+                        binding.edtInstagram.setText(businessDetailData?.social?.get(i)?.url)
+                    }
+                }
             }
 
-            else if (businessDetailData?.portfolio?.get(i)?.order?.equals("3") == true){
-                Glide.with(this@BusinessAdditionalDetailActivity)
-                    .load(businessDetailData?.portfolio?.get(i)?.url)
-                    .placeholder(R.drawable.place_holder_image)
-                    .error(R.drawable.place_holder_image)
-                    .into(binding.fullimageIV)
-                binding.imgBusinessLogo.visibility = View.GONE
-                binding.txtDragDrop3.visibility = View.GONE
-                binding.txtBrowseFilesHere.visibility = View.GONE
-                binding.fullimageIV.visibility = View.VISIBLE
+            if (businessDetailData?.portfolio != null) {
+                for (i in 0 until businessDetailData?.portfolio?.size!!) {
+                    if (businessDetailData?.portfolio?.get(i)?.order?.equals("1") == true){
+                        selectedImageUrls.add(businessDetailData?.portfolio?.get(i)?.url?:"")
+                        binding.addimgaesrecyclerview.visibility = View.VISIBLE
+                        binding.addimgaesrecyclerview.adapter = imageAdapter
+                    }
+
+                    else if (businessDetailData?.portfolio?.get(i)?.order?.equals("2") == true){
+                        binding.fullvideoIV.setVideoPath(businessDetailData?.portfolio?.get(i)?.url)
+                        binding.fullvideoIV.visibility = View.VISIBLE
+                        binding.closeIV.visibility = View.VISIBLE
+                        binding.fullvideoIV.start()
+                    }
+
+                    else if (businessDetailData?.portfolio?.get(i)?.order?.equals("3") == true){
+                        Glide.with(this@BusinessAdditionalDetailActivity)
+                            .load(businessDetailData?.portfolio?.get(i)?.url)
+                            .placeholder(R.drawable.place_holder_image)
+                            .error(R.drawable.place_holder_image)
+                            .into(binding.fullimageIV)
+                        binding.imgBusinessLogo.visibility = View.GONE
+                        binding.txtDragDrop3.visibility = View.GONE
+                        binding.txtBrowseFilesHere.visibility = View.GONE
+                        binding.fullimageIV.visibility = View.VISIBLE
+                    }
+                }
             }
         }
 
@@ -492,6 +501,48 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
+    private fun isValidate() : Boolean {
+        when {
+            selectedItemsList.size == 0 -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select categories",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.edtLinkedin.text.toString().trim().isEmpty() -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.edtFacebook.text.toString().trim().isEmpty() -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.edtTwitter.text.toString().trim().isEmpty() -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.edtInstagram.text.toString().trim().isEmpty() -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            dayTimeDataList.size == 0 -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select Operating Hours",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            selectedImageUrls.size == 0 -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select any image",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.fullvideoIV.visibility != View.VISIBLE -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select any video",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            binding.fullimageIV.visibility != View.VISIBLE -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select Business Logo",Toast.LENGTH_SHORT).show()
+                return false
+            }
+            else -> return true
+        }
+    }
+
     private fun takeMultipleImage() {
         val intent = Intent(Intent.ACTION_GET_CONTENT)
         intent.type = "image/*"
@@ -706,6 +757,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             portfolio.put("url", arrPortfolio[i].url)
             portfolio.put("order", arrPortfolio[i].order)
             portfolio.put("type", arrPortfolio[i].type)
+            portfolio.put("file_path", arrPortfolio[i].filePath)
             portfolioArray.put(portfolio)
         }
 
@@ -960,13 +1012,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                                             3 -> {
                                                 hideLoader()
+                                                val file = File(URI(imageUri.toString()))
                                                 selectedLogoUrl = downloadUrl ?: ""
                                                 arrPortfolio.add(
-                                                    PortfolioData(
+                                                    PortfolioData("",
                                                         imageName,
                                                         selectedPhotoUrl,
                                                         "3",
-                                                        "3"
+                                                        "3",file.absolutePath
                                                     )
                                                 )
                                             }
@@ -1019,17 +1072,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                                 selectedImageCount++
                             }
-
                             FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
                                         selectedPhotoUrl = downloadUrl ?: ""
+                                        val file = File(URI(imageUri.toString()))
                                         arrPortfolio.add(
-                                            PortfolioData(
+                                            PortfolioData("",
                                                 imageName,
                                                 selectedPhotoUrl,
                                                 "1",
-                                                "1"
+                                                "1",file.absolutePath
                                             )
                                         )
                                     }
@@ -1063,12 +1116,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
                                         selectedVideoUrl = downloadUrl ?: ""
+                                        val file = File(URI(videoUri.toString()))
                                         arrPortfolio.add(
-                                            PortfolioData(
+                                            PortfolioData("",
                                                 videoName,
                                                 selectedVideoUrl,
                                                 "2",
-                                                "2"
+                                                "2",file.absolutePath
                                             )
                                         )
                                     }
@@ -1288,6 +1342,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             portfolio.put("url", arrPortfolio[i].url)
             portfolio.put("order", arrPortfolio[i].order)
             portfolio.put("type", arrPortfolio[i].type)
+            portfolio.put("file_path", arrPortfolio[i].filePath)
             portfolioArray.put(portfolio)
         }
 

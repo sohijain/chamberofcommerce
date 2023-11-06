@@ -41,6 +41,7 @@ class EditProfileActivity : MyAppCompatActivity() {
     private val GALLERY_REQUEST = 2
     private var selectedImageBitmap: Bitmap? = null
     private var uploadedImageUrl: String? = ""
+    private var uploadedImageUriPath: String? = ""
 
 
     val binding by viewBinding(ActivityEditProfileBinding::inflate)
@@ -62,14 +63,14 @@ class EditProfileActivity : MyAppCompatActivity() {
     }
 
     override fun initObservers() {
-        viewModel.updateUserLiveData.observe(this, {
+        viewModel.updateUserLiveData.observe(this) {
             setUpDetals(it)
             showSnackbar("Profile Updated")
-        })
+        }
 
-        viewModel.getUserLiveData.observe(this, {
+        viewModel.getUserLiveData.observe(this) {
             setUpDetals(it)
-        })
+        }
     }
 
     override fun onErrorCalled(it: String?) {
@@ -130,6 +131,7 @@ class EditProfileActivity : MyAppCompatActivity() {
         obj.put("first_name", binding.edtFirstname.text.toString())
         obj.put("last_name", binding.edtLastname.text.toString())
         obj.put("profile", uploadedImageUrl)
+        obj.put("file_path", "")
         obj.put("latitude", "")
         obj.put("longitude", "binding.edtEmail.text.toString()")
         val gsonParser = JsonParser()
@@ -166,6 +168,7 @@ class EditProfileActivity : MyAppCompatActivity() {
                 val photo = data?.extras?.get("data") as Bitmap?
                 val imageUri = data?.data
                 if (imageUri != null) {
+                    uploadedImageUriPath = imageUri.toString()
                     val imageName = Utils.getFileNameFromUri(this@EditProfileActivity, imageUri)
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
@@ -194,6 +197,7 @@ class EditProfileActivity : MyAppCompatActivity() {
             } else if (requestCode == GALLERY_REQUEST) {
                 // Photo was selected from the gallery, and you can handle the selected image here.
                 val selectedImageUri = data?.data
+                uploadedImageUriPath = selectedImageUri.toString()
                 val resolver = contentResolver
                 try {
                     // Load the selected image as a bitmap
