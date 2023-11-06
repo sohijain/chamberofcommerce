@@ -9,6 +9,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView
+import android.widget.Button
+import android.widget.DatePicker
+import android.widget.EditText
+import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -28,18 +33,24 @@ import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
+import com.stripe.param.SubscriptionScheduleUpdateParams.Phase.EndDate
 import org.json.JSONObject
 import java.util.*
 import kotlin.collections.ArrayList
 import com.whiteelephant.monthpicker.MonthPickerDialog
+import java.text.SimpleDateFormat
 
 
 class EventsFragment(private val onItemClick: onItemClickListener) :
     MyBaseFragment(R.layout.fragment_events) {
+    private val calendar = Calendar.getInstance()
+    lateinit var textView: TextView
     private var selectedItemId: String? = null
     private var mCtx: Context? = null
+    private var date = ""
     private var adapter: EventsLIstAdapter? = null
     var businessMarketingList: ArrayList<BusinessMarketingListData> = ArrayList()
+    var categoryList : ArrayList<CategoryListData> = ArrayList()
     var category: String? = null
     var description: String? = null
 
@@ -80,11 +91,14 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 businessMarketingList = it as ArrayList<BusinessMarketingListData>
                 adapter?.notifyDataSetChanged()
             }
+
+
         }
         viewModel.categoryListLiveData.observe(this) {
             if (it != null)
                 setUpCategoryList(it)
         }
+
     }
 
     private fun setUpCategoryList(it: java.util.ArrayList<CategoryListData>) {
@@ -111,8 +125,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         adapter?.updatePublic(businessMarketingList)
                     } else if (position != 0) {
                         val selectedItem = it[position]
-                        selectedItemId =
-                            selectedItem.Id.toString() // Replace '_id' with the actual property name if needed
+                        selectedItemId = selectedItem.Id.toString()
                         businessMarketingList.clear()
                         arrEventList?.clear()
                         adapter?.updatePublic(businessMarketingList)
@@ -216,9 +229,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
         binding.recentSearchRV.adapter = adapter
 
-        if (SharedPrefManager.getInstance(requireActivity())
-                .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
-        ) {
+        if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
             binding.headerLL.ivAdd.visibility = View.VISIBLE
             binding.headerLL.ivCalendar.visibility = View.VISIBLE
             binding.headerLL.ivAdd.setOnClickListener {
@@ -226,36 +237,15 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 startActivity(intent)
             }
 
-        } else {
+        }else{
             binding.headerLL.ivAdd.visibility = View.GONE
             binding.headerLL.ivCalendar.visibility = View.GONE
         }
 
         binding.headerLL.ivCalendar.setOnClickListener {
-
-            val currentDate = Calendar.getInstance()
-            val year = currentDate.get(Calendar.YEAR)
-            val month = currentDate.get(Calendar.MONTH)
-            val day = currentDate.get(Calendar.DAY_OF_MONTH)
-
-            val datePickerDialog = DatePickerDialog(
-                requireContext(),
-                { _, selectedYear, selectedMonth, selectedDay ->
-                    val selectedDate = Calendar.getInstance()
-                    selectedDate.set(selectedYear, selectedMonth, selectedDay)
-
-                    // Perform your logic with the selected date here
-
-                },
-                year,
-                month,
-                day
-            )
-            datePickerDialog.datePicker.minDate = currentDate.timeInMillis
-
-            datePickerDialog.show()
-
+            showPopup(requireContext())
         }
+
     }
 
 
@@ -269,6 +259,62 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         isLoading = true
         businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1)
         // Other logic to refresh data
+    }
+
+
+    fun showPopup(context: Context) {
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_calendar, null)
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val btnReset = popupView.findViewById<Button>(R.id.btn_reset)
+        val btnSaveUpdate = popupView.findViewById<Button>(R.id.btn_saveUpdate)
+        val selectEndDate = popupView.findViewById<TextView>(R.id.txt_selectEndDate)
+        val alertDialog = alertDialogBuilder.create()
+
+        selectEndDate.setOnClickListener {
+           showDatePickerDialog(selectEndDate)
+        }
+
+        btnSaveUpdate.setOnClickListener {
+            businessMarketingList.clear()
+            Log.d(TAG, "showPopup: selectEndDate :: ${selectEndDate.text.toString().trim()}")
+            adapter?.updatePublic(businessMarketingList)
+            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,
+                selectedItemId,selectEndDate.text.toString().trim())
+            alertDialog.dismiss()
+        }
+        btnReset.setOnClickListener {
+            businessMarketingList.clear()
+            adapter?.updatePublic(businessMarketingList)
+            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,)
+            alertDialog.dismiss()
+        }
+        alertDialog.show()
+    }
+
+    private fun showDatePickerDialog(selectEndDate: TextView) {
+        val dateSetListener =
+            DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
+                calendar.set(Calendar.YEAR, year)
+                calendar.set(Calendar.MONTH, monthOfYear)
+                calendar.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                selectEndDate.text = dateFormat.format(calendar.time)
+            }
+
+        val datePickerDialog = DatePickerDialog(
+            requireContext(),
+            dateSetListener,
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        )
+        datePickerDialog.show()
+    }
+
+    private fun updateDateInView(selectEndDate: TextView) {
+
     }
 
 

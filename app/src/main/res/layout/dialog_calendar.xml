@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/margin_20x"
+    android:layout_marginHorizontal="@dimen/margin_20x"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/size_8"
+    app:cardElevation="@dimen/size_2">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_20x"
+        android:layout_marginEnd="@dimen/margin_20x"
+        android:paddingBottom="@dimen/margin_10x">
+
+        <TextView
+            android:id="@+id/tvSelectRange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_20x"
+            android:fontFamily="@font/outfit"
+            android:text="@string/selectEventRange"
+            android:textColor="@color/black"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <View
+            android:id="@+id/view"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/margin_4x"
+            android:background="@color/gray"
+            app:layout_constraintTop_toBottomOf="@id/tvSelectRange" />
+
+        <TextView
+            android:id="@+id/txt_selectEndDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_15x"
+            android:background="@drawable/edittext"
+            android:fontFamily="@font/outfit"
+            android:hint="@string/selectEndDate"
+            android:padding="@dimen/margin_8x"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/view">
+
+        </TextView>
+
+        <Button
+            android:id="@+id/btn_reset"
+            style="@style/PrimaryColoredButton"
+            android:layout_width="@dimen/width_150x"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_20x"
+            android:fontFamily="@font/outfit"
+            android:text="@string/reset"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txt_selectEndDate"></Button>
+
+        <Button
+            android:id="@+id/btn_saveUpdate"
+            style="@style/PrimaryColoredButton"
+            android:layout_width="@dimen/width_150x"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/height_20x"
+            android:fontFamily="@font/outfit"
+            android:text="@string/save_update"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txt_selectEndDate">
+
+        </Button>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.cardview.widget.CardView>

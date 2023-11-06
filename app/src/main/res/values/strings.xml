@@ -398,5 +398,12 @@
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
 
+<!--                dialog calendar-->
+
+    <string name="selectEventRange">Select Event Range</string>
+    <string name="reset">Reset</string>
+    <string name="saveUpdate">Save&amp;Update</string>
+    <string name="selectEndDate">Select End Date</string>
+
 </resources>
 

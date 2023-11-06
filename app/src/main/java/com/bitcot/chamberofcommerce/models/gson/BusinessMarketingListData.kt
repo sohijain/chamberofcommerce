@@ -43,4 +43,5 @@ class BusinessMarketingListData(
     var total_interested : String? = null,
     @SerializedName("company_name")
     var companyName : String? = null,
+
 ) : Parcelable
