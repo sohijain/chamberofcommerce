@@ -306,10 +306,12 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)
         val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
         alertDialogBuilder.setView(popupView)
+        val textdesc = popupView.findViewById<TextView>(R.id.txt_loginDetail)
         val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
         val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
         val alertDialog = alertDialogBuilder.create()
 
+        textdesc.text = "You Have to login first to see Offer details"
         btnCancel.setOnClickListener {
             alertDialog.dismiss()
         }
