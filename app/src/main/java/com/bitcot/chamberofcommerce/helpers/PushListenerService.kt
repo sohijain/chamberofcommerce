@@ -45,23 +45,25 @@ class PushListenerService : FirebaseMessagingService() {
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
         Log.d(TAG, "onMessageReceived: " + remoteMessage.data)
+        Log.d(TAG, "onMessageReceived: " + remoteMessage.notification!!.body.toString())
+        Log.d(TAG, "onMessageReceived: " + remoteMessage.notification!!.title)
+        val message = remoteMessage.notification!!.title
 
-        val user_id: Int? = JSONObject(remoteMessage.data.get("aps")).optInt("_id")
-        val message = JSONObject(remoteMessage.data.get("aps")).optString("message") ?: remoteMessage.data.toString()
+      /*  val user_id: Int? = JSONObject(remoteMessage.data.get("aps")).optInt("_id")
         val token = JSONObject(remoteMessage.data.get("aps")).optString("access_token")
-
+*/
         val notificationHelper = OreoNotificationHelper(baseContext)
 
-        if (token != null) {
+       // if (token != null) {
             val notificationBuilder = notificationHelper.getNotification(
                 "Chamber Of Commerce",
-                message,user_id,token
+                message!!,0,""
             )
 
 
             notificationHelper.notify(Random.nextInt(), notificationBuilder)
 
-        } else {
+       /* } else {
             val notificationBuilder = notificationHelper.getNotification(
                 "Chamber Of Commerce",
                 message,user_id,null
@@ -70,8 +72,9 @@ class PushListenerService : FirebaseMessagingService() {
 
             notificationHelper.notify(Random.nextInt(), notificationBuilder)
 
-        }
+        }*/
 
+/*
         if (remoteMessage.data["aps"]?.let {
                 JSONObject(it).optString("t").equals("pre_a")
             } == true) {
@@ -83,6 +86,7 @@ class PushListenerService : FirebaseMessagingService() {
             )
             updatePrescriptionCount(JSONObject(remoteMessage.data?.get("aps")).optString("t"))
         }
+*/
     }
 
     private fun updatePrescriptionCount(msg: String) {
