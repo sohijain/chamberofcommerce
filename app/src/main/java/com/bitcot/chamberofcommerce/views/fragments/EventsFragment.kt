@@ -31,6 +31,7 @@ import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.CreateEventActivity
 import com.bitcot.chamberofcommerce.views.EventDetailActivity
+import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.google.gson.JsonParser
 import com.stripe.param.SubscriptionScheduleUpdateParams.Phase.EndDate
@@ -79,12 +80,12 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             if (it.isEmpty()) {
                 binding.noDataTextView.visibility = View.VISIBLE
                 // Hide the RecyclerView
-                binding.recentSearchRV.visibility = View.GONE
+                binding.eventsRV.visibility = View.GONE
             } else {
                 isLoading = false
                 Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 binding.noDataTextView.visibility = View.GONE
-                binding.recentSearchRV.visibility = View.VISIBLE
+                binding.eventsRV.visibility = View.VISIBLE
                 arrEventList?.addAll(it)
                 Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 arrEventList?.let { it1 -> adapter?.updatePublic(it1) }
@@ -176,9 +177,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         binding.headerLL.tvTitle.text = "Events"
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
-        binding.recentSearchRV.layoutManager = layoutManager
+        binding.eventsRV.layoutManager = layoutManager
 
-        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+        binding.eventsRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
@@ -210,45 +211,46 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             }
         })
 
-        adapter = context?.let {
+        adapter = context?.let { it ->
             EventsLIstAdapter(it, object : EventsLIstAdapter.OnItemClickListener {
-
                 override fun itemClick(position: Int, data: BusinessMarketingListData) {
-                    val intent = Intent(activity, EventDetailActivity::class.java)
-                    intent.putExtra("category_name", category)
-                    intent.putExtra("description", description)
-                    intent.putExtra("businessData", data)
-                    intent.putExtra("eventId", data.id)
-                    intent.putExtra("eventUserId", data.userId)
-                    startActivity(intent)
-
+                    if (SharedPrefManager.getInstance(requireActivity())
+                            .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+                    ) {
+                        val intent = Intent(activity, EventDetailActivity::class.java)
+                        intent.putExtra("category_name", category)
+                        intent.putExtra("description", description)
+                        intent.putExtra("businessData", data)
+                        intent.putExtra("eventId", data.id)
+                        intent.putExtra("eventUserId", data.userId)
+                        startActivity(intent)
+                    }
+                    else{
+                        showEventDetailDialog(requireContext())
+                    }
                 }
-
             })
         }
 
-        binding.recentSearchRV.adapter = adapter
+
+          binding.eventsRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
             binding.headerLL.ivAdd.visibility = View.VISIBLE
-            binding.headerLL.ivCalendar.visibility = View.VISIBLE
             binding.headerLL.ivAdd.setOnClickListener {
                 val intent = Intent(activity, CreateEventActivity::class.java)
                 startActivity(intent)
             }
-
         }else{
             binding.headerLL.ivAdd.visibility = View.GONE
-            binding.headerLL.ivCalendar.visibility = View.GONE
         }
+        binding.headerLL.ivCalendar.visibility = View.VISIBLE
 
         binding.headerLL.ivCalendar.setOnClickListener {
-            showPopup(requireContext())
+            showSelectEndDateDialog(requireContext())
         }
 
     }
-
-
     public interface onItemClickListener {
         fun onBackClick()
 
@@ -262,7 +264,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     }
 
 
-    fun showPopup(context: Context) {
+    fun showSelectEndDateDialog(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_calendar, null)
         val alertDialogBuilder = AlertDialog.Builder(context)
@@ -312,10 +314,22 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         )
         datePickerDialog.show()
     }
+    private fun showEventDetailDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
 
-    private fun updateDateInView(selectEndDate: TextView) {
-
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(activity,SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
     }
-
-
 }

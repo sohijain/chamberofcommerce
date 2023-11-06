@@ -11,6 +11,7 @@ import android.text.InputType
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -33,6 +34,7 @@ import com.bitcot.chamberofcommerce.models.gson.BusinessMarketingListData
 import com.bitcot.chamberofcommerce.viewmodel.BusinessMarketingViewModel
 import com.bitcot.chamberofcommerce.viewmodel.FeauturedBusinessViewModel
 import com.bitcot.chamberofcommerce.views.CreateOffersActivity
+import com.bitcot.chamberofcommerce.views.SignInActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 
 
@@ -130,84 +132,9 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         adapter = OfferAdapter(object : OfferAdapter.OnItemClickListener {
 
             override fun itemClick(position: Int, data: BusinessMarketingListData) {
-                val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
-                val dialogView = LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
-                builder.setView(dialogView)
-                val alertDialog = builder.create()
-                alertDialog.setCancelable(true)
-                val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
-                val txtCopy = dialogView.findViewById<TextView>(R.id.txt_copy)
-                val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
-                val offer_text = dialogView.findViewById<TextView>(R.id.offer_text)
-                val txt_percentoff = dialogView.findViewById<TextView>(R.id.txt_percentoff)
-                val tvBusinessName = dialogView.findViewById<TextView>(R.id.tvBusinessName)
-                val txt_terms_conditions1 =
-                    dialogView.findViewById<TextView>(R.id.txt_terms_conditions1)
-                if (!data.promoCode.isNullOrEmpty()) {
-                    txtCode.text = data.promoCode
-                }
-                if (!data.description.isNullOrEmpty()) {
-                    offer_text.text = data.description
-                }
-                if (!data.termsAndConditions.isNullOrEmpty()) {
-                    txt_terms_conditions1.text = data.termsAndConditions
-                }
-                if (!data.title.isNullOrEmpty()) {
-                    tvBusinessName.text = data.title
-                    txt_percentoff.text = "Win " + data.title
-                }
-                txtShow.setOnClickListener {
-                    Log.d(TAG, "itemClick:::isShow::: $isShow")
-                    if (!isShow) {
-                        txtCode.inputType = InputType.TYPE_CLASS_TEXT
-                        txtShow.text = "Hide"
-                        isShow = true
-                    } else {
-                        txtCode.inputType =
-                            InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-                        txtShow.text = "Show"
-                        isShow = false
-                    }
-                }
-
-              txtCopy.setOnClickListener {
-                    /*val clipboardManager = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    val copy = view?.findViewById<TextView>(R.id.txt_code)?.text.toString()
-//                        val copy = txtCopy.text.toString()
-                    val clipData = ClipData.newPlainText("Label", copy)
-                    clipboardManager.setPrimaryClip(clipData)*/
-                    Toast.makeText(requireContext(), "copied", Toast.LENGTH_SHORT).show()
-                }
-                val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
-                ivClose.setOnClickListener() {
-                    alertDialog.dismiss()
-                }
-
-                alertDialog.show()
-            }
-
-        })
-
-        binding.recentSearchRV.adapter = adapter
-
-        if (SharedPrefManager.getInstance(requireActivity())
-                .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
-        ) {
-            binding.header.ivAdd.visibility = View.VISIBLE
-            binding.header.ivAdd.setOnClickListener {
-                val intent = Intent(activity, CreateOffersActivity::class.java)
-                startActivity(intent)
-            }
-
-        } else {
-            binding.header.ivAdd.visibility = View.GONE
-        }
-
-        binding.offersListRV.apply {
-            layoutManager = GridLayoutManager(activity, 2)
-            offerListAdapter = OffersListAdapter(object : OffersListAdapter.onItemClickListener {
-
-                override fun itemClick(position: Int, data: BusinessMarketingListData) {
+                if (SharedPrefManager.getInstance(requireActivity())
+                        .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+                ) {
                     val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
                     val dialogView =
                         LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
@@ -215,6 +142,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                     val alertDialog = builder.create()
                     alertDialog.setCancelable(true)
                     val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
+                    val txtCopy = dialogView.findViewById<TextView>(R.id.txt_copy)
                     val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
                     val offer_text = dialogView.findViewById<TextView>(R.id.offer_text)
                     val txt_percentoff = dialogView.findViewById<TextView>(R.id.txt_percentoff)
@@ -248,6 +176,15 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                         }
                     }
 
+
+                    txtCopy.setOnClickListener {
+                        /*val clipboardManager = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    val copy = view?.findViewById<TextView>(R.id.txt_code)?.text.toString()
+//                        val copy = txtCopy.text.toString()
+                    val clipData = ClipData.newPlainText("Label", copy)
+                    clipboardManager.setPrimaryClip(clipData)*/
+                        Toast.makeText(requireContext(), "copied", Toast.LENGTH_SHORT).show()
+                    }
                     val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
                     ivClose.setOnClickListener() {
                         alertDialog.dismiss()
@@ -255,7 +192,88 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
                     alertDialog.show()
                 }
+                else{
+                    showOfferDialog(requireContext())
+                }
+            }
+        })
+
+        binding.recentSearchRV.adapter = adapter
+
+        if (SharedPrefManager.getInstance(requireActivity())
+                .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+        ) {
+            binding.header.ivAdd.visibility = View.VISIBLE
+            binding.header.ivAdd.setOnClickListener {
+                val intent = Intent(activity, CreateOffersActivity::class.java)
+                startActivity(intent)
+            }
+
+        } else {
+            binding.header.ivAdd.visibility = View.GONE
+        }
+
+        binding.offersListRV.apply {
+            layoutManager = GridLayoutManager(activity, 2)
+            offerListAdapter = OffersListAdapter(object : OffersListAdapter.onItemClickListener {
+
+                override fun itemClick(position: Int, data: BusinessMarketingListData) {
+                    if (SharedPrefManager.getInstance(requireActivity())
+                            .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+                    ) {
+                        val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
+                        val dialogView =
+                            LayoutInflater.from(activity).inflate(R.layout.dialog_offer, null)
+                        builder.setView(dialogView)
+                        val alertDialog = builder.create()
+                        alertDialog.setCancelable(true)
+                        val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
+                        val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
+                        val offer_text = dialogView.findViewById<TextView>(R.id.offer_text)
+                        val txt_percentoff = dialogView.findViewById<TextView>(R.id.txt_percentoff)
+                        val tvBusinessName = dialogView.findViewById<TextView>(R.id.tvBusinessName)
+                        val txt_terms_conditions1 =
+                            dialogView.findViewById<TextView>(R.id.txt_terms_conditions1)
+                        if (!data.promoCode.isNullOrEmpty()) {
+                            txtCode.text = data.promoCode
+                        }
+                        if (!data.description.isNullOrEmpty()) {
+                            offer_text.text = data.description
+                        }
+                        if (!data.termsAndConditions.isNullOrEmpty()) {
+                            txt_terms_conditions1.text = data.termsAndConditions
+                        }
+                        if (!data.title.isNullOrEmpty()) {
+                            tvBusinessName.text = data.title
+                            txt_percentoff.text = "Win " + data.title
+                        }
+                        txtShow.setOnClickListener {
+                            Log.d(TAG, "itemClick:::isShow::: $isShow")
+                            if (!isShow) {
+                                txtCode.inputType = InputType.TYPE_CLASS_TEXT
+                                txtShow.text = "Hide"
+                                isShow = true
+                            } else {
+                                txtCode.inputType =
+                                    InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                                txtShow.text = "Show"
+                                isShow = false
+                            }
+                        }
+
+                        val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
+                        ivClose.setOnClickListener() {
+                            alertDialog.dismiss()
+                        }
+
+                        alertDialog.show()
+                    }
+                    else{
+                        showOfferDialog(requireContext())
+                    }
+                }
             })
+
             binding.offersListRV.adapter = offerListAdapter
         }
         val layoutManager = GridLayoutManager(activity, 2, GridLayoutManager.VERTICAL, false)
@@ -281,6 +299,25 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         super.onResume()
         businessMarketingListViewModel.getBusinessMarketingList(100, offset, 0)
         // Other logic to refresh data
+    }
+
+    private fun showOfferDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)
+        val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
+
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(activity, SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
     }
 
 
