@@ -405,5 +405,14 @@
     <string name="saveUpdate">Save&amp;Update</string>
     <string name="selectEndDate">Select End Date</string>
 
+           <!--           dialog offer,event,favorite-->
+    <string name="notAllowed">Not Allowed</string>
+    <string name="loginDetail">You Have to login first to see Event details</string>
+    <string name="loginOfferDetail">You Have to login first to see Offer details</string>
+    <string name="loginFavList">You Have to login first to see your Favorites</string>
+    <string name="login">Login</string>
+
+
+
 </resources>
 
