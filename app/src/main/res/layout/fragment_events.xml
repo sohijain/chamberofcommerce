@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:text="NO DATA AVAILABLE"
                 android:layout_marginTop="@dimen/margin_20x"
-                app:layout_constraintTop_toBottomOf="@id/recentSearchRV"
+                app:layout_constraintTop_toBottomOf="@id/eventsRV"
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
