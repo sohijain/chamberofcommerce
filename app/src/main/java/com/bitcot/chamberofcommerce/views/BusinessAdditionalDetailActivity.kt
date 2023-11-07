@@ -1051,7 +1051,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                 REQUEST_GALLERY_MULTIPLE -> {
                     val clipData = data?.clipData
-                    Log.d("PK_TAG", "ClipData: $clipData")
 
 
                     if (clipData != null) {
@@ -1059,10 +1058,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                         for (i in 0 until clipData.itemCount) {
                             val imageUri = clipData.getItemAt(i).uri
                             val imageName = Utils.getFileNameFromUri(this, imageUri)
-                            Log.d("PK_TAG", "SelectedImageCount: $selectedImageCount")
                             if (selectedImageCount < 10) {
 
-                                Log.d("PK_TAG", "ImageUri: $imageUri")
                                 selectedImageUrls.add(imageUri.toString())
 
                                 binding.addimgaesrecyclerview.visibility = View.VISIBLE

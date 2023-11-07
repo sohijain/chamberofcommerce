@@ -52,7 +52,8 @@ interface BusinessApi {
         @Query("offset") offset: String,
         @Query("event_type") eventType: Int,
         @Query("filter_by_category") filter_by_category: String? = null,
-        @Query("filter_by_end_date")filter_by_end_date: String?,): Response<BusinessMarketingListApiResponse>
+        @Query("filter_by_end_date")filter_by_end_date: String?,
+        @Query("filter_by_date_status") filterByDateStatus: String?): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
