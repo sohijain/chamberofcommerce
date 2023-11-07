@@ -105,6 +105,7 @@ class EventDetailActivity : MyAppCompatActivity() {
         if (data.endDate != null && data.endDate != "") {
             binding.endDateTV.setText(data.endDate)
         }
+        Log.d(TAG, "datetimeeee: ${data.time}")
         if (data.time != null && data.time != "") {
             binding.timeTv.setText(data.time)
         }

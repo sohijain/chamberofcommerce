@@ -175,16 +175,14 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                             isShow = false
                         }
                     }
-
-
                     txtCopy.setOnClickListener {
-                        /*val clipboardManager = requireActivity().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    val copy = view?.findViewById<TextView>(R.id.txt_code)?.text.toString()
-//                        val copy = txtCopy.text.toString()
-                    val clipData = ClipData.newPlainText("Label", copy)
-                    clipboardManager.setPrimaryClip(clipData)*/
-                        Toast.makeText(requireContext(), "copied", Toast.LENGTH_SHORT).show()
+                        val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                        val clip = ClipData.newPlainText("Copied Text", txtCode.text)
+                        clipboard.setPrimaryClip(clip)
+
+                        Toast.makeText(requireContext(), "Text copied to clipboard", Toast.LENGTH_SHORT).show()
                     }
+
                     val ivClose = dialogView.findViewById<ImageView>(R.id.ivClose)
                     ivClose.setOnClickListener() {
                         alertDialog.dismiss()
@@ -229,6 +227,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                         alertDialog.setCancelable(true)
                         val txtShow = dialogView.findViewById<TextView>(R.id.txt_show)
                         val txtCode = dialogView.findViewById<TextView>(R.id.txt_code)
+                        val txtCopy = dialogView.findViewById<TextView>(R.id.txt_copy)
                         val offer_text = dialogView.findViewById<TextView>(R.id.offer_text)
                         val txt_percentoff = dialogView.findViewById<TextView>(R.id.txt_percentoff)
                         val tvBusinessName = dialogView.findViewById<TextView>(R.id.tvBusinessName)
@@ -247,6 +246,14 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
                             tvBusinessName.text = data.title
                             txt_percentoff.text = "Win " + data.title
                         }
+                        txtCopy.setOnClickListener {
+                            val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            val clip = ClipData.newPlainText("Copied Text", txtCode.text)
+                            clipboard.setPrimaryClip(clip)
+
+                            Toast.makeText(requireContext(), "Text copied to clipboard", Toast.LENGTH_SHORT).show()
+                        }
+
                         txtShow.setOnClickListener {
                             Log.d(TAG, "itemClick:::isShow::: $isShow")
                             if (!isShow) {
