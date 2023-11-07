@@ -229,11 +229,9 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 val intent = Intent(activity, FavouritesListActivity::class.java)
                 startActivity(intent)
             } else {
-                val intent = Intent(activity, SignInActivity::class.java)
-                startActivity(intent)
+                showFavouriteListDialog(requireContext())
             }
         }
-
     }
 
     private fun performSearch(query: String) {
@@ -302,6 +300,24 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     override fun onStart() {
         Log.d(TAG, "onStart: ")
         super.onStart()
+    }
+    private fun showFavouriteListDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_favouritelist, null)
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
+
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(activity,SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
     }
 
 }
