@@ -70,6 +70,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     private var businessList: ArrayList<Listing>? = ArrayList()
     private var page : Int = 1
 
+    private var loading = true
+    private var pastVisibleItems = 0
+    private var visibleItemCount = 0
+    private var totalItemCount:kotlin.Int = 0
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
@@ -111,6 +116,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 //businessList = it
                 businessList?.addAll(it)
                 businessListAdapter?.updateBusinessList(businessList!!)
+                loading = false
             }
         }
 
@@ -179,6 +185,23 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                     businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
                 }
             }
+
+            /*override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                Log.d(TAG, "onScrollStateChanged: 1 :: dy :: $dy")
+                if (dy > 0) {
+                    visibleItemCount = layoutManager.childCount
+                    totalItemCount = layoutManager.itemCount
+                    pastVisibleItems = layoutManager.findFirstVisibleItemPosition()
+                    Log.d(TAG, "onScrollStateChanged: 2 :: visibleItemCount :: $visibleItemCount :: firstVisibleItemPosition :: $pastVisibleItems :: totalItemCount :: $totalItemCount")
+                    if (!loading) {
+                        if ((visibleItemCount + pastVisibleItems) >= totalItemCount) {
+                            businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", 0)
+                            loading = true
+                        }
+                    }
+                }
+            }*/
         })
 
         feauturedListingViewModel.viewfeautured("1")
@@ -191,7 +214,6 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             intent.putExtra("userid", userId)
             intent.putExtra("qr_code", qr)
             intent.putExtra("name", name)
-            Log.d(TAG, "businessdetailid: ${id}")
             startActivity(intent)
         }
         adapter?.onConnected = { position, id, userId, qr, name ->

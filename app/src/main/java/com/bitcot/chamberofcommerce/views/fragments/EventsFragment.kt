@@ -119,7 +119,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         arrEventList?.clear()
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100, offset,
-                            1
+                            1,"","",""
                         )
                         adapter?.updatePublic(businessMarketingList)
                     } else if (position != 0) {
@@ -131,7 +131,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100, offset,
                             1,
-                            selectedItemId
+                            selectedItemId,"",""
                         )
                         isLoading = true
                     } else {
@@ -257,7 +257,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     override fun onResume() {
         super.onResume()
         isLoading = true
-        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1)
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, "", "", "")
         // Other logic to refresh data
     }
 
@@ -281,13 +281,13 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             Log.d(TAG, "showPopup: selectEndDate :: ${selectEndDate.text.toString().trim()}")
             adapter?.updatePublic(businessMarketingList)
             businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,
-                selectedItemId,selectEndDate.text.toString().trim())
+                selectedItemId,selectEndDate.text.toString().trim(),"daterange")
             alertDialog.dismiss()
         }
         btnReset.setOnClickListener {
             businessMarketingList.clear()
             adapter?.updatePublic(businessMarketingList)
-            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,)
+            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,"","","")
             alertDialog.dismiss()
         }
         alertDialog.show()

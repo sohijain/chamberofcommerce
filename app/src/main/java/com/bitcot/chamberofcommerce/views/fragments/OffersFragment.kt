@@ -92,7 +92,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
         setUpLoader(businessMarketingListViewModel)
         setUpLoader(feauturedListingViewModel)
 
-        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0,"","")
+        businessMarketingListViewModel.getBusinessMarketingList(10, offset, 0,"","","")
 
     }
 
@@ -297,7 +297,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
     override fun onResume() {
         super.onResume()
-        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 0)
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 0,"","","")
         // Other logic to refresh data
     }
 
