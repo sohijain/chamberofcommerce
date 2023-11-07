@@ -11,6 +11,7 @@ import com.bitcot.chamberofcommerce.viewmodel.base.MyBaseViewModel
 import com.google.gson.JsonObject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import retrofit2.http.Query
 
 class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(application) {
 
@@ -19,11 +20,11 @@ class BusinessMarketingViewModel(application: Application) : MyBaseViewModel(app
     val createNewBusinessMarketingLiveData: MutableLiveData<CreateNewBusinessMarketingData> =
         MutableLiveData()
 
-    fun getBusinessMarketingList(limit: Int, offset : Int, eventType: Int,filter_by_category:String?=null,filter_by_end_date:String?=null,) {
+    fun getBusinessMarketingList(limit: Int, offset : Int, eventType: Int,filter_by_category:String?=null,filter_by_end_date:String?=null, filterByDateStatus: String?) {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
-            val response = request?.getBusinessMarketingListApi(limit,offset.toString(), eventType, filter_by_category,filter_by_end_date)
+            val response = request?.getBusinessMarketingListApi(limit,offset.toString(), eventType, filter_by_category,filter_by_end_date, filterByDateStatus)
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
