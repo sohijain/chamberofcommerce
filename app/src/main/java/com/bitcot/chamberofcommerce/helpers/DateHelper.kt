@@ -36,7 +36,7 @@ object DateHelper {
     private val FILTER_FORMAT = "MM/dd/yyyy hh:mm a"
     private val HOUR_MINUTE_SECONDS = "hh:mm:ss a"
 
-    private val DOB_FORMAT = "MM/dd/yy"
+    private val DOB_FORMAT = "dd/MM/yy"
     private val SLASHED_FORMAT = "MM/dd/yy"
 
     private val BIRTHDATE_FORMAT = "yyyy-MM-dd"
