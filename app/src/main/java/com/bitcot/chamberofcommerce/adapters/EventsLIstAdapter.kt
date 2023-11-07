@@ -38,7 +38,6 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
         holder.itemDateNumber.text = title[position].startDate
 
         val dateNumber = DateHelper.getDateFromString(title[position].startDate ?: "")
-
         holder.itemDateNumber.text = DateHelper.formatDateToDayWithLeadingZero(dateNumber!!)
         holder.itemDateMonth.text = title[position].startDate
         val dateMonth = DateHelper.getDateFromString(title[position].startDate ?: "")
@@ -50,9 +49,7 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
             title[position].startDate ?: ""
         ) + " " + "-" + " " + DateHelper.formatDate1(title[position].endDate ?: "")
 
-
     }
-
     override fun getItemCount(): Int {
         return title.size
     }

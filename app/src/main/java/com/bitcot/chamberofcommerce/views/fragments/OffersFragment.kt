@@ -217,7 +217,7 @@ class OffersFragment(private val onItemClick: onItemClickListener) :
 
                 override fun itemClick(position: Int, data: BusinessMarketingListData) {
                     if (SharedPrefManager.getInstance(requireActivity())
-                            .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+                            .getBooleanPreference(Constants.IS_LOGIN)
                     ) {
                         val builder: AlertDialog.Builder = AlertDialog.Builder(activity)
                         val dialogView =

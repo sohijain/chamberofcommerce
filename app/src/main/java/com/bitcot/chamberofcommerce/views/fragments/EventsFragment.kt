@@ -213,7 +213,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             EventsLIstAdapter(it, object : EventsLIstAdapter.OnItemClickListener {
                 override fun itemClick(position: Int, data: BusinessMarketingListData) {
                     if (SharedPrefManager.getInstance(requireActivity())
-                            .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+                            .getBooleanPreference(Constants.IS_LOGIN)
                     ) {
                         val intent = Intent(activity, EventDetailActivity::class.java)
                         intent.putExtra("category_name", category)
@@ -229,8 +229,6 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 }
             })
         }
-
-
           binding.eventsRV.adapter = adapter
 
         if (SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.HAS_OWN_BUSINESS)) {
@@ -251,11 +249,23 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
     }
     public interface onItemClickListener {
         fun onBackClick()
-
     }
-
     override fun onResume() {
         super.onResume()
+       if (isLoading){
+         refreshData()
+       }
+    // Other logic to refresh data
+    }
+    private fun refreshData(){
+        businessMarketingList.clear()
+        arrEventList?.clear()
+        adapter?.updatePublic(businessMarketingList)
+        if (selectedItemId == null) {
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1)
+        } else {
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, selectedItemId)
+        }
         isLoading = true
         businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, "", "", "")
         // Other logic to refresh data

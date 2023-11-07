@@ -24,11 +24,27 @@ class ImagesAdapter(var context: Context): RecyclerView.Adapter<ImagesAdapter.Vi
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        Glide.with(context)
-            .load(imageLists[position].name!!)
+//        Glide.with(context)
+//            .load(imageLists[position].name!!)
 //            .placeholder(R.drawable.comp) // Add your placeholder image resource here
-            .into(holder.itemImage)
+//            .into(holder.itemImage)
 
+        if (imageLists.isEmpty()) {
+//            holder.profileimage.load(R.drawable.comp)
+            Glide.with(context)
+                .load(R.drawable.placeholder)
+                .placeholder(R.drawable.placeholder)
+                .error(R.drawable.placeholder)
+                .into(holder.itemImage)
+
+        } else {
+//            holder.profileimage.load(businessList[position].portfolio.get(0).url)
+            Glide.with(context)
+                .load(imageLists.get(0).url)
+                .placeholder(R.drawable.placeholder)
+                .error(R.drawable.placeholder)
+                .into(holder.itemImage)
+        }
     }
 
     override fun getItemCount(): Int {
