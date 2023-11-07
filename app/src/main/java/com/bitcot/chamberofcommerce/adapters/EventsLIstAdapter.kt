@@ -87,7 +87,6 @@ class EventsLIstAdapter(private val context: Context,private val listener: OnIte
     fun updatePublic(list: List<BusinessMarketingListData>) {
         title.clear()
         title.addAll(list)
-        Log.d("PK_TAG", "updatePublic: ${title.size}")
         notifyDataSetChanged()
     }
 

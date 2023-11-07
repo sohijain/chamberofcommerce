@@ -83,11 +83,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                 binding.eventsRV.visibility = View.GONE
             } else {
                 isLoading = false
-                Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 binding.noDataTextView.visibility = View.GONE
                 binding.eventsRV.visibility = View.VISIBLE
                 arrEventList?.addAll(it)
-                Log.d("PK_TAG", "initObservers: ${arrEventList?.size}")
                 arrEventList?.let { it1 -> adapter?.updatePublic(it1) }
                 businessMarketingList = it as ArrayList<BusinessMarketingListData>
                 adapter?.notifyDataSetChanged()
