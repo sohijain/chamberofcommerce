@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Resources
+import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
@@ -19,7 +20,6 @@ import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
@@ -805,7 +805,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         obj.put("operating_hours", createOperatingHoursJson(dayTimeDataList))
         val gsonParser = JsonParser()
         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        Log.d(TAG, "geteditBusinessidd: $_id")
 //        if (edit) createViewModel.vieweditbusiness(_id,gsonObject)
         createViewModel.CreateNewBusiness(gsonObject)
     }
@@ -1012,14 +1011,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                                             3 -> {
                                                 hideLoader()
-                                                val file = File(URI(imageUri.toString()))
+                                                val fileUriPath = imageUri.path
                                                 selectedLogoUrl = downloadUrl ?: ""
                                                 arrPortfolio.add(
                                                     PortfolioData("",
                                                         imageName,
                                                         selectedPhotoUrl,
                                                         "3",
-                                                        "3",file.absolutePath
+                                                        "3",fileUriPath
                                                     )
                                                 )
                                             }
@@ -1051,20 +1050,24 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                 REQUEST_GALLERY_MULTIPLE -> {
                     val clipData = data?.clipData
-
-
                     if (clipData != null) {
 
                         for (i in 0 until clipData.itemCount) {
+//                            var fileUriPath : String ?= ""
                             val imageUri = clipData.getItemAt(i).uri
                             val imageName = Utils.getFileNameFromUri(this, imageUri)
+                            val fileUriPath = imageUri.path
+//                            fileUriPath = getImagePathFromUri(imageUri)
+//                            Log.d("PK_TAG", "onActivityResult: 1 : fileUriPath :: $fileUriPath")
                             if (selectedImageCount < 10) {
 
                                 selectedImageUrls.add(imageUri.toString())
+                                Log.d(TAG, "onActivityResult: 1 selectedImageUrls.size ::: ${selectedImageUrls.size}")
 
                                 binding.addimgaesrecyclerview.visibility = View.VISIBLE
 
                                 //recyclerView.layoutManager = LinearLayoutManager(this)
+                                binding.addimgaesrecyclerview.adapter = imageAdapter
                                 imageAdapter?.notifyDataSetChanged()
 
                                 selectedImageCount++
@@ -1073,13 +1076,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
                                         selectedPhotoUrl = downloadUrl ?: ""
-                                        val file = File(URI(imageUri.toString()))
+//                                        Log.d("PK_TAG", "onActivityResult: 2 : fileUriPath :: $fileUriPath")
+//                                        val file = File(URI(imageUri.toString()))
                                         arrPortfolio.add(
                                             PortfolioData("",
                                                 imageName,
                                                 selectedPhotoUrl,
                                                 "1",
-                                                "1",file.absolutePath
+                                                "1",fileUriPath
                                             )
                                         )
                                     }
@@ -1113,13 +1117,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
                                         selectedVideoUrl = downloadUrl ?: ""
-                                        val file = File(URI(videoUri.toString()))
+                                        val fileUriPath = videoUri.path
                                         arrPortfolio.add(
                                             PortfolioData("",
                                                 videoName,
                                                 selectedVideoUrl,
                                                 "2",
-                                                "2",file.absolutePath
+                                                "2",fileUriPath
                                             )
                                         )
                                     }
@@ -1142,6 +1146,36 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
+    }
+
+    private fun getImagePathFromUri(uri: Uri): String? {
+        val projection = arrayOf(MediaStore.Images.Media.DATA)
+        val cursor = contentResolver.query(uri, projection, null, null, null)
+
+        cursor?.use {
+            if (it.moveToFirst()) {
+                val columnIndex = it.getColumnIndexOrThrow(MediaStore.Images.Media.DATA)
+                return it.getString(columnIndex)
+            }
+        }
+
+        return null
+    }
+
+    private fun getImagePathFromUri(context: Context, uri: Uri): String? {
+        var imagePath: String? = null
+
+        val projection = arrayOf(MediaStore.Images.Media.DATA)
+        val cursor: Cursor? = context.contentResolver.query(uri, projection, null, null, null)
+
+        cursor?.use {
+            if (it.moveToFirst()) {
+                val columnIndex = it.getColumnIndexOrThrow(MediaStore.Images.Media.DATA)
+                imagePath = it.getString(columnIndex)
+            }
+        }
+
+        return imagePath
     }
 
     private fun startFullScreenVideo(videoUri: Uri) {
