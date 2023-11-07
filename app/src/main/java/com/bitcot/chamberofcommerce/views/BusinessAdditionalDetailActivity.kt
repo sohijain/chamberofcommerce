@@ -293,17 +293,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
 
-            binding.timePicker.isEnabled = isChecked
-            binding.timePickerTo.isEnabled = isChecked
+//            binding.timePicker.isEnabled = isChecked
+//            binding.timePickerTo.isEnabled = isChecked
 
             // Set the color of the TimePicker and TimePickerTo based on the checkbox state
-            if (isChecked) {
-                binding.timePicker.setBackgroundResource(R.drawable.edittext)
-                binding.timePickerTo.setBackgroundResource(R.drawable.edittext)
-            } else {
-                binding.timePicker.setBackgroundResource(R.drawable.timeedittext)
-                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
-            }
+//            if (isChecked) {
+//                binding.timePicker.setBackgroundResource(R.drawable.edittext)
+//                binding.timePickerTo.setBackgroundResource(R.drawable.edittext)
+//            } else {
+//                binding.timePicker.setBackgroundResource(R.drawable.timeedittext)
+//                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
+//            }
 
             if (isChecked) {
                 val data = DayTimeData()
@@ -456,7 +456,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     dialog?.dismiss()
                 }
 
-                viewone.visibility = View.VISIBLE
+                viewone.visibility = View.GONE
                 camera.visibility = View.GONE
 
                 cancel.setOnClickListener {
@@ -784,8 +784,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
             operationHours.put("day", getDayOfWeekName(i))
-            /*operationHours.put("start_time", dayTimeData?.startTime)
-            operationHours.put("end_time", dayTimeData?.endTime ?: "")*/
+//            operationHours.put("start_time", dayTimeData?.startTime)
+//            operationHours.put("end_time", dayTimeData?.endTime ?: "")
             operationHours.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: ""))
             operationHours.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: ""))
             operationHours.put("is_available", isAvailable[i])
@@ -815,9 +815,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (dayTimeData in dayTimeDataList) {
             val jsonObject = JSONObject()
             jsonObject.put("day", dayTimeData.day)
-            /*jsonObject.put("start_time", dayTimeData.startTime)
-            jsonObject.put("end_time", dayTimeData.endTime)*/
-
+//            jsonObject.put("start_time", dayTimeData.startTime)
+//            jsonObject.put("end_time", dayTimeData.endTime)
+//
             jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
             jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
             jsonObject.put("is_available", 0) // Set your desired default value for is_available
