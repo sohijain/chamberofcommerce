@@ -262,9 +262,9 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         arrEventList?.clear()
         adapter?.updatePublic(businessMarketingList)
         if (selectedItemId == null) {
-            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1)
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1,"","","")
         } else {
-            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, selectedItemId)
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, selectedItemId,"","")
         }
         isLoading = true
         businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, "", "", "")
