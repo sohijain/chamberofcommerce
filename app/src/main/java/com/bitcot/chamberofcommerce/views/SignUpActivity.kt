@@ -87,8 +87,6 @@ class SignUpActivity : MyAppCompatActivity() {
 
             alertDialog.dismiss()
         }
-
-
         alertDialog.show() // Show the AlertDialog
 
     }
@@ -303,12 +301,8 @@ class SignUpActivity : MyAppCompatActivity() {
                     .setPreference(Constants.IS_LOGIN, true)
                 showSuccessAlert()
             }
-
         })
-
     }
-
-
     fun generateUniqueId(): String {
         // Use a combination of device-related information to create a pseudo-unique identifier
         return Build.BOARD + Build.BRAND + Build.DEVICE + Build.DISPLAY + Build.HOST +

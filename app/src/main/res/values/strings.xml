@@ -203,7 +203,7 @@
     <string name="contact_us">Contact Us</string>
     <string name="about">About</string>
     <string name="logout">Logout</string>
-    <string name="yes">Yes,log out</string>
+    <string name="yes">Yes, log out</string>
     <string name="logout_dialog">Are you sure you want to logout?</string>
     <string name="feature_bus">Featured Business</string>
     <string name="feature_offers">Featured Offers</string>

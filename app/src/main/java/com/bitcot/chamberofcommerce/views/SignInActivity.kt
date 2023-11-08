@@ -112,10 +112,7 @@ class SignInActivity : MyAppCompatActivity() {
             val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
         }
-
     }
-
-
     private fun isValidate(): Boolean {
         if (binding.edtEmail.text.toString().isEmpty() && binding.edtPassword.text.toString().isEmpty()) {
             binding.emailErrorTV.text = "required"

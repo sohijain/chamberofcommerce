@@ -12,14 +12,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:paddingBottom="@dimen/padding_30x"
+        android:paddingBottom="@dimen/padding_20x"
         >
 
         <TextView
             android:id="@+id/txt_logout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/margin_20x"
             android:gravity="center_horizontal"
             android:layout_marginEnd="@dimen/margin_30x"
             android:layout_marginStart="@dimen/margin_30x"
@@ -34,17 +34,23 @@
 
         </TextView>
 
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="70dp"
+            >
+
             <Button
                 android:id="@+id/btn_logout"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/margin_15x"
-                android:layout_marginStart="@dimen/margin_65x"
-                android:layout_marginTop="@dimen/height_30x"
+                android:layout_height="@dimen/height_40x"
                 android:background="@drawable/edittext"
                 android:text="@string/yes"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txt_logout"
+                app:layout_constraintTop_toTopOf="parent"
                 style="@style/PrimaryColoredButton"
                 android:fontFamily="@font/outfit">
 
@@ -53,18 +59,21 @@
             <Button
                 android:id="@+id/btn_cancel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/height_40x"
                 android:layout_marginStart="@dimen/margin_25x"
-                android:layout_marginTop="@dimen/height_30x"
                 android:background="@drawable/edittext"
                 android:backgroundTint="@android:color/holo_green_light"
                 android:text="@string/cancel"
                 android:textColorLink="#EAE5E5"
                 app:layout_constraintStart_toEndOf="@id/btn_logout"
-                app:layout_constraintTop_toBottomOf="@id/txt_logout"
+                app:layout_constraintTop_toTopOf="parent"
                 style="@style/PrimaryColoredButton"
                 android:fontFamily="@font/outfit">
             </Button>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
