@@ -103,7 +103,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private val selectedImageUrls = ArrayList<String>()
     private var arrPortfolio: ArrayList<PortfolioData> = ArrayList()
     var order: Int = 0
-    private var businessDetailData : BusinessDetailData ?= null
+    private var businessDetailData: BusinessDetailData? = null
 
     val binding by viewBinding(ActivityBusinessAdditionalDetailBinding::inflate)
 
@@ -210,10 +210,20 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         if (businessDetailData != null) {
             if (businessDetailData?.category != null) {
-                for (i in 0 until businessDetailData?.category?.size!!){
+                for (i in 0 until businessDetailData?.category?.size!!) {
                     selectedItemsList.add(
-                        CategoryListData(businessDetailData?.category?.get(i)?._id,0, UpdatedAt(0,0),
-                            businessDetailData?.category?.get(i)?.name,0, CreatedAt(0,0),"",0,0,true)
+                        CategoryListData(
+                            businessDetailData?.category?.get(i)?._id,
+                            0,
+                            UpdatedAt(0, 0),
+                            businessDetailData?.category?.get(i)?.name,
+                            0,
+                            CreatedAt(0, 0),
+                            "",
+                            0,
+                            0,
+                            true
+                        )
                     )
                     selectedItemsAdapter.notifyDataSetChanged()
                 }
@@ -242,20 +252,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
             if (businessDetailData?.portfolio != null) {
                 for (i in 0 until businessDetailData?.portfolio?.size!!) {
-                    if (businessDetailData?.portfolio?.get(i)?.order?.equals("1") == true){
-                        selectedImageUrls.add(businessDetailData?.portfolio?.get(i)?.url?:"")
+                    if (businessDetailData?.portfolio?.get(i)?.order?.equals("1") == true) {
+                        selectedImageUrls.add(businessDetailData?.portfolio?.get(i)?.url ?: "")
                         binding.addimgaesrecyclerview.visibility = View.VISIBLE
                         binding.addimgaesrecyclerview.adapter = imageAdapter
-                    }
-
-                    else if (businessDetailData?.portfolio?.get(i)?.order?.equals("2") == true){
+                    } else if (businessDetailData?.portfolio?.get(i)?.order?.equals("2") == true) {
                         binding.fullvideoIV.setVideoPath(businessDetailData?.portfolio?.get(i)?.url)
                         binding.fullvideoIV.visibility = View.VISIBLE
                         binding.closeIV.visibility = View.VISIBLE
                         binding.fullvideoIV.start()
-                    }
-
-                    else if (businessDetailData?.portfolio?.get(i)?.order?.equals("3") == true){
+                    } else if (businessDetailData?.portfolio?.get(i)?.order?.equals("3") == true) {
                         Glide.with(this@BusinessAdditionalDetailActivity)
                             .load(businessDetailData?.portfolio?.get(i)?.url)
                             .placeholder(R.drawable.place_holder_image)
@@ -306,63 +312,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //            }
 
             if (isChecked) {
-                val data = DayTimeData()
-                val startTime = binding.timePicker.text.toString()
-                val endTime = binding.timePickerTo.text.toString()
-                data.startTime = startTime
-                data.endTime = endTime
-                when (selectedDay) {
-                    "Monday" -> {
-                        data.day = "Monday"
-                        // Check if data for Monday already exists in the list
-                        val existingData = dayTimeDataList.find { it.day == "Monday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Tuesday" -> {
-                        data.day = "Tuesday"
-                        val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Wednesday" -> {
-                        data.day = "Wednesday"
-                        val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Thursday" -> {
-                        data.day = "Thursday"
-                        val existingData = dayTimeDataList.find { it.day == "Thursday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Friday" -> {
-                        data.day = "Friday"
-                        val existingData = dayTimeDataList.find { it.day == "Friday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Saturday" -> {
-                        data.day = "Saturday"
-                        val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-
-                    "Sunday" -> {
-                        data.day = "Sunday"
-                        val existingData = dayTimeDataList.find { it.day == "Sunday" }
-                        if (existingData == null)
-                            dayTimeDataList.add(data)
-                    }
-                }
-
+                setSelectedTime()
             } else {
             }
             COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
@@ -501,7 +451,66 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
-    private fun isValidate() : Boolean {
+    private fun setSelectedTime() {
+        val data = DayTimeData()
+        val startTime = binding.timePicker.text.toString()
+        val endTime = binding.timePickerTo.text.toString()
+        data.startTime = startTime
+        data.endTime = endTime
+        when (selectedDay) {
+            "Monday" -> {
+                data.day = "Monday"
+                // Check if data for Monday already exists in the list
+                val existingData = dayTimeDataList.find { it.day == "Monday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Tuesday" -> {
+                data.day = "Tuesday"
+                val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Wednesday" -> {
+                data.day = "Wednesday"
+                val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Thursday" -> {
+                data.day = "Thursday"
+                val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Friday" -> {
+                data.day = "Friday"
+                val existingData = dayTimeDataList.find { it.day == "Friday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Saturday" -> {
+                data.day = "Saturday"
+                val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+
+            "Sunday" -> {
+                data.day = "Sunday"
+                val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                if (existingData == null)
+                    dayTimeDataList.add(data)
+            }
+        }
+    }
+
+    private fun isValidate(): Boolean {
         when {
             selectedItemsList.size == 0 -> {
                 Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select categories",Toast.LENGTH_SHORT).show()
@@ -553,8 +562,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.checkbox.isChecked = false
         binding.timePicker.text = ""
         binding.timePickerTo.text = ""
-        binding.timePicker.setHint("Time")
-        binding.timePickerTo.setHint("Time")
+        binding.timePicker.hint = "Time"
+        binding.timePickerTo.hint = "Time"
         when (selectedDay) {
             "Monday" -> {
 
@@ -703,7 +712,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
 
-
     fun setupData() {
         val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
         val obj = JSONObject()
@@ -770,8 +778,14 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             operationHours.put("day", getDayOfWeekName(i))
 //            operationHours.put("start_time", dayTimeData?.startTime)
 //            operationHours.put("end_time", dayTimeData?.endTime ?: "")
-            operationHours.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: ""))
-            operationHours.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: ""))
+            operationHours.put(
+                "start_time",
+                Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: "")
+            )
+            operationHours.put(
+                "end_time",
+                Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: "")
+            )
             operationHours.put("is_available", isAvailable[i])
             operationHours.put("order", dayTimeData?.order ?: 0)
             operatingHoursarray.put(operationHours)
@@ -950,6 +964,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
     }
+
     private fun captureImageFromCamera() {
         ImagePicker.with(this).cameraOnly()
             .crop()
@@ -999,11 +1014,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                                 selectedLogoUrl = downloadUrl ?: ""
                                                 binding.fullimageIV.setImageURI(imageUri)
                                                 arrPortfolio.add(
-                                                    PortfolioData("",
+                                                    PortfolioData(
+                                                        "",
                                                         imageName,
                                                         selectedPhotoUrl,
                                                         "3",
-                                                        "3",fileUriPath
+                                                        "3", fileUriPath
                                                     )
                                                 )
                                             }
@@ -1047,7 +1063,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             if (selectedImageCount < 10) {
 
                                 selectedImageUrls.add(imageUri.toString())
-                                Log.d(TAG, "onActivityResult: 1 selectedImageUrls.size ::: ${selectedImageUrls.size}")
+                                Log.d(
+                                    TAG,
+                                    "onActivityResult: 1 selectedImageUrls.size ::: ${selectedImageUrls.size}"
+                                )
 
                                 binding.addimgaesrecyclerview.visibility = View.VISIBLE
 
@@ -1064,11 +1083,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //                                        Log.d("PK_TAG", "onActivityResult: 2 : fileUriPath :: $fileUriPath")
 //                                        val file = File(URI(imageUri.toString()))
                                         arrPortfolio.add(
-                                            PortfolioData("",
+                                            PortfolioData(
+                                                "",
                                                 imageName,
                                                 selectedPhotoUrl,
                                                 "1",
-                                                "1",fileUriPath
+                                                "1", fileUriPath
                                             )
                                         )
                                     }
@@ -1104,11 +1124,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                         selectedVideoUrl = downloadUrl ?: ""
                                         val fileUriPath = videoUri.path
                                         arrPortfolio.add(
-                                            PortfolioData("",
+                                            PortfolioData(
+                                                "",
                                                 videoName,
                                                 selectedVideoUrl,
                                                 "2",
-                                                "2",fileUriPath
+                                                "2", fileUriPath
                                             )
                                         )
                                     }
@@ -1178,7 +1199,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         timePicker.setIs24HourView(false)
 
         // Find the NumberPicker for minutes and set its displayed values
-        val minutePicker = timePicker.findViewById<NumberPicker>(Resources.getSystem().getIdentifier("minute", "id", "android"))
+        val minutePicker = timePicker.findViewById<NumberPicker>(
+            Resources.getSystem().getIdentifier("minute", "id", "android")
+        )
         val minuteValues = (0..59).toList().map { it.toString().padStart(2, '0') }.toTypedArray()
         minutePicker.displayedValues = minuteValues
         minutePicker.minValue = 0
@@ -1197,7 +1220,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         done.setOnClickListener {
             if (!timeUpdated) {
                 // If the time hasn't been updated, update it and dismiss the dialog
-                val selectedHour = if (timePicker.hour > 12) timePicker.hour - 12 else timePicker.hour
+                val selectedHour =
+                    if (timePicker.hour > 12) timePicker.hour - 12 else timePicker.hour
                 val selectedMinute = minutePicker.value // Use the custom minutePicker value
                 val amPm = if (timePicker.hour >= 12) "PM" else "AM"
 
@@ -1206,7 +1230,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 val min = if (selectedMinute < 10) "0$selectedMinute" else selectedMinute.toString()
                 val msg = "$hours:$min $amPm"
                 val correctMsg = "$hours:$min $amPm"
-                val railwayHour = if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else selectedHour
+                val railwayHour =
+                    if (amPm == "PM" && selectedHour < 12) 12 + selectedHour else selectedHour
                 val railwayData = "$railwayHour:$min"
 
                 changeTime(msg, correctMsg, railwayData)
@@ -1220,24 +1245,20 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
-
-    fun changeTime(msg: String, correctMsg: String, railWayData: String) {
+    private fun changeTime(msg: String, correctMsg: String, railWayData: String) {
         viewModel.timeLiveData.postValue(time)
-        Log.d(TAG, "changeTime: $time")
-        viewModel.timeLiveData.observe(this, {
+        viewModel.timeLiveData.observe(this) {
             if (it.equals("StartOne")) {
-                // Remove extra spaces and quotation marks from the time string
                 val formattedMsg = msg.trim()
-                binding.timePicker.setText(formattedMsg)
+                binding.timePicker.text = formattedMsg
                 railwayFormat1 = railWayData
-                Log.d(TAG, "abcd $railwayFormat1")
             } else if (it.equals("EndOne")) {
-                // Remove extra spaces and quotation marks from the time string
                 val formattedMsg = msg.trim()
-                binding.timePickerTo.setText(formattedMsg)
+                binding.timePickerTo.text = formattedMsg
                 railwayFormat2 = railWayData
             }
-        })
+            //setSelectedTime()
+        }
     }
 
 
