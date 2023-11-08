@@ -157,7 +157,6 @@ class CreateOffersActivity : MyAppCompatActivity() {
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
                         // You can set this photo in your ImageView or upload it as needed.
-                        binding.fullimageIV.setImageURI(imageUri)
                         binding.fullimageIV.visibility = View.VISIBLE
                         binding.imgPortfolio.visibility = View.GONE
                         binding.txtDragDrop.visibility = View.GONE
@@ -167,6 +166,7 @@ class CreateOffersActivity : MyAppCompatActivity() {
                                 hideLoader()
                                 uploadedImageUrl = downloadUrl
                                 Log.d(TAG, "onSuccessListener: camera::::$uploadedImageUrl")
+                                binding.fullimageIV.setImageURI(imageUri)
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
@@ -196,17 +196,20 @@ class CreateOffersActivity : MyAppCompatActivity() {
                         val imageName = Utils.getFileNameFromUri(this@CreateOffersActivity, imageUri)
                         if (imageName.isNotEmpty()) {
                             selectedImageBitmap = selectedImage
-                            // You can set this image in your ImageView or upload it as needed.
-                            binding.fullimageIV.setImageBitmap(selectedImage)
+
                             binding.fullimageIV.visibility = View.VISIBLE
                             binding.imgPortfolio.visibility = View.GONE
                             binding.txtDragDrop.visibility = View.GONE
-                            binding.txtBrowseFile.visibility = View.INVISIBLE
+                            binding.txtBrowseFile.visibility = View.GONE
+
                             FirebaseStorageManager(this@CreateOffersActivity,object : OnFireStoreImageUploadingListener {
                                 override fun onSuccessListener(downloadUrl: String?) {
                                     hideLoader()
                                     uploadedImageUrl = downloadUrl
                                     Log.d(TAG, "onSuccessListener: gallery::::$uploadedImageUrl")
+                                    binding.fullimageIV.setImageURI(imageUri)
+
+
                                 }
 
                                 override fun onFailureListener(exceptionMessage: String?) {

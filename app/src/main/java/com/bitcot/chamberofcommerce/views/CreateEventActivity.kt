@@ -404,7 +404,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                     val imageName = Utils.getFileNameFromUri(this@CreateEventActivity, imageUri)
                     if (imageName.isNotEmpty()) {
                         selectedImageBitmap = photo
-                        binding.fullimageIV.setImageURI(imageUri)
+
                         binding.fullimageIV.visibility = View.VISIBLE
                         binding.imageIV.visibility = View.GONE
                         binding.dragTV.visibility = View.GONE
@@ -413,6 +413,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                             override fun onSuccessListener(downloadUrl: String?) {
                                 hideLoader()
                                 uploadedImageUrl = downloadUrl
+                                binding.fullimageIV.setImageURI(imageUri)
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
@@ -440,7 +441,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                         val inputStream = resolver.openInputStream(selectedImageUri!!)
                         val selectedImage = BitmapFactory.decodeStream(inputStream)
                         selectedImageBitmap = selectedImage
-                        binding.fullimageIV.setImageBitmap(selectedImage)
+
                         binding.fullimageIV.visibility = View.VISIBLE
                         binding.imageIV.visibility = View.GONE
                         binding.dragTV.visibility = View.GONE
@@ -449,6 +450,7 @@ class CreateEventActivity : MyAppCompatActivity() {
                             override fun onSuccessListener(downloadUrl: String?) {
                                 hideLoader()
                                 uploadedImageUrl = downloadUrl
+                                binding.fullimageIV.setImageBitmap(selectedImage)
                             }
 
                             override fun onFailureListener(exceptionMessage: String?) {
@@ -502,11 +504,6 @@ class CreateEventActivity : MyAppCompatActivity() {
             return false
         } else if (binding.edtDescription.text.toString().isEmpty()) {
             binding.descriptionErrorTV.text = "Field is required"
-            binding.descriptionErrorTV.visibility = View.VISIBLE
-            binding.eventNameErrorTV.visibility = View.GONE
-            return false
-        } else if (!isValidName(binding.edtDescription.text.toString())) {
-            binding.descriptionErrorTV.text = "Invalid Field"
             binding.descriptionErrorTV.visibility = View.VISIBLE
             binding.eventNameErrorTV.visibility = View.GONE
             return false

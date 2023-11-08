@@ -507,24 +507,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select categories",Toast.LENGTH_SHORT).show()
                 return false
             }
-            binding.edtLinkedin.text.toString().trim().isEmpty() -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
-                return false
-            }
-            binding.edtFacebook.text.toString().trim().isEmpty() -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
-                return false
-            }
-            binding.edtTwitter.text.toString().trim().isEmpty() -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
-                return false
-            }
-            binding.edtInstagram.text.toString().trim().isEmpty() -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter Social Media Links",Toast.LENGTH_SHORT).show()
-                return false
-            }
-            dayTimeDataList.size == 0 -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select Operating Hours",Toast.LENGTH_SHORT).show()
+            binding.edtBrandcolor.text.toString().trim().isEmpty() -> {
+                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter BrandColor",Toast.LENGTH_SHORT).show()
                 return false
             }
             selectedImageUrls.size == 0 -> {
@@ -997,7 +981,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                     binding.txtDragDrop3.visibility = View.GONE
                                     binding.txtBrowseFilesHere.visibility = View.GONE
                                     binding.fullimageIV.visibility = View.VISIBLE
-                                    binding.fullimageIV.setImageURI(imageUri)
+
                                 }
                             }
                             FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
@@ -1013,6 +997,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                                 hideLoader()
                                                 val fileUriPath = imageUri.path
                                                 selectedLogoUrl = downloadUrl ?: ""
+                                                binding.fullimageIV.setImageURI(imageUri)
                                                 arrPortfolio.add(
                                                     PortfolioData("",
                                                         imageName,

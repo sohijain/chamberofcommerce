@@ -104,6 +104,19 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             binding.changePasswordTv.visibility = View.GONE
         }
 
+        if (activity?.let {
+                SharedPrefManager.getInstance(it).getBooleanPreference(Constants.HAS_OWN_BUSINESS)
+            } == true) {
+
+            binding.myBusninessActivityTV.visibility = View.VISIBLE
+            binding.memberBenefitsTV.visibility = View.VISIBLE
+
+        }else{
+            binding.myBusninessActivityTV.visibility = View.GONE
+            binding.memberBenefitsTV.visibility = View.GONE
+
+        }
+
         binding.myProfileTv.setOnClickListener {
             val intent = Intent(activity, MyProfileActivity::class.java)
             startActivity(intent)
@@ -123,14 +136,6 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
             }
-            /* val ownBusinessList = ChamberCommerceApp.getUser(requireContext())?.ownBusiness
-             Log.d("MyBusiness", "ownBusinessList: $ownBusinessList")
-             if (ownBusinessList.isNullOrEmpty()) {
-
-             } else {
-                 val firstBusinessId = ownBusinessList[0]._id
-
-             }*/
         }
 
         binding.myBusninessActivityTV.setOnClickListener {
