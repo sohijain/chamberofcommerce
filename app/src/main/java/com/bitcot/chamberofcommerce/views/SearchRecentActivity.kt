@@ -269,6 +269,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 val intent = Intent(this, FavouritesListActivity::class.java)
                 startActivity(intent)
             } else {
+                showFavouriteListDialog(this)
                 val intent = Intent(this, SignInActivity::class.java)
                 startActivity(intent)
             }
@@ -409,5 +410,25 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
         }
     }
+    private fun showFavouriteListDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dialog_favouritelist, null)
+        val alertDialogBuilder = AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
+
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(this,SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
+    }
+
+
 
 }

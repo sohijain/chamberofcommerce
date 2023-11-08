@@ -19,7 +19,7 @@
             android:id="@+id/txt_notAllowed"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_30x"
+            android:layout_marginTop="@dimen/margin_20x"
             android:gravity="center_horizontal"
             android:layout_marginEnd="@dimen/margin_30x"
             android:layout_marginStart="@dimen/margin_30x"
@@ -35,7 +35,7 @@
         </TextView>
         <TextView
             android:id="@+id/txt_loginDetail"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_10x"
             android:gravity="center_horizontal"
@@ -54,7 +54,7 @@
         <Button
             android:id="@+id/btn_cancel"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/height_40x"
             android:gravity="center_horizontal"
             android:layout_marginTop="@dimen/height_20x"
             android:background="@drawable/edittext"
@@ -71,7 +71,7 @@
         <Button
             android:id="@+id/btn_login"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/height_40x"
             android:layout_marginStart="@dimen/margin_25x"
             android:layout_marginTop="@dimen/height_20x"
             android:gravity="center_horizontal"
