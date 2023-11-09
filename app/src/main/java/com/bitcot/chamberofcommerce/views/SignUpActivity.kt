@@ -281,7 +281,7 @@ class SignUpActivity : MyAppCompatActivity() {
 
                     // Create JSON object and call your viewLogin function
                     val jsonObject = JsonParser().parse(obj.toString()).asJsonObject
-                    viewModel.viewLogin(jsonObject)
+                    viewModel.viewregister(jsonObject)
                 } else {
                     // Handle token retrieval failure
                 }
