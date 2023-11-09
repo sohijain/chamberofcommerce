@@ -122,9 +122,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             startActivity(intent)
         }
         binding.myBussinessTv.setOnClickListener {
-            val intent = Intent(activity, CreateBuisnessActivity::class.java)
-            startActivity(intent)
-            /*if (SharedPrefManager.getInstance(requireActivity())
+            if (SharedPrefManager.getInstance(requireActivity())
                     .getBooleanPreference(Constants.HAS_OWN_BUSINESS)
             ) {
                 val intent = Intent(activity, BusinessDetailActivity::class.java)
@@ -137,7 +135,7 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             } else {
                 val intent = Intent(activity, CreateBuisnessActivity::class.java)
                 startActivity(intent)
-            }*/
+            }
         }
 
         binding.myBusninessActivityTV.setOnClickListener {

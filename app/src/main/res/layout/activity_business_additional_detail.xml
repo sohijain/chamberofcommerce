@@ -372,7 +372,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_5x"
-                    android:enabled="false"
                     android:background="@drawable/edittext"
                     android:drawablePadding="@dimen/size_4"
                     android:fontFamily="@font/outfit"
@@ -395,7 +394,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/margin_60x"
                     android:layout_marginTop="@dimen/margin_5x"
-                    android:enabled="false"
                     android:background="@drawable/edittext"
                     android:drawablePadding="@dimen/size_4"
                     android:fontFamily="@font/outfit"
@@ -748,7 +746,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="@dimen/height_150x"
                             android:scaleType="fitXY"
-                            android:src="@drawable/upload"
                             android:visibility="gone"
                             android:background="#12000000"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -766,7 +763,7 @@
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            android:indeterminateTint="@color/secondary"
+                            android:indeterminateTint="@color/purple"
                             style="@android:style/Widget.ProgressBar.Small" />
 
 

@@ -148,14 +148,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         website = intent.getStringExtra(KBConstants.BUSINESS_WEBSITE).toString()
         listingId = intent.getStringExtra(KBConstants.BUSINESS_TYPE_LISTING).toString()
         businessDetailData = intent.getParcelableExtra<BusinessDetailData>("allData")
-//        imagesAdapter = UploadImageAdapter(this, imageList)
         binding.headerLL.ivBack.setOnClickListener { finish() }
-
-//        val imageRecyclerView: RecyclerView = findViewById(R.id.addimgaesrecyclerview)
-//        imageRecyclerView.visibility = View.VISIBLE
-//        imageRecyclerView.layoutManager =
-//            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-//        imageRecyclerView.adapter = imagesAdapter
 
         binding.headerLL.tvTitle.text = "Create a Business"
         binding.txtAddMore.setOnClickListener {
@@ -186,7 +179,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
-
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList,
             object : SelectedItemsAdapter.onItemRemoveClickListener {
                 override fun onRemove(data: CategoryListData) {
@@ -195,18 +187,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             category.isSelected = false
                             break
                         }
-                        // categoryListData.notify()
                     }
-
-                    /*
-                                        if (isIDMatch(data.Id!!, categoryListData)) {
-                                            selectCategoryById(data.Id!!, categoryListData)
-                                        } else {
-
-                                        }
-                    */
+                    // Remove the item from the selectedItemsList if needed
+                    selectedItemsList.remove(data)
+                    selectedItemsAdapter.notifyDataSetChanged() // Notify the adapter of the change
                 }
             })
+
 
         if (businessDetailData != null) {
             if (businessDetailData?.category != null) {
@@ -676,7 +663,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         viewModel.addCategoryLiveData.observe(this) {
-
+            Toast.makeText(this,"Category added successfully", Toast.LENGTH_SHORT).show()
             viewModel.getCategoryList()
         }
 
@@ -776,16 +763,16 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
             val operationHours = JSONObject()
             operationHours.put("day", getDayOfWeekName(i))
-//            operationHours.put("start_time", dayTimeData?.startTime)
-//            operationHours.put("end_time", dayTimeData?.endTime ?: "")
-            operationHours.put(
-                "start_time",
-                Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: "")
-            )
-            operationHours.put(
-                "end_time",
-                Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: "")
-            )
+            operationHours.put("start_time", "10.00")
+            operationHours.put("end_time", "12.00")
+//            operationHours.put(
+//                "start_time",
+//                Utils.convertTimeTo24HourFormat(dayTimeData?.startTime ?: "")
+//            )
+//            operationHours.put(
+//                "end_time",
+//                Utils.convertTimeTo24HourFormat(dayTimeData?.endTime ?: "")
+//            )
             operationHours.put("is_available", isAvailable[i])
             operationHours.put("order", dayTimeData?.order ?: 0)
             operatingHoursarray.put(operationHours)
@@ -813,11 +800,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (dayTimeData in dayTimeDataList) {
             val jsonObject = JSONObject()
             jsonObject.put("day", dayTimeData.day)
-//            jsonObject.put("start_time", dayTimeData.startTime)
-//            jsonObject.put("end_time", dayTimeData.endTime)
+            jsonObject.put("start_time", "10.00")
+            jsonObject.put("end_time", "12.00")
 //
-            jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
-            jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
+//            jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
+//            jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
             jsonObject.put("is_available", 0) // Set your desired default value for is_available
             jsonObject.put("order", dayTimeData.order)
 
