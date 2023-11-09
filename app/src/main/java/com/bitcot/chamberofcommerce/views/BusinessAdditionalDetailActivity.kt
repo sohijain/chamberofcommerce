@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.content.ClipData
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -123,7 +124,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = ArrayList<CategoryListData>()
-    private var imageAdapter = UploadImageAdapter(selectedImageUrls)
+    private var imageAdapter : UploadImageAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -186,6 +187,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 }
             }
         }
+
+        imageAdapter = UploadImageAdapter(selectedImageUrls,object : UploadImageAdapter.OnItemClickListener{
+            override fun onRemoveItem(position:Int) {
+               if (position in 0 until selectedImageUrls.size){
+                   selectedImageUrls.removeAt(position)
+                   imageAdapter?.notifyItemRemoved(position)
+                }
+            }
+        })
+
+
 
         selectedItemsAdapter = SelectedItemsAdapter(selectedItemsList,
             object : SelectedItemsAdapter.onItemRemoveClickListener {
@@ -543,6 +555,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //        startActivityForResult(Intent.createChooser(intent, "Select Images"), REQUEST_GALLERY)
         startActivityForResult(intent, REQUEST_GALLERY_MULTIPLE)
     }
+
 
 
     private fun takeVideoFromCamera() {
@@ -977,6 +990,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             .start(REQUEST_GALLERY)
     }
 
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -1076,6 +1090,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
                                 selectedImageCount++
                             }
+                            else{
+                                val imageUrlToRemove = imageUri.toString()
+                                selectedImageUrls.remove(imageUrlToRemove)
+                            }
                             FirebaseStorageManager(this@BusinessAdditionalDetailActivity,
                                 object : OnFireStoreImageUploadingListener {
                                     override fun onSuccessListener(downloadUrl: String?) {
@@ -1147,12 +1165,22 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 // Start the full-screen video playback
                                 startFullScreenVideo(videoUri)
                             }
+
+                            binding.closeIV.setOnClickListener {
+                                    binding.fullvideoIV.stopPlayback()
+                                binding.fullvideoIV.visibility = View.GONE
+                                binding.closeIV.visibility = View.GONE
+
+                                val videoNameToRemove = videoName
+                                arrPortfolio.removeAll { it.name == videoNameToRemove }
+                            }
                         }
                     }
                 }
             }
         }
     }
+
 
     private fun getImagePathFromUri(uri: Uri): String? {
         val projection = arrayOf(MediaStore.Images.Media.DATA)

@@ -37,7 +37,6 @@ class SelectedItemsAdapter(private val items: ArrayList<CategoryListData>, priva
                 notifyItemRemoved(position)
             }
         }
-
     }
 
     override fun getItemCount(): Int {
