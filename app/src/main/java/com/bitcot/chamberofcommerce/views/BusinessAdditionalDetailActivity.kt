@@ -299,8 +299,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
 
-//            binding.timePicker.isEnabled = isChecked
-//            binding.timePickerTo.isEnabled = isChecked
+            binding.timePicker.isEnabled = isChecked
+            binding.timePickerTo.isEnabled = isChecked
 
             // Set the color of the TimePicker and TimePickerTo based on the checkbox state
 //            if (isChecked) {
@@ -1257,7 +1257,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                 binding.timePickerTo.text = formattedMsg
                 railwayFormat2 = railWayData
             }
-            //setSelectedTime()
+            setSelectedTime()
         }
     }
 
