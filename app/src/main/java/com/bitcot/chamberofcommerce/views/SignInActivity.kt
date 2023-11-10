@@ -154,28 +154,29 @@ class SignInActivity : MyAppCompatActivity() {
         val uniqueId = generateUniqueId()
         val localIpAddress = getLocalIpAddress(context)
 
-        val data = JSONObject()
-        data.put("email", binding.edtEmail.text.toString())
-        data.put("password", binding.edtPassword.text.toString())
-        data.put("is_platform", 2)
-        data.put("device_unique_id", uniqueId)
-        data.put("ip_address", localIpAddress)
+        val obj = JSONObject()
+        obj.put("email", binding.edtEmail.text.toString())
+        obj.put("password", binding.edtPassword.text.toString())
+        obj.put("is_platform", 2)
+        obj.put("device_unique_id", uniqueId)
+        obj.put("ip_address", localIpAddress)
         FirebaseMessaging.getInstance().token
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val fcmToken = task.result
-                    data.put("fcm_token", fcmToken)
+                    obj.put("fcm_token", fcmToken)
 
                     // Create JSON object and call your viewLogin function
-                    val jsonObject = JsonParser().parse(data.toString()).asJsonObject
+                    val jsonObject = JsonParser().parse(obj.toString()).asJsonObject
                     viewModel.viewLogin(jsonObject)
                 } else {
                     // Handle token retrieval failure
                 }
             }
 
-        val jsonObject = JsonParser().parse(data.toString()).asJsonObject
-        viewModel.viewLogin(jsonObject)
+        val gsonParser = JsonParser()
+        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+        viewModel.viewLogin(gsonObject)
     }
 
 
