@@ -20,6 +20,7 @@
             android:id="@+id/ivClose"
             android:layout_width="@dimen/width_15x"
             android:layout_height="@dimen/height_15x"
+            android:layout_marginStart="@dimen/margin_10x"
             android:src="@drawable/cancelicon"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

@@ -44,7 +44,7 @@ class SignUpActivity : MyAppCompatActivity() {
 
     override fun initObservers() {
         viewModel.signUPLiveData.observe(this, {
-            Log.d(TAG, "signupsucess: ${showSuccessAlert()}")
+//            Log.d(TAG, "signupsucess: ${showSuccessAlert()}")
             if (it) {
                 SharedPrefManager.getInstance(getApplication())
                     .setPreference(Constants.IS_LOGIN, true)
@@ -67,7 +67,9 @@ class SignUpActivity : MyAppCompatActivity() {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.custom_dialog, null)
         builder.setView(dialogView)
         val alertDialog = builder.create()
-        alertDialog.setCancelable(false)
+//        alertDialog.setCancelable(false)
+
+        alertDialog.setCanceledOnTouchOutside(true)
 
         val btn_AddBusiness = dialogView.findViewById<Button>(R.id.btn_AddBusiness)
         val later = dialogView.findViewById<TextView>(R.id.txt_later)
@@ -136,9 +138,7 @@ class SignUpActivity : MyAppCompatActivity() {
             binding.edtVerifypassword.setSelection(binding.edtVerifypassword.text.length);
 
         }
-
     }
-
     fun isValidate(): Boolean {
         var formOk = true
 
@@ -280,16 +280,16 @@ class SignUpActivity : MyAppCompatActivity() {
                     obj.put("fcm_token", fcmToken)
 
                     // Create JSON object and call your viewLogin function
-                    val jsonObject = JsonParser().parse(obj.toString()).asJsonObject
-                    viewModel.viewLogin(jsonObject)
+//                    val jsonObject = JsonParser().parse(obj.toString()).asJsonObject
+//                    viewModel.viewLogin(jsonObject)
                 } else {
                     // Handle token retrieval failure
                 }
             }
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                viewModel.viewregister(gsonObject)
 
-        val gsonParser = JsonParser()
-        val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-        viewModel.viewregister(gsonObject)
     }
 
     override fun onResume() {
