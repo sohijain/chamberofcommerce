@@ -265,13 +265,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.header.ivFav.setOnClickListener {
             if (this.let {
                     SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
-                }) {
+                })
+            {
                 val intent = Intent(this, FavouritesListActivity::class.java)
                 startActivity(intent)
             } else {
                 showFavouriteListDialog(this)
-                val intent = Intent(this, SignInActivity::class.java)
-                startActivity(intent)
             }
         }
 
@@ -428,7 +427,4 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
         alertDialog.show()
     }
-
-
-
 }
