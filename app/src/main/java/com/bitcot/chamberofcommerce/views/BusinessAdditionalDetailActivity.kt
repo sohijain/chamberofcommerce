@@ -1560,12 +1560,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private fun showLoader() {
         // Implement your logic to show the loader here
         // For example, you can show a ProgressBar or a loading dialog
-        binding.profileProgressBar.visibility = View.VISIBLE
+        binding.profileProgressBarTwo.visibility = View.VISIBLE
     }
 
     private fun hideLoader() {
         // Implement your logic to hide the loader here
-        binding.profileProgressBar.visibility = View.GONE
+        binding.profileProgressBarTwo.visibility = View.GONE
     }
     fun operatingHr() {
         // Your initial list of schedules
