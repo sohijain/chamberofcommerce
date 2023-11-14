@@ -3,7 +3,6 @@ package com.bitcot.chamberofcommerce.views
 
 import android.annotation.SuppressLint
 import android.app.AlertDialog
-import android.content.ClipData
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
@@ -53,8 +52,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.gson.JsonParser
 import org.json.JSONArray
 import org.json.JSONObject
-import java.io.File
-import java.net.URI
+import java.text.ParseException
+import java.text.SimpleDateFormat
 import java.util.*
 
 
@@ -157,7 +156,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //        imageRecyclerView.layoutManager =
 //            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
 //        imageRecyclerView.adapter = imagesAdapter
-
+        operatingHr()
         binding.headerLL.tvTitle.text = "Create a Business"
         binding.txtAddMore.setOnClickListener {
             showAddCategoryDialog(this)
@@ -170,12 +169,12 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.timePicker.setOnClickListener {
             viewModel.updateTime()
             setUpTime("StartOne")
-            pickTime()
+            pickTime("From")
         }
         binding.timePickerTo.setOnClickListener {
             viewModel.updateTime()
             setUpTime("EndOne")
-            pickTime()
+            pickTime("To")
         }
 
         binding.btnSaveSubmit.setOnClickListener {
@@ -303,11 +302,81 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
         //binding.recyclerview.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         binding.recyclerview.adapter = selectedItemsAdapter
+        val data = DayTimeData()
 
         binding.checkbox.setOnCheckedChangeListener { buttonView, isChecked ->
 
             binding.timePicker.isEnabled = isChecked
             binding.timePickerTo.isEnabled = isChecked
+            if(isChecked){
+                updateScheduleAvailability(dayTimeDataList, selectedDay, 1)
+            }
+            else{
+                updateScheduleAvailability(dayTimeDataList, selectedDay, 0)
+
+            }
+/*
+            when (selectedDay) {
+
+                "Monday" -> {
+                    updateScheduleAvailability(dayTimeDataList, "Monday", 1)
+
+                  //  updateSchedule(dayTimeDataList, "Monday", "12:00", "18:00")
+
+               */
+/*     data.day = "Monday"
+                    data.is_available=1
+                    // Check if data for Monday already exists in the list
+                    val existingData = dayTimeDataList.find { it.day == "Monday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)*//*
+
+                }
+
+                "Tuesday" -> {
+
+                    data.day = "Tuesday"
+                    val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+
+                "Wednesday" -> {
+                    data.day = "Wednesday"
+                    val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+
+                "Thursday" -> {
+                    data.day = "Thursday"
+                    val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+
+                "Friday" -> {
+                    data.day = "Friday"
+                    val existingData = dayTimeDataList.find { it.day == "Friday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+
+                "Saturday" -> {
+                    data.day = "Saturday"
+                    val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+
+                "Sunday" -> {
+                    data.day = "Sunday"
+                    val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                    if (existingData == null)
+                        dayTimeDataList.add(data)
+                }
+            }
+*/
 
             // Set the color of the TimePicker and TimePickerTo based on the checkbox state
 //            if (isChecked) {
@@ -318,10 +387,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
 //            }
 
-            if (isChecked) {
-                setSelectedTime()
+           /* if (isChecked) {
+                setSelectedTime(railwayFormat1!!, railwayFormat2!!)
+
             } else {
-            }
+            }*/
             COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
         }
 
@@ -459,11 +529,13 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private fun setSelectedTime() {
-        val data = DayTimeData()
+      /*  val data = DayTimeData()
         val startTime = binding.timePicker.text.toString()
         val endTime = binding.timePickerTo.text.toString()
         data.startTime = startTime
-        data.endTime = endTime
+        data.endTime = endTime*/
+        updateSchedule(dayTimeDataList,selectedDay,binding.timePicker.text.toString(),binding.timePickerTo.text.toString())
+/*
         when (selectedDay) {
             "Monday" -> {
                 data.day = "Monday"
@@ -515,6 +587,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                     dayTimeDataList.add(data)
             }
         }
+*/
     }
 
     private fun isValidate(): Boolean {
@@ -567,19 +640,19 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private fun updateDayButtonColors() {
         binding.checkbox.isChecked = false
-        binding.timePicker.text = ""
-        binding.timePickerTo.text = ""
-        binding.timePicker.hint = "Time"
-        binding.timePickerTo.hint = "Time"
+     //   binding.timePicker.text = ""
+     //   binding.timePickerTo.text = ""
+       /* binding.timePicker.text = "10:00"
+        binding.timePickerTo.text = "06:00"*/
         when (selectedDay) {
             "Monday" -> {
 
                 if (getButtonBackgroundColor(binding.btnMon) == getColor(R.color.purple)) {
                     binding.btnMon.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Monday" }
+/*                    val existingData = dayTimeDataList.find { it.day == "Monday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnMon.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -588,10 +661,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Tuesday" -> {
                 if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)) {
                     binding.btnTue.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                  /*  val existingData = dayTimeDataList.find { it.day == "Tuesday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -600,10 +673,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Wednesday" -> {
                 if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)) {
                     binding.btnWed.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                   /* val existingData = dayTimeDataList.find { it.day == "Wednesday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -612,10 +685,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Thursday" -> {
                 if (getButtonBackgroundColor(binding.btnThur) == getColor(R.color.purple)) {
                     binding.btnThur.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Thursday" }
+                    /*val existingData = dayTimeDataList.find { it.day == "Thursday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnThur.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -624,10 +697,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Friday" -> {
                 if (getButtonBackgroundColor(binding.btnFri) == getColor(R.color.purple)) {
                     binding.btnFri.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Friday" }
+                    /*val existingData = dayTimeDataList.find { it.day == "Friday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnFri.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -636,10 +709,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Saturday" -> {
                 if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)) {
                     binding.btnSat.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                  /*  val existingData = dayTimeDataList.find { it.day == "Saturday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -648,10 +721,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Sunday" -> {
                 if (getButtonBackgroundColor(binding.btnSun) == getColor(R.color.purple)) {
                     binding.btnSun.background = getDrawable(R.drawable.btn_days_background)
-                    val existingData = dayTimeDataList.find { it.day == "Sunday" }
+                    /*val existingData = dayTimeDataList.find { it.day == "Sunday" }
                     if (existingData != null) {
                         dayTimeDataList.remove(existingData)
-                    }
+                    }*/
                 } else {
                     binding.btnSun.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -820,12 +893,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         for (dayTimeData in dayTimeDataList) {
             val jsonObject = JSONObject()
             jsonObject.put("day", dayTimeData.day)
-            jsonObject.put("start_time", "10.00")
-            jsonObject.put("end_time", "12.00")
-//
+            jsonObject.put("start_time", dayTimeData.startTime)
+            jsonObject.put("end_time", dayTimeData.endTime)
 //            jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
 //            jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
-            jsonObject.put("is_available", 0) // Set your desired default value for is_available
+            jsonObject.put("is_available", dayTimeData.is_available) // Set your desired default value for is_available
             jsonObject.put("order", dayTimeData.order)
 
             jsonArray.put(jsonObject)
@@ -848,10 +920,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         var day: String = "",
         var startTime: String = "",
         var endTime: String = "",
-        var order: Int = 0
+        var order: Int = 0,
+        var is_available: Int = 0
     )
 
-    val dayTimeDataList = mutableListOf<DayTimeData>()
+    var dayTimeDataList = mutableListOf<DayTimeData>()
 
     fun showAddCategoryDialog(context: Context) {
         val inflater = LayoutInflater.from(context)
@@ -1211,12 +1284,19 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         startActivity(intent)
     }
 
-    fun pickTime() {
+    fun pickTime(flag: String) {
         val dialog = BottomSheetDialog(this)
         val view = layoutInflater.inflate(R.layout.item_bottom_time, null)
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
         // Set 12-hour mode for the time picker
         timePicker.setIs24HourView(false)
+        if(flag.equals("From")){
+            setTimePickerDefault(timePicker, 10, 0)
+        }
+        else{
+            setTimePickerDefault(timePicker, 6, 0)
+        }
+
 
         // Find the NumberPicker for minutes and set its displayed values
         val minutePicker = timePicker.findViewById<NumberPicker>(
@@ -1281,7 +1361,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
     }
 
-
+    private fun setTimePickerDefault(timePicker: TimePicker, hour: Int, minute: Int) {
+        // Check if the API level is 23 or above to use the appropriate method
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            timePicker.hour = hour
+            timePicker.minute = minute
+        } else {
+            // For API levels below 23
+            timePicker.currentHour = hour
+            timePicker.currentMinute = minute
+        }
+    }
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {
             val minutePicker = timePicker.findViewById(
@@ -1424,20 +1514,6 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         instagram.put("url", binding.edtTwitter.text.toString())
         instagram.put("order", "4")
 
-        val operatingHoursarray = JSONArray()
-
-        for (i in 0 until 7) {
-            val dayTimeData = dayTimeDataList.find { it.day == getDayOfWeekName(i) }
-            val operationHours = JSONObject()
-            operationHours.put("_id", "")
-            operationHours.put("day", getDayOfWeekName(i))
-            operationHours.put("start_time", dayTimeData?.startTime ?: "")
-            operationHours.put("end_time", dayTimeData?.endTime ?: "")
-            operationHours.put("is_available", isAvailable[i])
-            operationHours.put("order", dayTimeData?.order ?: 0)
-            operatingHoursarray.put(operationHours)
-        }
-
         val socialMediaarray = JSONArray()
         socialMediaarray.put(linkedIn)
         socialMediaarray.put(facebook)
@@ -1491,5 +1567,55 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         // Implement your logic to hide the loader here
         binding.profileProgressBar.visibility = View.GONE
     }
+    fun operatingHr() {
+        // Your initial list of schedules
+         dayTimeDataList = mutableListOf(
+            DayTimeData("Monday", "10:00", "18:00", 1, 0),
+            DayTimeData("Tuesday", "10:00", "18:00", 2, 0),
+            DayTimeData("Wednesday", "10:00", "18:00", 3, 0),
+            DayTimeData("Thursday", "10:00", "18:00", 4, 0),
+            DayTimeData("Friday", "10:00", "18:00", 5, 0),
+            DayTimeData("Saturday", "10:00", "18:00", 6, 0),
+            DayTimeData("Sunday", "10:00", "18:00", 7, 0)
+        )
 
+        // Update time or availability for a particular day
+       // updateSchedule(schedules, "Wednesday", "12:00", "18:00", 1)
+
+        // Print the updated schedules
+        dayTimeDataList.forEach { println(it) }
+    }
+
+    fun updateSchedule(schedules: MutableList<DayTimeData>, day: String, startTime: String, endTime: String) {
+        val scheduleToUpdate = schedules.find { it.day == day }
+        if (scheduleToUpdate != null) {
+            scheduleToUpdate.startTime = convert12HourTo24Hour(startTime)
+            scheduleToUpdate.endTime = convert12HourTo24Hour(endTime)
+            println("Time for $day updated."+ dayTimeDataList.toString())
+        } else {
+            println("Schedule for $day not found.")
+        }
+    }
+    fun updateScheduleAvailability(schedules: MutableList<DayTimeData>, day: String, isAvailable: Int) {
+        val scheduleToUpdate = schedules.find { it.day == day }
+        if (scheduleToUpdate != null) {
+            scheduleToUpdate.is_available = isAvailable
+            println("Availability for $day updated.")
+        } else {
+            println("Schedule for $day not found.")
+        }
+    }
+    fun convert12HourTo24Hour(time12Hour: String): String {
+        val inputFormat = SimpleDateFormat("hh:mm a", Locale.getDefault())
+        val outputFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+
+        try {
+            val date = inputFormat.parse(time12Hour)
+            return outputFormat.format(date)
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+
+        return ""
+    }
 }
