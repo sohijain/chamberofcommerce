@@ -107,9 +107,16 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             setUpDetals(it)
 
         }
-        viewmodel.businessFavLiveData.observe(this, {
-
+        viewmodel.businessFavLiveData.observe(this, { favorite ->
+            val isFavorite = favorite.isFavorite
+            val toastMessage = if (isFavorite == 1) {
+                "Add to favourite successfully"
+            } else {
+                "Remove from favourite successfully"
+            }
+            Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
         })
+
     }
 
     override fun onErrorCalled(it: String?) {
@@ -164,6 +171,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
         binding.workingdayslRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         viewModel.getBusinessdetail(_id)
+
         binding.scanIV.setOnClickListener {
             showPopup(this)
         }
