@@ -140,7 +140,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
         })
         binding.searchicon.setOnClickListener {
-            // Get the current query text from the SearchView and perform the search action
             val query = binding.searchView.query.toString()
             businessListingViewModel.viewsearch(query)
             binding.recentSearchTV.visibility = View.VISIBLE

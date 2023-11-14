@@ -37,6 +37,13 @@ interface BusinessApi {
     ): Response<BusinessListApiResponse>
 
     @GET("business?limit=10&offset=0")
+    suspend fun searchfavbusiness(
+        @Query("is_favorite")is_fav : String,
+        @Query("filter_by_search_text")filter_by_search_text : String,
+    ): Response<BusinessListApiResponse>
+
+
+    @GET("business?limit=10&offset=0")
     suspend fun searchbusiness(
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>

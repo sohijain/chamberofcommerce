@@ -16,6 +16,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.SearchView
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
@@ -30,9 +31,11 @@ import com.bitcot.chamberofcommerce.adapters.FavouritesListAdapter
 import com.bitcot.chamberofcommerce.adapters.SearchResultsAdapter
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.databinding.ActivityFavouritesListBinding
+import com.bitcot.chamberofcommerce.models.gson.CategoryListData
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
 import com.bitcot.chamberofcommerce.viewmodel.BusinessListingViewModel
+import com.bitcot.chamberofcommerce.viewmodel.CategoryViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
@@ -48,13 +51,20 @@ class FavouritesListActivity : MyAppCompatActivity() {
     val binding by viewBinding(ActivityFavouritesListBinding::inflate)
     var filterSortByName : String = ""
     var filterByCategories: String = ""
+    var isShowingAllItems = false
     var adapters: FavouritesListAdapter? = null
-    var adapter: CategoryListAdapter?= null
+    var categoryadapter: CategoryListAdapter?= null
+    var categorylist: ArrayList<CategoryListData> = ArrayList()
     var businessdetail: ArrayList<Listing> = ArrayList()
 
     val businessListingViewModel: BusinessListingViewModel by lazy {
         ViewModelProvider(this).get(BusinessListingViewModel::class.java)
     }
+
+    val categoryListingViewModel: CategoryViewModel by lazy {
+        ViewModelProvider(this).get(CategoryViewModel::class.java)
+    }
+
 
     val viewmodel: BusinessFavViewModel by lazy {
         ViewModelProvider(this).get(BusinessFavViewModel::class.java)
@@ -74,17 +84,27 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
     override fun initObservers() {
 
-        businessListingViewModel.businessListingLiveData.observe(this) {
-            if (it != null) {
-                arrBusinessList?.addAll(it)
-                arrBusinessList?.let { it1 -> adapters?.updateBusinessList(it1) }
-            }
-            businessdetail = it as ArrayList<Listing>
-        }
-
         viewmodel.businessFavLiveData.observe(this,{
 
         })
+
+        categoryListingViewModel.categoryListLiveData.observe(this) {
+            categoryadapter?.updateCategoryList(it)
+
+        }
+
+
+        businessListingViewModel.businessListingLiveData.observe(this) {
+           if (it.isEmpty()){
+               binding.noDataTextView.visibility = View.VISIBLE
+               binding.recentSearchRV.visibility = View.GONE
+           } else {
+               binding.noDataTextView.visibility = View.GONE
+               binding.recentSearchRV.visibility = View.VISIBLE
+               adapters?.updateBusinessList(it)
+               businessdetail = it as ArrayList<Listing>
+           }
+        }
 
     }
 
@@ -94,22 +114,66 @@ class FavouritesListActivity : MyAppCompatActivity() {
 
     fun initView(){
 
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                businessListingViewModel.viewfavsearch("1",query!!)
+                binding.recentSearchTV.visibility = View.VISIBLE
+                setUpLoader(businessListingViewModel)
+                adapters?.getFilter()?.filter(query)
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                Log.d(TAG, "onQueryTextChange: $newText")
+                adapters?.getFilter()?.filter(newText)
+                adapters?.notifyDataSetChanged()
+                return true
+            }
+        })
+
+        binding.searchicon.setOnClickListener {
+            val query = binding.searchView.query.toString()
+            businessListingViewModel.viewfavsearch("1",query)
+            binding.recentSearchTV.visibility = View.VISIBLE
+            setUpLoader(businessListingViewModel)
+            adapters?.getFilter()?.filter(query)
+        }
+
+
+        categoryadapter = CategoryListAdapter(this, categorylist)
+        binding.tagRV.adapter = categoryadapter
+        binding.tagRV.apply {
+            layoutManager = GridLayoutManager(this@FavouritesListActivity, 3)
+        }
+        categoryadapter?.onConnected = { position, id ->
+            filterByCategories = id
+            businessListingViewModel.getBusinessListing(
+                filterSortByName,
+                filterByCategories,
+                "1",
+                0
+            )
+            intent.putExtra("category_id", id)
+        }
+        categoryListingViewModel.getCategoryList()
+
+
+        binding.seeMoreTV.setOnClickListener {
+            if (isShowingAllItems) {
+                categoryadapter!!.showOnlySixItems()
+                binding.seeMoreTV.text = "See More"
+            } else {
+                categoryadapter!!.showAllItems()
+                binding.seeMoreTV.text = "Show Less"
+            }
+            isShowingAllItems = !isShowingAllItems
+        }
+
         adapters = FavouritesListAdapter(this,businessdetail)
         val layoutManager = GridLayoutManager(this@FavouritesListActivity, 2, GridLayoutManager.VERTICAL, false)
         binding.recentSearchRV.layoutManager = layoutManager
         binding.recentSearchRV.adapter = adapters
 
-        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                super.onScrolled(recyclerView, dx, dy)
-                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (arrBusinessList?.size?.minus(1) ?: 0)){
-                    page += 1
-                    val offset = (page-1)*20
-                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
-                }
-            }
-        })
         businessListingViewModel.getBusinessListing(filterSortByName,filterByCategories,"1", 0)
         binding.header.tvTitle.text = "Favourites"
         binding.recentSearchRV.layoutManager = LinearLayoutManager(this,
@@ -165,6 +229,8 @@ class FavouritesListActivity : MyAppCompatActivity() {
             adapters?.removeAt(position)
             businessdetail.removeAt(position)
         }
+
+
 
         binding.ivFilter.setOnClickListener {
             if (binding.showfiltersCC.visibility == View.VISIBLE) {
@@ -229,15 +295,19 @@ class FavouritesListActivity : MyAppCompatActivity() {
         }
 
         binding.alphabeticalAtoZTV.setOnClickListener {
-            if (binding.alphabeticalAtoZTV.isChecked) {
-                binding.alphabeticalZtoATV.isChecked = false
+            if (!binding.alphabeticalAtoZTV.isChecked) {
+                return@setOnClickListener
             }
+            binding.alphabeticalZtoATV.isChecked = false
+            businessListingViewModel.getBusinessListing("desc", filterByCategories, "1", 0)
         }
 
         binding.alphabeticalZtoATV.setOnClickListener {
-            if (binding.alphabeticalZtoATV.isChecked) {
-                binding.alphabeticalAtoZTV.isChecked = false
+            if (!binding.alphabeticalZtoATV.isChecked) {
+                return@setOnClickListener
             }
+            binding.alphabeticalAtoZTV.isChecked = false
+            businessListingViewModel.getBusinessListing("asc", filterByCategories, "1", 0)
         }
 
     }
