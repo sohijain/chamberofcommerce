@@ -13,7 +13,9 @@ import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.gson.Listing
 import com.bitcot.chamberofcommerce.models.gson.OperatingHoursData
 import com.bitcot.chamberofcommerce.models.gson.Review
+import java.text.SimpleDateFormat
 import java.util.ArrayList
+import java.util.Date
 
 class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllReviewsListAdapter.ViewHolder>() {
 
@@ -28,6 +30,10 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val formatter = SimpleDateFormat("dd/MM/yyyy")
+        val dateString: String = formatter.format(
+            Date((reviewLists[0].created_at?._seconds?.times(1000L))?.toLong() ?: 0L)
+        )
         holder.name.text = reviewLists[position].userName
 
         if (reviewLists[position].rating == null) {
@@ -38,6 +44,7 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
 
         holder.description.text = reviewLists[position].review
 
+        holder.date.text = dateString
     }
 
     override fun getItemCount(): Int {

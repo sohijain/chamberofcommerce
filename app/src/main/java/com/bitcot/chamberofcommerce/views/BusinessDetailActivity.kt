@@ -37,6 +37,7 @@ import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
@@ -199,19 +200,32 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             }
         }
 
-        binding.likeIV.setOnClickListener {
-            val obj = JSONObject()
-            val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-            if (binding.likeIV.isChecked) {
-                obj.put("is_favorite", 1)
-            } else {
-                obj.put("is_favorite", 0)
+        if (SharedPrefManager.getInstance(this)
+                .getBooleanPreference(Constants.IS_LOGIN)) {
+            binding.likeIV.setOnClickListener {
+                val obj = JSONObject()
+                val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                if (binding.likeIV.isChecked) {
+                    obj.put("is_favorite", 1)
+                } else {
+                    obj.put("is_favorite", 0)
+                }
+                obj.put("user_id", userId)
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                viewmodel.isFavourite(_id, gsonObject)
             }
-            obj.put("user_id", userId)
-            val gsonParser = JsonParser()
-            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewmodel.isFavourite(_id, gsonObject)
+        } else {
+            // If the user is not logged in, prevent them from marking as a favorite
+
+            binding.likeIV.setOnClickListener {
+                binding.likeIV.isChecked = false
+                binding.likeIV.isClickable = false
+                // Show a message indicating that the user needs to log in
+                Toast.makeText(this, "You have to log in first to add to favorites", Toast.LENGTH_SHORT).show()
+            }
         }
+
 
     }
     private fun showPopup(context: Context) {
