@@ -96,4 +96,23 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <Button
+        android:id="@+id/btnStripeDone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margin_30x"
+        android:layout_marginTop="@dimen/margin_10x"
+        android:layout_marginEnd="@dimen/margin_30x"
+        android:layout_marginBottom="@dimen/margin_20x"
+        android:fontFamily="@font/outfit"
+        android:padding="@dimen/padding_10x"
+        android:text="@string/done"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/size_15"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_input_widget" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
