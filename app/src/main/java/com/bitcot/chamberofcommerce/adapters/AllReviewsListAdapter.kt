@@ -30,7 +30,7 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val formatter = SimpleDateFormat("dd/MM/yyyy")
+        val formatter = SimpleDateFormat("MM/dd/yyyy")
         val dateString: String = formatter.format(
             Date((reviewLists[0].created_at?._seconds?.times(1000L))?.toLong() ?: 0L)
         )
