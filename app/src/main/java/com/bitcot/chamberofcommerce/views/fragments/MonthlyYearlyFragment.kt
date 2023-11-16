@@ -28,12 +28,17 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
     private var mCtx: Context? = null
 
     private var planId : String ?= ""
+    lateinit var paymentSheet : PaymentSheet
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
         try {
             mCtx = context
-            initViews()
+//            initViews()
+            paymentSheet = PaymentSheet(this
+            ) { paymentSheetResult ->
+                Log.d(TAG, "StripePayment ::: onPaymentSheetResult: ${paymentSheetResult.toString()}")
+            }
         } catch (e: Exception) {
             e.printStackTrace()
         }
@@ -68,7 +73,7 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpLoader(viewModel)
-        //initViews()
+        initViews()
     }
 
     fun initViews() {
@@ -113,11 +118,9 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
                 })
             }*/
+        }
 
-            val paymentSheet = PaymentSheet(this
-            ) { paymentSheetResult ->
-                Log.d(TAG, "StripePayment ::: onPaymentSheetResult: ${paymentSheetResult.toString()}")
-            }
+        binding.btnStripeDone.setOnClickListener {
             paymentSheet.presentWithPaymentIntent(getString(R.string.stripe_key))
         }
     }
