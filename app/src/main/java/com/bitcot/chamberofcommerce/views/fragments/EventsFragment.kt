@@ -119,7 +119,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         arrEventList?.clear()
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100, offset,
-                            1,"","",""
+                            1,"","","",""
                         )
                         adapter?.updatePublic(businessMarketingList)
                     } else if (position != 0) {
@@ -131,7 +131,7 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
                         businessMarketingListViewModel.getBusinessMarketingList(
                             100, offset,
                             1,
-                            selectedItemId,"",""
+                            selectedItemId,"","",""
                         )
                         isLoading = true
                     } else {
@@ -262,16 +262,19 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
         arrEventList?.clear()
         adapter?.updatePublic(businessMarketingList)
         if (selectedItemId == null) {
-            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1,"","","")
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1,"","","","")
         } else {
-            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, selectedItemId,"","")
+            businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, selectedItemId,"","","")
         }
         isLoading = true
-        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, "", "", "")
+        businessMarketingListViewModel.getBusinessMarketingList(100, offset, 1, "","", "", "")
         // Other logic to refresh data
     }
 
-
+    private fun getCurrentDateString(): String {
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        return dateFormat.format(Date())
+    }
     fun showSelectEndDateDialog(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_calendar, null)
@@ -288,22 +291,32 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
 
         btnSaveUpdate.setOnClickListener {
             businessMarketingList.clear()
+            arrEventList?.clear()
             Log.d(TAG, "showPopup: selectEndDate :: ${selectEndDate.text.toString().trim()}")
-            adapter?.updatePublic(businessMarketingList)
-            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,
-                selectedItemId,selectEndDate.text.toString().trim(),"daterange")
-            alertDialog.dismiss()
+
+            // Log the size of the list before filtering
+            Log.d(TAG, "Total items before filtering: ${arrEventList?.size}")
+            val startDate = getCurrentDateString() // Current date as the start date
+            val endDate = selectEndDate.text.toString().trim()
+                adapter?.updatePublic(businessMarketingList)
+                businessMarketingListViewModel.getBusinessMarketingList(
+                    100, offset, 1,
+                    selectedItemId, startDate, endDate, "daterange"
+                )
+                alertDialog.dismiss()
         }
+
         btnReset.setOnClickListener {
             businessMarketingList.clear()
             adapter?.updatePublic(businessMarketingList)
-            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,"","","")
+            businessMarketingListViewModel.getBusinessMarketingList(100,offset, 1,"","","","")
             alertDialog.dismiss()
         }
         alertDialog.show()
     }
 
     private fun showDatePickerDialog(selectEndDate: TextView) {
+        val currentDate = Calendar.getInstance()
         val dateSetListener =
             DatePickerDialog.OnDateSetListener { _: DatePicker, year: Int, monthOfYear: Int, dayOfMonth: Int ->
                 calendar.set(Calendar.YEAR, year)
@@ -320,8 +333,13 @@ class EventsFragment(private val onItemClick: onItemClickListener) :
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
         )
+
+        // Set the minimum date to the current date
+        datePickerDialog.datePicker.minDate = currentDate.timeInMillis
+
         datePickerDialog.show()
     }
+
     private fun showEventDetailDialog(context: Context){
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)

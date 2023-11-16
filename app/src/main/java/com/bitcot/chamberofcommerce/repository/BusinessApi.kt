@@ -18,6 +18,9 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
 import retrofit2.http.Query
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 interface BusinessApi {
 
@@ -59,6 +62,7 @@ interface BusinessApi {
         @Query("offset") offset: String,
         @Query("event_type") eventType: Int,
         @Query("filter_by_category") filter_by_category: String? = null,
+        @Query("filter_by_start_date")filter_by_start_date: String? = null,
         @Query("filter_by_end_date")filter_by_end_date: String?,
         @Query("filter_by_date_status")filterByDateStatus: String?): Response<BusinessMarketingListApiResponse>
 
