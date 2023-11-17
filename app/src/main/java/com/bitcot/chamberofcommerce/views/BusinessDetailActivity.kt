@@ -200,9 +200,10 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             }
         }
 
-        if (SharedPrefManager.getInstance(this)
-                .getBooleanPreference(Constants.IS_LOGIN)) {
+
             binding.likeIV.setOnClickListener {
+                if (SharedPrefManager.getInstance(this)
+                        .getBooleanPreference(Constants.IS_LOGIN)) {
                 val obj = JSONObject()
                 val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
                 if (binding.likeIV.isChecked) {
@@ -214,20 +215,38 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
                 val gsonParser = JsonParser()
                 val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
                 viewmodel.isFavourite(_id, gsonObject)
-            }
-        } else {
-            // If the user is not logged in, prevent them from marking as a favorite
+            }else {
+                    binding.likeIV.isChecked = false
+                    // If the user is not logged in, prevent them from marking as a favorite
+                        showOfferDialog(this)
 
-            binding.likeIV.setOnClickListener {
-                binding.likeIV.isChecked = false
-                binding.likeIV.isClickable = false
-                // Show a message indicating that the user needs to log in
-                Toast.makeText(this, "You have to log in first to add to favorites", Toast.LENGTH_SHORT).show()
-            }
+        }
         }
 
 
     }
+
+    private fun showOfferDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)
+        val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val textdesc = popupView.findViewById<TextView>(R.id.txt_loginDetail)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
+
+        textdesc.text = "You Have to login first to add favourite"
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(this, SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
+    }
+
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)

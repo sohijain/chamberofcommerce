@@ -23,7 +23,7 @@ android {
         minSdkVersion 26
         targetSdkVersion 33
         versionCode 1
-        versionName "1.14"
+        versionName "1.15"
         archivesBaseName = "$applicationId-v($versionName)"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

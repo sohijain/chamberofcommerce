@@ -91,20 +91,25 @@ class RateReviewActivity : MyAppCompatActivity() {
         val ratingValue = binding.ratingBar.rating.toInt()
 
         if (ratingValue in 1..5) {
-            val obj = JSONObject()
-            obj.put("user_id", userId)
-            obj.put("ratings", ratingValue)
-            obj.put("review", binding.edtDescription.text.toString())
+            // Check if the rating is a whole number
+            if (ratingValue.toFloat() == binding.ratingBar.rating) {
+                val obj = JSONObject()
+                obj.put("user_id", userId)
+                obj.put("ratings", ratingValue)
+                obj.put("review", binding.edtDescription.text.toString())
 
-            val gsonParser = JsonParser()
-            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
 
-            rateReviewViewModel.rating(_id, gsonObject)
+                rateReviewViewModel.rating(_id, gsonObject)
+            } else {
+                Log.d("RatingDebug", "Partial ratings are not allowed.")
+            }
         } else {
             Log.d("RatingDebug", "Invalid rating value: $ratingValue")
-
         }
     }
+
 
     fun setUpDetals(obj: BusinessDetailData) {
 
