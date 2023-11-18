@@ -1,28 +1,15 @@
 package com.bitcot.chamberofcommerce.views
 
-import android.app.Application
 import android.content.pm.PackageManager
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.aquaspy.crophesy.helpers.degates.viewBinding
-import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.ViewPagerAdapter
-import com.bitcot.chamberofcommerce.databinding.ActivityEditProfileBinding
 import com.bitcot.chamberofcommerce.databinding.ActivityMemberBenefitsBinding
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.google.android.material.tabs.TabLayout
-import com.stripe.stripeterminal.Terminal
-import com.stripe.stripeterminal.TerminalApplicationDelegate
-import com.stripe.stripeterminal.external.callable.ConnectionTokenCallback
-import com.stripe.stripeterminal.external.callable.ConnectionTokenProvider
-import com.stripe.stripeterminal.external.callable.TerminalListener
-import com.stripe.stripeterminal.external.models.ConnectionTokenException
-import com.stripe.stripeterminal.external.models.Reader
-import com.stripe.stripeterminal.log.LogLevel
 
 class MemberBenefitsActivity : MyAppCompatActivity() {
 

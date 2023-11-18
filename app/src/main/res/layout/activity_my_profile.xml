@@ -9,13 +9,13 @@
     <include
         android:id="@+id/header"
         layout="@layout/side_header"/>
-
+<!--android:layout_marginTop="@dimen/margin_50x"-->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/margin_25x"
         android:backgroundTint="@color/transparent_white"
-        android:layout_marginTop="@dimen/margin_50x"
+
         android:layout_marginEnd="@dimen/margin_25x"
         app:cardElevation="4dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -124,14 +124,14 @@
 
             </androidx.appcompat.widget.AppCompatButton>
 
+            <!--android:layout_marginTop="@dimen/margin_30x"
+                android:layout_marginBottom="@dimen/margin_20x"
+                android:paddingBottom="@dimen/margin_20x"-->
             <TextView
                 android:id="@+id/cancel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_30x"
-                android:layout_marginBottom="@dimen/margin_20x"
                 android:gravity="center"
-                android:paddingBottom="@dimen/margin_20x"
                 android:text="@string/cancel"
                 android:textColor="@color/purple"
                 android:textSize="16sp"
@@ -142,9 +142,36 @@
 
             </TextView>
 
+            <com.stripe.android.view.CardInputWidget
+                android:id="@+id/card_input_widget"
+                android:layout_width="match_parent"
+                android:layout_margin="@dimen/margin_20x"
+                app:layout_constraintTop_toBottomOf="@+id/cancel"
+                android:layout_height="wrap_content"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <Button
+                android:id="@+id/btnStripeDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_30x"
+                android:layout_marginTop="@dimen/margin_10x"
+                android:layout_marginEnd="@dimen/margin_30x"
+                android:layout_marginBottom="@dimen/margin_20x"
+                android:fontFamily="@font/outfit"
+                android:padding="@dimen/padding_10x"
+                android:text="@string/done"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/size_15"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/card_input_widget" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-
     </androidx.cardview.widget.CardView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

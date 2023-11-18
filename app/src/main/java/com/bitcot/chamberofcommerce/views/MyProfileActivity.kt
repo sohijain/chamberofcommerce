@@ -3,6 +3,7 @@ package com.bitcot.chamberofcommerce.views
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
@@ -17,13 +18,15 @@ import com.bitcot.chamberofcommerce.viewmodel.GetUserViewModel
 import com.bitcot.chamberofcommerce.views.base.MyAppCompatActivity
 import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import com.stripe.android.Stripe
+import com.stripe.android.paymentsheet.PaymentSheet
 
 class MyProfileActivity : MyAppCompatActivity() {
 
     val binding by viewBinding(ActivityMyProfileBinding::inflate)
 
     val viewModel: GetUserViewModel by lazy {
-        ViewModelProvider(this).get(GetUserViewModel::class.java)
+        ViewModelProvider(this)[GetUserViewModel::class.java]
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,12 +38,28 @@ class MyProfileActivity : MyAppCompatActivity() {
             viewModel.getUser(UserId)
         }
         initViews()
+        stripeIntegration()
+    }
+
+    private fun stripeIntegration(){
+        val paymentSheet = PaymentSheet(this
+        ) { paymentSheetResult ->
+            Log.d(TAG, "StripePayment ::: onPaymentSheetResult: ${paymentSheetResult.toString()}")
+        }
+
+        val stripe = Stripe(this@MyProfileActivity, getString(R.string.stripe_key))
+        val cardParams = binding.cardInputWidget.cardParams
+        Log.d(TAG, "StripePayment : card:: initViews: ${cardParams.toString()}")
+
+        binding.btnStripeDone.setOnClickListener {
+            paymentSheet.presentWithPaymentIntent(getString(R.string.stripe_key))
+        }
     }
 
     override fun initObservers() {
-        viewModel.getUserLiveData.observe(this, {
-            setUpDetals(it)
-        })
+        viewModel.getUserLiveData.observe(this) {
+            setUpDetails(it)
+        }
     }
 
     override fun onErrorCalled(it: String?) {
@@ -49,7 +68,7 @@ class MyProfileActivity : MyAppCompatActivity() {
 
     fun initViews() {
 
-        binding.header.tvTitle.text = "My Profile"
+        binding.header.tvTitle.text = getString(R.string.my_profile)
 
         binding.btnEditprofile.setOnClickListener {
             val intent = Intent(this@MyProfileActivity, EditProfileActivity::class.java)
@@ -63,7 +82,8 @@ class MyProfileActivity : MyAppCompatActivity() {
         binding.edtFirstname.isEnabled = false
         binding.edtLastname.isEnabled = false
     }
-    fun setUpDetals(obj: GetUserData){
+
+    fun setUpDetails(obj: GetUserData){
         if (obj.first_name != null && obj.first_name != "") {
             binding.edtFirstname.setText(obj.first_name)
         }
