@@ -1,15 +1,6 @@
 package com.bitcot.chamberofcommerce.repository
 
-import com.bitcot.chamberofcommerce.models.BusinessDetailsApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessInterestedApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
-import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
-import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
-import com.bitcot.chamberofcommerce.models.MemberBenefitsListApiResponse
-import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
+import com.bitcot.chamberofcommerce.models.*
 import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
@@ -95,6 +86,12 @@ interface BusinessApi {
 
     @POST("user/stripe/create-payment-plan")
     suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<MemberBenefitsListApiResponse>
+
+    @POST("user/stripe/add-card-and-create-payment-method")
+    suspend fun saveCard(@Body gsonObject: JsonObject): Response<AddCardApiResponse>
+
+    @GET("user/stripe/payment-method?limit=10&offset=0")
+    suspend fun getPaymentMethod(@Body gsonObject: JsonObject): Response<PaymentMethodApiResponse>
 
 
 }

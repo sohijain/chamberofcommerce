@@ -411,7 +411,7 @@
     <string name="loginOfferDetail">You Have to login first to see Offer details</string>
     <string name="loginFavList">You Have to login first to see your Favorites</string>
     <string name="login">Login</string>
-
+    <string name="no_saved_card_founds">No Saved Card founds</string>
 
 
 </resources>

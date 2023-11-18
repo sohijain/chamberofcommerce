@@ -160,6 +160,13 @@ class RetrofitManager(context: Context) : ContextWrapper(context) {
                 ).registerTypeAdapter(
                     CreatePaymentPlanApiResponse::class.java,
                     CreatePaymentPlanApiResponse.CreatePaymentPlanApiResponseDeserializer()
+                ).registerTypeAdapter(
+                    AddCardApiResponse::class.java,
+                    AddCardApiResponse.AddCardApiDeserializer()
+                )
+                .registerTypeAdapter(
+                    PaymentMethodApiResponse::class.java,
+                    PaymentMethodApiResponse.PaymentMethodApiDeserializer()
                 )
 
                 .create()
