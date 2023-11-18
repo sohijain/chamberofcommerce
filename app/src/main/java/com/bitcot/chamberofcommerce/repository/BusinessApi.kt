@@ -85,7 +85,7 @@ interface BusinessApi {
     suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
 
     @POST("user/stripe/create-payment-plan")
-    suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<MemberBenefitsListApiResponse>
+    suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<CreatePaymentPlanApiResponse>
 
     @POST("user/stripe/add-card-and-create-payment-method")
     suspend fun saveCard(@Body gsonObject: JsonObject): Response<AddCardApiResponse>

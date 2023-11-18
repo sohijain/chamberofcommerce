@@ -21,8 +21,8 @@ class PaymentMethodApiResponse : BaseApiResponse() {
             val paymentPlanApiResponse = PaymentMethodApiResponse()
             val jsonObject = json?.asJsonObject
             if (jsonObject?.has("body") == true) {
-                if (jsonObject.get("body").asString!=null){
-                    val paymentMethod = jsonObject.get("body").asString
+                if (jsonObject.get("body").isJsonObject){
+                    val paymentMethod = jsonObject.get("body").asJsonObject
                     val gson = Gson()
                     paymentPlanApiResponse.paymentMethodData = gson.fromJson(paymentMethod, PaymentMethodData::class.java)
                 }
