@@ -16,35 +16,35 @@ import java.util.Locale
 interface BusinessApi {
 
     @POST("business")
-    suspend fun createnewBusiness(@Body gsonObject: JsonObject) : Response<CreateNewBusinessApiResponse>
+    suspend fun createnewBusiness(@Body gsonObject: JsonObject): Response<CreateNewBusinessApiResponse>
 
     @GET("businessType?limit=100")
-    suspend fun getBusinessTypeList() : Response<BusinessTypeListApiResponse>
+    suspend fun getBusinessTypeList(): Response<BusinessTypeListApiResponse>
 
     @GET("business?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun getBusinessListing(
-        @Query("filter_sort_by_name")filter_sort_by_name : String,
-        @Query("filter_by_categories")filter_by_categories : String,
-        @Query("is_favorite")is_fav : String,
-        @Query("offset") offset : Int,
-        @Query("limit") limit : Int
+        @Query("filter_sort_by_name") filter_sort_by_name: String,
+        @Query("filter_by_categories") filter_by_categories: String,
+        @Query("is_favorite") is_fav: String,
+        @Query("offset") offset: Int,
+        @Query("limit") limit: Int
     ): Response<BusinessListApiResponse>
 
     @GET("business?limit=10&offset=0")
     suspend fun searchfavbusiness(
-        @Query("is_favorite")is_fav : String,
-        @Query("filter_by_search_text")filter_by_search_text : String,
+        @Query("is_favorite") is_fav: String,
+        @Query("filter_by_search_text") filter_by_search_text: String,
     ): Response<BusinessListApiResponse>
 
 
     @GET("business?limit=10&offset=0")
     suspend fun searchbusiness(
-        @Query("filter_by_search_text")filter_by_search_text : String,
+        @Query("filter_by_search_text") filter_by_search_text: String,
     ): Response<BusinessListApiResponse>
 
     @GET("business?limit=20&offset=0&portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
     suspend fun featuredbusiness(
-        @Query("is_featured")is_featured : String,
+        @Query("is_featured") is_featured: String,
     ): Response<BusinessListApiResponse>
 
     @GET("business-marketing")
@@ -53,33 +53,55 @@ interface BusinessApi {
         @Query("offset") offset: String,
         @Query("event_type") eventType: Int,
         @Query("filter_by_category") filter_by_category: String? = null,
-        @Query("filter_by_start_date")filter_by_start_date: String? = null,
-        @Query("filter_by_end_date")filter_by_end_date: String?,
-        @Query("filter_by_date_status")filterByDateStatus: String?): Response<BusinessMarketingListApiResponse>
+        @Query("filter_by_start_date") filter_by_start_date: String? = null,
+        @Query("filter_by_end_date") filter_by_end_date: String?,
+        @Query("filter_by_date_status") filterByDateStatus: String?
+    ): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
-    suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
+    suspend fun getofferfeaturedListApi(
+        @Query("limit") limit: Int,
+        @Query("is_featured") isFeatured: Int,
+        @Query("event_type") eventType: Int,
+        @Query("filter_by_category") filter_by_category: String? = null,
+    ): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing?limit=1000&offset=0")
-    suspend fun searchoffer(@Query("event_type") eventType : Int,@Query("filter_by_search_text") seachText : String): Response<BusinessMarketingListApiResponse>
+    suspend fun searchoffer(
+        @Query("event_type") eventType: Int,
+        @Query("filter_by_search_text") seachText: String
+    ): Response<BusinessMarketingListApiResponse>
 
     /** For both Events & Offers */
     @POST("business-marketing")
     suspend fun createBusinessMarketingApi(@Body jsonObject: JsonObject): Response<CreateNewBusinessMarketingApiResponse>
+
     @PUT("business/{business_id}/review")
-    suspend fun getRating(@Path("business_id") businessId: String,@Body gsonObject: JsonObject): Response<RateReviewApiResponse>
+    suspend fun getRating(
+        @Path("business_id") businessId: String,
+        @Body gsonObject: JsonObject
+    ): Response<RateReviewApiResponse>
 
     @GET("business/{id}?portfolio=1&category=1&operating_hour=1&reviews=1&social_media=1")
-    suspend fun getBusinessDetails(@Path("id")id: String) : Response<BusinessDetailsApiResponse>
+    suspend fun getBusinessDetails(@Path("id") id: String): Response<BusinessDetailsApiResponse>
 
     @PUT("business/{business_id}/favorite")
-    suspend fun addRemoveFavorite(@Path("business_id") businessId : String, @Body gsonObject: JsonObject) : Response<BusinessFavouriteApiResponse>
+    suspend fun addRemoveFavorite(
+        @Path("business_id") businessId: String,
+        @Body gsonObject: JsonObject
+    ): Response<BusinessFavouriteApiResponse>
 
     @PUT("business/{id}")
-    suspend fun editbusiness(@Path("id") id : String, @Body gsonObject: JsonObject) : Response<CreateNewBusinessApiResponse>
+    suspend fun editbusiness(
+        @Path("id") id: String,
+        @Body gsonObject: JsonObject
+    ): Response<CreateNewBusinessApiResponse>
 
     @PUT("business-marketing/{id}/interested")
-    suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
+    suspend fun addinterested(
+        @Path("id") id: String,
+        @Body gsonObject: JsonObject
+    ): Response<BusinessInterestedApiResponse>
 
     @GET("membership/benefits-plan?limit=1000")
     suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
@@ -92,6 +114,9 @@ interface BusinessApi {
 
     @GET("user/stripe/payment-method?limit=10&offset=0")
     suspend fun getPaymentMethod(@Body gsonObject: JsonObject): Response<PaymentMethodApiResponse>
+
+    @POST("user/stripe/payment-method")
+    suspend fun addPaymentMethod(@Body gsonObject: JsonObject): Response<BaseApiResponse>
 
 
 }
