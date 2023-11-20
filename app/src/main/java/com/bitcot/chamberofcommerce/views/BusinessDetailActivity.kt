@@ -37,6 +37,7 @@ import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.constants.KBConstants
 import com.bitcot.chamberofcommerce.constants.Utils
 import com.bitcot.chamberofcommerce.databinding.ActivityBusinessDetailBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.BusinessDetailData
 import com.bitcot.chamberofcommerce.models.gson.Portfolio
 import com.bitcot.chamberofcommerce.viewmodel.BusinessFavViewModel
@@ -107,9 +108,16 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             setUpDetals(it)
 
         }
-        viewmodel.businessFavLiveData.observe(this, {
-
+        viewmodel.businessFavLiveData.observe(this, { favorite ->
+            val isFavorite = favorite.isFavorite
+            val toastMessage = if (isFavorite == 1) {
+                "Add to favourite successfully"
+            } else {
+                "Remove from favourite successfully"
+            }
+            Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
         })
+
     }
 
     override fun onErrorCalled(it: String?) {
@@ -164,6 +172,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
         binding.workingdayslRV.layoutManager =
             LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         viewModel.getBusinessdetail(_id)
+
         binding.scanIV.setOnClickListener {
             showPopup(this)
         }
@@ -191,21 +200,53 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
             }
         }
 
-        binding.likeIV.setOnClickListener {
-            val obj = JSONObject()
-            val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
-            if (binding.likeIV.isChecked) {
-                obj.put("is_favorite", 1)
-            } else {
-                obj.put("is_favorite", 0)
-            }
-            obj.put("user_id", userId)
-            val gsonParser = JsonParser()
-            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewmodel.isFavourite(_id, gsonObject)
+
+            binding.likeIV.setOnClickListener {
+                if (SharedPrefManager.getInstance(this)
+                        .getBooleanPreference(Constants.IS_LOGIN)) {
+                val obj = JSONObject()
+                val userId = sharedPrefManager.getPreference(KBConstants.USER_ID)
+                if (binding.likeIV.isChecked) {
+                    obj.put("is_favorite", 1)
+                } else {
+                    obj.put("is_favorite", 0)
+                }
+                obj.put("user_id", userId)
+                val gsonParser = JsonParser()
+                val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
+                viewmodel.isFavourite(_id, gsonObject)
+            }else {
+                    binding.likeIV.isChecked = false
+                    // If the user is not logged in, prevent them from marking as a favorite
+                        showOfferDialog(this)
+
+        }
         }
 
+
     }
+
+    private fun showOfferDialog(context: Context){
+        val inflater = LayoutInflater.from(context)
+        val popupView: View = inflater.inflate(R.layout.dilog_showeventdetail, null)
+        val alertDialogBuilder = androidx.appcompat.app.AlertDialog.Builder(context)
+        alertDialogBuilder.setView(popupView)
+        val textdesc = popupView.findViewById<TextView>(R.id.txt_loginDetail)
+        val btnCancel = popupView.findViewById<Button>(R.id.btn_cancel)
+        val btnLogin = popupView.findViewById<Button>(R.id.btn_login)
+        val alertDialog = alertDialogBuilder.create()
+
+        textdesc.text = "You Have to login first to add favourite"
+        btnCancel.setOnClickListener {
+            alertDialog.dismiss()
+        }
+        btnLogin.setOnClickListener {
+            val intent = Intent(this, SignInActivity::class.java)
+            startActivity(intent)
+        }
+        alertDialog.show()
+    }
+
     private fun showPopup(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)

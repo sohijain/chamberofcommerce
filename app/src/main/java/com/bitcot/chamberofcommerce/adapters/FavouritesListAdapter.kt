@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.AdapterView.OnItemClickListener
+import android.widget.Filter
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
@@ -26,6 +27,7 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
     var onCall: ((Int, String) -> Unit)? = null
     var onImage: ((Int, String, String) -> Unit)? = null
     var onFav: ((Int, String) -> Unit)? = null
+    val Listing: List<Listing> = arrayListOf()
 
     override fun onCreateViewHolder(
         parent: ViewGroup, viewType: Int
@@ -37,6 +39,8 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
 
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+
+        val totalFavorites = businessList[position].totalFavorites ?: 0
 
         holder.name.text = "${businessList[position].name}"
 
@@ -61,13 +65,59 @@ class FavouritesListAdapter(var context: Context, var businessList: ArrayList<Li
             holder.open.setBackgroundResource(R.drawable.boxredbored) // Replace with your drawable resource
         }
 
-        holder.totalfav.text = "You liked this business"
+        if (totalFavorites > 1) {
+            // If there are others who liked the business
+            holder.totalfav.text = "You and ${totalFavorites - 1} others liked this business"
+        } else {
+            // If you are the only one who liked the business
+            holder.totalfav.text = "You liked this business"
+        }
         holder.ivFav.setBackgroundResource(R.drawable.baseline_detail_two_favorite_24)
 
 
     }
     override fun getItemCount(): Int {
         return businessList.size
+    }
+
+    var searchFilterList: List<Listing> = Listing
+
+    fun getFilter(): Filter {
+        return object : Filter() {
+            override fun performFiltering(constraint: CharSequence?): FilterResults {
+                val charSearch = constraint.toString()
+                if (charSearch.isEmpty()) {
+                    searchFilterList = Listing as ArrayList<Listing>
+                } else {
+                    val resultList = ArrayList<Listing>()
+                    for (row in Listing) {
+                        val condition1 = row.name?.toLowerCase()
+                            ?.contains(
+                                constraint.toString()
+                                    .toLowerCase()
+                            )
+                        val condition2 = row.name?.toLowerCase()
+                            ?.contains(constraint.toString().toLowerCase())
+
+
+                        if (condition1!! || condition2!!) {
+                            resultList.add(row)
+                        }
+                    }
+                    searchFilterList = resultList
+                }
+                val filterResults = FilterResults()
+                filterResults.values = searchFilterList
+                return filterResults
+
+            }
+
+            override fun publishResults(constraint: CharSequence?, results: FilterResults?) {
+                searchFilterList = results?.values as ArrayList<Listing>
+                notifyDataSetChanged()
+
+            }
+        }
     }
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

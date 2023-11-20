@@ -66,7 +66,8 @@ data class Review (
     @SerializedName("active"         ) var active       : Int?    = null,
     @SerializedName("review_user_id" ) var reviewUserId : String? = null,
     @SerializedName("review"         ) var review       : String? = null,
-    @SerializedName("business_id"    ) var businessId   : String? = null
+    @SerializedName("business_id"    ) var businessId   : String? = null,
+    @SerializedName("created_at"     ) var created_at   : CreatedAt? = null
 
 ):Parcelable
 data class Listing (

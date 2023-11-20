@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".views.CheckOutActivity">
+
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/header_app">
+
+    </include>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/padding_16x"
+        app:layout_constraintTop_toBottomOf="@id/header">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSavedCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="parent">
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+        <TextView
+            android:id="@+id/tvNoDetail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:text="@string/no_saved_card_founds"
+            android:textColor="@color/black"
+            android:fontFamily="@font/outfit"
+            android:gravity="center">
+        </TextView>
+
+        <RelativeLayout
+            app:layout_constraintTop_toBottomOf="@id/tvNoDetail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            >
+
+            <EditText
+                android:id="@+id/etCardNumber"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Card Number"
+                android:inputType="number"
+                android:maxLength="16"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/outfit"/>
+
+
+            <LinearLayout
+                android:id="@+id/llCvv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_below="@id/etCardNumber">
+
+                <EditText
+                    android:id="@+id/etExpiryDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="Expiry Date"
+                    android:inputType="number"
+                    android:maxLength="5"
+                    android:layout_marginRight="8dp"
+                    android:fontFamily="@font/outfit"/>
+
+                <EditText
+                    android:id="@+id/etCVV"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="CVV"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:fontFamily="@font/outfit"/>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnAddCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Card And Pay"
+                android:layout_below="@id/llCvv"
+                android:layout_marginTop="16dp"/>
+
+        </RelativeLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

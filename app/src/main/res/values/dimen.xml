@@ -23,6 +23,7 @@
     <dimen name="padding_40x">40dp</dimen>
     <dimen name="padding_50x">50dp</dimen>
     <dimen name="padding_60x">60dp</dimen>
+    <dimen name="padding_90x">90dp</dimen>
 
     <!-- margin -->
     <dimen name="margin_1x">1dp</dimen>

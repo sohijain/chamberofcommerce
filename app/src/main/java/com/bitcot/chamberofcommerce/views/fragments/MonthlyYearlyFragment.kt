@@ -1,6 +1,7 @@
 package com.bitcot.chamberofcommerce.views.fragments
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -12,6 +13,7 @@ import com.bitcot.chamberofcommerce.adapters.MemberBenefitsAdapter
 import com.bitcot.chamberofcommerce.databinding.FragmentMonthlyYearlyBinding
 import com.bitcot.chamberofcommerce.models.gson.PlanPointsDataList
 import com.bitcot.chamberofcommerce.viewmodel.MemberBenefitsViewModel
+import com.bitcot.chamberofcommerce.views.CheckOutActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.stripe.android.ExperimentalPaymentSheetDecouplingApi
 import com.stripe.android.Stripe
@@ -118,6 +120,7 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
 
                 })
             }*/
+            startActivity(Intent(activity, CheckOutActivity::class.java))
         }
 
         binding.btnStripeDone.setOnClickListener {

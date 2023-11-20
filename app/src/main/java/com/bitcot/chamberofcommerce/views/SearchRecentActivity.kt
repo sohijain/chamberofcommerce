@@ -140,7 +140,6 @@ class SearchRecentActivity : MyAppCompatActivity() {
             }
         })
         binding.searchicon.setOnClickListener {
-            // Get the current query text from the SearchView and perform the search action
             val query = binding.searchView.query.toString()
             businessListingViewModel.viewsearch(query)
             binding.recentSearchTV.visibility = View.VISIBLE
@@ -265,13 +264,12 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.header.ivFav.setOnClickListener {
             if (this.let {
                     SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
-                }) {
+                })
+            {
                 val intent = Intent(this, FavouritesListActivity::class.java)
                 startActivity(intent)
             } else {
                 showFavouriteListDialog(this)
-                val intent = Intent(this, SignInActivity::class.java)
-                startActivity(intent)
             }
         }
 
@@ -428,7 +426,4 @@ class SearchRecentActivity : MyAppCompatActivity() {
         }
         alertDialog.show()
     }
-
-
-
 }

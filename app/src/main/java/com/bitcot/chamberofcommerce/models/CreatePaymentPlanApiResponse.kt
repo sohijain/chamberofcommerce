@@ -1,7 +1,11 @@
 package com.bitcot.chamberofcommerce.models
 
 import com.bitcot.chamberofcommerce.helpers.JsonUtils
+import com.bitcot.chamberofcommerce.models.gson.CreateNewBusinessData
+import com.bitcot.chamberofcommerce.models.gson.CreatePaymentPlanData
 import com.bitcot.chamberofcommerce.models.gson.MemberBenefitsDataList
+import com.bitcot.chamberofcommerce.models.gson.PaymentMethodData
+import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
@@ -9,6 +13,7 @@ import java.lang.reflect.Type
 
 class CreatePaymentPlanApiResponse : BaseApiResponse() {
     var total: Int? = null
+    var createPaymentPlanData : CreatePaymentPlanData?= null
 
     class CreatePaymentPlanApiResponseDeserializer :
         JsonDeserializer<CreatePaymentPlanApiResponse> {
@@ -18,50 +23,41 @@ class CreatePaymentPlanApiResponse : BaseApiResponse() {
             context: JsonDeserializationContext?
         ): CreatePaymentPlanApiResponse? {
 
-            val memberbenefitsListApi = CreatePaymentPlanApiResponse()
+            val createPaymentPlanApiResponse = CreatePaymentPlanApiResponse()
             val jsonObject = json!!.asJsonObject
             if (jsonObject.has("status")) {
-                memberbenefitsListApi.status = jsonObject.get("status").asBoolean
-                if (memberbenefitsListApi.status == true) {
+                createPaymentPlanApiResponse.status = jsonObject.get("status").asBoolean
+                if (createPaymentPlanApiResponse.status == true) {
                     if (jsonObject.has("body") && jsonObject.get("body").isJsonObject) {
                         val bodyObject = jsonObject.getAsJsonObject("body")
-                        if (bodyObject.has("listing") && bodyObject.get("listing").isJsonArray) {
-                            val obj = bodyObject.get("listing").asJsonArray
-                            for (i in obj) {
-                                val memberbenefitsList: MemberBenefitsDataList =
-                                    JsonUtils.parseJson<MemberBenefitsDataList>(i.toString())
-                                //memberbenefitsListApi.memberbenefitsList.add(memberbenefitsList)
-                            }
+                        createPaymentPlanApiResponse.createPaymentPlanData =
+                            Gson().fromJson(bodyObject, CreatePaymentPlanData::class.java)
                         }
-                        if (bodyObject.has("total")) {
-                            memberbenefitsListApi.total = bodyObject.get("total").asInt
-                        }
-
                     }
                 }
                 else{
                     if (jsonObject.has("error")) {
-                        memberbenefitsListApi.error = jsonObject.get("error").asString
+                        createPaymentPlanApiResponse.error = jsonObject.get("error").asString
                     }
                     if (jsonObject.has("errorMessages")) {
-                        memberbenefitsListApi.errorMessages = jsonObject.get("errorMessages").asString
+                        createPaymentPlanApiResponse.errorMessages = jsonObject.get("errorMessages").asString
                     }
                     if (jsonObject.has("validationMessages")) {
-                        memberbenefitsListApi.validationMessages = jsonObject.get("validationMessages").asString
+                        createPaymentPlanApiResponse.validationMessages = jsonObject.get("validationMessages").asString
                     }
                 }
-            }
+
 
             if (jsonObject.has("code")) {
-                memberbenefitsListApi.code = jsonObject.get("code").asString
+                createPaymentPlanApiResponse.code = jsonObject.get("code").asString
             }
             if (jsonObject.has("messages")) {
-                memberbenefitsListApi.messages = jsonObject.get("messages").asString
+                createPaymentPlanApiResponse.messages = jsonObject.get("messages").asString
             }
 
 
 
-            return memberbenefitsListApi
+            return createPaymentPlanApiResponse
         }
 
     }

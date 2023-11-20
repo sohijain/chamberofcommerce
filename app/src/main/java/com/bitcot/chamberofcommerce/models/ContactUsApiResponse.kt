@@ -1,6 +1,5 @@
 package com.bitcot.chamberofcommerce.models
 
-import com.bitcot.chamberofcommerce.models.gson.CategoryData
 import com.bitcot.chamberofcommerce.models.gson.ContactUsData
 import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext

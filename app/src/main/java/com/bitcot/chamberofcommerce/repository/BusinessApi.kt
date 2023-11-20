@@ -1,15 +1,6 @@
 package com.bitcot.chamberofcommerce.repository
 
-import com.bitcot.chamberofcommerce.models.BusinessDetailsApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessFavouriteApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessInterestedApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessListApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessMarketingListApiResponse
-import com.bitcot.chamberofcommerce.models.BusinessTypeListApiResponse
-import com.bitcot.chamberofcommerce.models.CreateNewBusinessApiResponse
-import com.bitcot.chamberofcommerce.models.CreateNewBusinessMarketingApiResponse
-import com.bitcot.chamberofcommerce.models.MemberBenefitsListApiResponse
-import com.bitcot.chamberofcommerce.models.RateReviewApiResponse
+import com.bitcot.chamberofcommerce.models.*
 import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
@@ -18,6 +9,9 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.PUT
 import retrofit2.http.Query
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 interface BusinessApi {
 
@@ -37,6 +31,13 @@ interface BusinessApi {
     ): Response<BusinessListApiResponse>
 
     @GET("business?limit=10&offset=0")
+    suspend fun searchfavbusiness(
+        @Query("is_favorite")is_fav : String,
+        @Query("filter_by_search_text")filter_by_search_text : String,
+    ): Response<BusinessListApiResponse>
+
+
+    @GET("business?limit=10&offset=0")
     suspend fun searchbusiness(
         @Query("filter_by_search_text")filter_by_search_text : String,
     ): Response<BusinessListApiResponse>
@@ -52,8 +53,9 @@ interface BusinessApi {
         @Query("offset") offset: String,
         @Query("event_type") eventType: Int,
         @Query("filter_by_category") filter_by_category: String? = null,
+        @Query("filter_by_start_date")filter_by_start_date: String? = null,
         @Query("filter_by_end_date")filter_by_end_date: String?,
-        @Query("filter_by_end_date")filterByDateStatus: String?): Response<BusinessMarketingListApiResponse>
+        @Query("filter_by_date_status")filterByDateStatus: String?): Response<BusinessMarketingListApiResponse>
 
     @GET("business-marketing")
     suspend fun getofferfeaturedListApi(@Query("limit") limit : Int,@Query("is_featured") isFeatured : Int,@Query("event_type") eventType : Int,@Query("filter_by_category") filter_by_category : String?=null,): Response<BusinessMarketingListApiResponse>
@@ -83,7 +85,13 @@ interface BusinessApi {
     suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
 
     @POST("user/stripe/create-payment-plan")
-    suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<MemberBenefitsListApiResponse>
+    suspend fun createPaymentPlan(@Body gsonObject: JsonObject): Response<CreatePaymentPlanApiResponse>
+
+    @POST("user/stripe/add-card-and-create-payment-method")
+    suspend fun saveCard(@Body gsonObject: JsonObject): Response<AddCardApiResponse>
+
+    @GET("user/stripe/payment-method?limit=10&offset=0")
+    suspend fun getPaymentMethodList(@Body gsonObject: JsonObject): Response<PaymentMethodApiResponse>
 
 
 }

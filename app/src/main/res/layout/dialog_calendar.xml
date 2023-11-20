@@ -56,13 +56,13 @@
         <Button
             android:id="@+id/btn_reset"
             style="@style/PrimaryColoredButton"
-            android:layout_width="@dimen/width_150x"
+            android:layout_width="@dimen/width_120x"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/height_20x"
             android:fontFamily="@font/outfit"
             android:text="@string/reset"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txt_selectEndDate"></Button>
+            app:layout_constraintTop_toBottomOf="@id/txt_selectEndDate"/>
 
         <Button
             android:id="@+id/btn_saveUpdate"

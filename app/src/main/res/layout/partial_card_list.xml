@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLay"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/card_numberTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/card_no"
+        android:textSize="15sp"
+        android:textColor="@color/black"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/margin_10x" />
+
+    <CheckBox
+        android:id="@+id/squareimg"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:buttonTint="@color/primary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_numberTV"
+        android:layout_marginStart="@dimen/margin_10x"
+        android:layout_marginTop="@dimen/margin_8x" />
+
+    <TextView
+        android:id="@+id/defaultTV"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/defaults"
+        android:textSize="15sp"
+        app:layout_constraintStart_toEndOf="@+id/squareimg"
+        app:layout_constraintTop_toTopOf="@+id/squareimg"
+        android:layout_marginStart="8dp" />
+
+    <ImageView
+        android:id="@+id/binimg"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="20dp"
+        android:src="@drawable/ic_delete"
+        app:layout_constraintBottom_toBottomOf="@+id/defaultTV"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/card_numberTV" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

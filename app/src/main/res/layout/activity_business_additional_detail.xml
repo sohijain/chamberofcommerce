@@ -368,6 +368,7 @@
                 </TextView>
 
                 <TextView
+                    android:enabled="false"
                     android:id="@+id/timePicker"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -375,13 +376,13 @@
                     android:background="@drawable/edittext"
                     android:drawablePadding="@dimen/size_4"
                     android:fontFamily="@font/outfit"
-                    android:hint="@string/time_"
                     android:paddingStart="@dimen/margin_8x"
                     android:paddingTop="@dimen/margin_8x"
                     android:paddingEnd="@dimen/margin_8x"
                     android:paddingBottom="@dimen/margin_4x"
                     android:gravity="center"
                     android:textAlignment="center"
+                    android:text="10:00"
                     app:drawableEndCompat="@drawable/baseline_unfold_more_24"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/txt_from_duration">
@@ -389,6 +390,7 @@
                 </TextView>
 
                 <TextView
+                    android:enabled="false"
                     android:id="@+id/timePickerTo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -397,7 +399,7 @@
                     android:background="@drawable/edittext"
                     android:drawablePadding="@dimen/size_4"
                     android:fontFamily="@font/outfit"
-                    android:hint="@string/time_"
+                    android:text="06:00"
                     android:padding="@dimen/margin_6x"
                     android:paddingStart="@dimen/margin_8x"
                     android:paddingTop="@dimen/margin_8x"
@@ -747,7 +749,6 @@
                             android:layout_height="@dimen/height_150x"
                             android:scaleType="fitXY"
                             android:visibility="gone"
-                            android:background="#12000000"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
