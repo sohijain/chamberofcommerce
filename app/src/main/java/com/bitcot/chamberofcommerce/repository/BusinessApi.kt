@@ -81,7 +81,7 @@ interface BusinessApi {
     @PUT("business-marketing/{id}/interested")
     suspend fun addinterested(@Path("id")id: String, @Body gsonObject: JsonObject) : Response<BusinessInterestedApiResponse>
 
-    @GET("membership/benefits-plan?limit=1000")
+    @GET("membership/benefits-plan?limit=2")
     suspend fun getmembershipbenefits(): Response<MemberBenefitsListApiResponse>
 
     @POST("user/stripe/create-payment-plan")

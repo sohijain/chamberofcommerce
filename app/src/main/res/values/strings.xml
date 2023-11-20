@@ -414,6 +414,7 @@
     <string name="no_saved_card_founds">No Saved Card founds</string>
     <string name="card_no">XXXX XXXX XXXX 4242</string>
     <string name="defaults">Default</string>
+    <string name="saved_card">Saved Details</string>
 
 
 </resources>

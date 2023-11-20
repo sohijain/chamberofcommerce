@@ -10,10 +10,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.MemberBenefitsAdapter
+import com.bitcot.chamberofcommerce.constants.Constants
 import com.bitcot.chamberofcommerce.databinding.FragmentMonthlyYearlyBinding
+import com.bitcot.chamberofcommerce.managers.SharedPrefManager
 import com.bitcot.chamberofcommerce.models.gson.PlanPointsDataList
 import com.bitcot.chamberofcommerce.viewmodel.MemberBenefitsViewModel
 import com.bitcot.chamberofcommerce.views.CheckOutActivity
+import com.bitcot.chamberofcommerce.views.EditProfileActivity
 import com.bitcot.chamberofcommerce.views.base.MyBaseFragment
 import com.stripe.android.ExperimentalPaymentSheetDecouplingApi
 import com.stripe.android.Stripe
@@ -98,29 +101,19 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
         val stripe = Stripe(mCtx!!, getString(R.string.stripe_key))
         val cardParams = binding.cardInputWidget.cardParams
         Log.d(TAG, "StripePayment : card:: initViews: ${cardParams.toString()}")
+        if(SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.PLAN_PURCHASE)){
+            binding.tvReferral.text = "Enrolled"
+        }
+        else{
+            binding.tvReferral.text = "Get Started"
+        }
 
         binding.tvReferral.setOnClickListener {
-           /* val obj = JSONObject()
-            obj.put("membership_benefits_plan_id", planId)
-            val gsonParser = JsonParser()
-            val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-            viewModel.createPaymentPlan(gsonObject)*/
-
-            /*val paymentMethodCreateParams = cardInputWidget.paymentMethodCreateParams
-
-            if (paymentMethodCreateParams != null) {
-                stripe.createPaymentMethod(paymentMethodCreateParams,getString(R.string.stripe_key), getString(R.string.stripe_key), object : ApiResultCallback<PaymentMethod>{
-                    override fun onError(e: Exception) {
-                        Log.d(TAG, "StripePayment :: onError: ${e.printStackTrace()}")
-                    }
-
-                    override fun onSuccess(result: PaymentMethod) {
-                        Log.d(TAG, "StripePayment :: onError: ${result.toString()}")
-                    }
-
-                })
-            }*/
-            startActivity(Intent(activity, CheckOutActivity::class.java))
+            if(binding.tvReferral.text.equals("Get Started") && SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.IS_LOGIN)){
+                val intent = Intent(activity, CheckOutActivity::class.java)
+                intent.putExtra("PlanId",planId)
+                startActivity(intent)
+            }
         }
 
         binding.btnStripeDone.setOnClickListener {
@@ -171,4 +164,15 @@ class MonthlyYearlyFragment : MyBaseFragment(R.layout.fragment_monthly_yearly) {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if(SharedPrefManager.getInstance(requireActivity()).getBooleanPreference(Constants.PLAN_PURCHASE)){
+            binding.tvReferral.text = "Enrolled"
+        }
+        else{
+            binding.tvReferral.text = "Get Started"
+        }
+
+
+    }
 }

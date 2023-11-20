@@ -1,6 +1,8 @@
 package com.bitcot.chamberofcommerce.models.gson
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
+import kotlinx.parcelize.Parcelize
 
 data class CreatePaymentPlanData(
     @SerializedName("_id"                         ) var Id                       : String?      = null,
@@ -24,7 +26,7 @@ data class CreatePaymentPlanData(
     @SerializedName("userRef"                     ) var userRef                  : UserRef?     = UserRef()
 
 )
-
+@Parcelize
 data class PlanDetails (
 
     @SerializedName("_id"                     ) var Id                   : String?               = null,
@@ -41,7 +43,7 @@ data class PlanDetails (
     @SerializedName("name"                    ) var name                 : String?               = null,
     @SerializedName("events"                  ) var events               : Int?                  = null
 
-)
+):Parcelable
 data class UserRef (
 
     @SerializedName("_firestore" ) var Firestore : Firestore? = Firestore(),
@@ -49,12 +51,13 @@ data class UserRef (
  //   @SerializedName("_converter" ) var Converter : Converter? = Converter()
 
 )
+@Parcelize
 data class PlanPoints (
 
     @SerializedName("title" ) var title : String? = null,
     @SerializedName("order" ) var order : Int?    = null
 
-)
+):Parcelable
 data class Firestore (
 
     @SerializedName("projectId" ) var projectId : String? = null

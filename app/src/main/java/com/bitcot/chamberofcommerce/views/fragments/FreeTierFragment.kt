@@ -62,6 +62,7 @@ class FreeTierFragment : MyBaseFragment(R.layout.fragment_free_tier) {
         binding.recyclerview.adapter = adapter
 
 
+
     }
 
 }

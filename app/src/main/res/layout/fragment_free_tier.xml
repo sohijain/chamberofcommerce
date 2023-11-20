@@ -67,7 +67,7 @@
             android:padding="@dimen/padding_10x"
             android:background="@drawable/bgborder"
             android:fontFamily="@font/outfit"
-            android:text="@string/get_started"
+            android:text="Enrolled"
             android:textAllCaps="false"
             android:textColor="@color/primary"
             android:textSize="@dimen/size_15"

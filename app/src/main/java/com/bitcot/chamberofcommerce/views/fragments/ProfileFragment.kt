@@ -109,11 +109,11 @@ class ProfileFragment() : MyBaseFragment(R.layout.fragment_profile) {
             } == true) {
 
             binding.myBusninessActivityTV.visibility = View.VISIBLE
-            binding.memberBenefitsTV.visibility = View.VISIBLE
+           // binding.memberBenefitsTV.visibility = View.VISIBLE
 
         }else{
             binding.myBusninessActivityTV.visibility = View.GONE
-            binding.memberBenefitsTV.visibility = View.GONE
+           // binding.memberBenefitsTV.visibility = View.GONE
 
         }
 

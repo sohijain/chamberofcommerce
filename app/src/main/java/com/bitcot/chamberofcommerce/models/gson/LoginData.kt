@@ -27,6 +27,8 @@ data class LoginData(
     var access_token: String? = null,
     @SerializedName("own_business")
     var ownBusiness: ArrayList<OwnBusiness>? = null,
+    @SerializedName("subscription_active_plan") var subscriptionActivePlan: SubscriptionActivePlan? = SubscriptionActivePlan(),
+
 ) : Parcelable
 
 @Parcelize

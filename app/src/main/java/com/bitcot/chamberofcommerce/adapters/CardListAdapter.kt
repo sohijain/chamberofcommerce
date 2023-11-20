@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
@@ -18,7 +19,7 @@ import java.util.ArrayList
 class CardListAdapter (private var cardList: ArrayList<PaymentListing>, var context: Context) :
     RecyclerView.Adapter<CardListAdapter.MyViewHolder>() {
 
-    var onDeleteClicked: ((Int) -> Unit)? = null
+    var onPayClicked: ((String) -> Unit)? = null
     var selected: Boolean? = null
 
     private var onItemSelectedListener: OnItemSelectedListener? = null
@@ -33,8 +34,13 @@ class CardListAdapter (private var cardList: ArrayList<PaymentListing>, var cont
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
 
         val currentItem = cardList[position]
-        holder.cardno.text = "XXXX XXXX XXXX " + currentItem.card?.last4
+        holder.cardno.text ="Card Number: "+ "XXXX-XXXX-XXXX-" + currentItem.card?.last4
+        holder.cardexp.text ="Expiry Date: "+ currentItem.card?.expMonth+"/"+ currentItem.card?.expYear
+        holder.cardtype.text ="Card Type:"+currentItem.card?.brand
 
+        holder.btnPay.setOnClickListener(){
+            onPayClicked!!.invoke(currentItem.Id.toString())
+        }
         /*if (currentItem.default!! && afterFirst) {
             lastSelectedPos = position
             holder.checkbox.isChecked = currentItem.isSelected
@@ -86,11 +92,15 @@ class CardListAdapter (private var cardList: ArrayList<PaymentListing>, var cont
 
 
     inner class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        var cardno = itemView.findViewById<TextView>(R.id.card_numberTV)
-        var default = itemView.findViewById<TextView>(R.id.defaultTV)
-        val checkbox = itemView.findViewById<CheckBox>(R.id.squareimg)
-        val delete: ImageView = itemView.findViewById(R.id.binimg)
+        var cardno = itemView.findViewById<TextView>(R.id.textCardNumber)
+        var cardexp = itemView.findViewById<TextView>(R.id.textExpiryDate)
+        var cardtype = itemView.findViewById<TextView>(R.id.textCardType)
+        var btnPay = itemView.findViewById<Button>(R.id.btnPay)
+        //var default = itemView.findViewById<TextView>(R.id.defaultTV)
+       // val checkbox = itemView.findViewById<CheckBox>(R.id.squareimg)
+        //val delete: ImageView = itemView.findViewById(R.id.binimg)
 
+/*
         init {
             checkbox.setOnClickListener {
                 val currentItem = cardList[position]
@@ -105,11 +115,9 @@ class CardListAdapter (private var cardList: ArrayList<PaymentListing>, var cont
             }
 
         }
+*/
 
         init {
-            delete.setOnClickListener {
-                onDeleteClicked?.invoke(absoluteAdapterPosition)
-            }
         }
     }
 }

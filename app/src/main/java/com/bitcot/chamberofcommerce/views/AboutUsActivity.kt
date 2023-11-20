@@ -8,11 +8,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.aquaspy.crophesy.helpers.degates.viewBinding
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.adapters.AboutusClientsAdapter
-import com.bitcot.chamberofcommerce.adapters.AllReviewsListAdapter
-import com.bitcot.chamberofcommerce.adapters.BusinessDetailAdapter
 import com.bitcot.chamberofcommerce.adapters.businessDetaildata
 import com.bitcot.chamberofcommerce.databinding.ActivityAboutUsBinding
-import com.bitcot.chamberofcommerce.databinding.ActivityBusinessAdditionalDetailBinding
 
 class AboutUsActivity : AppCompatActivity() {
     private var adapter: RecyclerView.Adapter<AboutusClientsAdapter.ViewHolder>? = null
