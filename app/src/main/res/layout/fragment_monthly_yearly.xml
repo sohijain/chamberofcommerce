@@ -109,6 +109,7 @@
         android:padding="@dimen/padding_10x"
         android:text="@string/done"
         android:textAllCaps="false"
+        android:visibility="gone"
         android:textColor="@color/white"
         android:textSize="@dimen/size_15"
         app:layout_constraintBottom_toBottomOf="parent"

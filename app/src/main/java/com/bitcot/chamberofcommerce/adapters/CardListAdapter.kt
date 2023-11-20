@@ -12,9 +12,10 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bitcot.chamberofcommerce.R
 import com.bitcot.chamberofcommerce.models.Card
+import com.bitcot.chamberofcommerce.models.gson.PaymentListing
 import java.util.ArrayList
 
-class CardListAdapter (private var cardList: ArrayList<Card>, var context: Context) :
+class CardListAdapter (private var cardList: ArrayList<PaymentListing>, var context: Context) :
     RecyclerView.Adapter<CardListAdapter.MyViewHolder>() {
 
     var onDeleteClicked: ((Int) -> Unit)? = null
@@ -32,9 +33,9 @@ class CardListAdapter (private var cardList: ArrayList<Card>, var context: Conte
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
 
         val currentItem = cardList[position]
+        holder.cardno.text = "XXXX XXXX XXXX " + currentItem.card?.last4
 
-
-        if (currentItem.default!! && afterFirst) {
+        /*if (currentItem.default!! && afterFirst) {
             lastSelectedPos = position
             holder.checkbox.isChecked = currentItem.isSelected
             afterFirst = false
@@ -52,7 +53,7 @@ class CardListAdapter (private var cardList: ArrayList<Card>, var context: Conte
             holder.default.text = context.resources.getString(R.string.defaults)
         } else {
             holder.default.text = context.resources.getString(R.string.defaults)
-        }
+        }*/
 
     }
 
@@ -66,7 +67,7 @@ class CardListAdapter (private var cardList: ArrayList<Card>, var context: Conte
 
     }
 
-    fun updateList(list: List<Card>) {
+    fun updateList(list: List<PaymentListing>) {
         cardList.clear()
         cardList.addAll(list)
         notifyDataSetChanged()
@@ -79,7 +80,7 @@ class CardListAdapter (private var cardList: ArrayList<Card>, var context: Conte
     }
 
     interface OnItemSelectedListener {
-        fun onItemSelected(card: Card)
+        fun onItemSelected(card: PaymentListing)
         fun onItemDeselected(card: Card)
     }
 

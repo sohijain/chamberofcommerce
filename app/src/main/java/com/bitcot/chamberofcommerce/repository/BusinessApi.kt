@@ -91,7 +91,8 @@ interface BusinessApi {
     suspend fun saveCard(@Body gsonObject: JsonObject): Response<AddCardApiResponse>
 
     @GET("user/stripe/payment-method?limit=10&offset=0")
-    suspend fun getPaymentMethodList(@Body gsonObject: JsonObject): Response<PaymentMethodApiResponse>
+    suspend fun getPaymentMethodList(): Response<PaymentMethodApiResponse>
 
-
+    @POST("user/stripe/payment-method")
+    suspend fun addPaymentMethod(@Body gsonObject: JsonObject): Response<BaseApiResponse>
 }

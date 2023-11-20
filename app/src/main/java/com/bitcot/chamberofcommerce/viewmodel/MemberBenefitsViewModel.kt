@@ -13,9 +13,12 @@ import kotlinx.coroutines.launch
 
 class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(application) {
 
-    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> = MutableLiveData()
+    val memberBenefitsListingLiveData: MutableLiveData<ArrayList<MemberBenefitsDataList>> =
+        MutableLiveData()
     val createPaymentPlanLiveData: MutableLiveData<CreatePaymentPlanData> = MutableLiveData()
     val addCardLiveData: MutableLiveData<AddCardData> = MutableLiveData()
+    val getPayMethodLiveData: MutableLiveData<PaymentMethodData> = MutableLiveData()
+    val addPayMethodLiveData: MutableLiveData<String> = MutableLiveData()
 
     fun getMemberBenefitsListing() {
         CoroutineScope(exceptionHandler).launch {
@@ -81,15 +84,16 @@ class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(applic
             isLoading.postValue(LoaderStatus.success)
         }
     }
-    fun getPaymentMethod(gsonObject: JsonObject) {
+
+    fun getPaymentMethod() {
         CoroutineScope(exceptionHandler).launch {
             isLoading.postValue(LoaderStatus.loading)
             val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
-            val response = request?.saveCard(gsonObject)
+            val response = request?.getPaymentMethodList()
             if (isResponseSuccess(response!!)) {
                 val apiResponse = response.body()
                 if (apiResponse?.status == true) {
-                    addCardLiveData.postValue(apiResponse.addCardData)
+                    getPayMethodLiveData.postValue(apiResponse.paymentMethodData)
                 } else {
                     errorLiveData.postValue(apiResponse?.messages)
                 }
@@ -102,6 +106,21 @@ class MemberBenefitsViewModel(application: Application) : MyBaseViewModel(applic
         }
     }
 
+    fun addPaymentMethod(gsonObject: JsonObject) {
+        CoroutineScope(exceptionHandler).launch {
+            isLoading.postValue(LoaderStatus.loading)
+            val request = RetrofitManager.getInstance(getApplication()).getBusinessList()
+            val response = request?.addPaymentMethod(gsonObject)
+            if (isResponseSuccess(response!!)) {
+                val apiResponse = response.body()
+                if (apiResponse?.status == true) {
+                    addPayMethodLiveData.postValue(apiResponse.messages)
+                } else {
+                    errorLiveData.postValue(apiResponse?.messages)
+                }
 
+            }
+        }
+    }
 }
 

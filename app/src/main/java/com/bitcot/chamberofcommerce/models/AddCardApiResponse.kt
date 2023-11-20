@@ -7,6 +7,8 @@ import com.google.gson.Gson
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import org.json.JSONObject
 import java.lang.reflect.Type
 
 class AddCardApiResponse : BaseApiResponse() {
@@ -22,8 +24,10 @@ class AddCardApiResponse : BaseApiResponse() {
             if (jsonObject?.has("body") == true) {
                 if (jsonObject.get("body").asString!=null){
                     val paymentMethod = jsonObject.get("body").asString
+                    val pmObject = JsonObject()
+                    pmObject.addProperty("body",paymentMethod)
                     val gson = Gson()
-                    addCardApiResponse.addCardData = gson.fromJson(paymentMethod, AddCardData::class.java)
+                    addCardApiResponse.addCardData = gson.fromJson(pmObject, AddCardData::class.java)
                 }
             }
             if(jsonObject?.has("status") == true) {
