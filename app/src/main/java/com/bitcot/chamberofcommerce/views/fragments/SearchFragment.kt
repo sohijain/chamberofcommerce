@@ -71,24 +71,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     private var page : Int = 1
 
     private var loading = true
-    private var pastVisibleItems = 0
-    private var visibleItemCount = 0
-    private var totalItemCount:kotlin.Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         iniViews()
         setUpLoader(businessListingViewModel)
-        //  setUpLoader(viewModel)
-        /* val authToken = SharedPrefManager.getInstance(requireActivity())
-             .getPreferenceDefNull(KBConstants.AUTH_TOKEN)
-         Log.i(TAG,"Old token..."+authToken)
-         val obj = JSONObject()
-         obj.put("token",authToken)
-         val gsonParser = JsonParser()
-         val gsonObject = gsonParser.parse(obj.toString()).asJsonObject
-         viewModel.generateToken(gsonObject)*/
-        //setUpLoader(feauturedListingViewModel)
+
 
         binding.searchIV.setOnClickListener {
             val query = binding.searchView.text.toString()
@@ -99,21 +87,11 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     override fun onErrorCalled(it: String?) {
         showSnackbar(it!!)
-/*
-        if(it.equals("unauthorized access")){
-            SharedPrefManager.getInstance(requireActivity()).clearPreference()
-            requireActivity().finishAffinity()
-            val intent = Intent(activity, SignInActivity::class.java)
-            startActivity(intent)
-            requireActivity().finish()
-        }
-*/
     }
 
     override fun initObservers() {
         businessListingViewModel.businessListingLiveData.observe(this) {
             if (it != null) {
-                //businessList = it
                 businessList?.addAll(it)
                 businessListAdapter?.updateBusinessList(businessList!!)
                 loading = false
@@ -205,7 +183,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         })
 
         feauturedListingViewModel.viewfeautured("1")
-//        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
+
 
 
         businessListAdapter?.onConnected = { position, id, userId, qr, name ->
