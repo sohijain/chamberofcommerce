@@ -30,10 +30,13 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val createdAt = reviewLists[position].created_at
+        val timestamp = createdAt?._seconds?.times(1000L)?.plus(createdAt?._nanoseconds?.div(1000000L) ?: 0L) ?: 0L
+
         val formatter = SimpleDateFormat("MM/dd/yyyy")
-        val dateString: String = formatter.format(
-            Date((reviewLists[0].created_at?._seconds?.times(1000L))?.toLong() ?: 0L)
-        )
+        val dateString: String = formatter.format(Date(timestamp))
+        holder.date.text = dateString
+
         holder.name.text = reviewLists[position].userName
 
         if (reviewLists[position].rating == null) {
@@ -44,7 +47,7 @@ class AllReviewsListAdapter(var context: Context): RecyclerView.Adapter<AllRevie
 
         holder.description.text = reviewLists[position].review
 
-        holder.date.text = dateString
+
     }
 
     override fun getItemCount(): Int {
