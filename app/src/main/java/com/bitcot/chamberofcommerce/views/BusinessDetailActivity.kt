@@ -83,8 +83,8 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
-        setUpLoader(viewModel)
-        setUpLoader(viewmodel)
+        setUpLoading(viewModel)
+        setUpLoading(viewmodel)
         edit = intent.getBooleanExtra("edit", false)
         _id = intent.getStringExtra("_id").toString()
         userid = intent.getStringExtra("userid").toString()
@@ -187,6 +187,7 @@ class BusinessDetailActivity() : MyAppCompatActivity() {
                 Log.d(TAG, "rateraviewwbusinessiddd: $_id")
                 val intent = Intent(this@BusinessDetailActivity, RateReviewActivity::class.java)
                 intent.putExtra("_id", _id)
+                intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
                 startActivity(intent)
             }
         }

@@ -35,6 +35,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
 
     private var mBaseView: ViewGroup? = null
     private var mLoaderView: View? = null
+    private var mLoadingView: View? = null
     private var progressShown = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +48,7 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
     private fun initProgress() {
         mBaseView = this.findViewById(android.R.id.content)
         mLoaderView = View.inflate(this, R.layout.loader, null)
+        mLoadingView = View.inflate(this, R.layout.loading, null)
     }
 
     //Get the instance of sharedPreferenceManager
@@ -223,6 +225,22 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
         }
     }
 
+    open fun showProgres() {
+        hideKeyboard()
+        if (!progressShown) {
+            mBaseView!!.addView(mLoadingView)
+            progressShown = true
+        }
+    }
+
+    //To hide loader progress
+    open fun hideProgres() {
+        if (progressShown) {
+            mBaseView!!.removeView(mLoadingView)
+            progressShown = false
+        }
+    }
+
     //Call this method while setting up Viewmodel to init progress
     //Call this method while setting up Viewmodel to init progress
     protected fun setUpLoader(viewModel: MyBaseViewModel) {
@@ -231,6 +249,33 @@ abstract class MyAppCompatActivity : AppCompatActivity() {
                 showProgress()
             else
                 hideProgress()
+        })
+
+        viewModel.errorMediatorLiveData.observe(this, Observer {
+            it?.let {
+                var updatedErrorMessage: String? = null
+                if (it.contains("_")) {
+                    updatedErrorMessage = it.replace("_", " ")
+                    showSnackbar(updatedErrorMessage.toLowerCase())
+                } else {
+                    updatedErrorMessage = it
+                }
+
+                onErrorCalled(updatedErrorMessage.toLowerCase())
+
+            }
+        })
+
+        initObservers()
+
+    }
+
+    protected fun setUpLoading(viewModel: MyBaseViewModel) {
+        viewModel.isLoading.observe(this, Observer {
+            if (it.equals(LoaderStatus.loading))
+                showProgres()
+            else
+                hideProgres()
         })
 
         viewModel.errorMediatorLiveData.observe(this, Observer {
