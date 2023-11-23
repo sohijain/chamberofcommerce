@@ -156,9 +156,11 @@
             <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
             <!-- </intent-filter> -->
         </activity>
+<!--
         <activity
             android:name=".views.base.launch.GetStartedActivity"
             android:exported="false" />
+-->
         <activity
             android:name=".views.base.launch.SplashActivity"
             android:exported="true">

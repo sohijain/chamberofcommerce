@@ -18,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         android:scaleType="fitXY"
-        android:src="@drawable/eventdetail">
+        android:src="@drawable/placeholder">
 
     </ImageView>
 

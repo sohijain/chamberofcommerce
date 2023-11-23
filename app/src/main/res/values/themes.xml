@@ -50,15 +50,13 @@
         </item>
         <item name="bottomSheetStyle">@style/Widget.MaterialComponents.BottomSheet.Modal</item>
         <item name="navigationViewStyle">@style/Widget.Base.NavigationView</item>
+<!--
         <item name="chipStyle">@style/Widget.Base.Chip.Entry</item>
+-->
 
         <!--System/Platform attributes-->
         <item name="android:windowBackground">?android:colorBackground</item>
         <item name="android:windowLightStatusBar" tools:ignore="NewApi">true</item>
     </style>
     <!-- Base application theme. -->
-    <style name="Base.Theme.KotlinBaseNew" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
-    </style>
 </resources>

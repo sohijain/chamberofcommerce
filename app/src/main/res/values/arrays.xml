@@ -1,12 +1,1 @@
-<resources>
-    <string-array name="category_array">
-        <item>Consultant</item>
-        <item>Farm</item>
-        <item>Assistant Living</item>
-        <item>Driving Schools</item>
-        <item>Civic Booster</item>
-        <item>School &amp; Colleges</item>
-        <item>Dentist</item>
-        <!-- Add more categories as needed -->
-    </string-array>
-</resources>
+<resources></resources>

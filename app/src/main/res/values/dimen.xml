@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <dimen name="rating_min_height">15dp</dimen>
-    <dimen name="rating_min_width">50dp</dimen>
-
     <!-- padding -->
     <dimen name="padding_2x">2dp</dimen>
     <dimen name="padding_3x">3dp</dimen>
@@ -14,15 +11,10 @@
     <dimen name="padding_12x">12dp</dimen>
     <dimen name="padding_15x">15dp</dimen>
     <dimen name="padding_16x">16dp</dimen>
-    <dimen name="padding_18x">18dp</dimen>
     <dimen name="padding_20x">20dp</dimen>
     <dimen name="padding_25x">25dp</dimen>
-    <dimen name="padding_27x">27dp</dimen>
     <dimen name="padding_30x">30dp</dimen>
-    <dimen name="padding_35x">35dp</dimen>
-    <dimen name="padding_40x">40dp</dimen>
     <dimen name="padding_50x">50dp</dimen>
-    <dimen name="padding_60x">60dp</dimen>
     <dimen name="padding_90x">90dp</dimen>
 
     <!-- margin -->
@@ -36,13 +28,10 @@
     <dimen name="margin_8x">8dp</dimen>
     <dimen name="margin_10x">10dp</dimen>
     <dimen name="margin_12x">12dp</dimen>
-    <dimen name="margin_13x">13dp</dimen>
     <dimen name="margin_14x">14dp</dimen>
     <dimen name="margin_15x">15dp</dimen>
     <dimen name="margin_16x">16dp</dimen>
-    <dimen name="margin_17x">17dp</dimen>
     <dimen name="margin_18x">18dp</dimen>
-    <dimen name="margin_19x">19dp</dimen>
     <dimen name="margin_20x">20dp</dimen>
     <dimen name="margin_22x">22dp</dimen>
     <dimen name="margin_23x">23dp</dimen>
@@ -51,20 +40,14 @@
     <dimen name="margin_30x">30dp</dimen>
     <dimen name="margin_35x">35dp</dimen>
     <dimen name="margin_40x">40dp</dimen>
-    <dimen name="margin_45x">45dp</dimen>
     <dimen name="margin_50x">50dp</dimen>
-    <dimen name="margin_55x">55dp</dimen>
     <dimen name="margin_60x">60dp</dimen>
-    <dimen name="margin_65x">65dp</dimen>
     <dimen name="margin_80x">80dp</dimen>
-    <dimen name="margin_85x">85dp</dimen>
-    <dimen name="margin_95x">95dp</dimen>
     <dimen name="margin_100x">100dp</dimen>
     <dimen name="margin_110x">110dp</dimen>
     <dimen name="margin_120x">120dp</dimen>
     <dimen name="margin_150x">150dp</dimen>
     <dimen name="margin_200x">200dp</dimen>
-    <dimen name="margin_250x">250dp</dimen>
 
 
     <!-- definedSize -->
@@ -72,61 +55,34 @@
     <dimen name="size_4">4dp</dimen>
     <dimen name="size_5">5dp</dimen>
     <dimen name="size_6">6dp</dimen>
-    <dimen name="size_7">7dp</dimen>
     <dimen name="size_8">8dp</dimen>
     <dimen name="size_10">10dp</dimen>
     <dimen name="size_12">12dp</dimen>
     <dimen name="size_14">14dp</dimen>
     <dimen name="size_15">15dp</dimen>
     <dimen name="size_16">16dp</dimen>
-    <dimen name="size_17">17dp</dimen>
     <dimen name="size_20">20dp</dimen>
-    <dimen name="size_25">25dp</dimen>
     <dimen name="size_30">30dp</dimen>
-    <dimen name="size_35">35dp</dimen>
-    <dimen name="size_40">40dp</dimen>
-    <dimen name="size_45">45dp</dimen>
-    <dimen name="size_50">50dp</dimen>
-    <dimen name="size_100">100dp</dimen>
-    <dimen name="size_150">150dp</dimen>
-    <dimen name="size_180">180dp</dimen>
-    <dimen name="size_200">200dp</dimen>
-    <dimen name="size_350">350dp</dimen>
-    <dimen name="tab_icon_size">40dp</dimen>
 
 
     <!--widthValue-->
     <dimen name="width_5x">5dp</dimen>
-    <dimen name="width_10x">10dp</dimen>
     <dimen name="width_15x">15dp</dimen>
 
     <dimen name="width_20x">20dp</dimen>
-    <dimen name="width_22x">22dp</dimen>
-    <dimen name="width_25x">25dp</dimen>
     <dimen name="width_30x">30dp</dimen>
-    <dimen name="width_35x">35dp</dimen>
     <dimen name="width_40x">40dp</dimen>
     <dimen name="width_45x">45dp</dimen>
-    <dimen name="width_50x">50dp</dimen>
     <dimen name="width_60x">60dp</dimen>
-    <dimen name="width_70x">70dp</dimen>
     <dimen name="width_80x">80dp</dimen>
     <dimen name="width_90x">90dp</dimen>
     <dimen name="width_100x">100dp</dimen>
-    <dimen name="width_110x">110dp</dimen>
 
     <dimen name="width_120x">120dp</dimen>
-    <dimen name="width_130x">130dp</dimen>
     <dimen name="width_150x">150dp</dimen>
     <dimen name="width_160x">160dp</dimen>
-    <dimen name="width_170x">170dp</dimen>
     <dimen name="width_180x">180dp</dimen>
     <dimen name="width_200x">200dp</dimen>
-    <dimen name="width_240x">240dp</dimen>
-    <dimen name="width_300x">300dp</dimen>
-    <dimen name="width_310x">310dp</dimen>
-
-    <dimen name="width_350x">410dp</dimen>
 
     <!--heightValue-->
     <dimen name="height_2x">2dp</dimen>
@@ -134,41 +90,19 @@
     <dimen name="height_10x">10dp</dimen>
     <dimen name="height_15x">15dp</dimen>
     <dimen name="height_20x">20dp</dimen>
-    <dimen name="height_22x">22dp</dimen>
     <dimen name="height_25x">25dp</dimen>
     <dimen name="height_30x">30dp</dimen>
     <dimen name="height_35x">35dp</dimen>
     <dimen name="height_40x">40dp</dimen>
     <dimen name="height_45x">45dp</dimen>
     <dimen name="height_50x">50dp</dimen>
-    <dimen name="height_55x">55dp</dimen>
     <dimen name="height_60x">60dp</dimen>
     <dimen name="height_70x">70dp</dimen>
-    <dimen name="height_80x">80dp</dimen>
     <dimen name="height_90x">90dp</dimen>
     <dimen name="height_100x">100dp</dimen>
-    <dimen name="height_110x">110dp</dimen>
     <dimen name="height_120x">120dp</dimen>
     <dimen name="height_130x">130dp</dimen>
     <dimen name="height_150x">150dp</dimen>
-    <dimen name="height_180x">180dp</dimen>
-    <dimen name="height_200x">200dp</dimen>
-    <dimen name="height_220x">220dp</dimen>
-    <dimen name="height_250x">250dp</dimen>
-    <dimen name="height_300x">300dp</dimen>
     <dimen name="height_350x">350dp</dimen>
 
-    <dimen name="height_400x">400dp</dimen>
-    <dimen name="height_450x">450dp</dimen>
-    <dimen name="height_500x">500dp</dimen>
-
-    <dimen name="logo_wd">250dp</dimen>
-    <dimen name="logo_ht">100dp</dimen>
-
-    <dimen name="keypad_ht">50dp</dimen>
-    <dimen name="bottom_sheet_corner_radius">15dp</dimen>
-    <dimen name="bottom_sheet_top_padding">8dp</dimen>
-
-    <dimen name="dialog_top_margin">175dp</dimen>
-    <dimen name="dialog_side_margin">25dp</dimen>
 </resources>

@@ -5,20 +5,6 @@
     <string name="ok">OK</string>
     <string name="title_activity_bottom_navigation">Chamber of Commerce</string>
     <string name="title_home">Home</string>
-    <string name="title_dashboard">Dashboard</string>
-    <string name="title_notifications">Notifications</string>
-    <string name="insert_data">Insert Data</string>
-    <string name="delete">Delete Data</string>
-    <string name="delete_item">Delete Item</string>
-    <string name="update_item">Update Item</string>
-    <string name="insert_items">Insert items</string>
-    <string name="ibm">IBM San Diego Limited</string>
-    <string name="interview">Interview room</string>
-    <string name="unit">Unit 3612</string>
-    <string name="contact">Contact</string>
-    <string name="unit2">Unit 2245 </string>
-    <string name="sandieago">San Diego Chamber</string>
-    <string name="started">Get started</string>
     <string name="signin">Sign  In</string>
     <string name="signup">Sign  Up</string>
     <string name="email">Email</string>
@@ -26,7 +12,6 @@
     <string name="password">Password</string>
     <string name="wrongEmail">Email which you entered is wrong</string>
     <string name="forgot">Forgot ?</string>
-    <string name="signinbtn">Sign In</string>
     <string name="signupbtn">Sign Up</string>
     <string name="createacc">Create Account</string>
     <string name="alreadyacc">Already have an account? Login</string>
@@ -46,18 +31,15 @@
     <!--    Bottom Navigation-->
 
     <string name="search">Search</string>
-    <string name="liked">Liked</string>
     <string name="profile">Account</string>
     <string name="offers">Offers</string>
     <string name="events">Events</string>
 
     <!--    Home Screen -->
 
-    <string name="recent_searches">Recent Searches</string>
     <string name="business_name">Business Name</string>
     <string name="open">open</string>
     <string name="tag_1">Tag#1</string>
-    <string name="based_on_recent_search_tag">Based on Recent Search Tag</string>
     <string name="search_results">Search Results</string>
     <string name="announcement">Announcement</string>
     <string name="description">this area is for companies to make announcements or promote some type of deal or event happening</string>
@@ -68,65 +50,43 @@
 
     <string name="filters">Filters</string>
     <string name="sort_by">Sort By</string>
-    <string name="relevance">Relevance</string>
-    <string name="distance">Distance</string>
     <string name="alphabetical_a_z">Alphabetical(A-Z)</string>
     <string name="alphabetical_z_a">Alphabetical(Z-A)</string>
     <string name="architecture">Architecture</string>
-    <string name="aviation">Aviation</string>
-    <string name="date_lastest_earlist">Date(Latest to Earliest)</string>
-    <string name="date_earlist_lastest">Date(Earliest to Latest)</string>
-    <string name="min">Min</string>
-    <string name="max">Max</string>
-    <string name="date">Date</string>
     <string name="categories">Categories</string>
     <string name="see_more">See more</string>
 
     <!--    Events-->
-    <string name="show_all_categories">Show All Categories</string>
     <string name="dates">08</string>
     <string name="month">Aug</string>
     <string name="posted">Posted 3 hours ago</string>
     <string name="immersive">Immersive “brand experiences”</string>
     <string name="august">August 08 - September 08,2023</string>
-    <string name="read_more">Read More</string>
-    <string name="create_event">Create Event</string>
-    <string name="event_1">Event 1</string>
     <string name="event_name">Event Name</string>
-    <string name="catrgory">Category</string>
     <string name="all_categories">Show All Categories</string>
-    <string name="from_to">From To</string>
     <string name="time_">Time</string>
     <string name="venue">Venue</string>
     <string name="add_images">Add Images</string>
     <string name="drag_drop">Drag &amp; drop</string>
-    <string name="your_file">your file here or browse file</string>
 
     <!--    Business Activity-->
     <string name="my_bussiness_activity">My Business Activity</string>
-    <string name="reviews_ratings">Reviews &amp; Ratings</string>
-    <string name="bussiness_name">Business Name</string>
     <string name="all_review">All Review</string>
     <string name="rating">Rating</string>
     <string name="title">Good Atmosphere and Customer Services</string>
     <string name="titledesp">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</string>
 
     <!--              create business   -->
-    <string name="create_business">Create a Business</string>
     <string name="basic_detail"><u>Basic Detail</u></string>
-    <string name="add_detail"><u>Additional Detail</u></string>
     <string name="type_listing"><font size="16">Type of Listing</font></string>
-    <string name="position">Position</string>
     <string name="location">Location</string>
     <string name="business_email">Business Email</string>
     <string name="business_description">Business Description</string>
     <string name="business_website">Business Website</string>
     <string name="business_phoneno">Business Phone Number</string>
-    <string name="saveContinue">Save &amp; Continue</string>
 
     <!--  Business Additional detail  -->
 
-    <string name="basics_detail">Basic Detail</string>
     <string name="additional_detail"><u>Additional Detail</u></string>
     <string name="select_category_specialize">Select Category You Specialize In </string>
     <string name="select_category"><font size="16">Select Category</font></string>
@@ -136,10 +96,6 @@
     <string name="facebook_url">Facebook URL</string>
     <string name="twitter_url">Twitter URL</string>
     <string name="instagram_url">Instagram URL</string>
-    <string name="github_url">Github URL </string>
-    <string name="codeopen_url">Codepen URL</string>
-    <string name="dribble_url">Dribble URL</string>
-    <string name="behance_url">Behance URL</string>
     <string name="operating_hrs">Operating Hours</string>
     <string name="from">From</string>
     <string name="to">To</string>
@@ -151,11 +107,9 @@
     <string name="fri">F</string>
     <string name="sat">S</string>
     <string name="sun">S</string>
-    <string name="time_duration">9:00</string>
     <string name="available"><u>Available</u></string>
     <string name="brand_color">Add Brand Color</string>
     <string name="brand_color_info">Set a brand color if you’d like to allow additional Loren It has roots in a piece of classical Latin literature.</string>
-    <string name="add_portfolio_images">Add Portfolio Images</string>
     <string name="browse_file">your file <u>here</u> or <u>browse</u> file</string>
     <string name="AddVideo">Add Video</string>
     <string name="BusinessLogo">Add Your Business Logo</string>
@@ -169,11 +123,9 @@
      or promote some type of deal or event happening </string>
     <string name="brandcolor">Brand Color</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
     <!--            Create Offers     -->
 
-    <string name="create_offers">Create Offers</string>
     <string name="offer_title">Offer Title <font color='red'>*</font></string>
     <string name="promo_code">Enter the promo Code</string>
     <string name="expiry_date">Expiry Date</string>
@@ -187,15 +139,10 @@
     <string name="required">Required</string>
 
     <!--     Offers     -->
-    <string name="offer">Offers</string>
 
     <!--  Profile Screen      -->
 
     <string name="firstname">First Name</string>
-    <string name="dob">Dob</string>
-    <string name="gender">Gender</string>
-    <string name="female">Female</string>
-    <string name="address">Address</string>
     <string name="my_profile">My Profile</string>
     <string name="change_password">Change Password</string>
     <string name="my_bussiness">My Business</string>
@@ -208,8 +155,6 @@
     <string name="feature_bus">Featured Business</string>
     <string name="feature_offers">Featured Offers</string>
     <string name="business_list">Business Listing</string>
-    <string name="account">Account</string>
-    <string name="favourites_list">Favourites List</string>
     <string name="send">Send</string>
     <string name="offers_listing">Offers Listing</string>
     <string name="address_offer">610 Newport Center Dr #1300, Newport Beach, CA 92660, United States</string>
@@ -221,7 +166,6 @@
 
     <string name="scan">Scan QR CODE</string>
     <string name="scanner">Scan this code to Move your Bussiness.</string>
-    <string name="verify_bussiness">Verify Bussiness</string>
     <string name="type_your_message">Type your message...</string>
     <string name="checkmark">I\'d like to receive more information about COMPAN, I understand and agree to the privacy policy.</string>
     <string name="or">Or</string>
@@ -229,13 +173,8 @@
     <string name="contact_email">company@company.com</string>
 
     <!--                       business detail-->
-    <string name="businessdetail">Business Details</string>
     <string name="comp_name">Bright Side Office Solutions</string>
-    <string name="contact_info">Contact Information</string>
-    <string name="address_info">123 Directions St.CA 12345</string>
-    <string name="emails">company@company.com</string>
     <string name="phone">Phone</string>
-    <string name="contactno">(123)456-7890</string>
     <string name="about_comp">About the Company</string>
     <string name="about_comp_info">This is what our company is all about. Company can write what they want that they feel reflects the company well</string>
     <string name="direction">Directions</string>
@@ -243,14 +182,7 @@
     <string name="share">Share</string>
     <string name="place">Milner &amp; Markee Immigration Attorneys, 16870 W Bernardo Dr #320, San Diego, CA 92127, United States</string>
     <string name="time"> 10:00am-9:00pm </string>
-    <string name="monday">Monday</string>
-    <string name="tueday">Tuesday</string>
-    <string name="wednesday">Wednesday</string>
-    <string name="thursday">Thursday</string>
-    <string name="friday">Friday</string>
-    <string name="saturday">Saturday</string>
     <string name="reviews">Reviews</string>
-    <string name="reviewtext">B</string>
     <string name="rate_review">Rate and review</string>
     <string name="rate_review_share">Share your experience to help others</string>
     <string name="click_here"><u>Click Here</u></string>
@@ -260,13 +192,6 @@
     <string name="community">Community Business Tier</string>
     <string name="monthly">Premium Business Advantage</string>
     <string name="want_ads">Unlimited Search of Offers &amp; Want Ads</string>
-    <string name="limited_time_bonus">Limited Time Bonus: Free Instant Access</string>
-    <string name="unlimited_offers">Unlimited Offers &amp; Want Ads</string>
-    <string name="unlimited">Unlimited Direct Messaging with Other Members</string>
-    <string name="phone_app">Phone App (iOS, Android)</string>
-    <string name="company_library">Limited Time Bonus: Free Instant Access to the Company Library</string>
-    <string name="auto_renews">AUTO-RENEWS ANNUALLY Until Cancelled</string>
-    <string name="premium_tier">$9.99 Monthly; $99.9 Yearly to the premium tier.</string>
     <string name="get_started">Get Started</string>
     <string name="done">Done</string>
 
@@ -274,10 +199,6 @@
     <string name="starbucks">Starbucks </string>
     <string name="percentoff">Win 25% instant off code</string>
     <string name="offer_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, </string>
-    <string name="terms_conditions_text1">Buy any prepaid deals on nearbuy.com and enter code NBLUCKY and stand a chance to win a discount code worth Rs 500 on nearbuy.com.</string>
-    <string name="terms_conditions_text2">No minimum purchase.</string>
-    <string name="terms_conditions_text3">NBLUCKY code is applicable on all deals except Movies, Gift cards &amp; Home services.</string>
-    <string name="terms_conditions_text4">Each person is eligible to apply the code every time they make a purchase on company.com.</string>
     <string name="show">Show</string>
     <string name="copy">Copy</string>
     <string name="terms">Terms &amp; Conditions</string>
@@ -285,8 +206,6 @@
     <string name="choose_option">Choose option!</string>
     <string name="camera">Camera</string>
     <string name="photo">Photo</string>
-    <string name="temp_images_dir">temp_images</string>
-    <string name="temp_images">temp_image.jpg</string>
 
     <!--                                 About Us-->
 
@@ -310,7 +229,6 @@
     <string name="set_new_pswd_title">Your new password must be different to Previously used passwords.</string>
     <string name="reset_pswd">Reset Password</string>
     <string name="back_login"><u>Back to login</u></string>
-    <string name="pswd">Password</string>
     <string name="confirm_pswd">Confirm Password</string>
     <string name="pswd_reset">Password Reset</string>
     <string name="pswd_reset_title">Your password has been successfully reset.Click below to login magically</string>
@@ -351,69 +269,22 @@
 
     <string name="Events_and_Offers">Events &amp; Offers</string>
     <string name="pro_name">Chipotle Mexican Grill</string>
-    <string name="address_event">610 Newport Center Dr #1300, Newport Beach, CA 92660, United States </string>
     <string name="success">Success</string>
     <string name="stripe_key">pk_test_51NzE2IKHwDFuqmvV7O1tIvsdLAU4ROUTvOJa5QeUShFvG6jyVIhXPZuTkLCni5NqaeCSx5tmuRCPlulpQ76PE3pR007lW4m4uk</string>
-    <string name="title_activity_offers">OffersActivity</string>
     <!-- Strings used for fragments for navigation -->
-    <string name="first_fragment_label">First Fragment</string>
-    <string name="second_fragment_label">Second Fragment</string>
-    <string name="next">Next</string>
-    <string name="previous">Previous</string>
 
-    <string name="lorem_ipsum">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
-        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
-        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
-        litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse blandit eleifend
-        diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
-        ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.\n\n
-        Suspendisse interdum ornare ante. Aliquam nec cursus lorem. Morbi id magna felis. Vivamus
-        egestas, est a condimentum egestas, turpis nisl iaculis ipsum, in dictum tellus dolor sed
-        neque. Morbi tellus erat, dapibus ut sem a, iaculis tincidunt dui. Interdum et malesuada
-        fames ac ante ipsum primis in faucibus. Curabitur et eros porttitor, ultricies urna vitae,
-        molestie nibh. Phasellus at commodo eros, non aliquet metus. Sed maximus nisl nec dolor
-        bibendum, vel congue leo egestas.\n\n
-        Sed interdum tortor nibh, in sagittis risus mollis quis. Curabitur mi odio, condimentum sit
-        amet auctor at, mollis non turpis. Nullam pretium libero vestibulum, finibus orci vel,
-        molestie quam. Fusce blandit tincidunt nulla, quis sollicitudin libero facilisis et. Integer
-        interdum nunc ligula, et fermentum metus hendrerit id. Vestibulum lectus felis, dictum at
-        lacinia sit amet, tristique id quam. Cras eu consequat dui. Suspendisse sodales nunc ligula,
-        in lobortis sem porta sed. Integer id ultrices magna, in luctus elit. Sed a pellentesque
-        est.\n\n
-        Aenean nunc velit, lacinia sed dolor sed, ultrices viverra nulla. Etiam a venenatis nibh.
-        Morbi laoreet, tortor sed facilisis varius, nibh orci rhoncus nulla, id elementum leo dui
-        non lorem. Nam mollis ipsum quis auctor varius. Quisque elementum eu libero sed commodo. In
-        eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
-        quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
-        ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
-        placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
-        convallis.\n\n
-        Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et
-        malesuada fames ac turpis egestas. In volutpat arcu ut felis sagittis, in finibus massa
-        gravida. Pellentesque id tellus orci. Integer dictum, lorem sed efficitur ullamcorper,
-        libero justo consectetur ipsum, in mollis nisl ex sed nisl. Donec maximus ullamcorper
-        sodales. Praesent bibendum rhoncus tellus nec feugiat. In a ornare nulla. Donec rhoncus
-        libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
-        vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
-    </string>
-
-<!--                dialog calendar-->
+    <!--                dialog calendar-->
 
     <string name="selectEventRange">Select Event Range</string>
     <string name="reset">Reset</string>
-    <string name="saveUpdate">Save&amp;Update</string>
     <string name="selectEndDate">Select End Date</string>
 
            <!--           dialog offer,event,favorite-->
     <string name="notAllowed">Not Allowed</string>
     <string name="loginDetail">You Have to login first to see Event details</string>
-    <string name="loginOfferDetail">You Have to login first to see Offer details</string>
     <string name="loginFavList">You Have to login first to see your Favorites</string>
     <string name="login">Login</string>
     <string name="no_saved_card_founds">No Saved Card founds</string>
-    <string name="card_no">XXXX XXXX XXXX 4242</string>
-    <string name="defaults">Default</string>
     <string name="saved_card">Saved Details</string>
 
 
