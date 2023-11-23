@@ -183,7 +183,21 @@ class SearchRecentActivity : MyAppCompatActivity() {
         binding.recentSearchRV.adapter = businessListAdapter
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         binding.recentSearchRV.layoutManager = layoutManager
+        binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                if (!binding.recentSearchRV.canScrollVertically(1)) {
+                    businessListingViewModel.getBusinessListing(
+                        filterSortByName,
+                        filterByCategories,
+                        isFavorite,
+                        0
+                    )
+                }
+            }
+        })
 
+/*
         binding.recentSearchRV.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
@@ -200,6 +214,7 @@ class SearchRecentActivity : MyAppCompatActivity() {
                 }
             }
         })
+*/
 
 
         businessListAdapter?.onConnected = { position, id, userId, qr, name ->

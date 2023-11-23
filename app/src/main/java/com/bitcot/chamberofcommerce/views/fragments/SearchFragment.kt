@@ -49,6 +49,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
 
     var filterSortByName: String = ""
     var filterByCategories: String = ""
+    var isLoading = false  // Add this variable to your class
 
     private val binding by viewBinding(FragmentSearchBinding::bind)
     val viewModel: LoginViewModel by lazy {
@@ -68,12 +69,12 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     var businessListAdapter: RecentSearchTagAdapter? = null
 
     private var businessList: ArrayList<Listing>? = ArrayList()
-    private var page : Int = 1
+    private var page: Int = 1
 
     private var loading = true
     private var pastVisibleItems = 0
     private var visibleItemCount = 0
-    private var totalItemCount:kotlin.Int = 0
+    private var totalItemCountApi: kotlin.Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -116,7 +117,14 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                 //businessList = it
                 businessList?.addAll(it)
                 businessListAdapter?.updateBusinessList(businessList!!)
-                loading = false
+               // isLoading = true
+                //businessListAdapter!!.setLoaded()
+            }
+        }
+        businessListingViewModel.totalCount.observe(this) {
+            if (it != null) {
+                //businessList = it
+                totalItemCountApi = it
             }
         }
 
@@ -137,7 +145,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     }
 
     fun iniViews() {
-
+        feauturedListingViewModel.viewfeautured("1")
+        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", 100)
         binding.filterIcon.setOnClickListener {
             val intent = Intent(activity, SearchRecentActivity::class.java)
             startActivity(intent)
@@ -152,41 +161,67 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         adapter = RecentSearchAdapter(requireContext(), businessdetail)
         businessListAdapter = RecentSearchTagAdapter(requireContext(), businessdetail)
 
-        val featuredLayoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        val featuredLayoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.recentSearchRV.layoutManager = featuredLayoutManager
         binding.recentSearchRV.adapter = adapter
 
+/*
         binding.recentSearchRV.addOnScrollListener(object :
             RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 super.onScrollStateChanged(recyclerView, newState)
                 val lastVisibleItemPosition = featuredLayoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (businessdetail?.size?.minus(1) ?: 0)){
+                if (lastVisibleItemPosition == (businessdetail?.size?.minus(1) ?: 0)) {
                     page += 1
-                    val offset = (page-1)*20
+                    val offset = (page - 1) * 20
                     feauturedListingViewModel.viewfeautured("1")
                 }
             }
         })
+*/
 
-        binding.basedRecentSearchTagRV.adapter = businessListAdapter
+        // binding.basedRecentSearchTagRV.adapter = businessListAdapter
         val layoutManager = GridLayoutManager(activity, 2, GridLayoutManager.VERTICAL, false)
+/*
+        layoutManager.spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+            override fun getSpanSize(position: Int): Int {
+                return if (businessListAdapter!!.getItemViewType(position) == businessListAdapter!!.LOADING) {
+                    2 // span for loading item, adjust as needed
+                } else {
+                    1 // span for regular items
+                }
+            }
+        }
+*/
         binding.basedRecentSearchTagRV.layoutManager = layoutManager
         binding.basedRecentSearchTagRV.adapter = businessListAdapter
+    //    binding.basedRecentSearchTagRV.isNestedScrollingEnabled = false
 
+/*
         binding.basedRecentSearchTagRV.addOnScrollListener(object :
             RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 super.onScrollStateChanged(recyclerView, newState)
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                if (lastVisibleItemPosition == (businessList?.size?.minus(1) ?: 0)){
+*/
+/*
+                if (lastVisibleItemPosition == (businessList?.size?.minus(1) ?: 0)) {
                     page += 1
-                    val offset = (page-1)*20
-                    businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", offset)
+                    val offset = (page - 1) * 20
+                    businessListingViewModel.getBusinessListing(
+                        filterSortByName,
+                        filterByCategories,
+                        "0",
+                        500
+                    )
                 }
+*//*
+
             }
 
-            /*override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+            */
+/*override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
                 Log.d(TAG, "onScrollStateChanged: 1 :: dy :: $dy")
                 if (dy > 0) {
@@ -201,41 +236,49 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
                         }
                     }
                 }
-            }*/
+            }*//*
+
         })
+*/
 
         feauturedListingViewModel.viewfeautured("1")
 //        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0")
 
 
-        businessListAdapter?.onConnected = { position, id, userId, qr, name ->
-            val intent = Intent(activity, BusinessDetailActivity::class.java)
-            intent.putExtra("_id", id)
-            intent.putExtra("userid", userId)
-            intent.putExtra("qr_code", qr)
-            intent.putExtra("name", name)
-            startActivity(intent)
-        }
-        adapter?.onConnected = { position, id, userId, qr, name ->
-            val intent = Intent(activity, BusinessDetailActivity::class.java)
-            intent.putExtra("_id", id)
-            intent.putExtra("userid", userId)
-            intent.putExtra("qr_code", qr)
-            intent.putExtra("name", name)
-            Log.d(TAG, "businessdetailid: ${id}")
-            startActivity(intent)
-        }
-        adapter?.onImage = { position, name, qr ->
-            showPopup(requireContext(), name, qr)
-        }
+        businessListAdapter?.onConnected =
+            { position, id, userId, qr, name ->
+                val intent = Intent(activity, BusinessDetailActivity::class.java)
+                intent.putExtra("_id", id)
+                intent.putExtra("userid", userId)
+                intent.putExtra("qr_code", qr)
+                intent.putExtra("name", name)
+                startActivity(intent)
+            }
+        adapter?.onConnected =
+            { position, id, userId, qr, name ->
+                val intent = Intent(activity, BusinessDetailActivity::class.java)
+                intent.putExtra("_id", id)
+                intent.putExtra("userid", userId)
+                intent.putExtra("qr_code", qr)
+                intent.putExtra("name", name)
+                Log.d(TAG, "businessdetailid: ${id}")
+                startActivity(intent)
+            }
+        adapter?.onImage =
+            { position, name, qr ->
+                showPopup(requireContext(), name, qr)
+            }
 
-        businessListAdapter?.onImage = { position, name, qr ->
-            showPopup(requireContext(), name, qr)
-        }
+        businessListAdapter?.onImage =
+            { position, name, qr ->
+                showPopup(requireContext(), name, qr)
+            }
 
-        if (activity?.let {
+        if (activity?.let
+            {
                 SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
-            } == true) {
+            } == true
+        ) {
             binding.companyIV.ivFav.visibility = View.VISIBLE
             binding.companyIV.ivFav.setImageResource(R.drawable.baseline_detail_two_favorite_24)
 
@@ -244,7 +287,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             binding.companyIV.ivFav.setImageResource(R.drawable.baseline_detail_favorite_24)
 
         }
-        binding.companyIV.ivFav.setOnClickListener {
+        binding.companyIV.ivFav.setOnClickListener()
+        {
             if (activity?.let {
                     SharedPrefManager.getInstance(it).getBooleanPreference(Constants.IS_LOGIN)
                 } == true) {
@@ -259,6 +303,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     private fun performSearch(query: String) {
 
     }
+
     fun showPopup(context: Context, businessName: String, qrImageUrl: String) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_qr_code, null)
@@ -314,8 +359,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
     }
 
     override fun onResume() {
-        feauturedListingViewModel.viewfeautured("1")
-        businessListingViewModel.getBusinessListing(filterSortByName, filterByCategories, "0", 0)
+
         super.onResume()
     }
 
@@ -323,7 +367,8 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
         Log.d(TAG, "onStart: ")
         super.onStart()
     }
-    private fun showFavouriteListDialog(context: Context){
+
+    private fun showFavouriteListDialog(context: Context) {
         val inflater = LayoutInflater.from(context)
         val popupView: View = inflater.inflate(R.layout.dialog_favouritelist, null)
         val alertDialogBuilder = AlertDialog.Builder(context)
@@ -336,7 +381,7 @@ class SearchFragment : MyBaseFragment(R.layout.fragment_search) {
             alertDialog.dismiss()
         }
         btnLogin.setOnClickListener {
-            val intent = Intent(activity,SignInActivity::class.java)
+            val intent = Intent(activity, SignInActivity::class.java)
             startActivity(intent)
         }
         alertDialog.show()

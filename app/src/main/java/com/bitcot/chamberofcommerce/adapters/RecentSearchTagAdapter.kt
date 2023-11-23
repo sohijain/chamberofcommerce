@@ -20,7 +20,7 @@ import com.bumptech.glide.Glide
 class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<Listing>) :
     RecyclerView.Adapter<RecentSearchTagAdapter.ViewHolder>() {
     private val categoryAdapter = TagsListAdapter(context)
-    var onConnected: ((Int, String, String,String,String) -> Unit)? = null
+    var onConnected: ((Int, String, String, String, String) -> Unit)? = null
     var onImage: ((Int, String, String) -> Unit)? = null
 
     override fun onCreateViewHolder(
@@ -40,7 +40,7 @@ class RecentSearchTagAdapter(var context: Context, var businessList: ArrayList<L
 //        } else {
 //            holder.profileimage.load(businessList[position].portfolio.get(0).url)
 //        }
-        if (businessList[position].portfolio.isEmpty()) {
+        if (businessList[position].portfolio.isEmpty() && businessList[position].portfolio.get(0).url!!.isEmpty()) {
 //            holder.profileimage.load(R.drawable.comp)
             Glide.with(context)
                 .load(R.drawable.placeholder)
