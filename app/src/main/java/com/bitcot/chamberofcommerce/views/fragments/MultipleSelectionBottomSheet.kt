@@ -66,6 +66,7 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
             })
 
         listView.adapter = customAdapter
+        listView.smoothScrollToPosition(0)
         listView.choiceMode = ListView.CHOICE_MODE_MULTIPLE
 
 //        listView.setOnItemClickListener { _, _, position, _ ->
@@ -89,7 +90,11 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
 
         return view
     }
-
+    override fun onStart() {
+        super.onStart()
+        val listView = dialog?.findViewById<ListView>(R.id.listView)
+        listView?.setSelection(0)  // Scroll to the top
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setStyle(STYLE_NORMAL, R.style.AppBottomSheetDialogTheme)
@@ -109,4 +114,5 @@ class MultipleSelectionBottomSheet(var categoryListData: ArrayList<CategoryListD
         categoryListData.addAll(categoryListData1)
        // customAdapter.notifyDataSetChanged()
     }
+
 }

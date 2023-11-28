@@ -123,7 +123,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private lateinit var selectedItemsAdapter: SelectedItemsAdapter
     private val selectedItemsList = ArrayList<CategoryListData>()
-    private var imageAdapter : UploadImageAdapter? = null
+    private var imageAdapter: UploadImageAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -164,6 +164,8 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         binding.tvCategory.setOnClickListener {
             if (dialogCat != null)
                 dialogCat.show(supportFragmentManager, "multipleSelectionDialog")
+         /*   val listView = dialogCat.findViewById<ListView>(R.id.listView)
+            listView.setSelection(0)*/
         }
 
         binding.timePicker.setOnClickListener {
@@ -187,14 +189,15 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             }
         }
 
-        imageAdapter = UploadImageAdapter(selectedImageUrls,object : UploadImageAdapter.OnItemClickListener{
-            override fun onRemoveItem(position:Int) {
-               if (position in 0 until selectedImageUrls.size){
-                   selectedImageUrls.removeAt(position)
-                   imageAdapter?.notifyItemRemoved(position)
+        imageAdapter =
+            UploadImageAdapter(selectedImageUrls, object : UploadImageAdapter.OnItemClickListener {
+                override fun onRemoveItem(position: Int) {
+                    if (position in 0 until selectedImageUrls.size) {
+                        selectedImageUrls.removeAt(position)
+                        imageAdapter?.notifyItemRemoved(position)
+                    }
                 }
-            }
-        })
+            })
 
 
 
@@ -308,10 +311,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
             binding.timePicker.isEnabled = isChecked
             binding.timePickerTo.isEnabled = isChecked
-            if(isChecked){
+            if (isChecked) {
                 updateScheduleAvailability(dayTimeDataList, selectedDay, 1)
-            }
-            else{
+            } else {
                 updateScheduleAvailability(dayTimeDataList, selectedDay, 0)
 
             }
@@ -387,11 +389,11 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 //                binding.timePickerTo.setBackgroundResource(R.drawable.timeedittext)
 //            }
 
-           /* if (isChecked) {
-                setSelectedTime(railwayFormat1!!, railwayFormat2!!)
+            /* if (isChecked) {
+                 setSelectedTime(railwayFormat1!!, railwayFormat2!!)
 
-            } else {
-            }*/
+             } else {
+             }*/
             COCLog.d(TAG, "dayTimeDataList.." + dayTimeDataList.toString())
         }
 
@@ -529,12 +531,17 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     }
 
     private fun setSelectedTime() {
-      /*  val data = DayTimeData()
-        val startTime = binding.timePicker.text.toString()
-        val endTime = binding.timePickerTo.text.toString()
-        data.startTime = startTime
-        data.endTime = endTime*/
-        updateSchedule(dayTimeDataList,selectedDay,binding.timePicker.text.toString(),binding.timePickerTo.text.toString())
+        /*  val data = DayTimeData()
+          val startTime = binding.timePicker.text.toString()
+          val endTime = binding.timePickerTo.text.toString()
+          data.startTime = startTime
+          data.endTime = endTime*/
+        updateSchedule(
+            dayTimeDataList,
+            selectedDay,
+            binding.timePicker.text.toString(),
+            binding.timePickerTo.text.toString()
+        )
 /*
         when (selectedDay) {
             "Monday" -> {
@@ -593,23 +600,43 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
     private fun isValidate(): Boolean {
         when {
             selectedItemsList.size == 0 -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select categories",Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@BusinessAdditionalDetailActivity,
+                    "Please select categories",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return false
             }
             binding.edtBrandcolor.text.toString().trim().isEmpty() -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please enter BrandColor",Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@BusinessAdditionalDetailActivity,
+                    "Please enter BrandColor",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return false
             }
             selectedImageUrls.size == 0 -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select any image",Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@BusinessAdditionalDetailActivity,
+                    "Please select any image",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return false
             }
             binding.fullvideoIV.visibility != View.VISIBLE -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select any video",Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@BusinessAdditionalDetailActivity,
+                    "Please select any video",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return false
             }
             binding.fullimageIV.visibility != View.VISIBLE -> {
-                Toast.makeText(this@BusinessAdditionalDetailActivity, "Please select Business Logo",Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this@BusinessAdditionalDetailActivity,
+                    "Please select Business Logo",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return false
             }
             else -> return true
@@ -640,10 +667,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
 
     private fun updateDayButtonColors() {
         binding.checkbox.isChecked = false
-     //   binding.timePicker.text = ""
-     //   binding.timePickerTo.text = ""
-       /* binding.timePicker.text = "10:00"
-        binding.timePickerTo.text = "06:00"*/
+        //   binding.timePicker.text = ""
+        //   binding.timePickerTo.text = ""
+        /* binding.timePicker.text = "10:00"
+         binding.timePickerTo.text = "06:00"*/
         when (selectedDay) {
             "Monday" -> {
 
@@ -661,10 +688,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Tuesday" -> {
                 if (getButtonBackgroundColor(binding.btnTue) == getColor(R.color.purple)) {
                     binding.btnTue.background = getDrawable(R.drawable.btn_days_background)
-                  /*  val existingData = dayTimeDataList.find { it.day == "Tuesday" }
-                    if (existingData != null) {
-                        dayTimeDataList.remove(existingData)
-                    }*/
+                    /*  val existingData = dayTimeDataList.find { it.day == "Tuesday" }
+                      if (existingData != null) {
+                          dayTimeDataList.remove(existingData)
+                      }*/
                 } else {
                     binding.btnTue.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -673,10 +700,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Wednesday" -> {
                 if (getButtonBackgroundColor(binding.btnWed) == getColor(R.color.purple)) {
                     binding.btnWed.background = getDrawable(R.drawable.btn_days_background)
-                   /* val existingData = dayTimeDataList.find { it.day == "Wednesday" }
-                    if (existingData != null) {
-                        dayTimeDataList.remove(existingData)
-                    }*/
+                    /* val existingData = dayTimeDataList.find { it.day == "Wednesday" }
+                     if (existingData != null) {
+                         dayTimeDataList.remove(existingData)
+                     }*/
                 } else {
                     binding.btnWed.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -709,10 +736,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             "Saturday" -> {
                 if (getButtonBackgroundColor(binding.btnSat) == getColor(R.color.purple)) {
                     binding.btnSat.background = getDrawable(R.drawable.btn_days_background)
-                  /*  val existingData = dayTimeDataList.find { it.day == "Saturday" }
-                    if (existingData != null) {
-                        dayTimeDataList.remove(existingData)
-                    }*/
+                    /*  val existingData = dayTimeDataList.find { it.day == "Saturday" }
+                      if (existingData != null) {
+                          dayTimeDataList.remove(existingData)
+                      }*/
                 } else {
                     binding.btnSat.setBackgroundColor(resources.getColor(R.color.purple))
                 }
@@ -756,7 +783,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         }
 
         viewModel.addCategoryLiveData.observe(this) {
-            Toast.makeText(this,"Category added successfully", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Category added successfully", Toast.LENGTH_SHORT).show()
             viewModel.getCategoryList()
         }
 
@@ -897,7 +924,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             jsonObject.put("end_time", dayTimeData.endTime)
 //            jsonObject.put("start_time", Utils.convertTimeTo24HourFormat(dayTimeData.startTime))
 //            jsonObject.put("end_time", Utils.convertTimeTo24HourFormat(dayTimeData.endTime))
-            jsonObject.put("is_available", dayTimeData.is_available) // Set your desired default value for is_available
+            jsonObject.put(
+                "is_available",
+                dayTimeData.is_available
+            ) // Set your desired default value for is_available
             jsonObject.put("order", dayTimeData.order)
 
             jsonArray.put(jsonObject)
@@ -1155,8 +1185,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                                 imageAdapter?.notifyDataSetChanged()
 
                                 selectedImageCount++
-                            }
-                            else{
+                            } else {
                                 val imageUrlToRemove = imageUri.toString()
                                 selectedImageUrls.remove(imageUrlToRemove)
                             }
@@ -1233,7 +1262,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
                             }
 
                             binding.closeIV.setOnClickListener {
-                                    binding.fullvideoIV.stopPlayback()
+                                binding.fullvideoIV.stopPlayback()
                                 binding.fullvideoIV.visibility = View.GONE
                                 binding.closeIV.visibility = View.GONE
 
@@ -1290,10 +1319,9 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         val timePicker = view.findViewById<TimePicker>(R.id.timePicker)
         // Set 12-hour mode for the time picker
         timePicker.setIs24HourView(false)
-        if(flag.equals("From")){
+        if (flag.equals("From")) {
             setTimePickerDefault(timePicker, 10, 0)
-        }
-        else{
+        } else {
             setTimePickerDefault(timePicker, 6, 0)
         }
 
@@ -1372,6 +1400,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             timePicker.currentMinute = minute
         }
     }
+
     private fun setTimePickerInterval(timePicker: TimePicker) {
         try {
             val minutePicker = timePicker.findViewById(
@@ -1567,9 +1596,10 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         // Implement your logic to hide the loader here
         binding.profileProgressBarTwo.visibility = View.GONE
     }
+
     fun operatingHr() {
         // Your initial list of schedules
-         dayTimeDataList = mutableListOf(
+        dayTimeDataList = mutableListOf(
             DayTimeData("Monday", "10:00", "18:00", 1, 0),
             DayTimeData("Tuesday", "10:00", "18:00", 2, 0),
             DayTimeData("Wednesday", "10:00", "18:00", 3, 0),
@@ -1580,23 +1610,33 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
         )
 
         // Update time or availability for a particular day
-       // updateSchedule(schedules, "Wednesday", "12:00", "18:00", 1)
+        // updateSchedule(schedules, "Wednesday", "12:00", "18:00", 1)
 
         // Print the updated schedules
         dayTimeDataList.forEach { println(it) }
     }
 
-    fun updateSchedule(schedules: MutableList<DayTimeData>, day: String, startTime: String, endTime: String) {
+    fun updateSchedule(
+        schedules: MutableList<DayTimeData>,
+        day: String,
+        startTime: String,
+        endTime: String
+    ) {
         val scheduleToUpdate = schedules.find { it.day == day }
         if (scheduleToUpdate != null) {
             scheduleToUpdate.startTime = convert12HourTo24Hour(startTime)
             scheduleToUpdate.endTime = convert12HourTo24Hour(endTime)
-            println("Time for $day updated."+ dayTimeDataList.toString())
+            println("Time for $day updated." + dayTimeDataList.toString())
         } else {
             println("Schedule for $day not found.")
         }
     }
-    fun updateScheduleAvailability(schedules: MutableList<DayTimeData>, day: String, isAvailable: Int) {
+
+    fun updateScheduleAvailability(
+        schedules: MutableList<DayTimeData>,
+        day: String,
+        isAvailable: Int
+    ) {
         val scheduleToUpdate = schedules.find { it.day == day }
         if (scheduleToUpdate != null) {
             scheduleToUpdate.is_available = isAvailable
@@ -1605,6 +1645,7 @@ class BusinessAdditionalDetailActivity : MyAppCompatActivity(),
             println("Schedule for $day not found.")
         }
     }
+
     fun convert12HourTo24Hour(time12Hour: String): String {
         val inputFormat = SimpleDateFormat("hh:mm a", Locale.getDefault())
         val outputFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
